@@ -1,5 +1,10 @@
 # Changelog
 
+## [6.7.3](https://github.com/ant-design/ant-design-cli/compare/v6.7.2...v6.7.3) (2026-12-07)
+
+- Update antd metadata ([v6@6.7.3](https://github.com/ant-design/ant-design-cli/compare/v6.7.2...v6.7.3#diff-ebaa5874f72b5c0a62edf9d98d6ae55fffc16dc881ade7a697e589c8614c7436))
+
+
 ## [6.7.2](https://github.com/ant-design/ant-design-cli/compare/v6.7.1...v6.7.2) (2026-11-23)
 
 - Update antd metadata ([v6@6.7.2](https://github.com/ant-design/ant-design-cli/compare/v6.7.1...v6.7.2#diff-ebaa5874f72b5c0a62edf9d98d6ae55fffc16dc881ade7a697e589c8614c7436))
