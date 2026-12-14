@@ -16,6 +16,13 @@ describe('semantic', () => {
     expect(data.semanticStructure.length).toBeGreaterThan(0);
   });
 
+  it('should return an empty semantic structure array in JSON', async () => {
+    const result = await runCLI('semantic', 'Input', '--version', '6.6.1', '--format', 'json');
+    expect(result.exitCode).toBe(0);
+    expect(result.stderr).toBe('');
+    expect(JSON.parse(result.stdout)).toEqual({ name: 'Input', semanticStructure: [] });
+  });
+
   it('should handle unknown component for semantic', async () => {
     const result = await runCLI('semantic', 'NonExistent');
     expect(result.exitCode).toBe(1);
