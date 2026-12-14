@@ -171,7 +171,7 @@ exports[`info > info Button --detail --format json 1`] = `
     {
       "name": "variant",
       "type": "\`outlined\` | \`dashed\` | \`solid\` | \`filled\` | \`text\` | \`link\`",
-      "default": "-",
+      "default": "\`outlined\`",
       "description": "Set button variant",
       "since": "5.21.0",
       "descriptionZh": "设置按钮的变体"
@@ -256,7 +256,7 @@ And 4 other properties additionally.
 | styles | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.0.0 | Customize inline style for each semantic structure inside the component. Supports object or function. |
 | target | string | - | - | Same as target attribute of a, works when href is specified |
 | type | \`primary\` \\| \`dashed\` \\| \`link\` \\| \`text\` \\| \`default\` | \`default\` | - | Syntactic sugar. Set button type. Will follow \`variant\` & \`color\` if provided |
-| variant | \`outlined\` \\| \`dashed\` \\| \`solid\` \\| \`filled\` \\| \`text\` \\| \`link\` | - | 5.21.0 | Set button variant |
+| variant | \`outlined\` \\| \`dashed\` \\| \`solid\` \\| \`filled\` \\| \`text\` \\| \`link\` | \`outlined\` | 5.21.0 | Set button variant |
 
 Common Props (inherited by all components, not listed individually)
 
@@ -311,7 +311,7 @@ size             \`large\` | \`medium\` | \`small\`                             
 styles           Record<[SemanticDOM](#semantic-dom), CSSProperties> | (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties>  -                                 6.0.0                                                                                            Customize inline style for each semantic structure inside the component. Supports object or function.                      
 target           string                                                                                                                         -                                 -                                                                                                Same as target attribute of a, works when href is specified                                                                
 type             \`primary\` | \`dashed\` | \`link\` | \`text\` | \`default\`                                                                             \`default\`                         -                                                                                                Syntactic sugar. Set button type. Will follow \`variant\` & \`color\` if provided                                              
-variant          \`outlined\` | \`dashed\` | \`solid\` | \`filled\` | \`text\` | \`link\`                                                                   -                                 5.21.0                                                                                           Set button variant                                                                                                         
+variant          \`outlined\` | \`dashed\` | \`solid\` | \`filled\` | \`text\` | \`link\`                                                                   \`outlined\`                        5.21.0                                                                                           Set button variant                                                                                                         
 
 Common Props (inherited by all components, not listed individually)
 
@@ -453,7 +453,7 @@ exports[`info > info Button --format json --lang en 1`] = `
     {
       "name": "variant",
       "type": "\`outlined\` | \`dashed\` | \`solid\` | \`filled\` | \`text\` | \`link\`",
-      "default": "-",
+      "default": "\`outlined\`",
       "since": "5.21.0"
     }
   ],
@@ -613,7 +613,7 @@ exports[`info > info Button --format json --lang zh 1`] = `
     {
       "name": "variant",
       "type": "\`outlined\` | \`dashed\` | \`solid\` | \`filled\` | \`text\` | \`link\`",
-      "default": "-",
+      "default": "\`outlined\`",
       "since": "5.21.0"
     }
   ],
@@ -669,7 +669,7 @@ exports[`info > info Button --format markdown --lang en 1`] = `
 | styles | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.0.0 |
 | target | string | - | - |
 | type | \`primary\` \\| \`dashed\` \\| \`link\` \\| \`text\` \\| \`default\` | \`default\` | - |
-| variant | \`outlined\` \\| \`dashed\` \\| \`solid\` \\| \`filled\` \\| \`text\` \\| \`link\` | - | 5.21.0 |
+| variant | \`outlined\` \\| \`dashed\` \\| \`solid\` \\| \`filled\` \\| \`text\` \\| \`link\` | \`outlined\` | 5.21.0 |
 
 Common Props (inherited by all components, not listed individually)
 
@@ -707,7 +707,7 @@ exports[`info > info Button --format markdown --lang zh 1`] = `
 | styles | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.0.0 |
 | target | string | - | - |
 | type | \`primary\` \\| \`dashed\` \\| \`link\` \\| \`text\` \\| \`default\` | \`default\` | - |
-| variant | \`outlined\` \\| \`dashed\` \\| \`solid\` \\| \`filled\` \\| \`text\` \\| \`link\` | - | 5.21.0 |
+| variant | \`outlined\` \\| \`dashed\` \\| \`solid\` \\| \`filled\` \\| \`text\` \\| \`link\` | \`outlined\` | 5.21.0 |
 
 通用属性（所有组件均支持，无需单独列出）
 
@@ -745,7 +745,7 @@ size             \`large\` | \`medium\` | \`small\`                             
 styles           Record<[SemanticDOM](#semantic-dom), CSSProperties> | (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties>  -                                 6.0.0                                                                                          
 target           string                                                                                                                         -                                 -                                                                                              
 type             \`primary\` | \`dashed\` | \`link\` | \`text\` | \`default\`                                                                             \`default\`                         -                                                                                              
-variant          \`outlined\` | \`dashed\` | \`solid\` | \`filled\` | \`text\` | \`link\`                                                                   -                                 5.21.0                                                                                         
+variant          \`outlined\` | \`dashed\` | \`solid\` | \`filled\` | \`text\` | \`link\`                                                                   \`outlined\`                        5.21.0                                                                                         
 
 Common Props (inherited by all components, not listed individually)
 
@@ -783,7 +783,7 @@ size             \`large\` | \`medium\` | \`small\`                             
 styles           Record<[SemanticDOM](#semantic-dom), CSSProperties> | (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties>  -                                 6.0.0                                                                                          
 target           string                                                                                                                         -                                 -                                                                                              
 type             \`primary\` | \`dashed\` | \`link\` | \`text\` | \`default\`                                                                             \`default\`                         -                                                                                              
-variant          \`outlined\` | \`dashed\` | \`solid\` | \`filled\` | \`text\` | \`link\`                                                                   -                                 5.21.0                                                                                         
+variant          \`outlined\` | \`dashed\` | \`solid\` | \`filled\` | \`text\` | \`link\`                                                                   \`outlined\`                        5.21.0                                                                                         
 
 通用属性（所有组件均支持，无需单独列出）
 
@@ -831,7 +831,7 @@ size             \`large\` | \`medium\` | \`small\`                             
 styles           Record<[SemanticDOM](#semantic-dom), CSSProperties> | (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties>  -                                 6.0.0                                                                                          
 target           string                                                                                                                         -                                 -                                                                                              
 type             \`primary\` | \`dashed\` | \`link\` | \`text\` | \`default\`                                                                             \`default\`                         -                                                                                              
-variant          \`outlined\` | \`dashed\` | \`solid\` | \`filled\` | \`text\` | \`link\`                                                                   -                                 5.21.0                                                                                         
+variant          \`outlined\` | \`dashed\` | \`solid\` | \`filled\` | \`text\` | \`link\`                                                                   \`outlined\`                        5.21.0                                                                                         
 
 Common Props (inherited by all components, not listed individually)
 
