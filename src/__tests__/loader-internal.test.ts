@@ -189,6 +189,43 @@ describe('parsePropsFromDoc', () => {
     expect(result!.subComponentProps['Radio.Group'].some(p => p.name === 'size')).toBe(true);
   });
 
+  it.each(['Checkbox Group', 'Checkbox.Group'])('separates %s from root props and methods', (label) => {
+    const result = parsePropsFromDoc(withDoc('Checkbox', `## API
+
+#### Checkbox
+
+| Property | Type |
+| --- | --- |
+| onChange | (e: CheckboxChangeEvent) => void |
+
+#### ${label}
+
+| Property | Type |
+| --- | --- |
+| onChange | (checkedValue: T[]) => void |
+
+##### Option
+
+| Property | Type |
+| --- | --- |
+| disabled | boolean |
+
+### Methods
+
+#### Checkbox
+
+| Name | Description |
+| --- | --- |
+| focus() | Get focus |`));
+
+    expect(result?.props).toMatchObject([{ name: 'onChange', type: '(e: CheckboxChangeEvent) => void' }]);
+    expect(result?.subComponentProps).toMatchObject({
+      'Checkbox.Group': [{ name: 'onChange', type: '(checkedValue: T[]) => void' }],
+      'Checkbox.Option': [{ name: 'disabled' }],
+      'Checkbox.Methods': [{ name: 'focus()' }],
+    });
+  });
+
   it('uses dot-prefixed label as-is for subComponentProps', () => {
     const result = parsePropsFromDoc(withDoc('ConfigProvider', `## API
 
@@ -273,10 +310,10 @@ describe('parsePropsFromDoc', () => {
     expect(result!.props.some(p => p.name === 'prefix')).toBe(true);
   });
 
-  it('strips Badge text and anchors from headings via cleanLabel', () => {
+  it.each(['<Badge>4.5.0+</Badge>', '<Badge type="error">Deprecated</Badge>'])('strips %s and anchors from headings', (badge) => {
     const result = parsePropsFromDoc(withDoc('Avatar', `## API
 
-### Avatar.Group <Badge>4.5.0+</Badge>
+#### Avatar.Group ${badge}
 
 | Property | Description | Type | Default |
 | --- | --- | --- | --- |

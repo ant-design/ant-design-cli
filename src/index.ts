@@ -18,7 +18,9 @@ import { registerMcpCommand } from './commands/mcp.js';
 import { registerSetupCommand } from './commands/setup.js';
 import { checkForUpdate } from './utils/update-check.js';
 import { createHelpBanner } from './output/banner.js';
-import type { GlobalOptions } from './types.js';
+import { loadMetadataForVersion } from './data/loader.js';
+import { valid } from './data/version.js';
+import { localize, type GlobalOptions } from './types.js';
 declare const __CLI_VERSION__: string;
 const CLI_VERSION = __CLI_VERSION__;
 
@@ -93,9 +95,21 @@ export function createProgram(): Command {
     }
   });
 
-  program.hook('postAction', async () => {
-    if (displayedRootHelp) {
+  program.hook('postAction', async (_, actionCommand) => {
+    if (displayedRootHelp || actionCommand.name() === 'upgrade') {
       return;
+    }
+    const { version, lang } = program.opts<GlobalOptions>();
+    if (version && valid(version) && !process.exitCode &&
+      ['list', 'info', 'doc', 'demo', 'token', 'semantic'].includes(actionCommand.name())) {
+      const snapshot = loadMetadataForVersion(version);
+      if (snapshot.components.length && version.replace(/^v/, '') !== snapshot.version) {
+        console.error(localize(
+          `[antd-cli] Using the ${snapshot.version} snapshot for antd ${version}.`,
+          `[antd-cli] 查询 antd ${version} 使用的是 ${snapshot.version} 快照。`,
+          lang,
+        ));
+      }
     }
     await checkForUpdate();
   });

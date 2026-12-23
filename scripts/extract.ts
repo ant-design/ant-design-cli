@@ -12,7 +12,7 @@ import path from 'node:path';
 import { extractComponents } from './extractors/components.js';
 import { extractProps } from './extractors/props.js';
 import { extractDemos } from './extractors/demos.js';
-import { extractTokens, extractGlobalTokens, resetTokenCache } from './extractors/tokens.js';
+import { extractTokens } from './extractors/tokens.js';
 import { extractSemantic } from './extractors/semantic.js';
 import { extractChangelog } from './extractors/changelog.js';
 import { extractFaq } from './extractors/faq.js';
@@ -70,8 +70,7 @@ function main() {
 
   console.log(`Extracting metadata from ${antdDir} (antd v${version})...`);
 
-  // Reset caches
-  resetTokenCache();
+  const { componentTokens, globalTokens } = extractTokens(antdDir);
 
   // 1. Discover all components
   const componentMetas = extractComponents(antdDir);
@@ -81,7 +80,7 @@ function main() {
   const components: ComponentData[] = componentMetas.map((meta) => {
     const { props, subComponentProps } = extractProps(antdDir, meta.dirName, meta.name);
     const demos = extractDemos(antdDir, meta.dirName, majorVersion);
-    const tokens = extractTokens(antdDir, meta.name);
+    const tokens = componentTokens.get(meta.name);
     const semantic = extractSemantic(antdDir, meta.dirName);
     const faq = extractFaq(antdDir, meta.dirName);
 
@@ -104,7 +103,7 @@ function main() {
       whenToUseZh: meta.whenToUseZh || undefined,
       props,
       demos: demos.length > 0 ? demos : undefined,
-      tokens: tokens.length > 0 ? tokens : undefined,
+      tokens: tokens?.length ? tokens : undefined,
       semanticStructure: semantic.length > 0 ? semantic : undefined,
       faq: faq.length > 0 ? faq : undefined,
       subComponents: meta.subComponents.length > 0 ? meta.subComponents : undefined,
@@ -115,9 +114,6 @@ function main() {
 
     return component;
   });
-
-  // 3. Extract global tokens
-  const globalTokens = extractGlobalTokens(antdDir);
 
   // 4. Extract changelog
   const changelog = extractChangelog(antdDir);

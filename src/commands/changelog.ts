@@ -1,8 +1,8 @@
 import type { Command } from 'commander';
 import type { GlobalOptions, ComponentData, PropData, ChangelogEntry, CLIError } from '../types.js';
 import { localize } from '../types.js';
-import { loadMetadataForVersion, findComponent, getAllComponentNames } from '../data/loader.js';
-import { detectVersion, compare } from '../data/version.js';
+import { loadMetadataForVersion, findComponent, getAllComponentNames, apiTables } from '../data/loader.js';
+import { detectVersion, compare, valid } from '../data/version.js';
 import { output, formatTable } from '../output/formatter.js';
 import { createError, printError, fuzzyMatch, ErrorCodes } from '../output/error.js';
 
@@ -100,10 +100,13 @@ export function diffProps(
  * Returns changelog data or CLIError. Never writes to stdout.
  */
 export function queryChangelog(opts: {
-  snapshotVersion: string;
+  snapshotVersion?: string;
+  defaultVersion?: string;
   entryFilter?: string;
 }): ChangelogResult | CLIError {
-  const store = loadMetadataForVersion(opts.snapshotVersion);
+  const end = opts.entryFilter?.split('..').at(-1);
+  const version = opts.snapshotVersion ?? (end && valid(end) ? end : opts.defaultVersion);
+  const store = loadMetadataForVersion(version ?? detectVersion().version);
   const changelog = store.changelog || [];
 
   if (changelog.length === 0) {
@@ -123,6 +126,13 @@ export function queryChangelog(opts: {
   }
 
   return { entries, versionArg: opts.entryFilter };
+}
+
+function apiProps(component: ComponentData | undefined, version: string): PropData[] {
+  if (!component) return [];
+  return apiTables(component, version).flatMap(([owner, props]) =>
+    owner === component.name ? props : props.map(prop => ({ ...prop, name: `${owner}.${prop.name}` })),
+  );
 }
 
 /**
@@ -176,15 +186,9 @@ export function diffChangelog(opts: {
     const c1 = findComponent(store1, name);
     const c2 = findComponent(store2, name);
 
-    if (!c1 && c2) {
-      diffs.push({ component: name, added: c2.props.map((p) => ({ name: p.name, type: p.type })), removed: [], changed: [] });
-    } else if (c1 && !c2) {
-      diffs.push({ component: name, added: [], removed: c1.props.map((p) => ({ name: p.name, type: p.type })), changed: [] });
-    } else if (c1 && c2) {
-      const { added, removed, changed } = diffProps(c1.props, c2.props);
-      if (added.length > 0 || removed.length > 0 || changed.length > 0) {
-        diffs.push({ component: name, added, removed, changed });
-      }
+    const { added, removed, changed } = diffProps(apiProps(c1, opts.v1), apiProps(c2, opts.v2));
+    if (!c1 || !c2 || added.length || removed.length || changed.length) {
+      diffs.push({ component: name, added, removed, changed });
     }
   }
 
@@ -280,8 +284,8 @@ function printApiDiff(result: DiffResult, format: string, lang: string = 'en'): 
   console.log('');
   for (const diff of result.diffs) {
     console.log(`  ${diff.component}:`);
-    for (const p of diff.added) console.log(`    + ${p.name}: ${p.type}`);
-    for (const p of diff.removed) console.log(`    - ${p.name}: ${p.type}`);
+    for (const p of diff.added) console.log(`    + ${p.name}: ${p.type || '-'}`);
+    for (const p of diff.removed) console.log(`    - ${p.name}: ${p.type || '-'}`);
     for (const p of diff.changed) console.log(`    ~ ${p.name}: ${p.change}`);
     console.log('');
   }
@@ -299,12 +303,8 @@ export function registerChangelogCommand(program: Command): void {
       const isChangelogMode = !v2 || (v1 && v1.includes('..'));
 
       if (isChangelogMode) {
-        const v1ForDetect = v1?.includes('..') ? v1.split('..')[1] : v1;
-        const versionForDetect = opts.version ?? (v1ForDetect && /^\d+\.\d+\.\d+$/.test(v1ForDetect) ? v1ForDetect : undefined);
-        const versionInfo = detectVersion(versionForDetect);
-
         const result = queryChangelog({
-          snapshotVersion: versionInfo.version,
+          snapshotVersion: opts.version ? detectVersion(opts.version).version : undefined,
           entryFilter: v1,
         });
 

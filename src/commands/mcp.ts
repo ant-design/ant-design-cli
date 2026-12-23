@@ -1,13 +1,5 @@
 import type { Command } from 'commander';
 import type { GlobalOptions } from '../types.js';
-import { Server } from '@modelcontextprotocol/sdk/server/index.js';
-import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import {
-  CallToolRequestSchema,
-  ListToolsRequestSchema,
-  ListPromptsRequestSchema,
-  GetPromptRequestSchema,
-} from '@modelcontextprotocol/sdk/types.js';
 import { detectVersion } from '../data/version.js';
 import { TOOL_DEFINITIONS, createToolHandler } from '../mcp/tools.js';
 import { ANTD_EXPERT_PROMPT, ANTD_PAGE_GENERATOR_PROMPT } from '../mcp/prompts.js';
@@ -19,6 +11,10 @@ export function registerMcpCommand(program: Command): void {
     .command('mcp')
     .description('Start MCP server for AI assistant integration')
     .action(/* v8 ignore start */ async () => {
+      const { Server } = await import('@modelcontextprotocol/sdk/server/index.js');
+      const { StdioServerTransport } = await import('@modelcontextprotocol/sdk/server/stdio.js');
+      const { CallToolRequestSchema, ListToolsRequestSchema, ListPromptsRequestSchema, GetPromptRequestSchema } =
+        await import('@modelcontextprotocol/sdk/types.js');
       if (process.stdin.isTTY) {
         console.error('Ant Design MCP Server');
         console.error('');
@@ -52,6 +48,7 @@ export function registerMcpCommand(program: Command): void {
 
       const handleTool = createToolHandler({
         version: versionInfo.version,
+        pinned: versionInfo.source === 'flag',
         lang: opts.lang,
       });
 

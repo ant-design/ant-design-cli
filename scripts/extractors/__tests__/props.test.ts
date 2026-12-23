@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, it, expect } from 'vitest';
-import { extractProps, parseTableRow } from '../props.js';
+import { extractProps, parseApiSections, parseTableRow } from '../props.js';
 
 const tempDirs: string[] = [];
 
@@ -11,6 +11,18 @@ afterEach(() => {
     fs.rmSync(dir, { recursive: true, force: true });
   }
   tempDirs.length = 0;
+});
+
+it('treats both Markdown strikethrough spellings as deprecation', () => {
+  const doc = '## API\n| Property | Type |\n| --- | --- |\n| ~foo~ | boolean |\n| ~~bar~~ | string |';
+  expect(parseApiSections(doc, 'en').get('__main__')).toMatchObject([
+    { name: 'foo', deprecated: true }, { name: 'bar', deprecated: true },
+  ]);
+});
+
+it('excludes standalone references to inherited props from the property list', () => {
+  const doc = '## API\n| Property | Type |\n| --- | --- |\n| icon | ReactNode |\n| [DropdownProps](/dropdown) | |';
+  expect(parseApiSections(doc, 'en').get('__main__')).toMatchObject([{ name: 'icon' }]);
 });
 
 describe('parseTableRow', () => {
@@ -36,6 +48,11 @@ describe('parseTableRow', () => {
     const cells = parseTableRow('| type | desc | `a` \\| `b` \\| `c` | - |  |');
     expect(cells[2]).toBe('`a` | `b` | `c`');
     expect(cells[3]).toBe('-');
+  });
+
+  it('keeps the legacy Tabs union together when an escaped pipe contains spaces', () => {
+    const cells = parseTableRow('| tabPosition | Position of tabs | `top` \\| `bottom` \\  | `left` | `top` | |');
+    expect(cells).toEqual(['tabPosition', 'Position of tabs', '`top` | `bottom` | `left`', '`top`', '']);
   });
 
   it('handles rows without escaped pipes (no regression)', () => {
@@ -230,14 +247,18 @@ title: Tooltip
         descriptionZh: '嵌套共享属性',
       }),
     ]);
-    expect(result.subComponentProps['Tooltip.ItemType']).toEqual([
+    expect(result.subComponentProps['Tooltip.MenuItem']).toEqual([
       expect.objectContaining({
         name: 'disabled',
         description: 'Whether the menu item is disabled',
+        descriptionZh: '菜单项是否禁用',
       }),
+    ]);
+    expect(result.subComponentProps['Tooltip.SubMenu']).toEqual([
       expect.objectContaining({
         name: 'disabled',
         description: 'Whether the sub-menu is disabled',
+        descriptionZh: '子菜单是否禁用',
       }),
     ]);
   });

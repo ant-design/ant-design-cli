@@ -1,5 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { brotliCompressSync, gzipSync } from 'node:zlib';
+import { readDataFile } from '../data/files.js';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { detectVersion, compare, valid, satisfies } from '../data/version.js';
@@ -211,6 +213,23 @@ describe('data/version', () => {
 });
 
 describe('data/loader', () => {
+  it('reads the same Unicode data from legacy gzip, packaged Brotli and local JSON', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'antd-cli-data-'));
+    try {
+      const file = join(dir, 'snapshot.json');
+      const data = JSON.stringify({ name: '按钮' });
+      writeFileSync(file + '.gz', gzipSync(data));
+      expect(readDataFile(file)).toBe(data);
+      rmSync(file + '.gz');
+      writeFileSync(file + '.br', brotliCompressSync(data));
+      expect(readDataFile(file)).toBe(data);
+      writeFileSync(file, '{}');
+      expect(readDataFile(file)).toBe('{}');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('loadMetadata returns a store with components', () => {
     const store = loadMetadata('v5');
     expect(store.components.length).toBeGreaterThan(0);
@@ -238,13 +257,30 @@ describe('data/loader', () => {
   });
 
   it('loadMetadataForVersion caches results', () => {
+    const primary = loadMetadata('v5');
+    expect(primary).toBe(loadMetadataForVersion(primary.version));
     const a = loadMetadataForVersion('5.20.0');
     const b = loadMetadataForVersion('5.20.0');
     expect(a).toBe(b);
   });
 
-  it('evicts the oldest metadata cache entry after 32 unique versions', () => {
-    const versions = Array.from({ length: 33 }, (_, index) => `98.${1000 + index}.0`);
+  it('shares a snapshot across patches without exposing later additions to earlier versions', () => {
+    const older = loadMetadataForVersion('5.17.0');
+    expect(loadMetadataForVersion('5.17.4')).toBe(older);
+    const properties = (version: string) => {
+      const result = resolveComponent('Checkbox', version);
+      if ('error' in result) throw new Error(result.message);
+      return result.comp.props.concat(Object.values(result.comp.subComponentProps ?? {}).flat()).map(p => p.name);
+    };
+    expect(properties('5.17.0')).not.toContain('nativeElement');
+    expect(properties('5.17.4')).toContain('nativeElement');
+  });
+
+  it('evicts the oldest metadata cache entry after 32 unique snapshots', async () => {
+    vi.resetModules();
+    const { loadMetadataForVersion } = await import('../data/loader.js');
+    const versions = Array.from({ length: 33 }, (_, index) =>
+      index < 25 ? `4.${index}.0` : `5.${index - 25}.0`);
     const oldest = loadMetadataForVersion(versions[0]);
 
     for (const version of versions.slice(1, 32)) {
@@ -360,14 +396,14 @@ describe('data/loader', () => {
     const version = '5.0.0-cache-integrity';
     const store = loadMetadataForVersion(version);
     const cachedComp = findComponent(store, 'Popconfirm')!;
-    expect(cachedComp.props).toEqual([]);
+    const before = structuredClone(cachedComp);
 
     const result = resolveComponent('Popconfirm', version);
     expect('error' in result).toBe(false);
     if (!('error' in result)) {
       expect(result.comp).not.toBe(cachedComp);
       expect(result.comp.props.some((prop) => prop.name === 'title')).toBe(true);
-      expect(cachedComp.props).toEqual([]);
+      expect(cachedComp).toEqual(before);
     }
   });
 
@@ -518,27 +554,17 @@ describe('data/loader', () => {
     }
   });
 
-  it('falls back to loadMetadata when versions.json cannot be read', () => {
-    // First call: returns null (simulating unreadable versions.json)
-    // Subsequent calls (loadMetadata reads no JSON files, only readDataFile) — but
-    // resolveComponent uses readJson elsewhere. Use a unique version to bypass cache.
-    const spy = vi.spyOn(jsonModule, 'readJson').mockReturnValueOnce(null);
-    const store = loadMetadataForVersion(`5.${Date.now()}.0`);
-    expect(store).toBeDefined();
-    spy.mockRestore();
-  });
-
-  it('falls back to loadMetadata when versions index points to a non-existent snapshot file', () => {
-    // Stub readJson to return an index pointing to a snapshot that doesn't exist on disk.
-    // Use a unique requested version to bypass the in-memory cache.
-    const fakeVersion = `5.998.${Date.now()}`;
-    const spy = vi.spyOn(jsonModule, 'readJson').mockReturnValueOnce({
-      v5: { '5.998': '5.998.0' },
-    } as never);
-    const store = loadMetadataForVersion(fakeVersion);
-    // Snapshot doesn't exist → tryLoadSnapshot returns null; falls back to v5.json
-    expect(store.components.length).toBeGreaterThan(0);
-    spy.mockRestore();
+  it.each([null, { v5: { '5.998': '5.998.0' } }])('uses the primary file for an unavailable snapshot (%j)', async (index) => {
+    vi.resetModules();
+    const json = await import('../utils/json.js');
+    const spy = vi.spyOn(json, 'readJson').mockReturnValue(index);
+    try {
+      const { loadMetadataForVersion } = await import('../data/loader.js');
+      expect(loadMetadataForVersion('5.998.0').version).toBe(loadMetadata('v5').version);
+      expect(spy).toHaveBeenCalledOnce();
+    } finally {
+      spy.mockRestore();
+    }
   });
 });
 
@@ -553,8 +579,8 @@ describe('utils/scan', () => {
     }
   });
 
-  it('collectFiles returns [] for non-existent path', () => {
-    expect(collectFiles('/this/does/not/exist/' + Date.now())).toEqual([]);
+  it('collectFiles reports a non-existent path', () => {
+    expect(() => collectFiles('/this/does/not/exist/' + Date.now())).toThrow(/ENOENT/);
   });
 
   it('collectFiles globs a directory', () => {
@@ -588,15 +614,14 @@ describe('utils/scan', () => {
     });
   });
 
-  it('collectFiles returns [] when fast-glob throws', () => {
+  it('collectFiles propagates fast-glob errors', () => {
     const dir = join(tmpdir(), `scan-throw-${Date.now()}`);
     mkdirSync(dir, { recursive: true });
     try {
       const spy = vi.spyOn(fg.default, 'globSync').mockImplementation(() => {
         throw new Error('boom');
       });
-      const result = collectFiles(dir);
-      expect(result).toEqual([]);
+      expect(() => collectFiles(dir)).toThrow('boom');
       spy.mockRestore();
     } finally {
       rmSync(dir, { recursive: true, force: true });

@@ -19,8 +19,22 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npm run typecheck
+      - run: npx tsx scripts/validate-data.ts --quiet
       - run: npm run build
       - run: npm test -- --coverage
       - uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+      - name: Pack the CLI and bundled data
+        run: |
+          npm pack --silent
+          tar -xzf ant-design-cli-*.tgz
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 20.19.0
+      - name: Check the packaged CLI on the minimum supported Node.js
+        run: |
+          node package/dist/index.js info Button --format json
+          node package/dist/index.js lint src/index.ts --format json
+        env:
+          NO_UPDATE_CHECK: '1'

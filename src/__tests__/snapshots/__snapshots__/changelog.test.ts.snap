@@ -93,19 +93,39 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
       "component": "Collapse",
       "added": [
         {
-          "name": "classNames",
+          "name": "Collapse.ItemType.classNames",
           "type": "[\`Record<header | body, string>\`](#semantic-dom)"
         },
         {
-          "name": "children",
+          "name": "Collapse.ItemType.collapsible",
+          "type": "\`header\` | \`icon\` | \`disabled\`"
+        },
+        {
+          "name": "Collapse.ItemType.children",
           "type": "ReactNode"
         },
         {
-          "name": "label",
+          "name": "Collapse.ItemType.extra",
           "type": "ReactNode"
         },
         {
-          "name": "styles",
+          "name": "Collapse.ItemType.forceRender",
+          "type": "boolean"
+        },
+        {
+          "name": "Collapse.ItemType.key",
+          "type": "string | number"
+        },
+        {
+          "name": "Collapse.ItemType.label",
+          "type": "ReactNode"
+        },
+        {
+          "name": "Collapse.ItemType.showArrow",
+          "type": "boolean"
+        },
+        {
+          "name": "Collapse.ItemType.styles",
           "type": "[\`Record<header | body, CSSProperties>\`](#semantic-dom)"
         }
       ],
@@ -113,7 +133,7 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
       "changed": [
         {
           "name": "items",
-          "change": " → [ItemType](#itemtype)"
+          "change": "[ItemType](https://github.com/react-component/collapse/blob/27250ca5415faab16db412b9bff2c131bb4f32fc/src/interface.ts#L6) → [ItemType](#itemtype)"
         }
       ]
     },
@@ -137,7 +157,7 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
       "component": "ConfigProvider",
       "added": [
         {
-          "name": "splitter",
+          "name": "ConfigProvider.Component Config.splitter",
           "type": "{ className?: string, style?: React.CSSProperties }"
         }
       ],
@@ -150,6 +170,10 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
         {
           "name": "prefix",
           "type": "ReactNode"
+        },
+        {
+          "name": "DatePicker.DatePicker\\\\[picker=week].showWeek",
+          "type": "boolean"
         }
       ],
       "removed": [],
@@ -166,7 +190,7 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
       "removed": [],
       "changed": [
         {
-          "name": "span",
+          "name": "Descriptions.DescriptionItem.span",
           "change": "number | [Screens](/components/grid#col) → number | \`filled\` | [Screens](/components/grid#col)"
         }
       ]
@@ -179,8 +203,12 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
           "type": "\`submit\` | \`reset\` | \`button\`"
         },
         {
-          "name": "placement",
+          "name": "FloatButton.Group.placement",
           "type": "\`top\` | \`left\` | \`right\` | \`bottom\`"
+        },
+        {
+          "name": "FloatButton.Group.onClick",
+          "type": "(event) => void"
         }
       ],
       "removed": [],
@@ -193,7 +221,11 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
       "changed": [
         {
           "name": "scrollToFirstError",
-          "change": "boolean | → boolean | | { focus: boolean }"
+          "change": "boolean | [Options](https://github.com/stipsan/scroll-into-view-if-needed/tree/ece40bd9143f48caf4b99503425ecb16b0ad8249#options) → boolean | [Options](https://github.com/stipsan/scroll-into-view-if-needed/tree/ece40bd9143f48caf4b99503425ecb16b0ad8249#options) | { focus: boolean }"
+        },
+        {
+          "name": "Form.Rule.message",
+          "change": "string → string | ReactElement"
         }
       ]
     },
@@ -205,12 +237,69 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
           "type": "boolean"
         },
         {
-          "name": "onInput",
+          "name": "Input.OTP.onInput",
           "type": "(value: string[]) => void"
         }
       ],
       "removed": [],
+      "changed": [
+        {
+          "name": "Input.OTP.onChange",
+          "change": "function(value: string) → (value: string) => void"
+        }
+      ]
+    },
+    {
+      "component": "InputNumber",
+      "added": [],
+      "removed": [],
+      "changed": [
+        {
+          "name": "InputNumber.Ref.blur()",
+          "change": " → -"
+        },
+        {
+          "name": "InputNumber.Ref.focus()",
+          "change": " → (option?: { preventScroll?: boolean, cursor?: 'start' | 'end' | 'all' })"
+        },
+        {
+          "name": "InputNumber.Ref.nativeElement",
+          "change": " → -"
+        }
+      ]
+    },
+    {
+      "component": "Menu",
+      "added": [
+        {
+          "name": "Menu.MenuItemType.extra",
+          "type": "ReactNode"
+        }
+      ],
+      "removed": [],
       "changed": []
+    },
+    {
+      "component": "Message",
+      "added": [],
+      "removed": [],
+      "changed": [
+        {
+          "name": "message.config.top",
+          "change": "number → string | number"
+        }
+      ]
+    },
+    {
+      "component": "Modal",
+      "added": [],
+      "removed": [],
+      "changed": [
+        {
+          "name": "closable",
+          "change": "boolean | { closeIcon?: React.ReactNode } → boolean | { closeIcon?: React.ReactNode; disabled?: boolean; }"
+        }
+      ]
     },
     {
       "component": "Pagination",
@@ -230,58 +319,6 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
     {
       "component": "Popconfirm",
       "added": [
-        {
-          "name": "cancelButtonProps",
-          "type": "[ButtonProps](/components/button/#api)"
-        },
-        {
-          "name": "cancelText",
-          "type": "string"
-        },
-        {
-          "name": "disabled",
-          "type": "boolean"
-        },
-        {
-          "name": "icon",
-          "type": "ReactNode"
-        },
-        {
-          "name": "okButtonProps",
-          "type": "[ButtonProps](/components/button/#api)"
-        },
-        {
-          "name": "okText",
-          "type": "string"
-        },
-        {
-          "name": "okType",
-          "type": "string"
-        },
-        {
-          "name": "showCancel",
-          "type": "boolean"
-        },
-        {
-          "name": "title",
-          "type": "ReactNode | () => ReactNode"
-        },
-        {
-          "name": "description",
-          "type": "ReactNode | () => ReactNode"
-        },
-        {
-          "name": "onCancel",
-          "type": "function(e)"
-        },
-        {
-          "name": "onConfirm",
-          "type": "function(e)"
-        },
-        {
-          "name": "onPopupClick",
-          "type": "function(e)"
-        },
         {
           "name": "align",
           "type": "object"
@@ -362,14 +399,6 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
       "component": "Popover",
       "added": [
         {
-          "name": "content",
-          "type": "ReactNode | () => ReactNode"
-        },
-        {
-          "name": "title",
-          "type": "ReactNode | () => ReactNode"
-        },
-        {
           "name": "align",
           "type": "object"
         },
@@ -449,7 +478,7 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
       "component": "Radio",
       "added": [
         {
-          "name": "block",
+          "name": "Radio.Group.block",
           "type": "boolean"
         }
       ],
@@ -482,31 +511,31 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
       "component": "Table",
       "added": [
         {
-          "name": "filterDropdownProps",
+          "name": "Table.Column.filterDropdownProps",
           "type": "[DropdownProps](/components/dropdown#api)"
         },
         {
-          "name": "minWidth",
+          "name": "Table.Column.minWidth",
           "type": "number"
         }
       ],
       "removed": [
         {
-          "name": "filterDropdownOpen",
+          "name": "Table.Column.filterDropdownOpen",
           "type": "boolean"
         },
         {
-          "name": "onFilterDropdownOpenChange",
+          "name": "Table.Column.onFilterDropdownOpenChange",
           "type": "function(visible) {}"
         }
       ],
       "changed": [
         {
-          "name": "render",
+          "name": "Table.Column.render",
           "change": "function(text, record, index) {} → function(value, record, index) {}"
         },
         {
-          "name": "expandedRowClassName",
+          "name": "Table.expandable.expandedRowClassName",
           "change": "function(record, index, indent): string → string | (record, index, indent) => string"
         }
       ]
@@ -515,8 +544,8 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
       "component": "Tabs",
       "added": [
         {
-          "name": "[DropdownProps](/components/dropdown#api)",
-          "type": ""
+          "name": "Tabs.MoreProps.icon",
+          "type": "ReactNode"
         }
       ],
       "removed": [],
@@ -588,6 +617,30 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
         {
           "name": "onResizeEnd",
           "type": "\`(sizes: number[]) => void\`"
+        },
+        {
+          "name": "Splitter.Panel.defaultSize",
+          "type": "\`number | string\`"
+        },
+        {
+          "name": "Splitter.Panel.min",
+          "type": "\`number | string\`"
+        },
+        {
+          "name": "Splitter.Panel.max",
+          "type": "\`number | string\`"
+        },
+        {
+          "name": "Splitter.Panel.size",
+          "type": "\`number | string\`"
+        },
+        {
+          "name": "Splitter.Panel.collapsible",
+          "type": "\`boolean | { start?: boolean; end?: boolean }\`"
+        },
+        {
+          "name": "Splitter.Panel.resizable",
+          "type": "\`boolean\`"
         }
       ],
       "removed": [],
@@ -661,16 +714,21 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 
 | Prop | Type |
 | --- | --- |
-| classNames | [\`Record<header \\| body, string>\`](#semantic-dom) |
-| children | ReactNode |
-| label | ReactNode |
-| styles | [\`Record<header \\| body, CSSProperties>\`](#semantic-dom) |
+| Collapse.ItemType.classNames | [\`Record<header \\| body, string>\`](#semantic-dom) |
+| Collapse.ItemType.collapsible | \`header\` \\| \`icon\` \\| \`disabled\` |
+| Collapse.ItemType.children | ReactNode |
+| Collapse.ItemType.extra | ReactNode |
+| Collapse.ItemType.forceRender | boolean |
+| Collapse.ItemType.key | string \\| number |
+| Collapse.ItemType.label | ReactNode |
+| Collapse.ItemType.showArrow | boolean |
+| Collapse.ItemType.styles | [\`Record<header \\| body, CSSProperties>\`](#semantic-dom) |
 
 **Changed:**
 
 | Prop | Change |
 | --- | --- |
-| items |  → [ItemType](#itemtype) |
+| items | [ItemType](https://github.com/react-component/collapse/blob/27250ca5415faab16db412b9bff2c131bb4f32fc/src/interface.ts#L6) → [ItemType](#itemtype) |
 
 ### ColorPicker
 
@@ -692,7 +750,7 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 
 | Prop | Type |
 | --- | --- |
-| splitter | { className?: string, style?: React.CSSProperties } |
+| ConfigProvider.Component Config.splitter | { className?: string, style?: React.CSSProperties } |
 
 ### DatePicker
 
@@ -701,6 +759,7 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 | Prop | Type |
 | --- | --- |
 | prefix | ReactNode |
+| DatePicker.DatePicker\\\\[picker=week].showWeek | boolean |
 
 **Changed:**
 
@@ -714,7 +773,7 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 
 | Prop | Change |
 | --- | --- |
-| span | number \\| [Screens](/components/grid#col) → number \\| \`filled\` \\| [Screens](/components/grid#col) |
+| Descriptions.DescriptionItem.span | number \\| [Screens](/components/grid#col) → number \\| \`filled\` \\| [Screens](/components/grid#col) |
 
 ### FloatButton
 
@@ -723,7 +782,8 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 | Prop | Type |
 | --- | --- |
 | htmlType | \`submit\` \\| \`reset\` \\| \`button\` |
-| placement | \`top\` \\| \`left\` \\| \`right\` \\| \`bottom\` |
+| FloatButton.Group.placement | \`top\` \\| \`left\` \\| \`right\` \\| \`bottom\` |
+| FloatButton.Group.onClick | (event) => void |
 
 ### Form
 
@@ -731,7 +791,8 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 
 | Prop | Change |
 | --- | --- |
-| scrollToFirstError | boolean \\| → boolean \\| \\| { focus: boolean } |
+| scrollToFirstError | boolean \\| [Options](https://github.com/stipsan/scroll-into-view-if-needed/tree/ece40bd9143f48caf4b99503425ecb16b0ad8249#options) → boolean \\| [Options](https://github.com/stipsan/scroll-into-view-if-needed/tree/ece40bd9143f48caf4b99503425ecb16b0ad8249#options) \\| { focus: boolean } |
+| Form.Rule.message | string → string \\| ReactElement |
 
 ### Input
 
@@ -740,7 +801,47 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 | Prop | Type |
 | --- | --- |
 | bordered | boolean |
-| onInput | (value: string[]) => void |
+| Input.OTP.onInput | (value: string[]) => void |
+
+**Changed:**
+
+| Prop | Change |
+| --- | --- |
+| Input.OTP.onChange | function(value: string) → (value: string) => void |
+
+### InputNumber
+
+**Changed:**
+
+| Prop | Change |
+| --- | --- |
+| InputNumber.Ref.blur() |  → - |
+| InputNumber.Ref.focus() |  → (option?: { preventScroll?: boolean, cursor?: 'start' \\| 'end' \\| 'all' }) |
+| InputNumber.Ref.nativeElement |  → - |
+
+### Menu
+
+**Added:**
+
+| Prop | Type |
+| --- | --- |
+| Menu.MenuItemType.extra | ReactNode |
+
+### Message
+
+**Changed:**
+
+| Prop | Change |
+| --- | --- |
+| message.config.top | number → string \\| number |
+
+### Modal
+
+**Changed:**
+
+| Prop | Change |
+| --- | --- |
+| closable | boolean \\| { closeIcon?: React.ReactNode } → boolean \\| { closeIcon?: React.ReactNode; disabled?: boolean; } |
 
 ### Pagination
 
@@ -757,19 +858,6 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 
 | Prop | Type |
 | --- | --- |
-| cancelButtonProps | [ButtonProps](/components/button/#api) |
-| cancelText | string |
-| disabled | boolean |
-| icon | ReactNode |
-| okButtonProps | [ButtonProps](/components/button/#api) |
-| okText | string |
-| okType | string |
-| showCancel | boolean |
-| title | ReactNode \\| () => ReactNode |
-| description | ReactNode \\| () => ReactNode |
-| onCancel | function(e) |
-| onConfirm | function(e) |
-| onPopupClick | function(e) |
 | align | object |
 | arrow | boolean \\| { pointAtCenter: boolean } |
 | autoAdjustOverflow | boolean |
@@ -795,8 +883,6 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 
 | Prop | Type |
 | --- | --- |
-| content | ReactNode \\| () => ReactNode |
-| title | ReactNode \\| () => ReactNode |
 | align | object |
 | arrow | boolean \\| { pointAtCenter: boolean } |
 | autoAdjustOverflow | boolean |
@@ -822,7 +908,7 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 
 | Prop | Type |
 | --- | --- |
-| block | boolean |
+| Radio.Group.block | boolean |
 
 ### Segmented
 
@@ -846,22 +932,22 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 
 | Prop | Type |
 | --- | --- |
-| filterDropdownProps | [DropdownProps](/components/dropdown#api) |
-| minWidth | number |
+| Table.Column.filterDropdownProps | [DropdownProps](/components/dropdown#api) |
+| Table.Column.minWidth | number |
 
 **Removed:**
 
 | Prop | Type |
 | --- | --- |
-| filterDropdownOpen | boolean |
-| onFilterDropdownOpenChange | function(visible) {} |
+| Table.Column.filterDropdownOpen | boolean |
+| Table.Column.onFilterDropdownOpenChange | function(visible) {} |
 
 **Changed:**
 
 | Prop | Change |
 | --- | --- |
-| render | function(text, record, index) {} → function(value, record, index) {} |
-| expandedRowClassName | function(record, index, indent): string → string \\| (record, index, indent) => string |
+| Table.Column.render | function(text, record, index) {} → function(value, record, index) {} |
+| Table.expandable.expandedRowClassName | function(record, index, indent): string → string \\| (record, index, indent) => string |
 
 ### Tabs
 
@@ -869,7 +955,7 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 
 | Prop | Type |
 | --- | --- |
-| [DropdownProps](/components/dropdown#api) | - |
+| Tabs.MoreProps.icon | ReactNode |
 
 ### TimePicker
 
@@ -913,7 +999,13 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 | layout | \`horizontal\` \\| \`vertical\` |
 | onResizeStart | \`(sizes: number[]) => void\` |
 | onResize | \`(sizes: number[]) => void\` |
-| onResizeEnd | \`(sizes: number[]) => void\` |"
+| onResizeEnd | \`(sizes: number[]) => void\` |
+| Splitter.Panel.defaultSize | \`number \\| string\` |
+| Splitter.Panel.min | \`number \\| string\` |
+| Splitter.Panel.max | \`number \\| string\` |
+| Splitter.Panel.size | \`number \\| string\` |
+| Splitter.Panel.collapsible | \`boolean \\| { start?: boolean; end?: boolean }\` |
+| Splitter.Panel.resizable | \`boolean\` |"
 `;
 
 exports[`changelog > changelog 5.20.0 5.22.0 --format text 1`] = `
@@ -940,55 +1032,65 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format text 1`] = `
     + onFocus: function()
 
   Collapse:
-    + classNames: [\`Record<header | body, string>\`](#semantic-dom)
-    + children: ReactNode
-    + label: ReactNode
-    + styles: [\`Record<header | body, CSSProperties>\`](#semantic-dom)
-    ~ items:  → [ItemType](#itemtype)
+    + Collapse.ItemType.classNames: [\`Record<header | body, string>\`](#semantic-dom)
+    + Collapse.ItemType.collapsible: \`header\` | \`icon\` | \`disabled\`
+    + Collapse.ItemType.children: ReactNode
+    + Collapse.ItemType.extra: ReactNode
+    + Collapse.ItemType.forceRender: boolean
+    + Collapse.ItemType.key: string | number
+    + Collapse.ItemType.label: ReactNode
+    + Collapse.ItemType.showArrow: boolean
+    + Collapse.ItemType.styles: [\`Record<header | body, CSSProperties>\`](#semantic-dom)
+    ~ items: [ItemType](https://github.com/react-component/collapse/blob/27250ca5415faab16db412b9bff2c131bb4f32fc/src/interface.ts#L6) → [ItemType](#itemtype)
 
   ColorPicker:
     + disabledFormat: boolean
     ~ mode: \`('single' | 'gradient')[]\` → \`'single' | 'gradient' | ('single' | 'gradient')[]\`
 
   ConfigProvider:
-    + splitter: { className?: string, style?: React.CSSProperties }
+    + ConfigProvider.Component Config.splitter: { className?: string, style?: React.CSSProperties }
 
   DatePicker:
     + prefix: ReactNode
+    + DatePicker.DatePicker\\[picker=week].showWeek: boolean
     ~ disabledDate: (currentDate: dayjs, info: { from?: dayjs }) => boolean → (currentDate: dayjs, info: { from?: dayjs, type: Picker }) => boolean
 
   Descriptions:
-    ~ span: number | [Screens](/components/grid#col) → number | \`filled\` | [Screens](/components/grid#col)
+    ~ Descriptions.DescriptionItem.span: number | [Screens](/components/grid#col) → number | \`filled\` | [Screens](/components/grid#col)
 
   FloatButton:
     + htmlType: \`submit\` | \`reset\` | \`button\`
-    + placement: \`top\` | \`left\` | \`right\` | \`bottom\`
+    + FloatButton.Group.placement: \`top\` | \`left\` | \`right\` | \`bottom\`
+    + FloatButton.Group.onClick: (event) => void
 
   Form:
-    ~ scrollToFirstError: boolean | → boolean | | { focus: boolean }
+    ~ scrollToFirstError: boolean | [Options](https://github.com/stipsan/scroll-into-view-if-needed/tree/ece40bd9143f48caf4b99503425ecb16b0ad8249#options) → boolean | [Options](https://github.com/stipsan/scroll-into-view-if-needed/tree/ece40bd9143f48caf4b99503425ecb16b0ad8249#options) | { focus: boolean }
+    ~ Form.Rule.message: string → string | ReactElement
 
   Input:
     + bordered: boolean
-    + onInput: (value: string[]) => void
+    + Input.OTP.onInput: (value: string[]) => void
+    ~ Input.OTP.onChange: function(value: string) → (value: string) => void
+
+  InputNumber:
+    ~ InputNumber.Ref.blur():  → -
+    ~ InputNumber.Ref.focus():  → (option?: { preventScroll?: boolean, cursor?: 'start' | 'end' | 'all' })
+    ~ InputNumber.Ref.nativeElement:  → -
+
+  Menu:
+    + Menu.MenuItemType.extra: ReactNode
+
+  Message:
+    ~ message.config.top: number → string | number
+
+  Modal:
+    ~ closable: boolean | { closeIcon?: React.ReactNode } → boolean | { closeIcon?: React.ReactNode; disabled?: boolean; }
 
   Pagination:
     ~ pageSizeOptions: string[] | number[] → number[]
     ~ showSizeChanger: boolean → boolean | [SelectProps](/components/select#api)
 
   Popconfirm:
-    + cancelButtonProps: [ButtonProps](/components/button/#api)
-    + cancelText: string
-    + disabled: boolean
-    + icon: ReactNode
-    + okButtonProps: [ButtonProps](/components/button/#api)
-    + okText: string
-    + okType: string
-    + showCancel: boolean
-    + title: ReactNode | () => ReactNode
-    + description: ReactNode | () => ReactNode
-    + onCancel: function(e)
-    + onConfirm: function(e)
-    + onPopupClick: function(e)
     + align: object
     + arrow: boolean | { pointAtCenter: boolean }
     + autoAdjustOverflow: boolean
@@ -1009,8 +1111,6 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format text 1`] = `
     + onOpenChange: (open: boolean) => void
 
   Popover:
-    + content: ReactNode | () => ReactNode
-    + title: ReactNode | () => ReactNode
     + align: object
     + arrow: boolean | { pointAtCenter: boolean }
     + autoAdjustOverflow: boolean
@@ -1031,7 +1131,7 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format text 1`] = `
     + onOpenChange: (open: boolean) => void
 
   Radio:
-    + block: boolean
+    + Radio.Group.block: boolean
 
   Segmented:
     + vertical: boolean
@@ -1040,15 +1140,15 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format text 1`] = `
     + prefix: ReactNode
 
   Table:
-    + filterDropdownProps: [DropdownProps](/components/dropdown#api)
-    + minWidth: number
-    - filterDropdownOpen: boolean
-    - onFilterDropdownOpenChange: function(visible) {}
-    ~ render: function(text, record, index) {} → function(value, record, index) {}
-    ~ expandedRowClassName: function(record, index, indent): string → string | (record, index, indent) => string
+    + Table.Column.filterDropdownProps: [DropdownProps](/components/dropdown#api)
+    + Table.Column.minWidth: number
+    - Table.Column.filterDropdownOpen: boolean
+    - Table.Column.onFilterDropdownOpenChange: function(visible) {}
+    ~ Table.Column.render: function(text, record, index) {} → function(value, record, index) {}
+    ~ Table.expandable.expandedRowClassName: function(record, index, indent): string → string | (record, index, indent) => string
 
   Tabs:
-    + [DropdownProps](/components/dropdown#api): 
+    + Tabs.MoreProps.icon: ReactNode
 
   TimePicker:
     + prefix: ReactNode
@@ -1067,7 +1167,13 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format text 1`] = `
     + layout: \`horizontal\` | \`vertical\`
     + onResizeStart: \`(sizes: number[]) => void\`
     + onResize: \`(sizes: number[]) => void\`
-    + onResizeEnd: \`(sizes: number[]) => void\`"
+    + onResizeEnd: \`(sizes: number[]) => void\`
+    + Splitter.Panel.defaultSize: \`number | string\`
+    + Splitter.Panel.min: \`number | string\`
+    + Splitter.Panel.max: \`number | string\`
+    + Splitter.Panel.size: \`number | string\`
+    + Splitter.Panel.collapsible: \`boolean | { start?: boolean; end?: boolean }\`
+    + Splitter.Panel.resizable: \`boolean\`"
 `;
 
 exports[`changelog > changelog 5.20.0..5.22.0 --format json 1`] = `

@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import semver from 'semver';
 import type { PropData, MetadataStore } from '../src/types.js';
 
 const DATA_DIR = path.join(import.meta.dirname, '..', 'data');
@@ -27,8 +28,6 @@ interface Issue {
 
 function checkProps(props: PropData[], file: string, component: string, issues: Issue[]): void {
   for (const prop of props) {
-    const prefix = `${file}:${component}.${prop.name}`;
-
     // Rule 1: Type or default ends with trailing backslash (pipe-split remnant)
     if ((prop.type || '').endsWith('\\')) {
       issues.push({ file, component, prop: prop.name, field: 'type', value: prop.type!, rule: 'trailing-backslash' });
@@ -52,55 +51,7 @@ function checkProps(props: PropData[], file: string, component: string, issues: 
         issues.push({ file, component, prop: prop.name, field, value: val.substring(0, 80), rule: 'escape-remnant' });
       }
     }
-
-    // Rule 4: Since field contains non-version content (upstream data issue, warning only)
-    // Not included in exit code — these are from antd source docs
   }
-}
-
-/** Check for components with API docs but no extracted props (extraction gap) */
-interface SnapshotIssue {
-  file: string;
-  component: string;
-  rule: string;
-}
-
-function checkEmptyPropsWithApi(files: string[]): SnapshotIssue[] {
-  const issues: SnapshotIssue[] = [];
-  const majorStores = new Map<string, MetadataStore>();
-
-  // Pass 1: load all major version stores first (e.g. v4.json, v5.json, v6.json)
-  // so they're available when checking snapshots
-  for (const file of files) {
-    if (!file.replace(/\.json$/, '').includes('.')) {
-      const filePath = path.join(DATA_DIR, file);
-      const store: MetadataStore = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-      majorStores.set(store.majorVersion, store);
-    }
-  }
-
-  // Pass 2: check all files
-  for (const file of files) {
-    const filePath = path.join(DATA_DIR, file);
-    const store: MetadataStore = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-    const majorKey = store.majorVersion;
-    const majorStore = majorStores.get(majorKey);
-
-    for (const comp of store.components || []) {
-      if (comp.props.length === 0 && comp.doc?.includes('## API')) {
-        // Check if the major version has props for this component
-        const majorComp = majorStore?.components.find(c => c.name === comp.name);
-        const majorHasProps = majorComp && majorComp.props.length > 0;
-        issues.push({
-          file,
-          component: comp.name,
-          rule: majorHasProps ? 'empty-props-vs-major' : 'empty-props-with-api',
-        });
-      }
-    }
-  }
-
-  return issues;
 }
 
 export function validateVersionsIndexReferences(dataDir: string): string[] {
@@ -110,32 +61,60 @@ export function validateVersionsIndexReferences(dataDir: string): string[] {
 
   try {
     const parsed = JSON.parse(fs.readFileSync(versionsPath, 'utf8'));
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-      return ['versions.json must contain an object index'];
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || !Object.keys(parsed).length) {
+      return ['versions.json must contain a non-empty object index'];
     }
     index = parsed;
   } catch (err) {
     return [`versions.json is not valid JSON: ${err instanceof Error ? err.message : err}`];
   }
 
-  for (const minorIndex of Object.values(index)) {
+  for (const file of fs.readdirSync(dataDir)) {
+    const major = file.match(/^(v\d+)\.json$/)?.[1];
+    if (major && !index[major]) issues.push(`versions.json has no entry for ${file}`);
+  }
+  for (const [major, minorIndex] of Object.entries(index)) {
     if (!minorIndex || typeof minorIndex !== 'object' || Array.isArray(minorIndex)) {
       issues.push('versions.json major entries must contain object indexes');
       continue;
     }
-    for (const tag of Object.values(minorIndex)) {
+    const tags: string[] = [];
+    for (const [series, tag] of Object.entries(minorIndex)) {
       if (typeof tag !== 'string') {
         issues.push('versions.json snapshot tags must be strings');
         continue;
       }
+      if (!semver.valid(tag) || series !== `${semver.major(tag)}.${semver.minor(tag)}` || major !== `v${semver.major(tag)}`) {
+        issues.push(`versions.json has invalid mapping ${major}/${series} → ${tag}`);
+        continue;
+      }
+      tags.push(tag);
       const snapshot = `data/v${tag}.json`;
       if (!fs.existsSync(path.join(dataDir, `v${tag}.json`))) {
         issues.push(`versions.json references missing snapshot ${snapshot}`);
       }
     }
+    const latest = semver.rsort(tags)[0];
+    const primary = path.join(dataDir, `${major}.json`);
+    const snapshot = path.join(dataDir, `v${latest}.json`);
+    if (!latest) {
+      issues.push(`versions.json has no valid snapshots for ${major}`);
+    } else if (fs.existsSync(snapshot) &&
+      (!fs.existsSync(primary) || !fs.readFileSync(primary).equals(fs.readFileSync(snapshot)))) {
+      issues.push(`${major}.json must match v${latest}.json`);
+    }
   }
 
   return issues;
+}
+
+export function validateSnapshot(store: MetadataStore, tag: string): string[] {
+  const errors: string[] = [];
+  const major = `v${semver.major(tag)}`;
+  if (store.version !== tag || store.majorVersion !== major) errors.push(`Expected ${major} snapshot for ${tag}`);
+  if (!store.components?.some(c => c.demos?.length)) errors.push('Missing components or demos');
+  if (semver.major(tag) >= 5 && !store.globalTokens?.length) errors.push('Missing global tokens');
+  return errors;
 }
 
 function main() {
@@ -145,12 +124,22 @@ function main() {
 
   const issues: Issue[] = [];
   const ruleCounts = new Map<string, number>();
+  let errorCount = 0;
 
   for (const file of files) {
     const filePath = path.join(DATA_DIR, file);
     const store: MetadataStore = JSON.parse(fs.readFileSync(filePath, 'utf8'));
 
+    const tag = /^v\d+\.json$/.test(file) ? store.version : file.slice(1, -5);
+    for (const error of validateSnapshot(store, tag)) {
+      if (!quiet) console.log(`[ERROR] [snapshot] ${file}: ${error}`);
+      ruleCounts.set('snapshot', (ruleCounts.get('snapshot') ?? 0) + 1);
+      errorCount++;
+    }
     for (const component of store.components || []) {
+      if (!component.props.length && !component.subComponentProps && component.doc?.includes('## API')) {
+        issues.push({ file, component: component.name, prop: '', field: 'props', value: 'empty', rule: 'empty-props-with-api' });
+      }
       if (component.props) {
         checkProps(component.props, file, component.name, issues);
       }
@@ -167,25 +156,14 @@ function main() {
   }
 
   const errorRules = ['trailing-backslash', 'html-entity', 'escape-remnant'];
-  let errorCount = issues.filter(i => errorRules.includes(i.rule)).length;
-  let warnCount = issues.length - errorCount;
+  const warnCount = issues.filter(i => !errorRules.includes(i.rule)).length;
+  errorCount += issues.length - warnCount;
 
   if (!quiet) {
     for (const issue of issues) {
       const level = errorRules.includes(issue.rule) ? 'ERROR' : 'WARN';
       console.log(`[${level}] [${issue.rule}] ${issue.file}:${issue.component}.${issue.prop} ${issue.field}=${JSON.stringify(issue.value)}`);
     }
-  }
-
-  // Check for empty props with API docs (extraction gap detection)
-  const snapshotIssues = checkEmptyPropsWithApi(files);
-  for (const si of snapshotIssues) {
-    const level = 'WARN';
-    if (!quiet) {
-      console.log(`[${level}] [${si.rule}] ${si.file}:${si.component} has 0 props but API docs exist${si.rule === 'empty-props-vs-major' ? ' (major version has props)' : ''}`);
-    }
-    ruleCounts.set(si.rule, (ruleCounts.get(si.rule) || 0) + 1);
-    warnCount++;
   }
 
   const versionsIndexIssues = validateVersionsIndexReferences(DATA_DIR);

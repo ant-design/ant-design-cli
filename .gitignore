@@ -4,6 +4,7 @@ coverage/
 *.tsbuildinfo
 .DS_Store
 data/*.json.gz
+data/*.json.br
 settings.local.json
 .worktrees/
 .claude/

@@ -3,6 +3,19 @@ import { run, runCLI } from '../helper.js';
 import { diffProps } from '../../commands/changelog.js';
 
 describe('changelog', () => {
+  it('compares the same qualified subcomponent across snapshots', async () => {
+    const diff = JSON.parse(await run('changelog', '6.2.3', '6.3.7', 'Grid', '--format', 'json'));
+    expect(diff.removed).toEqual([]);
+    expect(diff.added).toContainEqual(expect.objectContaining({ name: 'Grid.Col.xxxl' }));
+  });
+
+  it('keeps separate additions with the same name on sibling components', async () => {
+    const diff = JSON.parse(await run('changelog', '6.6.8', '6.7.4', 'Typography', '--format', 'json'));
+    expect(diff.added.map((prop: { name: string }) => prop.name)).toEqual(expect.arrayContaining([
+      'Typography.Text.shimmer', 'Typography.Title.shimmer', 'Typography.Paragraph.shimmer',
+    ]));
+  });
+
   it('does not guess a rename from an unrelated prop with the same type', () => {
     const result = diffProps(
       [

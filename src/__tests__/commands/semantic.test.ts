@@ -2,6 +2,11 @@ import { describe, it, expect } from 'vitest';
 import { run, runCLI } from '../helper.js';
 
 describe('semantic', () => {
+  it('returns an empty JSON structure when a component has no slots', async () => {
+    const out = await run('semantic', 'Affix', '--version', '6.7.4', '--format', 'json');
+    expect(JSON.parse(out)).toEqual({ name: 'Affix', semanticStructure: [] });
+  });
+
   it('should show semantic structure', async () => {
     const out = await run('semantic', 'Drawer');
     expect(out).toContain('header');

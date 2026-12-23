@@ -1,7 +1,6 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { gunzipSync } from 'node:zlib';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { getDataPath, latestTag, readDataFile } from './files.js';
 import semver from 'semver';
 import { readJson, type PackageJson } from '../utils/json.js';
 
@@ -11,70 +10,22 @@ export interface VersionInfo {
   source: 'flag' | 'node_modules' | 'package.json' | 'fallback';
 }
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
+let cachedFallback: string | undefined;
 
-// Last-resort fallback if the bundled data can't be probed (should never happen
-// in a real install). The dynamic resolver below normally supersedes this.
-const SAFE_FALLBACK_VERSION = '6.0.0';
-const SAFE_FALLBACK_MAJOR = 'v6';
+function resolveFallback(): string {
+  const latest = latestTag();
+  if (latest) return latest;
 
-/** Read a major snapshot's `version`, supporting both .json (dev) and .json.gz (published). */
-function readSnapshotVersion(dir: string, major: string): string | undefined {
-  const base = join(dir, `${major}.json`);
+  // Legacy installs without a usable index can still have standalone primary snapshots.
   try {
-    if (existsSync(base)) {
-      return (JSON.parse(readFileSync(base, 'utf-8')) as PackageJson).version;
-    }
-    /* v8 ignore next 3 -- gz files only present in production builds */
-    if (existsSync(base + '.gz')) {
-      return (JSON.parse(gunzipSync(readFileSync(base + '.gz')).toString('utf-8')) as PackageJson).version;
-    }
-    /* v8 ignore next 3 -- defensive: bundled snapshots are always valid */
+    const dir = getDataPath();
+    const majors = readdirSync(dir).map(file => file.match(/^v(\d+)\.json(?:\.(?:br|gz))?$/)?.[1]);
+    const major = Math.max(...majors.filter(Boolean).map(Number));
+    if (major > 0) return JSON.parse(readDataFile(join(dir, `v${major}.json`))).version || `${major}.0.0`;
   } catch {
-    return undefined;
+    // No readable bundled data.
   }
-  return undefined;
-}
-
-/**
- * Resolve the fallback version dynamically from the bundled data: the highest
- * major snapshot present (e.g. data/v6.json[.gz]) and its `version` field. This
- * keeps the fallback aligned with "latest" as new majors are synced, instead of
- * a hardcoded constant that silently goes stale (it was stuck at 5.24.0 long
- * after v6 shipped). Memoized — the bundled data never changes at runtime.
- */
-let cachedFallback: { version: string; majorVersion: string } | undefined;
-
-function resolveFallback(): { version: string; majorVersion: string } {
-  if (cachedFallback) return cachedFallback;
-
-  // Mirror loader.ts: data/ sits next to dist/ (published) or one level up (src/data/)
-  const candidates = [join(__dirname, '..', 'data'), join(__dirname, '..', '..', 'data')];
-  for (const dir of candidates) {
-    let best = 0;
-    try {
-      for (const file of readdirSync(dir)) {
-        const m = file.match(/^v(\d+)\.json(?:\.gz)?$/);
-        if (m) best = Math.max(best, parseInt(m[1], 10));
-      }
-    } catch {
-      // dir missing, not a directory, or unreadable — try the next candidate
-      /* v8 ignore next -- defensive: bundled data/ is always readable */
-      continue;
-    }
-    if (best === 0) continue;
-
-    const major = `v${best}`;
-    cachedFallback = {
-      version: readSnapshotVersion(dir, major) ?? `${best}.0.0`,
-      majorVersion: major,
-    };
-    return cachedFallback;
-  }
-
-  /* v8 ignore next 2 -- defensive: bundled data/ is always present */
-  cachedFallback = { version: SAFE_FALLBACK_VERSION, majorVersion: SAFE_FALLBACK_MAJOR };
-  return cachedFallback;
+  return '6.0.0';
 }
 
 export function detectVersion(flagVersion?: string): VersionInfo {
@@ -134,10 +85,10 @@ export function detectVersion(flagVersion?: string): VersionInfo {
   }
 
   // 4. Fallback to the latest bundled major
-  const fb = resolveFallback();
+  const version = cachedFallback ??= resolveFallback();
   return {
-    version: fb.version,
-    majorVersion: fb.majorVersion,
+    version,
+    majorVersion: toMajor(version),
     source: 'fallback',
   };
 }

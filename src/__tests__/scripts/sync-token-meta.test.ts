@@ -1,14 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-
-const execSyncMock = vi.fn((cmd: string, options?: { cwd?: string }) => {
-  if (cmd.startsWith('npm pack')) {
-    writeFileSync(join(options!.cwd!, 'antd-6.4.4.tgz'), '');
-  }
-  return '';
-});
 
 const execFileSyncMock = vi.fn((cmd: string, args: string[], options?: { cwd?: string }) => {
   if (cmd === 'npm' && args[0] === 'pack') {
@@ -22,7 +15,6 @@ const execFileSyncMock = vi.fn((cmd: string, args: string[], options?: { cwd?: s
 });
 
 vi.mock('node:child_process', () => ({
-  execSync: execSyncMock,
   execFileSync: execFileSyncMock,
 }));
 
@@ -46,6 +38,13 @@ describe('sync token metadata', () => {
     fetchTokenMeta(workdir, '6.4.4');
 
     expect(readFileSync(join(workdir, 'components', 'version', 'token-meta.json'), 'utf8')).toBe('{"version":"fresh"}');
+  });
+
+  it.each(['3.26.20', '4.24.16'])('skips npm for %s and discards stale metadata', async (tag) => {
+    const { fetchTokenMeta } = await import('../../../scripts/sync.js');
+    fetchTokenMeta(workdir, tag);
+    expect(execFileSyncMock).not.toHaveBeenCalled();
+    expect(existsSync(join(workdir, 'components', 'version', 'token-meta.json'))).toBe(false);
   });
 
   it('passes the package spec as a single argv entry', async () => {
