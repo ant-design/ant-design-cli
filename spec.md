@@ -28,28 +28,24 @@ Metadata for all major versions is bundled inside `@ant-design/cli`:
 └── data/
     ├── versions.json        # version index: minor series → snapshot tag (always plain JSON)
     ├── design-v6.md         # design-language doc for v6 (plain markdown, synced from antd's DESIGN.md, served by `antd design.md`)
-    ├── v3.json.gz           # latest v3 (final version 3.26.20)
-    ├── v3.26.20.json.gz     # snapshot for 3.26.x series
-    ├── v4.json.gz           # latest v4 (gzip-compressed in published package)
-    ├── v4.0.9.json.gz       # snapshot for 4.0.x series
-    ├── v4.1.5.json.gz       # snapshot for 4.1.x series
-    ├── ...                  # one .json.gz file per minor series
-    ├── v4.24.16.json.gz     # snapshot for 4.24.x series
-    ├── v5.json.gz           # latest v5
-    ├── v5.0.7.json.gz       # snapshot for 5.0.x series
+    ├── bug-versions.json.br # version ranges used by doctor
+    ├── v3.26.20.json.br     # snapshot for 3.26.x
+    ├── v4.0.4.json.br
     ├── ...
-    ├── v6.json.gz           # latest v6
-    └── ...
+    ├── v4.24.16.json.br
+    ├── v5.0.7.json.br
+    ├── ...
+    └── v6.7.4.json.br
 ```
 
-> **Note on data format:** In the git repository, data files are stored as plain `.json` for readable diffs. During `npm pack`/`npm publish`, a `prepack` hook compresses them to `.json.gz` (gzip level 9), reducing package size from ~136MB to ~25MB. A `postpack` hook restores them to `.json` afterward. The loader transparently supports both formats via `zlib.gunzipSync()` with fallback to plain JSON.
+Git stores readable JSON files. Each primary file such as `v6.json` is byte-identical to the latest indexed snapshot for that major. During `npm pack` and `npm publish`, the prepack hook compresses each distinct snapshot with Brotli quality 9 and omits the duplicate primary files. The postpack hook removes the generated files. The CLI reads plain JSON, Brotli and legacy gzip data.
 
 **`data/versions.json`** maps each minor series to its representative snapshot tag:
 
 ```json
 {
   "v3": { "3.26": "3.26.20" },
-  "v4": { "4.0": "4.0.9", "4.1": "4.1.5", "4.24": "4.24.16" },
+  "v4": { "4.0": "4.0.4", "4.1": "4.1.5", "4.24": "4.24.16" },
   "v5": { "5.0": "5.0.7", "5.29": "5.29.3" },
   "v6": { "6.3": "6.3.2" }
 }
@@ -61,14 +57,14 @@ When `--version 4.3.5` is requested, `loadMetadataForVersion("4.3.5")` resolves 
 
 1. **Exact minor match** — look up `"4.3"` in `versions.json["v4"]` → e.g. `"4.3.4"` → load `data/v4.3.4.json`
 2. **Nearest earlier minor** — if `"4.3"` is absent, find the largest available minor ≤ 4.3 (e.g. `"4.1"`) → load that snapshot
-3. **Fallback** — load `data/v4.json` (latest)
+3. **Fallback** — resolve the latest indexed v4 tag, using `data/v4.json` if the index is unavailable in a source checkout.
 
 Version ordering uses semver precedence, including prerelease identifiers. For example, `6.0.0-beta.1 < 6.0.0-beta.2 < 6.0.0`.
 
 ### Data Layer Notes
 
-- On load, component props are deduplicated by name (first entry wins).
-- Historical metadata is cached for up to 32 requested version keys per process; inserting another version evicts the oldest cached entry.
+- On load, component props are deduplicated by name within each API table (first entry wins). A link-only inheritance row does not declare a property. Both single and double Markdown strikethrough indicate deprecation.
+- The CLI caches up to 32 distinct snapshot files per process, evicting the oldest entry first. Patch requests resolving to the same file share a single store. Component queries and API comparisons filter copies of the root and subcomponent props using unambiguous `since` versions.
 - Historical component API data comes only from the selected snapshot and that snapshot's own documentation. Missing English or Chinese descriptions may fall back to the latest major snapshot, but props and sub-component props never do. Runtime documentation backfill works on a shallow copy of the stored component, so resolving one component does not mutate the cached snapshot.
 - The extraction script handles `\|` (escaped pipes in markdown table cells) by replacing them with a placeholder before splitting. This ensures multi-value union types like `` `primary` \| `dashed` \| `link` `` are stored correctly as `` `primary` | `dashed` | `link` `` instead of being split across wrong columns.
 - Each version file contains both `en` and `zh` descriptions, keyed by language
@@ -77,12 +73,13 @@ Version ordering uses semver precedence, including prerelease identifiers. For e
 - Data is auto-extracted from antd source via `scripts/extract.ts`
 - `data/design-v{major}.md` (the design-language document served by `antd design.md`) is **not** extracted but **copied verbatim** from antd's repo-root `DESIGN.md` during sync, since it is hand-curated prose, not derivable data. It is major-grained, so `scripts/sync.ts` checks out each major's latest tag and copies the file to `data/design-v{major}.md` (only `design-v6.md` exists today; antd has not published `DESIGN.md` for v3/v4/v5). If the source `DESIGN.md` is absent for a major, the existing bundled copy is kept rather than deleted.
 - For v5+ design tokens, `scripts/sync.ts` fetches `token-meta.json` from the matching published `antd@{version}` tarball for each extracted tag and replaces any previous checkout copy before extraction, so token data cannot be reused across versions. Release values are passed as isolated process arguments rather than shell text; on Windows, npm is invoked through Node's `npm-cli.js` instead of the non-executable `npm.cmd` shim.
-- A GitHub Actions workflow (`sync.yml`) runs hourly: for each major version it extracts the latest snapshot and any new minor-series snapshots, then updates `versions.json`
+- antd 5.0 through 5.6 published only a flat global token map. Component token queries for these snapshots return an empty list. Later snapshots read global and component tokens from the corresponding package.
+- The hourly GitHub Actions workflow (`sync.yml`) and local bootstrap extract tags in temporary detached Git worktrees. The source checkout and its local changes remain untouched. Each extraction uses the token data from its own release.
 - Sync fails closed if release tags cannot be fetched for any configured major line, instead of publishing partially refreshed data.
-- Stale snapshots (files not referenced by `versions.json`) are cleaned up automatically: when a new patch replaces an old one for the same minor series, the old file is removed inline; a final sweep after sync removes any orphaned snapshot files. `versions.json` is the source of truth — the cleanup scope derives from its contents, not from a hardcoded major-version list
+- Sync stages the new snapshots, checks each tag and verifies index references before replacing the files. The index is replaced last. Cleanup of obsolete files runs after the new index is in place. A missing or older release series stops the update.
 - If `versions.json` cannot be parsed, sync fails closed instead of overwriting it with a partial index, so stale snapshot cleanup never runs from corrupted version metadata.
-- `versions.json` is only updated when every indexed minor snapshot exists on disk, and `scripts/validate-data.ts --quiet` fails if any index entry points at a missing snapshot.
-- Historical snapshots can be bootstrapped locally via `scripts/bootstrap-snapshots.ts`
+- CI runs `scripts/validate-data.ts --quiet` to check the indexed tags, snapshot identities, primary copies, API fields, demos and global tokens for v5+. A component with only subcomponent API tables counts as populated.
+- For a local rebuild, fetch the antd tags and run `npx tsx scripts/bootstrap-snapshots.ts --antd-dir <path> --major 5 --force`. Omit `--force` to reuse existing snapshots.
 - CLI version aligns with the latest antd version (e.g., antd 6.3.2 → CLI 6.3.2)
 - The components schema is consistent across major versions to enable cross-version diffing
 
@@ -148,6 +145,8 @@ JSON output (concise):
 
 For components without sub-components (e.g. Button), `subComponentProps` is omitted.
 
+Extraction and runtime backfill use the same API table parser. It recognizes headings through level six and keeps sections such as `Checkbox.Group`, `Statistic.Timer` and `Checkbox.Methods` separate from root props. This preserves distinct signatures for equally named props on different components.
+
 API extraction expands local dumi `<embed src="...">` references before parsing tables, so shared API files (for example Tooltip/Popover/Popconfirm props) are included. Embedded shared-props files are classified as common API even when the parent document uses only an HTML comment as its label. When a shared table repeats a component-specific property, non-empty component-specific fields take precedence, missing fields are filled from the shared definition, and the shared definition is not appended as another row. A `-` placeholder is treated as missing when filling the `default` field. Existing duplicate rows in component-specific tables are preserved and paired with localized rows by occurrence. Both `Default` and `Default value` table headers are recognized, while `-` version placeholders are omitted from `since` metadata.
 
 Most antd components inherit common props (`className`, `style`, `rootClassName`) via [Common Props](https://ant.design/docs/react/common-props). These are included in the output:
@@ -204,7 +203,7 @@ For text and markdown formats, the raw markdown content is written directly to s
 
 #### `antd demo <Component> [name]`
 
-Get demo source code. Returns TSX code and its markdown description.
+Get demo source code with its title and full multi-paragraph description in the requested language. The extractor reads embedded JavaScript or TypeScript examples from v3 and v4 Markdown files and standalone TSX files referenced by v5 and v6 documentation. It excludes debug-only demos. The source code is unchanged by `--lang`.
 
 ```bash
 antd demo Button                    # list all demos for Button
@@ -264,6 +263,8 @@ antd semantic Table
 antd semantic Table --format json
 ```
 
+For supported versions, JSON output always includes `name` and `semanticStructure`. A component without semantic keys returns `semanticStructure: []`.
+
 **Note:** Semantic structure is only available in antd v5+. For v3 and v4, the command returns `UNSUPPORTED_VERSION_FEATURE`.
 
 Output (text):
@@ -310,7 +311,7 @@ antd changelog 4.24.0 5.0.0 Select      # Select-specific changes
 
 Version range uses `<from>..<to>` syntax (inclusive on both ends). Both `from` and `to` must be full semver (e.g. `5.10.0`, not `5.10`). Single version returns only that exact version's entries.
 
-API diff mode (`changelog <v1> <v2>`) output includes added props, removed props, and changed types. It does not infer renames solely from matching prop types. Cross-major-version diffing (e.g. v4 vs v5) is supported because the components schema is consistent across versions.
+API diff mode (`changelog <v1> <v2>`) compares root and subcomponent props. Added, removed and changed props use a bare name for the root and a qualified name such as `Grid.Col.xxxl` or `Typography.Title.shimmer` for a nested API. It does not infer renames solely from matching prop types. Cross-major-version diffing (e.g. v4 vs v5) is supported because the components schema is consistent across versions.
 
 ### Agent Integration
 
@@ -334,6 +335,8 @@ IDE configuration (`claude_desktop_config.json`):
   }
 }
 ```
+
+For changelog queries, an explicit CLI or server `--version` selects the snapshot. Otherwise the requested version or the end of a range selects it, followed by the detected version when no filter is supplied. API diffs resolve both endpoints independently.
 
 **MCP Tools (8):**
 
@@ -521,7 +524,7 @@ antd doctor --format json
 
 Checks (in order):
 1. `antd-installed` — verifies antd is installed in the project and checks the installed version against bundled BUG_VERSIONS data; severity: error. This check is fully offline and does not fetch remote bug metadata or write runtime cache.
-2. `react-compat` — antd version compatibility with React version
+2. `react-compat` — checks installed React against the installed antd package's `peerDependencies.react` range when declared. For example, React 17 satisfies antd 5.20.0's `>=16.9.0` range.
 3. `duplicate-install` — detects multiple antd installations
 4. `dayjs-duplicate` — detects multiple dayjs installations in node_modules; severity: error
 5. `cssinjs-duplicate` — detects multiple @ant-design/cssinjs installations in node_modules; severity: error
@@ -566,6 +569,10 @@ Imports are cross-referenced against the antd metadata for the detected version.
 
 The scanner skips directories named `node_modules`, `dist`, `build`, `.next`, `.git`, and any directory whose name starts with `.umi` (covers `.umi`, `.umi-production`, `.umi-test`, etc.).
 
+The scanner follows local import names when counting sub-components. For example, `import { Form as AForm } from 'antd'` with `<AForm.Item />` counts as `Form.Item`. A separate `Form` imported from another library does not count.
+
+`usage`, `lint` and `migrate --apply` load `oxc-parser` on demand. Missing targets and directory traversal errors return `INVALID_ARGUMENT` on stderr and exit code 1. An empty directory is a valid target.
+
 JSON output:
 ```json
 {
@@ -602,10 +609,12 @@ antd lint --only deprecated --format json --antd-alias @shared-components
 ```
 
 Options:
-- `--only <category>` — limit checks to `deprecated`, `a11y`, `usage`, or `performance`
+- `--only <category>` — limit checks to `deprecated`, `a11y`, `usage`, or `performance`. Other values return `INVALID_ARGUMENT` and exit code 1.
 - `--antd-alias <source>` — treat additional package names as aliases of `antd`; repeat the flag for multiple wrapper packages. `antd` remains enabled by default.
 - `--diff [base]` — limit checks to changed git files. Without `base`, compares against the merge-base of `origin/main` and `HEAD`; if `origin/main` is unavailable, falls back to `HEAD`. When `base` is provided, compares against the merge-base of that ref and `HEAD`, falling back to the provided ref if no merge-base can be computed. Includes staged and unstaged working tree changes relative to the base.
-- `--staged` — limit checks to staged git files. Cannot be combined with `--diff`.
+- `--staged` — read the staged contents from the Git index, including files later edited or removed in the working tree. Cannot be combined with `--diff`. Both modes preserve non-ASCII filenames and embedded newlines.
+
+Component rules resolve named aliases, component subpaths and root namespace/default imports using their local bindings. Local declarations that shadow an import are excluded. Deprecated prop checks use the same versioned API tables as `info` and `changelog`, so a warning for `Avatar.Group.maxCount` only applies to the owning component.
 
 JSON output:
 ```json
@@ -675,9 +684,9 @@ antd migrate --format json
 The v5→v6 Button guidance keeps `danger` and `ghost` as supported syntactic-sugar props. It may recommend the newer `color` and `variant` APIs through the general `type` migration, but must not report `danger` or `ghost` as removed breaking changes.
 
 Behavior of `--apply <dir>`:
-- Scans the target directory for antd component imports (reuses the `usage` scanning logic)
+- Scans the target directory using the same import resolution as `usage`, including default imports from component subpaths of the source major version
 - Filters migration steps to only those relevant to the project's actual component usage
-- For steps with `searchPattern`, matches against file contents to identify affected files
+- Component patterns are matched in files importing the corresponding component. In files with no component imports, global patterns check only side-effect imports from `antd/` and `@ant-design/`, including `import 'antd/dist/antd.css'`.
 - Outputs a targeted, agent-consumable migration prompt with `**Affected files:**` listed per step
 - `Global` steps (design token migration, etc.) are always included regardless of component usage
 - Components not imported in the project are excluded from the output
@@ -858,13 +867,13 @@ Each package manager uses its own global upgrade command:
 2. Compare with current CLI version (`__CLI_VERSION__`)
 3. If already up to date, output and exit 0
 4. Resolve the package manager from an explicit option, then saved user config, then the binary path; if all methods fail, print an error with a manual command suggestion and exit 1
-5. Execute the corresponding upgrade command via `child_process.spawn` (120s timeout, `stdio: 'inherit'` for passthrough, `shell: true` on Windows for `.cmd` compatibility)
-6. Verify the upgraded version by running `antd --cli-version`; if version unchanged, warn and exit 2
+5. Execute the upgrade command via `child_process.spawn` with a 120s timeout and `shell: true` on Windows for `.cmd` compatibility. JSON mode suppresses package manager output so the CLI emits one JSON result on stdout or one JSON error on stderr. Other formats inherit the terminal.
+6. Run `antd --cli-version` with a 10s timeout. Report the version read from the active binary only if it is a valid semver at least as recent as the requested release. An unchanged version returns `VERSION_UNCHANGED`. A failed check, invalid output or a version below the target returns `UPGRADE_FAILED`.
 
 **Exit codes:**
 - `0` — success (upgraded or already up to date)
 - `1` — user error (network error, package manager not detected)
-- `2` — system error (upgrade command failed, version unchanged after upgrade)
+- `2` — system error (upgrade command failed or the active CLI could not be verified at the target version or newer)
 
 **Error codes:** `NETWORK_ERROR`, `PM_NOT_FOUND`, `UPGRADE_FAILED`, `VERSION_UNCHANGED`
 
@@ -921,9 +930,9 @@ Priority order:
 1. `--version` flag (highest)
 2. Installed version in `node_modules/antd/package.json`
 3. Declared version in project `package.json` dependencies
-4. Fallback version — the latest bundled major, resolved dynamically from the highest `data/v{N}.json` snapshot's `version` field (e.g. `6.4.3`), so it tracks "latest" as new majors are synced instead of going stale
+4. Latest bundled release by semver in `data/versions.json`
 
-Resolution: The CLI maps the resolved version to a major version data directory (e.g. `5.20.0` → `v5/`), then filters props/tokens by `since` and `deprecated` fields against the exact version. If the resolved version does not exist as a published antd version (e.g. `5.999.0`), the CLI warns and uses the latest known version within that major.
+Snapshots represent minor series. The CLI excludes props introduced after the requested version when the entire `since` value is an exact semver. Deprecation alone does not imply removal. Unversioned fields, prose, examples and tokens reflect the selected snapshot. Successful `list`, `info`, `doc`, `demo`, `token` and `semantic` commands report the actual snapshot on stderr when it differs from an explicit full `--version`. JSON stdout and structured errors remain parseable.
 
 ## Error Handling
 
@@ -964,7 +973,8 @@ Invalid global options such as `--format` and `--lang` exit with code `1` and pr
 - Language: TypeScript + Node.js
 - CLI framework: `commander`
 - Terminal help effects: `cfonts` for the root help banner
-- Minimum Node version: 20+
+- Supported runtime versions match `oxc-parser` (`^20.19.0 || >=22.12.0`). CI checks the packed CLI on Node 20.19.0.
+- The CLI initializes the MCP SDK only for `mcp` and loads the native parser only when scanning source code.
 - Package name: `@ant-design/cli`
 - Global command: `antd`
 
@@ -993,7 +1003,7 @@ Extractors are organized as `scripts/extractors/*.ts` modules (components, props
 
 ### Update Check
 
-After each command completes, the CLI silently checks whether a newer version is available on npm and prints a notice to **stderr** if so. The check runs at most once per 24 hours; results are cached locally.
+After a command completes, the CLI checks whether a newer version is available on npm and prints a notice to **stderr** if so. The automatic check runs at most once per 24 hours. Root help and `upgrade` skip this check.
 
 **Cache file:** `~/.config/antd-cli/update-check.json`
 
@@ -1016,7 +1026,7 @@ After each command completes, the CLI silently checks whether a newer version is
 
 - Skipped when `CI=1` or `NO_UPDATE_CHECK=1` is set
 - Bug-reporting suggestions in SKILL.md and MCP prompts are skipped when `ANTD_NO_AUTO_REPORT=1` is set
-- Uses `registry.npmjs.org` with a 3 s timeout; failures are silent
+- Races npmjs, npmmirror and unpkg under one 3 s timeout covering both headers and the JSON body. The first successful JSON response cancels outstanding requests. Automatic check failures are silent.
 - Output goes to **stderr**, so `--format json` stdout is never polluted
 - The notice shows the active `antd` binary path when it can be resolved and derives the manual install command from that path, making stale PATH entries and mixed global package-manager installs visible
 - No new production dependencies — uses the existing `string-width` package and built-in Node modules (`node:child_process`, `node:https`, `node:fs`, `node:os`, `node:path`)
@@ -1031,7 +1041,7 @@ The `antd upgrade` command upgrades the CLI to the latest version. It detects th
 | `src/utils/detect-pm.ts` | Package manager detection from binary path |
 | `src/utils/update-check.ts` | `fetchLatestVersion()` reused for version check |
 
-The command reuses the existing `fetchLatestVersion()` (3-mirror race + 24h cache) for checking the latest version, and `compare()` from `src/data/version.ts` for semver comparison.
+The command calls `fetchLatestVersion()` directly, bypassing the automatic check's cache. It uses `compare()` from `src/data/version.ts` for semver comparison.
 
 ### Automated Data Sync
 
@@ -1039,8 +1049,8 @@ GitHub Actions workflow `.github/workflows/sync.yml` runs hourly:
 
 1. For each major version (v4, v5, v6), find the latest antd release tag via `git ls-remote`
 2. Before syncing, compare each bundled primary snapshot with the latest stable npm version for that major line
-3. Checkout antd source at that tag
-4. Run `scripts/extract.ts` to generate new data
+3. Check out each required release tag in a temporary detached worktree
+4. Run `scripts/extract.ts` for missing snapshots and copy the latest snapshot to the primary file
 5. Run `scripts/validate-data.ts --quiet` to fail on critical data formatting issues while reporting known upstream snapshot gaps as warnings
 6. If data changed, commit and push
 7. Align CLI version with the latest antd version and publish to npm
@@ -1049,7 +1059,7 @@ The CLI version is kept in sync with antd — e.g., when antd publishes v6.3.2, 
 If sync produces data-only changes while the current CLI version has already been published, the workflow commits and pushes those data changes without attempting to republish the same npm version.
 If the package version was already committed but a previous publish attempt failed, `scripts/publish.ts` recovers missing release artifacts without requiring a new version bump. The sync gate treats a missing npm package, git tag, or GitHub Release for the synced v6 version as `needs_publish=true`; the check step passes `GH_TOKEN` so GitHub Release lookup can run in Actions.
 Npm registry lookups fail closed: only explicit package/version not-found errors are treated as unpublished; network, registry, or auth failures stop the workflow instead of triggering a false recovery.
-GitHub Releases are created only after npm publish succeeds, so public release notes do not appear before the package is installable.
+Before publishing to npm or creating a GitHub Release, the workflow matches the exact version in a level-two `CHANGELOG.md` heading, ignoring compare URLs. A missing or empty section stops the run before any commit, tag, push or publish. GitHub Releases use that section's body and are created only after npm publish succeeds.
 
 ## Output Examples
 
