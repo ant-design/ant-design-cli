@@ -3,6 +3,18 @@ import { createToolHandler } from '../mcp/tools.js';
 import { run, runCLI } from './helper.js';
 
 describe('patch-level API history', () => {
+  it('keeps global settings and deprecated component props distinct in CLI and MCP', async () => {
+    const cli = JSON.parse(await run('info', 'Alert', '--version', '6.7.4', '--format', 'json', '--detail'));
+    expect(cli.props).toContainEqual(expect.objectContaining({ name: 'closeIcon', deprecated: true }));
+    expect(cli.props).not.toContainEqual(expect.objectContaining({ name: 'errorIcon' }));
+    expect(cli.subComponentProps['Alert.Global Config']).toContainEqual(
+      expect.objectContaining({ name: 'closeIcon', since: '5.14.0' }),
+    );
+    const tools = createToolHandler({ version: '6.7.4', lang: 'en' });
+    const result = await tools('antd_info', { component: 'Alert', detail: true });
+    expect(JSON.parse(result.content[0].text)).toEqual(cli);
+  });
+
   it('resolves unannotated additions without changing the shared snapshot', async () => {
     const slider = async (version: string) => JSON.parse(
       await run('info', 'Slider', '--version', version, '--format', 'json'),

@@ -3,10 +3,7 @@ import { join } from 'node:path';
 import { getDataPath, getVersionIndex, latestTag, readDataFile } from './files.js';
 import type { MetadataStore, ComponentData, PropData, CLIError } from '../types.js';
 import { createError, fuzzyMatch, ErrorCodes } from '../output/error.js';
-import { parsePropsFromDoc } from './props.js';
 import { compare, valid } from './version.js';
-
-export { parsePropsFromDoc };
 
 function dedupe(props: PropData[]): PropData[] {
   const seen = new Set<string>();
@@ -19,13 +16,6 @@ function dedupe(props: PropData[]): PropData[] {
 
 function normalizeStore(store: MetadataStore): MetadataStore {
   for (const comp of store.components) {
-    if (!comp.props.length && !comp.subComponentProps) {
-      const parsed = parsePropsFromDoc(comp);
-      if (parsed) {
-        comp.props = parsed.props;
-        if (Object.keys(parsed.subComponentProps).length) comp.subComponentProps = parsed.subComponentProps;
-      }
-    }
     comp.props = dedupe(comp.props);
     if (comp.subComponentProps) {
       for (const [name, props] of Object.entries(comp.subComponentProps)) {
@@ -149,7 +139,7 @@ export function getAllComponentNames(store: MetadataStore): string[] {
 
 /**
  * Backfill a component's missing descriptions from the major-version data.
- * Historical API data must come only from the requested snapshot's own docs.
+ * Historical API data must come only from the requested snapshot's API tables.
  *
  * Exported for testing. Not part of the public CLI API.
  */

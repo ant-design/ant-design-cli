@@ -65,8 +65,8 @@ Version ordering uses semver precedence, including prerelease identifiers. For e
 
 - On load, component props are deduplicated by name within each API table (first entry wins). A link-only inheritance row does not declare a property. Both single and double Markdown strikethrough indicate deprecation.
 - The CLI caches up to 32 distinct snapshot files per process, evicting the oldest entry first. Patch requests resolving to the same file share a single store. The snapshot lists the stable tags covered by `apiVersions`. Components store only changed rows in `apiHistory`, keyed by earlier tag and API table, in descending patch order. A name removes a later addition and a row restores an earlier definition. Component queries, lint, CLI and MCP comparisons replay these changes on copies and apply unambiguous `since` versions.
-- Historical component API data comes from the selected minor's release tags. Sync passes their sorted stable versions to extraction via `--api-tags`. The extractor reads older API documents and TypeScript declarations with `git archive`, matching component titles across directory renames and using stable directory names across title changes. Missing English or Chinese descriptions may fall back to the latest major snapshot, but props and sub-component props never do. Runtime documentation backfill works on a shallow copy of the stored component, so resolving one component does not mutate the cached snapshot.
-- The extraction script handles `\|` (escaped pipes in markdown table cells) by replacing them with a placeholder before splitting. This ensures multi-value union types like `` `primary` \| `dashed` \| `link` `` are stored correctly as `` `primary` | `dashed` | `link` `` instead of being split across wrong columns.
+- Historical component API data comes from the selected minor's release tags. Sync passes their sorted stable versions to extraction via `--api-tags`. The extractor reads older API documents and TypeScript declarations with `git archive`, matching component titles across directory renames and using stable directory names across title changes. Missing English or Chinese component descriptions may fall back to the latest major snapshot. CLI and MCP read only the precomputed API tables and patch history. An empty API stays empty even when the bundled Markdown contains tables.
+- The build uses remark with GitHub Flavored Markdown to parse headings, tables, links and strikethrough. It preserves inline Markdown in cell values, decodes escaped pipes and excludes examples in code blocks.
 - Each version file contains both `en` and `zh` descriptions, keyed by language
 - `semantic` data extracted from `components/*/demo/_semantic.tsx` files, including dotted nested keys such as `popup.root` from quoted locale properties and bracket access (`locale['popup.root']`); escaped quotes and backslashes in localized descriptions are decoded from their source literals.
 - Changelog extraction classifies the leading emoji, including `⚡` for performance and `🗑` for deprecation. It recognizes country flags, skips group headings and strips trailing PR and contributor links while preserving inline links, code and scoped package names. English and Chinese bullets are matched by release and referenced PRs, using source order within equal-sized groups. Missing translations fall back to English.
@@ -144,9 +144,9 @@ JSON output (concise):
 }
 ```
 
-For components without sub-components (e.g. Button), `subComponentProps` is omitted.
+Components without additional API tables omit `subComponentProps`.
 
-Extraction and runtime backfill use the same API table parser. It recognizes headings through level six and keeps sections such as `Checkbox.Group`, `Statistic.Timer` and `Checkbox.Methods` separate from root props. This preserves distinct signatures for equally named props on different components.
+Extraction recognizes headings through level six. It keeps sections such as `Checkbox.Group`, `Statistic.Timer`, `Checkbox.Methods` and `ColorPicker.Color` separate from root props. It uses heading anchors to match translated sections and the name column to match method rows. Global-only settings live under `<Component>.Global Config` with the version from the global configuration column. For example, `Button.Global Config` contains `loadingIcon`. A deprecated component prop can share a name with a global setting.
 
 Patch comparisons describe the documented API. The extractor excludes semantic slot lists from prop tables. When an older table omits a later-documented deprecated prop, an explicit `@deprecated` declaration in the corresponding exported props interface of that tag preserves it. The `Slider.ariaDescribedByForHandle` supplement requires the public declaration introduced by antd #59110 and yields to an official table row. Validation warns about named prop additions in the release notes that are absent from all tables for the component.
 
@@ -997,14 +997,16 @@ Extraction sources:
 |------|--------|--------|
 | Component list, category, description | `components/*/index.{en-US,zh-CN}.md` frontmatter | `gray-matter` YAML parsing |
 | When To Use | `index.{en-US,zh-CN}.md` `## When To Use` section | Markdown section extraction |
-| Props | `index.{en-US,zh-CN}.md` `## API` tables | Markdown table parsing |
+| Props | `index.{en-US,zh-CN}.md` `## API` tables | remark GFM syntax tree and bilingual section matching |
 | Demos | `components/*/demo/*.tsx` + `*.md` | File read + bilingual md parsing |
 | Tokens | `components/version/token-meta.json` | Direct JSON read |
 | Semantic | `components/*/demo/_semantic.tsx` | Regex extraction of identifier or quoted/dotted locale keys and dot/bracket semantic references |
 | Changelog | `CHANGELOG.{en-US,zh-CN}.md` | Markdown heading, Unicode emoji, and indentation-aware component parsing |
 | FAQ | `index.{en-US,zh-CN}.md` `## FAQ` section | Markdown section extraction |
 
-Extractors are organized as `scripts/extractors/*.ts` modules (components, props, demos, tokens, semantic, changelog, faq).
+Extractors are organized as `scripts/extractors/*.ts` modules (components, props, api-doc, api-history, demos, tokens, semantic, changelog, faq).
+
+CI and data sync run `npm run validate:api -- <antd-package-dir>` against the latest indexed snapshot. The directory must contain the matching published antd package with its dependencies and React types installed. The TypeScript checker resolves aliases, inheritance, union members and nested paths. It checks main props, both Slider variants, global settings and Color methods. Missing declarations, missing members or a version mismatch fail validation. Deprecation differences and incompatible simple primitive types are warnings. The check reports skipped tables and the deprecated `DatePicker.onSelect` compatibility case. It never adds undocumented members to the snapshot.
 
 ### Update Check
 

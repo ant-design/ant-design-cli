@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Separate Color methods and global settings from component props, restore translated API descriptions and check the latest snapshot against published TypeScript declarations.
 - Improve patch-level API comparisons in the CLI and MCP. Keep subcomponent props separate and include Slider's `ariaDescribedByForHandle`.
 - Show changelog entries in English or Chinese, classify performance improvements correctly and preserve scoped package names.
 - Rebuild historical API tables, demos and tokens from matching releases. Reduce package size with Brotli and load the parser and MCP SDK on demand. Supported Node.js versions are `^20.19.0 || >=22.12.0`.

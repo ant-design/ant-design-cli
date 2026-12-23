@@ -1,0 +1,90 @@
+import { expect, it } from 'vitest';
+import { parsePropsFromDoc } from '../api-doc.js';
+
+it('reads GFM tables outside examples and preserves inline Markdown', () => {
+  const result = parsePropsFromDoc({
+    name: 'Select',
+    doc: [
+      '## API',
+      '```md',
+      '| Property | Type |',
+      '| --- | --- |',
+      '| example | number |',
+      '## FAQ',
+      '```',
+      '',
+      'Property | Description | Type',
+      '--- | --- | ---',
+      '~~mode~~ | Use `value` or [options](#options) | `a` \\| `b`',
+    ].join('\n'),
+  });
+  expect(result?.props).toMatchObject([{
+    name: 'mode', deprecated: true, description: 'Use `value` or [options](#options)', type: '`a` | `b`',
+  }]);
+});
+
+it('keeps the Color API separate from ColorPicker props', () => {
+  const result = parsePropsFromDoc({
+    name: 'ColorPicker',
+    doc: '## API\n### Color\n| Name | Description |\n| --- | --- |\n| toHex | Convert |',
+  });
+  expect(result?.props).toEqual([]);
+  expect(result?.subComponentProps['ColorPicker.Color']).toMatchObject([{ name: 'toHex' }]);
+});
+
+it('accepts the extra delimiter column in legacy Menu, Tabs and Message docs', () => {
+  const result = parsePropsFromDoc({
+    name: 'Tabs',
+    doc: `## API
+### Tabs
+| Property | Description | Type | Default | Version |
+| --- | --- | --- | --- | --- | --- |
+| addIcon | Customize add icon | ReactNode | - | 4.4.0 |`.replaceAll('\n', '\r\n'),
+  });
+  expect(result?.props).toMatchObject([{ name: 'addIcon', type: 'ReactNode', since: '4.4.0' }]);
+});
+
+it('recognizes the old Mention component even with its deprecation suffix', () => {
+  const result = parsePropsFromDoc({
+    name: 'Mention (Deprecated)',
+    doc: '## API\n### Mention\n| Property | Type |\n| --- | --- |\n| autoFocus | boolean |',
+  });
+  expect(result?.props).toMatchObject([{ name: 'autoFocus' }]);
+});
+
+it('pairs a translated heading by its anchor and uses 名称 for method names', () => {
+  const result = parsePropsFromDoc({
+    name: 'DatePicker',
+    doc: '## API\n### Common Methods\n| Name | Description | Parameters |\n| --- | --- | --- |\n| focus() | Focus | (option?: FocusOptions) |',
+    docZh: '## API\n### 共同的方法 {#common-methods}\n| 名称 | 说明 | 参数 |\n| --- | --- | --- |\n| focus() | 获取焦点 | - |',
+  });
+  expect(result?.subComponentProps['DatePicker.Common Methods']).toMatchObject([
+    { name: 'focus()', type: '(option?: FocusOptions)', descriptionZh: '获取焦点' },
+  ]);
+});
+
+it('separates config-only rows before matching same-name props across languages', () => {
+  const result = parsePropsFromDoc({
+    name: 'Alert',
+    doc: `## API
+| Property | Description | Version | [Global Config](/components/config-provider#component-config) |
+| --- | --- | --- | --- |
+| closeIcon | (Only supports global configuration) Custom icon | × | 5.14.0 |
+| ~~closeIcon~~ | Legacy close icon | - | × |
+| loadingIcon | (Only supports global configuration) Loading | | 6.3.0 |
+| variant | Visual variant | 6.4.0 | 6.5.0 |`,
+    docZh: `## API
+| 参数 | 说明 | 版本 | [全局配置](/components/config-provider#component-config) |
+| --- | --- | --- | --- |
+| ~~closeIcon~~ | 旧版关闭图标 | - | × |
+| closeIcon | （仅支持全局配置）自定义图标 | × | 5.14.0 |`,
+  });
+  expect(result?.props).toMatchObject([
+    { name: 'closeIcon', descriptionZh: '旧版关闭图标', deprecated: true },
+    { name: 'variant', since: '6.4.0' },
+  ]);
+  expect(result?.subComponentProps['Alert.Global Config']).toMatchObject([
+    { name: 'closeIcon', descriptionZh: '（仅支持全局配置）自定义图标', since: '5.14.0' },
+    { name: 'loadingIcon', since: '6.3.0' },
+  ]);
+});

@@ -1,0 +1,267 @@
+import type { Delete, Heading, Link, Table, TableCell } from 'mdast';
+import remarkGfm from 'remark-gfm';
+import remarkParse from 'remark-parse';
+import { unified } from 'unified';
+import type { ComponentData, PropData } from '../../src/types.js';
+
+const markdown = unified().use(remarkParse).use(remarkGfm);
+
+// Keep inline Markdown (links, code, etc.) exactly as the author wrote it.
+function sourceOf(node: Heading | TableCell | Delete | Link, source: string): string {
+  const { children } = node;
+  if (!children.length) return '';
+  return source.slice(children[0].position!.start.offset, children.at(-1)!.position!.end.offset).trim();
+}
+
+function cellText(cell: TableCell, source: string): string {
+  return sourceOf(cell, source)
+    .replace(/\\([|[\]<>])/g, '$1')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+}
+
+function readTable(
+  table: Table,
+  source: string,
+  lang: 'en' | 'zh',
+  label: string,
+  sections: Map<string, PropData[]>,
+): void {
+  const [header, ...rows] = table.children;
+  const columns = header.children.map(cell => {
+    const first = cell.children[0];
+    return sourceOf(first?.type === 'link' ? first : cell, source);
+  });
+  const nameIdx = Math.max(0, columns.findIndex(h =>
+    ['Property', 'Name', 'Option', 'Param', 'Props', 'Argument', '属性', '名称', '参数', '字段'].includes(h),
+  ));
+  const descIdx = columns.findIndex(h => ['Description', '说明', '描述'].includes(h));
+  const typeIdx = columns.findIndex(h => ['Type', '类型', 'Parameters'].includes(h));
+  const defaultIdx = columns.findIndex(h => ['Default', 'Default value', '默认值'].includes(h));
+  const versionIdx = columns.findIndex(h => h === 'Version' || h === '版本');
+  const globalIdx = columns.findIndex(h => h === 'Global Config' || h === '全局配置');
+
+  for (const row of rows) {
+    const nameCell = row.children[nameIdx];
+    if (!nameCell?.children.length) continue;
+    const single = nameCell.children.length === 1 ? nameCell.children[0] : undefined;
+    // A standalone link to another props table documents inheritance.
+    if (single?.type === 'link' && row.children.every(cell => cell === nameCell || !cell.children.length)) continue;
+
+    const cells = row.children.map(cell => cellText(cell, source));
+    const desc = cells[descIdx] || '';
+    const globalOnly = globalIdx !== -1 && (
+      cells[versionIdx] === '×' ||
+      desc.startsWith('(Only supports global configuration)') ||
+      desc.startsWith('（仅支持全局配置）')
+    );
+    const prop: PropData = {
+      name: single?.type === 'delete' ? sourceOf(single, source) : cells[nameIdx],
+      type: cells[typeIdx] || '',
+      default: cells[defaultIdx] || '-',
+    };
+    if (lang === 'zh') prop.descriptionZh = desc;
+    else prop.description = desc;
+
+    const version = cells[globalOnly ? globalIdx : versionIdx];
+    if (version && !/^`?[-×]`?$/.test(version)) prop.since = version;
+    if (single?.type === 'delete') prop.deprecated = true;
+
+    const key = globalOnly ? 'Global Config' : label;
+    if (!sections.has(key)) sections.set(key, []);
+    sections.get(key)!.push(prop);
+  }
+}
+
+function normalizeSectionLabel(raw: string): string {
+  const label = raw
+    .replace(/<Badge\b[^>]*>[^<]*<\/Badge>/gi, '')
+    .replace(/\{#[^}]+\}/g, '')
+    .trim()
+    .replace(/\s*\(Added in [\d.]+\)$/i, '');
+  if (
+    /^common\s+(api|props?|options?)$/i.test(label) ||
+    /^(?:共同|通用)(?:的)?\s*(?:API|属性|选项)$/i.test(label)
+  ) {
+    return 'Common API';
+  }
+  return label;
+}
+
+function isMainSection(label: string, componentName: string): boolean {
+  const base = label.toLowerCase().replace(/\s+(props?|api|options?|config(?:uration)?|types?)$/, '');
+  const name = componentName.replace(/ \(Deprecated\)$/, '').toLowerCase();
+  return base === name || base.startsWith(name + '/') ||
+    (name === 'treeselect' && base === 'tree') ||
+    (name === 'mentions' && base === 'mention');
+}
+
+/** Fill empty fields in a prop definition without replacing its existing values. */
+function fillMissingPropFields(primary: PropData, fallback: PropData): PropData {
+  const result = { ...primary };
+
+  for (const key of Object.keys(fallback) as (keyof PropData)[]) {
+    const currentValue = result[key];
+    const fallbackValue = fallback[key];
+    const currentIsEmpty =
+      currentValue === undefined ||
+      currentValue === '' ||
+      (key === 'default' && typeof currentValue === 'string' && /^`?-`?$/.test(currentValue));
+    const fallbackIsEmpty =
+      fallbackValue === undefined ||
+      fallbackValue === '' ||
+      (key === 'default' && typeof fallbackValue === 'string' && /^`?-`?$/.test(fallbackValue));
+    if (
+      currentIsEmpty &&
+      !fallbackIsEmpty
+    ) {
+      Object.assign(result, { [key]: fallbackValue });
+    }
+  }
+
+  return result;
+}
+
+/** Add shared props without collapsing duplicate component-specific definitions. */
+function mergeSharedProps(componentProps: PropData[], sharedProps: PropData[]): PropData[] {
+  const result = [...componentProps];
+  const indexes = new Map<string, number[]>();
+
+  for (const [index, prop] of result.entries()) {
+    const propIndexes = indexes.get(prop.name) || [];
+    propIndexes.push(index);
+    indexes.set(prop.name, propIndexes);
+  }
+
+  for (const prop of sharedProps) {
+    const existingIndexes = indexes.get(prop.name);
+    if (!existingIndexes) {
+      indexes.set(prop.name, [result.length]);
+      result.push(prop);
+    } else {
+      for (const index of existingIndexes) {
+        result[index] = fillMissingPropFields(result[index], prop);
+      }
+    }
+  }
+
+  return result;
+}
+
+function normalizeLegacyTables(content: string): string {
+  // Some older Tabs docs have whitespace between the backslash and the pipe.
+  const lines = content.replace(/\\[ \t]+\|/g, '\\|').split(/\r?\n/);
+  for (const [i, line] of lines.entries()) {
+    // GFM rejects older Menu, Tabs, Tree and Message tables with an extra delimiter cell.
+    if (!line.startsWith('| --- |') || !lines[i - 1]?.startsWith('|')) continue;
+    const columns = lines[i - 1].split('|').length - 2;
+    const rule = '|' + ' --- |'.repeat(columns);
+    if (line === rule + ' --- |') lines[i] = rule;
+  }
+  return lines.join('\n');
+}
+
+/** Each API table belongs to the nearest heading, including nested sub-components. */
+export function parseApiSections(
+  content: string,
+  lang: 'en' | 'zh',
+  componentName?: string,
+  anchors?: Map<string, string>,
+): Map<string, PropData[]> {
+  const sections = new Map<string, PropData[]>();
+  const source = normalizeLegacyTables(content);
+  const { children } = markdown.parse(source);
+  let inApi = false;
+  let label = '';
+  let methodsDepth = 0;
+  for (const node of children) {
+    if (node.type === 'table' && label) readTable(node, source, lang, label, sections);
+    if (node.type !== 'heading') continue;
+
+    const raw = sourceOf(node, source);
+    const { depth } = node;
+    if (!inApi) {
+      if (depth !== 2 || !/^API\b/.test(raw)) continue;
+      inApi = true;
+    } else if (depth === 2 && /^(?:Design Token|FAQ|Note|Examples?|When To Use|Best Practices?|Semantic DOM)\b/i.test(raw)) {
+      break;
+    }
+
+    label = normalizeSectionLabel(raw);
+    if (depth <= methodsDepth) methodsDepth = 0;
+    const owner = label.match(/^(?:(.+) )?(?:Methods|方法)$/i);
+    if (/^`styles` (?:and|和) `classNames` (?:attribute|属性)$/.test(label)) {
+      // Older docs list semantic slots in their own table under API.
+      label = '';
+    } else if (owner && (!owner[1] || (componentName && isMainSection(owner[1], componentName)))) {
+      methodsDepth = depth;
+      label = 'Methods';
+    } else if (componentName && isMainSection(label, componentName)) {
+      // Checkbox and Radio repeat the component name under a Methods heading.
+      label = methodsDepth ? 'Methods' : '__main__';
+    } else if (label === 'API') {
+      label = '__main__';
+    } else if (componentName && (label === componentName + ' Group' || label === componentName + 'Group')) {
+      label = componentName + '.Group';
+    }
+
+    // Dumi anchors pair translated titles, e.g. "通用图标 {#common-icon}" and "Common Icon".
+    const anchor = raw.match(/\{#([^}]+)\}/)?.[1];
+    if (lang === 'en') anchors?.set(anchor || label.toLowerCase().replace(/\s+/g, '-'), label);
+    else if (anchor) label = anchors?.get(anchor) ?? label;
+  }
+  return sections;
+}
+
+/** Merge English and Chinese props into bilingual PropData[] */
+export function mergeProps(enProps: PropData[], zhProps: PropData[]): PropData[] {
+  const zhMap = new Map<string, PropData[]>();
+  for (const prop of zhProps) {
+    const matches = zhMap.get(prop.name) || [];
+    matches.push(prop);
+    zhMap.set(prop.name, matches);
+  }
+
+  return enProps.map((enProp) => {
+    const zhProp = zhMap.get(enProp.name)?.shift();
+    return {
+      ...enProp,
+      descriptionZh: zhProp?.descriptionZh || zhProp?.description || '',
+    };
+  });
+}
+
+export interface PropsExtractResult {
+  /** Main component props */
+  props: PropData[];
+  /** Sub-component / sub-type props keyed by qualified name e.g. "Splitter.Panel" */
+  subComponentProps: Record<string, PropData[]>;
+}
+
+/** Parse expanded source docs or a historical snapshot's bundled markdown. */
+export function parsePropsFromDoc({ name, doc, docZh }: Pick<ComponentData, 'name' | 'doc' | 'docZh'>): PropsExtractResult | null {
+  if (!doc) return null;
+  const anchors = new Map<string, string>();
+  const enSections = parseApiSections(doc, 'en', name, anchors);
+  if (!enSections.size) return null;
+  const zhSections = parseApiSections(docZh || '', 'zh', name, anchors);
+
+  const result: PropsExtractResult = { props: [], subComponentProps: {} };
+  const commonProps: PropData[] = [];
+
+  for (const [label, enProps] of enSections) {
+    const merged = mergeProps(enProps, zhSections.get(label) || []);
+    if (label === 'Common API') {
+      commonProps.push(...merged);
+    } else if (label === '__main__') {
+      result.props.push(...merged);
+    } else {
+      const fullName = label.includes('.') ? label : `${name}.${label}`;
+      result.subComponentProps[fullName] = [...(result.subComponentProps[fullName] || []), ...merged];
+    }
+  }
+
+  result.props = mergeSharedProps(result.props, commonProps);
+  return result;
+}

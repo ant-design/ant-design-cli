@@ -2,9 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
 import { parseFrontMatter } from '../utils/frontMatter.js';
-import { parsePropsFromDoc, type PropsExtractResult } from '../../src/data/props.js';
-
-export { parseTableRow, parseApiSections, mergeProps, type PropsExtractResult } from '../../src/data/props.js';
+import { parsePropsFromDoc, type PropsExtractResult } from './api-doc.js';
 
 function isSharedPropsEmbed(src: string): boolean {
   return /^sharedProps(?:\.[^.]+)*\.md$/i.test(path.basename(src));

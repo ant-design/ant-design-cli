@@ -26,11 +26,11 @@ afterEach(() => {
   rmSync(dir, { recursive: true, force: true });
 });
 
-it('resolves the newest standalone major and recovers its API tables from local docs', async () => {
+it('resolves the newest standalone major and reads only its precomputed API tables', async () => {
   const table = '| Property | Type |\n| --- | --- |\n| value | string |';
   const components = [
     { name: 'Widget', props: [], doc: '## API\n' + table + '\n### Widget.Group\n' + table },
-    { name: 'Other', props: [], doc: '## API\n' + table },
+    { name: 'Other', props: [{ name: 'value', type: 'string' }] },
     { name: 'Empty', props: [] },
   ];
   writeFileSync('v9.json', '{"version":"9.0.1"}');
@@ -39,7 +39,8 @@ it('resolves the newest standalone major and recovers its API tables from local 
   expect(detectVersion()).toEqual({ source: 'fallback', version: '10.1.2', majorVersion: 'v10' });
   const { loadMetadataForVersion } = await import('../data/loader.js');
   const [widget, other, empty] = loadMetadataForVersion('10.1.2').components;
-  expect(widget.subComponentProps?.['Widget.Group']).toEqual(widget.props);
+  expect(widget.props).toEqual([]);
+  expect(widget.subComponentProps).toBeUndefined();
   expect(other.props).toMatchObject([{ name: 'value', type: 'string' }]);
   expect(other.subComponentProps).toBeUndefined();
   expect(empty.props).toEqual([]);
