@@ -1,12 +1,13 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { run, runCLI } from '../helper.js';
 
-const FIXTURE_DIR = join(import.meta.dirname, '..', '__fixtures_migrate_tmp__');
+let FIXTURE_DIR: string;
 
 beforeAll(() => {
-  mkdirSync(FIXTURE_DIR, { recursive: true });
+  FIXTURE_DIR = mkdtempSync(join(tmpdir(), 'antd-cli-migrate-'));
   writeFileSync(join(FIXTURE_DIR, 'App.tsx'), `
 import { Button, Select, Form } from 'antd';
 const App = () => (
@@ -49,19 +50,19 @@ describe('migrate', () => {
   });
 
   it('should show migrate --apply as agent prompt', async () => {
-    const out = await run('migrate', '4', '5', '--apply', '/tmp');
+    const out = await run('migrate', '4', '5', '--apply', FIXTURE_DIR);
     expect(out).toContain('Auto-Migration Prompt');
-    expect(out).toContain('/tmp');
+    expect(out).toContain(FIXTURE_DIR);
     expect(out).toContain('Auto-fixable Changes');
     expect(out).toContain('Manual Changes');
   });
 
   it('should show migrate --apply as JSON', async () => {
-    const out = await run('migrate', '4', '5', '--apply', './src', '--format', 'json');
+    const out = await run('migrate', '4', '5', '--apply', FIXTURE_DIR, '--format', 'json');
     const data = JSON.parse(out);
     expect(data.from).toBe('4');
     expect(data.to).toBe('5');
-    expect(data.targetDir).toBe('./src');
+    expect(data.targetDir).toBe(FIXTURE_DIR);
     expect(data.autoFixSteps.length).toBeGreaterThan(0);
     expect(data.manualSteps.length).toBeGreaterThan(0);
   });
@@ -136,6 +137,25 @@ describe('migrate', () => {
   });
 
   describe('--apply with antd components', () => {
+    it('matches subpath components and standalone global imports without targeting unrelated JSX', async () => {
+      const dir = mkdtempSync(join(tmpdir(), 'antd-cli-migration-imports-'));
+      try {
+        writeFileSync(join(dir, 'modal.tsx'), "import Modal from 'antd/es/modal'; export default <Modal visible />;");
+        writeFileSync(join(dir, 'other.tsx'), "import Modal from 'elsewhere'; export default <Modal visible />;");
+        writeFileSync(join(dir, 'style.ts'), "import 'antd/dist/antd.css';");
+        writeFileSync(join(dir, 'dates.ts'), "import moment from 'moment';\n// import 'antd/dist/antd.css';");
+        const data = JSON.parse(await run('migrate', '4', '5', '--apply', dir, '--format', 'json'));
+        const modal = data.autoFixSteps.find((step: any) => step.component === 'Modal');
+        const style = data.autoFixSteps.find((step: any) => step.description.includes('antd/dist/antd.css'));
+        const moment = data.autoFixSteps.find((step: any) => step.description.includes('Moment.js'));
+        expect(modal.affectedFiles).toEqual([expect.stringContaining('modal.tsx')]);
+        expect(style.affectedFiles).toEqual([expect.stringContaining('style.ts')]);
+        expect(moment.affectedFiles).toEqual([]);
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    });
+
     it('should filter steps to only used components', async () => {
       const out = await run('migrate', '5', '6', '--apply', FIXTURE_DIR);
       expect(out).toContain('Detected antd components:');

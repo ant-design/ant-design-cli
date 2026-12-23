@@ -83,10 +83,9 @@ describe('doctor', () => {
   });
 
   it('should show FAIL and WARN status in markdown', async () => {
-    // react-compat fails with React 17 + antd v5; cssinjs warns when missing
     const out = await runDoctorTextInTempDir(
       {
-        antd: { version: '5.20.0', peerDependencies: {} },
+        antd: { version: '6.0.0', peerDependencies: { react: '>=18.0.0' } },
         react: { version: '17.0.0' },
       },
       ['--format', 'markdown'],
@@ -100,7 +99,7 @@ describe('doctor', () => {
   it('should show Chinese FAIL and WARN status in markdown', async () => {
     const out = await runDoctorTextInTempDir(
       {
-        antd: { version: '5.20.0', peerDependencies: {} },
+        antd: { version: '6.0.0', peerDependencies: { react: '>=18.0.0' } },
         react: { version: '17.0.0' },
       },
       ['--format', 'markdown', '--lang', 'zh'],
@@ -268,14 +267,22 @@ describe('doctor ecosystem peerDeps', () => {
     expect(chartsCheck.status).toBe('pass');
   });
 
-  it('should fail react-compat when react major is too low for antd v5', async () => {
+  it('accepts React 17 with the antd 5 peer range', async () => {
     const data = await runDoctorInTempDir({
-      'antd': { version: '5.20.0', peerDependencies: {} },
-      'react': { version: '17.0.0' },
+      antd: { version: '5.20.0', peerDependencies: { react: '>=16.9.0' } },
+      react: { version: '17.0.2' },
+    });
+    expect(data.checks.find((c: any) => c.name === 'react-compat').status).toBe('pass');
+  });
+
+  it('checks the installed antd React peer range including minor versions', async () => {
+    const data = await runDoctorInTempDir({
+      antd: { version: '5.20.0', peerDependencies: { react: '>=16.9.0' } },
+      react: { version: '16.8.6' },
     });
     const check = data.checks.find((c: any) => c.name === 'react-compat');
     expect(check?.status).toBe('fail');
-    expect(check?.suggestion).toContain('React 18');
+    expect(check?.suggestion).toContain('>=16.9.0');
   });
 
   it('should warn when @ant-design/cssinjs is required but missing', async () => {

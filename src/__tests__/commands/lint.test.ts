@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { chmodSync, writeFileSync, mkdirSync, rmSync, symlinkSync } from 'node:fs';
+import { chmodSync, writeFileSync, mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { getDeprecatedComponents, type LintIssue } from '../../commands/lint.js';
@@ -20,10 +21,9 @@ describe('lint', () => {
     version = '6.3.1',
     extension = 'tsx',
   ): Promise<string> {
-    const tmpDir = join(__dirname, `__tmp_lint_${name}__`);
+    const tmpDir = mkdtempSync(join(tmpdir(), `antd-cli-lint-${name}-`));
     const fixture = join(tmpDir, `${name}.${extension}`);
     try {
-      mkdirSync(tmpDir, { recursive: true });
       writeFileSync(fixture, content);
       const result = await runCLI('lint', fixture, '--version', version, ...extraArgs);
       return result.stdout;
@@ -33,8 +33,7 @@ describe('lint', () => {
   }
 
   function gitFixture(name: string, fixtureDir?: string): string {
-    const dir = fixtureDir ?? join(__dirname, `__tmp_lint_git_${name}__`);
-    rmSync(dir, { recursive: true, force: true });
+    const dir = fixtureDir ?? realpathSync(mkdtempSync(join(tmpdir(), `antd-cli-git-${name}-`)));
     try {
       mkdirSync(dir, { recursive: true });
       execFileSync('git', ['init'], { cwd: dir, stdio: 'ignore' });
@@ -48,6 +47,14 @@ describe('lint', () => {
       throw error;
     }
   }
+
+  it('checks a deprecated prop only on its owning subcomponent', async () => {
+    const output = await lintFixture('group', `import { Avatar as A } from 'antd';
+      export default <><A.Group maxCount={3} /><A maxCount={3} /></>;`, ['--only', 'deprecated', '--format', 'json']);
+    const { issues } = JSON.parse(output);
+    expect(issues).toHaveLength(1);
+    expect(issues[0].message).toContain('Avatar.Group `maxCount` is deprecated');
+  });
 
   it('lint deprecated message includes replacement hint from description', async () => {
     const out = await lintFixture('card', `import { Card } from 'antd';\nconst App = () => <Card bordered={false}>x</Card>;\n`);
@@ -160,6 +167,42 @@ const App = () => (
     );
     const data = JSON.parse(out);
     expect(data.issues.some((i: LintIssue) => i.rule === 'usage')).toBe(true);
+  });
+
+  it('checks the actual antd binding across aliases, namespaces and shadowed names', async () => {
+    const out = await lintFixture(
+      'binding',
+      `import { Image as AntImage, Image as img, Form as AForm, Checkbox as Check } from 'antd';
+import Image from 'next/image';
+import * as UI from 'antd';
+const child = (AntImage, UI) => <><AntImage /><UI.LocalOnly /><img /></>;
+const App = () => <>
+  <AntImage />
+  <Image />
+  <AForm.Item dependencies={[]} shouldUpdate />
+  <Check.Group><Check value="a" /></Check.Group>
+  <UI.Select virtual={false} />
+</>;
+UI.Modal.confirm({});`,
+      ['--format', 'json'],
+    );
+    const issues = JSON.parse(out).issues as LintIssue[];
+    expect(issues.filter((i) => i.rule === 'a11y').map((i) => i.line)).toEqual([6]);
+    expect(issues.filter((i) => i.rule === 'usage').map((i) => i.line)).toEqual([8, 12]);
+    expect(issues.some((i) => i.rule === 'performance' && i.line === 10)).toBe(true);
+    expect(issues.find((i) => i.line === 3)?.message).toContain("import { Select } from 'antd'");
+  });
+
+  it.each([
+    ['lint', '--only', 'invalid'],
+    ['lint', 'missing.tsx'],
+    ['usage', 'missing.tsx'],
+    ['migrate', '4', '5', '--apply', 'missing.tsx'],
+  ])('rejects invalid scan arguments for %s %s', async (...args) => {
+    const result = await runCLI(...args, '--format', 'json');
+    expect(result.exitCode).toBe(1);
+    expect(result.stdout).toBe('');
+    expect(JSON.parse(result.stderr).code).toBe('INVALID_ARGUMENT');
   });
 
   it('should lint only files changed from the diff base with --diff', async () => {
@@ -315,6 +358,27 @@ const App = () => (
 
       expect(data.summary.total).toBe(1);
       expect(data.issues[0].file).toBe(join(dir, 'staged.tsx'));
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('reads staged blobs even after worktree edits or removal, preserving non-ASCII paths', async () => {
+    const dir = gitFixture('index');
+    try {
+      const file = join(dir, '头像.tsx');
+      const removed = join(dir, process.platform === 'win32' ? 'removed.tsx' : 'removed\nfile.tsx');
+      const bad = "import { Image } from 'antd'; export default <Image src='图片' />;";
+      writeFileSync(file, bad);
+      writeFileSync(removed, bad);
+      execFileSync('git', ['add', '.'], { cwd: dir });
+      writeFileSync(file, "import { Image } from 'antd'; export default <Image alt=\"\" />;");
+      rmSync(removed);
+      const data = JSON.parse(await run('lint', dir, '--staged', '--format', 'json'));
+      expect(data.issues.map((i: LintIssue) => i.file).sort()).toEqual([file, removed].sort());
+      expect(data.partial).toBe(false);
+      const targeted = JSON.parse(await run('lint', removed, '--staged', '--format', 'json'));
+      expect(targeted.issues.map((i: LintIssue) => i.file)).toEqual([removed]);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

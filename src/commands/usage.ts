@@ -2,7 +2,7 @@ import type { Command } from 'commander';
 import type { GlobalOptions } from '../types.js';
 import { localize } from '../types.js';
 import { formatTable, output } from '../output/formatter.js';
-import { collectFiles, normalizeComponentKey, scanFile } from '../utils/scan.js';
+import { collectFiles, getComponentBySubpath, reportScanError, scanFile } from '../utils/scan.js';
 import { loadMetadataForVersion } from '../data/loader.js';
 import { detectVersion } from '../data/version.js';
 
@@ -18,30 +18,26 @@ export function registerUsageCommand(program: Command): void {
     .command('usage [dir]')
     .description('Scan project for antd component/API usage statistics')
     .option('-f, --filter <component>', 'Filter results to a specific component (e.g. Button)')
-    .action((dir?: string, cmdOpts?: { filter?: string }) => {
+    .action(async (dir?: string, cmdOpts?: { filter?: string }) => {
       const opts = program.opts<GlobalOptions>();
-      const targetDir = dir || '.';
+      const targetDir = dir ?? '.';
       const filterName = cmdOpts?.filter?.toLowerCase();
 
-      const versionInfo = detectVersion(opts.version);
-      const store = loadMetadataForVersion(versionInfo.version);
-      const knownComponents = new Set(store.components.map((c) => c.name));
-      const componentBySubpath = new Map(store.components.map((c) => [normalizeComponentKey(c.name), c.name]));
-      for (const comp of store.components) {
-        for (const subKey of Object.keys(comp.subComponentProps ?? {})) {
-          const leaf = subKey.split('.').pop();
-          if (leaf) {
-            knownComponents.add(leaf);
-            componentBySubpath.set(normalizeComponentKey(leaf), leaf);
-          }
-        }
+      let files: string[];
+      try {
+        files = collectFiles(targetDir);
+      } catch (error) {
+        return reportScanError(error, opts.format);
       }
 
-      const files = collectFiles(targetDir);
+      const parser = await import('oxc-parser');
+      const versionInfo = detectVersion(opts.version);
+      const componentBySubpath = getComponentBySubpath(loadMetadataForVersion(versionInfo.version));
+      const knownComponents = new Set(componentBySubpath.values());
       const aggregated = new Map<string, { imports: number; files: Set<string>; subComponents: Map<string, number> }>();
 
       for (const file of files) {
-        const { usage: fileUsage } = scanFile(file, { componentBySubpath });
+        const { usage: fileUsage } = scanFile(file, parser, componentBySubpath);
         for (const [name, data] of fileUsage) {
           if (!aggregated.has(name)) {
             aggregated.set(name, { imports: 0, files: new Set(), subComponents: new Map() });

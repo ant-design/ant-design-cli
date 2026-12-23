@@ -48,6 +48,25 @@ describe('usage', () => {
     }
   });
 
+  it('counts aliased subcomponents by canonical name and ignores unrelated imports', async () => {
+    const dir = join(__dirname, '__tmp_usage_alias__');
+    try {
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, 'app.tsx'), `import { Form as AForm, Pagination } from 'antd';
+import Tooltip from 'antd/es/tooltip';
+import Form from './other';
+import T from 'antd/es/table';
+const child = (AForm) => <AForm.Item />;
+export default <><AForm.Item /><Form.Item /><Form.Item /><T.Column /><Pagination /><Tooltip /></>;`);
+      const { components } = JSON.parse(await run('usage', dir, '--format', 'json'));
+      expect(components.map((c: any) => c.name)).toEqual(expect.arrayContaining(['Pagination', 'Tooltip']));
+      expect(components.find((c: any) => c.name === 'Form').subComponents).toEqual({ 'Form.Item': 1 });
+      expect(components.find((c: any) => c.name === 'Table').subComponents).toEqual({ 'Table.Column': 1 });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('should show message when no antd imports found', async () => {
     const tmpDir = join(__dirname, '__tmp_usage_empty__');
     const fixture = join(tmpDir, 'test.tsx');
