@@ -256,6 +256,19 @@ describe('data/loader', () => {
     expect(store).toBeDefined();
   });
 
+  it('rejects a non-numeric major before looking up a data file', async () => {
+    vi.resetModules();
+    const files = await import('../data/files.js');
+    const read = vi.spyOn(files, 'readDataFile').mockReturnValue('{"components":[]}');
+    try {
+      const { loadMetadataForVersion } = await import('../data/loader.js');
+      expect(loadMetadataForVersion('latest').components).toEqual([]);
+      expect(read).not.toHaveBeenCalled();
+    } finally {
+      read.mockRestore();
+    }
+  });
+
   it('loadMetadataForVersion caches results', () => {
     const primary = loadMetadata('v5');
     expect(primary).toBe(loadMetadataForVersion(primary.version));
