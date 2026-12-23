@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { run, runCLI } from './helper.js';
 
 describe('CLI', () => {
@@ -49,18 +52,27 @@ describe('CLI', () => {
   });
 
   it('should not print an internal stack trace for invalid global options', () => {
-    const env = { ...process.env };
-    delete env.VITEST;
-    const result = spawnSync(process.execPath, ['dist/index.js', 'list', '--format', 'csv'], {
-      cwd: process.cwd(),
-      env: { ...env, NO_UPDATE_CHECK: '1' },
-      encoding: 'utf-8',
-    });
+    // The CLI subprocess runs outside Vitest's in-memory store mock.
+    const home = mkdtempSync(join(tmpdir(), 'antd-cli-home-'));
+    try {
+      const env: NodeJS.ProcessEnv = { ...process.env, NO_UPDATE_CHECK: '1' };
+      for (const key of ['HOME', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'XDG_CONFIG_HOME', 'XDG_CACHE_HOME']) {
+        env[key] = home;
+      }
+      delete env.VITEST;
+      const result = spawnSync(process.execPath, ['dist/index.js', 'list', '--format', 'csv'], {
+        cwd: process.cwd(),
+        env,
+        encoding: 'utf-8',
+      });
 
-    expect(result.status).toBe(1);
-    expect(result.stderr).toContain("Invalid format 'csv'");
-    expect(result.stderr).not.toContain('Error: EXIT:1');
-    expect(result.stderr).not.toContain('at Object.callback');
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain("Invalid format 'csv'");
+      expect(result.stderr).not.toContain('Error: EXIT:1');
+      expect(result.stderr).not.toContain('at Object.callback');
+    } finally {
+      rmSync(home, { recursive: true, force: true });
+    }
   });
 
   it('should reject invalid --lang values', async () => {

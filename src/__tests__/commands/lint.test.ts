@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { chmodSync, writeFileSync, mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync } from 'node:fs';
+import { randomUUID } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -198,12 +199,13 @@ UI.Modal.confirm({});`,
     expect(issues.find((i) => i.line === 3)?.message).toContain("import { Select } from 'antd'");
   });
 
+  const missing = join(tmpdir(), `antd-cli-missing-${randomUUID()}.tsx`);
   it.each([
     ['lint', '--only', 'invalid'],
-    ['lint', 'missing.tsx'],
-    ['usage', 'missing.tsx'],
-    ['migrate', '4', '5', '--apply', 'missing.tsx'],
-  ])('rejects invalid scan arguments for %s %s', async (...args) => {
+    ['lint', missing],
+    ['usage', missing],
+    ['migrate', '4', '5', '--apply', missing],
+  ])('rejects invalid scan arguments for %s (case %#)', async (...args) => {
     const result = await runCLI(...args, '--format', 'json');
     expect(result.exitCode).toBe(1);
     expect(result.stdout).toBe('');
@@ -391,9 +393,6 @@ UI.Modal.confirm({});`,
   });
 
   it('should report missing git lint targets without an internal stack trace', async () => {
-    const missing = join(__dirname, '__tmp_lint_git_missing__');
-    rmSync(missing, { recursive: true, force: true });
-
     const result = await runCLI('lint', missing, '--diff', 'HEAD');
 
     expect(result.exitCode).toBe(1);
@@ -402,9 +401,8 @@ UI.Modal.confirm({});`,
   });
 
   it('should not skip changed files when the repo parent path includes a skipped directory name', async () => {
-    const parent = join(__dirname, '__tmp_lint_git_parent__', 'build');
-    const dir = join(parent, 'repo');
-    rmSync(join(__dirname, '__tmp_lint_git_parent__'), { recursive: true, force: true });
+    const parent = realpathSync(mkdtempSync(join(tmpdir(), 'antd-cli-git-parent-')));
+    const dir = join(parent, 'build', 'repo');
     try {
       gitFixture('parent-skip', dir);
       writeFileSync(join(dir, 'changed.tsx'), `import { Button } from 'antd';\nconst App = () => <Button>OK</Button>;\n`);
@@ -417,7 +415,7 @@ UI.Modal.confirm({});`,
       expect(data.summary.total).toBe(1);
       expect(data.issues[0].file).toBe(join(dir, 'changed.tsx'));
     } finally {
-      rmSync(join(__dirname, '__tmp_lint_git_parent__'), { recursive: true, force: true });
+      rmSync(parent, { recursive: true, force: true });
     }
   });
 
@@ -1112,9 +1110,8 @@ const App = () => (
   });
 
   it('should show skipped files alongside text issues', async () => {
-    const tmpDir = join(__dirname, '__tmp_lint_issue_and_skip__');
+    const tmpDir = mkdtempSync(join(tmpdir(), 'antd-cli-lint-mixed-'));
     try {
-      mkdirSync(tmpDir, { recursive: true });
       writeFileSync(join(tmpDir, 'issue.tsx'), `import { Image } from 'antd';\nconst App = () => <Image src="x.png" />;\n`);
       writeFileSync(join(tmpDir, 'broken.tsx'), `import { Button } from 'antd';\nconst App = () => { broken( <Button };\n`);
 
@@ -1129,10 +1126,9 @@ const App = () => (
   });
 
   it('should report files that cannot be read as skipped', async () => {
-    const tmpDir = join(__dirname, '__tmp_lint_unreadable__');
+    const tmpDir = mkdtempSync(join(tmpdir(), 'antd-cli-lint-unreadable-'));
     const fixture = join(tmpDir, 'unreadable.tsx');
     try {
-      mkdirSync(tmpDir, { recursive: true });
       writeFileSync(fixture, `import { Button } from 'antd';\nconst App = () => <Button>OK</Button>;\n`);
       chmodSync(fixture, 0o000);
 
