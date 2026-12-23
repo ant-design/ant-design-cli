@@ -1,0 +1,101 @@
+scripts/extractors/__tests__/api-doc.test.ts
+  s_15a66ce156eab5::t_118d360426cac1 42,58,62
+  s_15a66ce156eab5::t_0f73f68504df76 35-41,43-54
+  s_15a66ce156eab5::t_468d8892353f6a 1-34,55-57,59-61,63-90
+.github/workflows/sync.yml
+  s_15a66ce156eab5::t_6d9bf874278439 51-55
+.github/workflows/ci.yml
+  s_15a66ce156eab5::t_6d9bf874278439 23-27
+src/__tests__/legacy-data.test.ts
+  s_15a66ce156eab5::t_debe6512c6781b 29,33,42-43
+scripts/extractors/props.ts
+  s_15a66ce156eab5::t_5f211ca1eafcb4 5
+scripts/extractors/api-doc.ts
+  s_15a66ce156eab5::t_02043dd8fdcf8f 94,152-153,155-160,162,173
+  s_15a66ce156eab5::t_fdd9f6258718d0 1-4,7,9-13,16-21,24-26,28-48,50-54,58,60,64-65,67-69,71-73,78-82,93,95-97
+  s_15a66ce156eab5::t_67a542fa40410c 165-171,174-176,178-180,182-189,191,194-197,209-212
+  s_15a66ce156eab5::t_1c2712151fe96c 245-246,248
+  s_15a66ce156eab5::t_687730521d4488 5-6,8,181
+  s_15a66ce156eab5::t_e6e951d6aed10f 55-57,154
+package.json
+  s_15a66ce156eab5::t_4dab1b48730cc6 22,62,70-71,75
+src/data/loader.ts
+  s_15a66ce156eab5::t_a4f6ae62a6737e 142
+scripts/__tests__/validate-api-types.test.ts
+  s_15a66ce156eab5::t_76def386a2ded2 1-17,25-30,36-56,58-68,73-84,101-112
+  s_15a66ce156eab5::t_1a43295529a847 69-72,85-100
+  s_15a66ce156eab5::t_fc82b57de2b1e4 18
+  s_15a66ce156eab5::t_70b54cb0572408 19-21
+  s_15a66ce156eab5::t_f5552b508b2f61 22-24,31-35,57
+scripts/extractors/__tests__/props.test.ts
+  s_15a66ce156eab5::t_b9a8322679288a 29-48
+  s_15a66ce156eab5::t_5f211ca1eafcb4 5-6
+src/__tests__/version-loader.test.ts
+  s_15a66ce156eab5::t_8c66c8c283486a 342-352,370,372-376,379,381-386,421,423-426
+scripts/validate-api-types.ts
+  s_15a66ce156eab5::t_3db8e771eccbf1 1-6,18-31,34-38,40-50,54-56,58-71,76-88,90-95,101,109-113,115-118,120-123
+  s_15a66ce156eab5::t_ad9da3c3056994 33,39
+  s_15a66ce156eab5::t_9eda5b06a286fc 7-17,32,51-53,57,72-75,89,96-100,102-108,114,119
+src/__tests__/patch-api.test.ts
+  s_15a66ce156eab5::t_ef92fe6cff2cb5 6-17
+src/__tests__/loader-internal.test.ts
+  s_15a66ce156eab5::t_debe6512c6781b 2
+scripts/fix-escaped-props.ts
+  s_15a66ce156eab5::t_5f211ca1eafcb4 13,26,72
+scripts/extractors/__tests__/parse-props-from-doc.test.ts
+  s_15a66ce156eab5::t_63225c7a954687 1-345
+CHANGELOG.md
+  s_15a66ce156eab5::t_a9459e620b4172 5
+CHANGELOG.zh-CN.md
+  s_15a66ce156eab5::t_ceaafd04022dc2 5
+package-lock.json
+  s_15a66ce156eab5::t_e88902cfe4c7cf 25,33-34,38,1709-1718,1740-1756,1774-1780,2039-2049,2168-2178,2220-2230,2429-2442,2465-2474,2485-2498,2665-2677,2794-2800,3241-3253,3664-3674,3713-3723,3734-3737,3740-3748,3751-3754,3757-3769,3772-3773,3776-3780,3782-3793,3796-3800,3803-3807,3809-3811,3814-3818,3820-3825,3828-3829,3832-3835,3838-3845,3848-3851,3855-3861,3865,3868-3871,3874-3878,3881-3882,3885-3888,3892-3897,3900-3903,3907-3921,3924-3927,3930-3931,3933-3935,3938-3941,3945,3948-3951,3955-4716,5054-5105,5691-5701,5879-5957,5978-6007,6296-6306
+spec.md
+  s_15a66ce156eab5::t_79b2755d7ac2fb 68-69,147,149,1000,1007-1009
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "4b55dae021753d9c4c44522fcfec0639d4128b8d",
+  "prompts": {},
+  "sessions": {
+    "s_15a66ce156eab5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a20b-4b40-7bd2-bd9f-04bd831cd8be",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_02043dd8fdcf8f": 1,
+    "t_0f73f68504df76": 1,
+    "t_118d360426cac1": 1,
+    "t_1a43295529a847": 1,
+    "t_1c2712151fe96c": 1,
+    "t_3db8e771eccbf1": 1,
+    "t_4637ec7f8fb1f8": 3,
+    "t_468d8892353f6a": 1,
+    "t_4dab1b48730cc6": 3,
+    "t_5f211ca1eafcb4": 3,
+    "t_63225c7a954687": 1,
+    "t_67a542fa40410c": 1,
+    "t_687730521d4488": 1,
+    "t_6d9bf874278439": 3,
+    "t_70b54cb0572408": 3,
+    "t_76def386a2ded2": 1,
+    "t_8c66c8c283486a": 1,
+    "t_9eda5b06a286fc": 1,
+    "t_a4f6ae62a6737e": 1,
+    "t_ad9da3c3056994": 1,
+    "t_b9a8322679288a": 3,
+    "t_debe6512c6781b": 3,
+    "t_e6e951d6aed10f": 1,
+    "t_e793ea3bf29c98": 3,
+    "t_ef92fe6cff2cb5": 3,
+    "t_f5552b508b2f61": 1,
+    "t_fc82b57de2b1e4": 3,
+    "t_fdd9f6258718d0": 1
+  }
+}
