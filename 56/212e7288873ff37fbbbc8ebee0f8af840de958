@@ -1,0 +1,51 @@
+src/__tests__/cli.test.ts
+  s_b45c56fc0d354d::t_5b8266b62c95b7 3-5,55-67,69-75
+src/__tests__/commands/lint.test.ts
+  s_b45c56fc0d354d::t_6158ef559f8a96 3,202,205-208,404-405,418,1113,1129
+src/__tests__/commands/usage.test.ts
+  s_b45c56fc0d354d::t_bf373276dbdba0 3-4,8-18,26-33,37-49,53-54,59-66,70-73,77-81,85-91,95-102,106-116,120-126,130-139,143-147,151-156,160-166,170-175
+src/__tests__/setup-store.ts
+  s_b45c56fc0d354d::t_dd468195fee8e1 1-10
+vitest.config.ts
+  s_b45c56fc0d354d::t_3fbf969acd5f27 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "56212e7288873ff37fbbbc8ebee0f8af840de958",
+  "prompts": {},
+  "sessions": {
+    "s_b45c56fc0d354d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a111-9a9d-7ad3-a290-0230831032bc",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0b7bf7b15cfba8": 4,
+    "t_17ae1ef8b8d1b0": 4,
+    "t_1954a0081e9d5d": 1,
+    "t_268a7a4520667a": 1,
+    "t_2db986bb1401ed": 4,
+    "t_2f7d64ae0bd44c": 4,
+    "t_4aad3eb48746a5": 4,
+    "t_4ba6cd631296a9": 1,
+    "t_52d4e0493f0021": 4,
+    "t_6167e9235c0436": 4,
+    "t_77a747e733030c": 1,
+    "t_7c41d8f9b87d32": 4,
+    "t_7dee525687c36a": 4,
+    "t_87bb419eb4634e": 4,
+    "t_aa08d15a6bcd2a": 1,
+    "t_b0ce2062b221d1": 1,
+    "t_d94857e1db7066": 4,
+    "t_db17357f17cada": 4,
+    "t_e909af8a7b3a5d": 4,
+    "t_f476d1cb68bd5b": 4,
+    "t_f8e482e44b6a23": 4,
+    "t_fe638c7e21cecd": 4
+  }
+}
