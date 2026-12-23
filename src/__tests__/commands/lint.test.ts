@@ -32,14 +32,19 @@ describe('lint', () => {
     }
   }
 
+  function commitFixture(dir: string) {
+    execFileSync('git', ['add', '.'], { cwd: dir });
+    execFileSync('git', [
+      '-c', 'user.email=test@example.com', '-c', 'user.name=Test User',
+      '-c', 'core.hooksPath=.git/hooks', 'commit', '--no-gpg-sign', '-qm', 'initial',
+    ], { cwd: dir });
+  }
+
   function gitFixture(name: string, fixtureDir?: string): string {
     const dir = fixtureDir ?? realpathSync(mkdtempSync(join(tmpdir(), `antd-cli-git-${name}-`)));
     try {
       mkdirSync(dir, { recursive: true });
-      execFileSync('git', ['init'], { cwd: dir, stdio: 'ignore' });
-      execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd: dir });
-      execFileSync('git', ['config', 'user.name', 'Test User'], { cwd: dir });
-      execFileSync('git', ['config', 'commit.gpgsign', 'false'], { cwd: dir });
+      execFileSync('git', ['init', '--template='], { cwd: dir, stdio: 'ignore' });
       writeFileSync(join(dir, 'package.json'), JSON.stringify({ dependencies: { antd: '6.3.1' } }));
       return dir;
     } catch (error) {
@@ -210,8 +215,7 @@ UI.Modal.confirm({});`,
     try {
       writeFileSync(join(dir, 'changed.tsx'), `import { Button } from 'antd';\nconst App = () => <Button>OK</Button>;\n`);
       writeFileSync(join(dir, 'unchanged.tsx'), `import { Image } from 'antd';\nconst App = () => <Image src="x.png" />;\n`);
-      execFileSync('git', ['add', '.'], { cwd: dir });
-      execFileSync('git', ['commit', '-m', 'initial'], { cwd: dir, stdio: 'ignore' });
+      commitFixture(dir);
 
       writeFileSync(join(dir, 'changed.tsx'), `import { Button } from 'antd';\nconst App = () => <Button ghost type="link" />;\n`);
 
@@ -229,8 +233,7 @@ UI.Modal.confirm({});`,
     const dir = gitFixture('diff-default');
     try {
       writeFileSync(join(dir, 'changed.tsx'), `import { Button } from 'antd';\nconst App = () => <Button>OK</Button>;\n`);
-      execFileSync('git', ['add', '.'], { cwd: dir });
-      execFileSync('git', ['commit', '-m', 'initial'], { cwd: dir, stdio: 'ignore' });
+      commitFixture(dir);
 
       writeFileSync(join(dir, 'changed.tsx'), `import { Button } from 'antd';\nconst App = () => <Button ghost type="link" />;\n`);
 
@@ -249,8 +252,7 @@ UI.Modal.confirm({});`,
     try {
       const changedFile = join(dir, 'changed.tsx');
       writeFileSync(changedFile, `import { Button } from 'antd';\nconst App = () => <Button>OK</Button>;\n`);
-      execFileSync('git', ['add', '.'], { cwd: dir });
-      execFileSync('git', ['commit', '-m', 'initial'], { cwd: dir, stdio: 'ignore' });
+      commitFixture(dir);
 
       writeFileSync(changedFile, `import { Button } from 'antd';\nconst App = () => <Button ghost type="link" />;\n`);
 
@@ -268,8 +270,7 @@ UI.Modal.confirm({});`,
     const dir = gitFixture('diff-non-source');
     try {
       writeFileSync(join(dir, 'notes.md'), '# notes\n');
-      execFileSync('git', ['add', '.'], { cwd: dir });
-      execFileSync('git', ['commit', '-m', 'initial'], { cwd: dir, stdio: 'ignore' });
+      commitFixture(dir);
 
       writeFileSync(join(dir, 'notes.md'), '# changed notes\n');
 
@@ -290,8 +291,7 @@ UI.Modal.confirm({});`,
       mkdirSync(join(dir, 'target-b'));
       symlinkSync('target-a', join(dir, 'linked-dir.tsx'), 'dir');
       symlinkSync('missing-a', join(dir, 'missing-link.tsx'));
-      execFileSync('git', ['add', '.'], { cwd: dir });
-      execFileSync('git', ['commit', '-m', 'initial'], { cwd: dir, stdio: 'ignore' });
+      commitFixture(dir);
 
       rmSync(join(dir, 'linked-dir.tsx'), { force: true });
       rmSync(join(dir, 'missing-link.tsx'), { force: true });
@@ -312,8 +312,7 @@ UI.Modal.confirm({});`,
     const dir = gitFixture('diff-invalid-ref');
     try {
       writeFileSync(join(dir, 'changed.tsx'), `import { Button } from 'antd';\nconst App = () => <Button ghost type="link" />;\n`);
-      execFileSync('git', ['add', '.'], { cwd: dir });
-      execFileSync('git', ['commit', '-m', 'initial'], { cwd: dir, stdio: 'ignore' });
+      commitFixture(dir);
 
       const result = await runCLI('lint', dir, '--diff', 'not-a-real-ref');
 
@@ -346,8 +345,7 @@ UI.Modal.confirm({});`,
     try {
       writeFileSync(join(dir, 'staged.tsx'), `import { Button } from 'antd';\nconst App = () => <Button>OK</Button>;\n`);
       writeFileSync(join(dir, 'unstaged.tsx'), `import { Image } from 'antd';\nconst App = () => <Image src="x.png" />;\n`);
-      execFileSync('git', ['add', '.'], { cwd: dir });
-      execFileSync('git', ['commit', '-m', 'initial'], { cwd: dir, stdio: 'ignore' });
+      commitFixture(dir);
 
       writeFileSync(join(dir, 'staged.tsx'), `import { Button } from 'antd';\nconst App = () => <Button ghost type="link" />;\n`);
       writeFileSync(join(dir, 'unstaged.tsx'), `import { Image } from 'antd';\nconst App = () => <Image src="x.png" />;\n`);
@@ -410,8 +408,7 @@ UI.Modal.confirm({});`,
     try {
       gitFixture('parent-skip', dir);
       writeFileSync(join(dir, 'changed.tsx'), `import { Button } from 'antd';\nconst App = () => <Button>OK</Button>;\n`);
-      execFileSync('git', ['add', '.'], { cwd: dir });
-      execFileSync('git', ['commit', '-m', 'initial'], { cwd: dir, stdio: 'ignore' });
+      commitFixture(dir);
 
       writeFileSync(join(dir, 'changed.tsx'), `import { Button } from 'antd';\nconst App = () => <Button ghost type="link" />;\n`);
 

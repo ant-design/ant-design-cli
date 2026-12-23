@@ -278,18 +278,19 @@ describe('data/loader', () => {
 
   it('evicts the oldest metadata cache entry after 32 unique snapshots', async () => {
     vi.resetModules();
-    const { loadMetadataForVersion } = await import('../data/loader.js');
-    const versions = Array.from({ length: 33 }, (_, index) =>
-      index < 25 ? `4.${index}.0` : `5.${index - 25}.0`);
-    const oldest = loadMetadataForVersion(versions[0]);
-
-    for (const version of versions.slice(1, 32)) {
-      loadMetadataForVersion(version);
+    const files = await import('../data/files.js');
+    const read = vi.spyOn(files, 'readDataFile').mockReturnValue('{"components":[]}');
+    try {
+      const { loadMetadata } = await import('../data/loader.js');
+      const oldest = loadMetadata('v5.0.0');
+      for (let minor = 1; minor < 32; minor++) loadMetadata(`v5.${minor}.0`);
+      expect(loadMetadata('v5.0.0')).toBe(oldest);
+      loadMetadata('v5.32.0');
+      expect(loadMetadata('v5.0.0')).not.toBe(oldest);
+      expect(read).toHaveBeenCalledTimes(34);
+    } finally {
+      read.mockRestore();
     }
-    expect(loadMetadataForVersion(versions[0])).toBe(oldest);
-
-    loadMetadataForVersion(versions[32]);
-    expect(loadMetadataForVersion(versions[0])).not.toBe(oldest);
   });
 
   it('findComponent is case-insensitive', () => {
