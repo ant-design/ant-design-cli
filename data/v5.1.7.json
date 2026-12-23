@@ -1,6 +1,16 @@
 {
   "version": "5.1.7",
   "majorVersion": "v5",
+  "apiVersions": [
+    "5.1.0",
+    "5.1.1",
+    "5.1.2",
+    "5.1.3",
+    "5.1.4",
+    "5.1.5",
+    "5.1.6",
+    "5.1.7"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -448,6 +458,19 @@
             "descriptionZh": "文字内容"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "Anchor": [
+            {
+              "name": "targetOffset",
+              "type": "number",
+              "default": "-",
+              "description": "Anchor scroll offset, default as `offsetTop`, [example](#components-anchor-demo-targetOffset)",
+              "descriptionZh": "锚点滚动偏移量，默认与 offsetTop 相同，[例子](#components-anchor-demo-targetOffset)"
+            }
+          ]
+        }
       }
     },
     {
@@ -1273,6 +1296,20 @@
             "descriptionZh": "要显示的分隔符"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "Breadcrumb.Item": [
+            {
+              "name": "menu",
+              "type": "[MenuProps](/components/menu/#API)",
+              "default": "-",
+              "description": "The menu props",
+              "since": "4.24.0",
+              "descriptionZh": "菜单配置项"
+            }
+          ]
+        }
       }
     },
     {
@@ -1914,6 +1951,19 @@
             "descriptionZh": "标题内容"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "Card": [
+            {
+              "name": "tabProps",
+              "type": "-",
+              "default": "-",
+              "description": "[Tabs](/components/tabs/#Tabs)",
+              "descriptionZh": "[Tabs](/components/tabs-cn#Tabs)"
+            }
+          ]
+        }
       }
     },
     {
@@ -2521,6 +2571,26 @@
             "descriptionZh": "获取焦点"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "Cascader": [
+            {
+              "name": "showSearch",
+              "type": "boolean | [Object](#showSearch)",
+              "default": "false",
+              "description": "Whether show search input in single mode",
+              "descriptionZh": "在选择框中显示搜索框"
+            },
+            {
+              "name": "options",
+              "type": "[Option](#Option)[]",
+              "default": "-",
+              "description": "The data options of cascade",
+              "descriptionZh": "可选项数据源"
+            }
+          ]
+        }
       }
     },
     {
@@ -3084,7 +3154,21 @@
       "nameZh": "全局化配置",
       "since": "4.0.0",
       "doc": "\n`ConfigProvider` provides a uniform configuration support for components.\n\n## Usage\n\nThis component provides a configuration to all React components underneath itself via the [context API](https://facebook.github.io/react/docs/context.html). In the render tree all components will have access to the provided config.\n\n```tsx\nimport { ConfigProvider } from 'antd';\nimport React from 'react';\n\n//...\nconst Demo: React.FC = () => (\n <ConfigProvider direction=\"rtl\">\n <App />\n </ConfigProvider>\n);\n\nexport default Demo;\n```\n\n### Content Security Policy\n\nSome components use dynamic style to support wave effect. You can config `csp` prop if Content Security Policy (CSP) is enabled:\n\n```tsx\n<ConfigProvider csp={{ nonce: 'YourNonceCode' }}>\n <Button>My Button</Button>\n</ConfigProvider>\n```\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/locale.tsx\">Locale</code>\n<code src=\"./demo/direction.tsx\">Direction</code>\n<code src=\"./demo/size.tsx\">Component size</code>\n<code src=\"./demo/theme.tsx\">Theme</code>\n<code src=\"./demo/prefixCls.tsx\" debug>prefixCls</code>\n\n## API\n\n| Property | Description | Type | Default | Version |\n| --- | --- | --- | --- | --- |\n| autoInsertSpaceInButton | Set false to remove space between 2 chinese characters on Button | boolean | true | |\n| componentDisabled | Config antd component `disabled` | boolean | - | 4.21.0 |\n| componentSize | Config antd component size | `small` \\| `middle` \\| `large` | - | |\n| csp | Set [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) config | { nonce: string } | - | |\n| direction | Set direction of layout. See [demo](#components-config-provider-demo-direction) | `ltr` \\| `rtl` | `ltr` | |\n| dropdownMatchSelectWidth | Determine whether the dropdown menu and the select input are the same width. Default set `min-width` same as input. Will ignore when value less than select width. `false` will disable virtual scroll | boolean \\| number | - | 4.3.0 |\n| form | Set Form common props | { validateMessages?: [ValidateMessages](/components/form/#validatemessages), requiredMark?: boolean \\| `optional` } | - | requiredMark: 4.8.0 |\n| getPopupContainer | To set the container of the popup element. The default is to create a `div` element in `body` | function(triggerNode) | () => document.body | |\n| getTargetContainer | Config Affix, Anchor scroll target container | () => HTMLElement | () => window | 4.2.0 |\n| iconPrefixCls | Set icon prefix className | string | `anticon` | 4.11.0 |\n| input | Set Input common props | { autoComplete?: string } | - | 4.2.0 |\n| select | Set Select common props | { showSearch?: boolean } | - | |\n| locale | Language package setting, you can find the packages in [antd/locale](http://unpkg.com/antd/locale/) | object | - | |\n| prefixCls | Set prefix className | string | `ant` | |\n| renderEmpty | Set empty content of components. Ref [Empty](/components/empty/) | function(componentName: string): ReactNode | - | |\n| space | Set Space `size`, ref [Space](/components/space) | { size: `small` \\| `middle` \\| `large` \\| `number` } | - | 4.1.0 |\n| theme | Set theme, ref [Customize Theme](/docs/react/customize-theme) | - | - | 5.0.0 |\n| virtual | Disable virtual scroll when set to `false` | boolean | - | 4.3.0 |\n\n### ConfigProvider.config() `4.13.0+`\n\nSetting `Modal`、`Message`、`Notification` rootPrefixCls.\n\n```ts\nConfigProvider.config({\n prefixCls: 'ant', // 4.13.0+\n iconPrefixCls: 'anticon', // 4.17.0+\n});\n```\n\n## FAQ\n\n#### How to contribute a new language?\n\nSee [&lt;Adding new language&gt;](/docs/react/i18n#adding-newplanguage).\n\n#### Date-related components locale is not working?\n\nSee FAQ [Date-related-components-locale-is-not-working?](/docs/react/faq#date-related-components-locale-is-not-working)\n\n#### Modal throw error when setting `getPopupContainer`?\n\nRelated issue: <https://github.com/ant-design/ant-design/issues/19974>\n\nWhen you config `getPopupContainer` to parentNode globally, Modal will throw error of `triggerNode is undefined` because it did not have a triggerNode. You can try the below.\n\n```diff\n <ConfigProvider\n- getPopupContainer={triggerNode => triggerNode.parentNode}\n+ getPopupContainer={node => {\n+ if (node) {\n+ return node.parentNode;\n+ }\n+ return document.body;\n+ }}\n >\n <App />\n </ConfigProvider>\n```\n\n#### Why can't ConfigProvider props (like `prefixCls` and `theme`) affect ReactNode inside `message.info`, `notification.open`, `Modal.confirm`?\n\nantd will dynamic create React instance by `ReactDOM.render` when call message methods. Whose context is different with origin code located context. We recommend `useMessage`, `useNotification` and `useModal` which, the methods came from `message/notification/Modal` has been deprecated in 5.x.\n\n#### Locale is not working with Vite in production mode?\n\nRelated issue: [#39045](https://github.com/ant-design/ant-design/issues/39045)\n\nIn production mode of Vite, default exports from cjs file should be used like this: `enUS.default`. So you can directly import locale from `es/` directory like `import enUS from 'antd/es/locale/en_US'` to make dev and production have the same behavior.\n",
-      "docZh": "\n为组件提供统一的全局化配置。\n\n## 使用\n\nConfigProvider 使用 React 的 [context](https://facebook.github.io/react/docs/context.html) 特性，只需在应用外围包裹一次即可全局生效。\n\n```tsx\nimport { ConfigProvider } from 'antd';\nimport React from 'react';\n\n//...\nconst Demo: React.FC = () => (\n <ConfigProvider direction=\"rtl\">\n <App />\n </ConfigProvider>\n);\n\nexport default Demo;\n```\n\n### Content Security Policy\n\n部分组件为了支持波纹效果，使用了动态样式。如果开启了 Content Security Policy (CSP)，你可以通过 `csp` 属性来进行配置：\n\n```tsx\n<ConfigProvider csp={{ nonce: 'YourNonceCode' }}>\n <Button>My Button</Button>\n</ConfigProvider>\n```\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/locale.tsx\">国际化</code>\n<code src=\"./demo/direction.tsx\">方向</code>\n<code src=\"./demo/size.tsx\">组件尺寸</code>\n<code src=\"./demo/theme.tsx\">主题</code>\n<code src=\"./demo/prefixCls.tsx\" debug>前缀</code>\n\n## API\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| autoInsertSpaceInButton | 设置为 `false` 时，移除按钮中 2 个汉字之间的空格 | boolean | true | |\n| componentDisabled | 设置 antd 组件禁用状态 | boolean | - | 4.21.0 |\n| componentSize | 设置 antd 组件大小 | `small` \\| `middle` \\| `large` | - | |\n| csp | 设置 [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) 配置 | { nonce: string } | - | |\n| direction | 设置文本展示方向。 [示例](#components-config-provider-demo-direction) | `ltr` \\| `rtl` | `ltr` | |\n| dropdownMatchSelectWidth | 下拉菜单和选择器同宽。默认将设置 `min-width`，当值小于选择框宽度时会被忽略。`false` 时会关闭虚拟滚动 | boolean \\| number | - | 4.3.0 |\n| form | 设置 Form 组件的通用属性 | { validateMessages?: [ValidateMessages](/components/form-cn#validatemessages), requiredMark?: boolean \\| `optional`, colon?: boolean} | - | requiredMark: 4.8.0; colon: 4.18.0 |\n| getPopupContainer | 弹出框（Select, Tooltip, Menu 等等）渲染父节点，默认渲染到 body 上。 | function(triggerNode) | () => document.body | |\n| getTargetContainer | 配置 Affix、Anchor 滚动监听容器。 | () => HTMLElement | () => window | 4.2.0 |\n| iconPrefixCls | 设置图标统一样式前缀 | string | `anticon` | 4.11.0 |\n| input | 设置 Input 组件的通用属性 | { autoComplete?: string } | - | 4.2.0 |\n| select | 设置 Select 组件的通用属性 | { showSearch?: boolean } | - | |\n| locale | 语言包配置，语言包可到 [antd/locale](http://unpkg.com/antd/locale/) 目录下寻找 | object | - | |\n| prefixCls | 设置统一样式前缀 | string | `ant` | |\n| renderEmpty | 自定义组件空状态。参考 [空状态](/components/empty-cn) | function(componentName: string): ReactNode | - | |\n| space | 设置 Space 的 `size`，参考 [Space](/components/space-cn) | { size: `small` \\| `middle` \\| `large` \\| `number` } | - | 4.1.0 |\n| theme | 设置主题，参考 [定制主题](/docs/react/customize-theme-cn) | - | - | 5.0.0 |\n| virtual | 设置 `false` 时关闭虚拟滚动 | boolean | - | 4.3.0 |\n\n### ConfigProvider.config() `4.13.0+`\n\n设置 `Modal`、`Message`、`Notification` rootPrefixCls。\n\n```ts\nConfigProvider.config({\n prefixCls: 'ant', // 4.13.0+\n iconPrefixCls: 'anticon', // 4.17.0+\n});\n```\n\n## FAQ\n\n#### 如何增加一个新的语言包？\n\n参考[《增加语言包》](/docs/react/i18n#%E5%A2%9E%E5%8A%A0%E8%AF%AD%E8%A8%80%E5%8C%85)。\n\n#### 为什么时间类组件的国际化 locale 设置不生效？\n\n参考 FAQ [为什么时间类组件的国际化 locale 设置不生效？](/docs/react/faq#为什么时间类组件的国际化-locale-设置不生效)。\n\n#### 配置 `getPopupContainer` 导致 Modal 报错？\n\n相关 issue：<https://github.com/ant-design/ant-design/issues/19974>\n\n当如下全局设置 `getPopupContainer` 为触发节点的 parentNode 时，由于 Modal 的用法不存在 `triggerNode`，这样会导致 `triggerNode is undefined` 的报错，需要增加一个[判断条件](https://github.com/afc163/feedback-antd/commit/3e4d1ad1bc1a38460dc3bf3c56517f737fe7d44a)。\n\n```diff\n <ConfigProvider\n- getPopupContainer={triggerNode => triggerNode.parentNode}\n+ getPopupContainer={node => {\n+ if (node) {\n+ return node.parentNode;\n+ }\n+ return document.body;\n+ }}\n >\n <App />\n </ConfigProvider>\n```\n\n#### 为什么 message.info、notification.open 或 Modal.confirm 等方法内的 ReactNode 无法继承 ConfigProvider 的属性？比如 `prefixCls` 和 `theme`。\n\n静态方法是使用 ReactDOM.render 重新渲染一个 React 根节点上，和主应用的 React 节点是脱离的。我们建议使用 useMessage、useNotification 和 useModal 来使用相关方法。原先的静态方法在 5.0 中已被废弃。\n\n#### Vite 生产模式打包后国际化 locale 设置不生效？\n\n相关 issue：[#39045](https://github.com/ant-design/ant-design/issues/39045)\n\n由于 Vite 生产模式下打包与开发模式不同，cjs 格式的文件会多一层，需要 `zhCN.default` 来获取。推荐 Vite 用户直接从 `antd/es/locale` 目录下引入 esm 格式的 locale 文件。\n"
+      "docZh": "\n为组件提供统一的全局化配置。\n\n## 使用\n\nConfigProvider 使用 React 的 [context](https://facebook.github.io/react/docs/context.html) 特性，只需在应用外围包裹一次即可全局生效。\n\n```tsx\nimport { ConfigProvider } from 'antd';\nimport React from 'react';\n\n//...\nconst Demo: React.FC = () => (\n <ConfigProvider direction=\"rtl\">\n <App />\n </ConfigProvider>\n);\n\nexport default Demo;\n```\n\n### Content Security Policy\n\n部分组件为了支持波纹效果，使用了动态样式。如果开启了 Content Security Policy (CSP)，你可以通过 `csp` 属性来进行配置：\n\n```tsx\n<ConfigProvider csp={{ nonce: 'YourNonceCode' }}>\n <Button>My Button</Button>\n</ConfigProvider>\n```\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/locale.tsx\">国际化</code>\n<code src=\"./demo/direction.tsx\">方向</code>\n<code src=\"./demo/size.tsx\">组件尺寸</code>\n<code src=\"./demo/theme.tsx\">主题</code>\n<code src=\"./demo/prefixCls.tsx\" debug>前缀</code>\n\n## API\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| autoInsertSpaceInButton | 设置为 `false` 时，移除按钮中 2 个汉字之间的空格 | boolean | true | |\n| componentDisabled | 设置 antd 组件禁用状态 | boolean | - | 4.21.0 |\n| componentSize | 设置 antd 组件大小 | `small` \\| `middle` \\| `large` | - | |\n| csp | 设置 [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) 配置 | { nonce: string } | - | |\n| direction | 设置文本展示方向。 [示例](#components-config-provider-demo-direction) | `ltr` \\| `rtl` | `ltr` | |\n| dropdownMatchSelectWidth | 下拉菜单和选择器同宽。默认将设置 `min-width`，当值小于选择框宽度时会被忽略。`false` 时会关闭虚拟滚动 | boolean \\| number | - | 4.3.0 |\n| form | 设置 Form 组件的通用属性 | { validateMessages?: [ValidateMessages](/components/form-cn#validatemessages), requiredMark?: boolean \\| `optional`, colon?: boolean} | - | requiredMark: 4.8.0; colon: 4.18.0 |\n| getPopupContainer | 弹出框（Select, Tooltip, Menu 等等）渲染父节点，默认渲染到 body 上。 | function(triggerNode) | () => document.body | |\n| getTargetContainer | 配置 Affix、Anchor 滚动监听容器。 | () => HTMLElement | () => window | 4.2.0 |\n| iconPrefixCls | 设置图标统一样式前缀 | string | `anticon` | 4.11.0 |\n| input | 设置 Input 组件的通用属性 | { autoComplete?: string } | - | 4.2.0 |\n| select | 设置 Select 组件的通用属性 | { showSearch?: boolean } | - | |\n| locale | 语言包配置，语言包可到 [antd/locale](http://unpkg.com/antd/locale/) 目录下寻找 | object | - | |\n| prefixCls | 设置统一样式前缀 | string | `ant` | |\n| renderEmpty | 自定义组件空状态。参考 [空状态](/components/empty-cn) | function(componentName: string): ReactNode | - | |\n| space | 设置 Space 的 `size`，参考 [Space](/components/space-cn) | { size: `small` \\| `middle` \\| `large` \\| `number` } | - | 4.1.0 |\n| theme | 设置主题，参考 [定制主题](/docs/react/customize-theme-cn) | - | - | 5.0.0 |\n| virtual | 设置 `false` 时关闭虚拟滚动 | boolean | - | 4.3.0 |\n\n### ConfigProvider.config() `4.13.0+`\n\n设置 `Modal`、`Message`、`Notification` rootPrefixCls。\n\n```ts\nConfigProvider.config({\n prefixCls: 'ant', // 4.13.0+\n iconPrefixCls: 'anticon', // 4.17.0+\n});\n```\n\n## FAQ\n\n#### 如何增加一个新的语言包？\n\n参考[《增加语言包》](/docs/react/i18n#%E5%A2%9E%E5%8A%A0%E8%AF%AD%E8%A8%80%E5%8C%85)。\n\n#### 为什么时间类组件的国际化 locale 设置不生效？\n\n参考 FAQ [为什么时间类组件的国际化 locale 设置不生效？](/docs/react/faq#为什么时间类组件的国际化-locale-设置不生效)。\n\n#### 配置 `getPopupContainer` 导致 Modal 报错？\n\n相关 issue：<https://github.com/ant-design/ant-design/issues/19974>\n\n当如下全局设置 `getPopupContainer` 为触发节点的 parentNode 时，由于 Modal 的用法不存在 `triggerNode`，这样会导致 `triggerNode is undefined` 的报错，需要增加一个[判断条件](https://github.com/afc163/feedback-antd/commit/3e4d1ad1bc1a38460dc3bf3c56517f737fe7d44a)。\n\n```diff\n <ConfigProvider\n- getPopupContainer={triggerNode => triggerNode.parentNode}\n+ getPopupContainer={node => {\n+ if (node) {\n+ return node.parentNode;\n+ }\n+ return document.body;\n+ }}\n >\n <App />\n </ConfigProvider>\n```\n\n#### 为什么 message.info、notification.open 或 Modal.confirm 等方法内的 ReactNode 无法继承 ConfigProvider 的属性？比如 `prefixCls` 和 `theme`。\n\n静态方法是使用 ReactDOM.render 重新渲染一个 React 根节点上，和主应用的 React 节点是脱离的。我们建议使用 useMessage、useNotification 和 useModal 来使用相关方法。原先的静态方法在 5.0 中已被废弃。\n\n#### Vite 生产模式打包后国际化 locale 设置不生效？\n\n相关 issue：[#39045](https://github.com/ant-design/ant-design/issues/39045)\n\n由于 Vite 生产模式下打包与开发模式不同，cjs 格式的文件会多一层，需要 `zhCN.default` 来获取。推荐 Vite 用户直接从 `antd/es/locale` 目录下引入 esm 格式的 locale 文件。\n",
+      "apiHistory": {
+        "5.1.0": {
+          "ConfigProvider": [
+            {
+              "name": "form",
+              "type": "{ validateMessages?: [ValidateMessages](/components/form/#validateMessages), requiredMark?: boolean | `optional` }",
+              "default": "-",
+              "description": "Set Form common props",
+              "since": "requiredMark: 4.8.0",
+              "descriptionZh": "设置 Form 组件的通用属性"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "DatePicker",
@@ -3846,6 +3930,35 @@
             "descriptionZh": "日期范围发生变化的回调"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "DatePicker": [
+            {
+              "name": "mode",
+              "type": "`time` | `date` | `month` | `year` | `decade`",
+              "default": "-",
+              "description": "The picker panel mode（ [Cannot select year or month anymore?](/docs/react/faq#When-set-mode-to-DatePicker/RangePicker,-cannot-select-year-or-month-anymore?) )",
+              "descriptionZh": "日期面板的状态（[设置后无法选择年份/月份？](/docs/react/faq#当我指定了-DatePicker/RangePicker-的-mode-属性后，点击后无法选择年份/月份？)）"
+            },
+            {
+              "name": "showTime",
+              "type": "object | boolean",
+              "default": "[TimePicker Options](/components/time-picker/#API)",
+              "description": "To provide an additional time selection",
+              "descriptionZh": "增加时间选择功能"
+            }
+          ],
+          "DatePicker.RangePicker": [
+            {
+              "name": "showTime",
+              "type": "object | boolean",
+              "default": "[TimePicker Options](/components/time-picker/#API)",
+              "description": "To provide an additional time selection",
+              "descriptionZh": "增加时间选择功能"
+            }
+          ]
+        }
       }
     },
     {
@@ -4690,6 +4803,63 @@
             "descriptionZh": "点击左侧按钮的回调，和 [Button](/components/button-cn#api) 一致"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.2": {
+          "Dropdown": [
+            {
+              "name": "onOpenChange",
+              "type": "(open: boolean) => void",
+              "default": "-",
+              "description": "Called when the open state is changed. Not trigger when hidden by click item. Use `onVisibleChange` under 4.23.0 ([why?](/docs/react/faq#why-open))",
+              "since": "4.23.0",
+              "descriptionZh": "菜单显示状态改变时调用，点击菜单按钮导致的消失不会触发。小于 4.23.0 使用 `onVisibleChange`（[为什么?](/docs/react/faq#why-open)）"
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "default": "-",
+              "description": "Whether the dropdown menu is currently open. Use `visible` under 4.23.0 ([why?](/docs/react/faq#why-open))",
+              "since": "4.23.0",
+              "descriptionZh": "菜单是否显示，小于 4.23.0 使用 `visible`（[为什么?](/docs/react/faq#why-open)）"
+            }
+          ]
+        },
+        "5.1.0": {
+          "Dropdown": [
+            {
+              "name": "menu",
+              "type": "[MenuProps](/components/menu/#API)",
+              "default": "-",
+              "description": "The menu props",
+              "since": "4.24.0",
+              "descriptionZh": "菜单配置项"
+            }
+          ],
+          "Dropdown.Button": [
+            {
+              "name": "onClick",
+              "type": "(event) => void",
+              "default": "-",
+              "description": "The same as [Button](/components/button/#API): called when you click the button on the left",
+              "descriptionZh": "点击左侧按钮的回调，和 [Button](/components/button-cn#API) 一致"
+            },
+            {
+              "name": "type",
+              "type": "string",
+              "default": "`default`",
+              "description": "Type of the button, the same as [Button](/components/button/#API)",
+              "descriptionZh": "按钮类型，和 [Button](/components/button-cn#API) 一致"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "`default`",
+              "description": "Size of the button, the same as [Button](/components/button/#API)",
+              "descriptionZh": "按钮大小，和 [Button](/components/button-cn#API) 一致"
+            }
+          ]
+        }
       }
     },
     {
@@ -5978,6 +6148,250 @@
             "descriptionZh": "如果字段仅包含空格则校验不通过，只在 `type: 'string'` 时生效"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "Form": [
+            {
+              "name": "wrapperCol",
+              "type": "[object](/components/grid/#Col)",
+              "default": "-",
+              "description": "The layout for input controls, same as `labelCol`",
+              "descriptionZh": "需要为输入控件设置布局样式时，使用该属性，用法同 labelCol"
+            },
+            {
+              "name": "validateMessages",
+              "type": "[ValidateMessages](https://github.com/react-component/field-form/blob/master/src/utils/messages.ts)",
+              "default": "-",
+              "description": "Validation prompt template, description [see below](#validateMessages)",
+              "descriptionZh": "验证提示模板，说明[见下](#validateMessages)"
+            },
+            {
+              "name": "labelCol",
+              "type": "[object](/components/grid/#Col)",
+              "default": "-",
+              "description": "Label layout, like `<Col>` component. Set `span` `offset` value like `{span: 3, offset: 12}` or `sm: {span: 3, offset: 12}`",
+              "descriptionZh": "label 标签布局，同 `<Col>` 组件，设置 `span` `offset` 值，如 `{span: 3, offset: 12}` 或 `sm: {span: 3, offset: 12}`"
+            },
+            {
+              "name": "form",
+              "type": "[FormInstance](#FormInstance)",
+              "default": "-",
+              "description": "Form control instance created by `Form.useForm()`. Automatically created when not provided",
+              "descriptionZh": "经 `Form.useForm()` 创建的 form 控制实例，不提供时会自动创建"
+            },
+            {
+              "name": "fields",
+              "type": "[FieldData](#FieldData)[]",
+              "default": "-",
+              "description": "Control of form fields through state management (such as redux). Not recommended for non-strong demand. View [example](#components-form-demo-global-state)",
+              "descriptionZh": "通过状态管理（如 redux）控制表单字段，如非强需求不推荐使用。查看[示例](#components-form-demo-global-state)"
+            }
+          ],
+          "Form.Item": [
+            {
+              "name": "wrapperCol",
+              "type": "[object](/components/grid/#Col)",
+              "default": "-",
+              "description": "The layout for input controls, same as `labelCol`. You can set `wrapperCol` on Form which will not affect nest Item. If both exists, use Item first",
+              "descriptionZh": "需要为输入控件设置布局样式时，使用该属性，用法同 `labelCol`。你可以通过 Form 的 `wrapperCol` 进行统一设置，不会作用于嵌套 Item。当和 Form 同时设置时，以 Item 为准"
+            },
+            {
+              "name": "tooltip",
+              "type": "ReactNode | [TooltipProps & { icon: ReactNode }](/components/tooltip#API)",
+              "default": "-",
+              "description": "Config tooltip info",
+              "since": "4.7.0",
+              "descriptionZh": "配置提示信息"
+            },
+            {
+              "name": "shouldUpdate",
+              "type": "boolean | (prevValue, curValue) => boolean",
+              "default": "false",
+              "description": "Custom field update logic. See [below](#shouldUpdate)",
+              "descriptionZh": "自定义字段更新逻辑，说明[见下](#shouldUpdate)"
+            },
+            {
+              "name": "rules",
+              "type": "[Rule](#Rule)[]",
+              "default": "-",
+              "description": "Rules for field validation. Click [here](#components-form-demo-basic) to see an example",
+              "descriptionZh": "校验规则，设置字段的校验逻辑。点击[此处](#components-form-demo-basic)查看示例"
+            },
+            {
+              "name": "name",
+              "type": "[NamePath](#NamePath)",
+              "default": "-",
+              "description": "Field name, support array",
+              "descriptionZh": "字段名，支持数组"
+            },
+            {
+              "name": "labelCol",
+              "type": "[object](/components/grid/#Col)",
+              "default": "-",
+              "description": "The layout of label. You can set `span` `offset` to something like `{span: 3, offset: 12}` or `sm: {span: 3, offset: 12}` same as with `<Col>`. You can set `labelCol` on Form which will not affect nest Item. If both exists, use Item first",
+              "descriptionZh": "`label` 标签布局，同 `<Col>` 组件，设置 `span` `offset` 值，如 `{span: 3, offset: 12}` 或 `sm: {span: 3, offset: 12}`。你可以通过 Form 的 `labelCol` 进行统一设置，不会作用于嵌套 Item。当和 Form 同时设置时，以 Item 为准"
+            },
+            {
+              "name": "dependencies",
+              "type": "[NamePath](#NamePath)[]",
+              "default": "-",
+              "description": "Set the dependency field. See [below](#dependencies)",
+              "descriptionZh": "设置依赖字段，说明[见下](#dependencies)"
+            }
+          ],
+          "Form.List": [
+            {
+              "name": "rules",
+              "type": "{ validator, message }[]",
+              "default": "-",
+              "description": "Validate rules, only support customize validator. Should work with [ErrorList](#Form.ErrorList)",
+              "since": "4.7.0",
+              "descriptionZh": "校验规则，仅支持自定义规则。需要配合 [ErrorList](#Form.ErrorList) 一同使用。"
+            },
+            {
+              "name": "name",
+              "type": "[NamePath](#NamePath)",
+              "default": "-",
+              "description": "Field name, support array",
+              "descriptionZh": "字段名，支持数组"
+            }
+          ],
+          "Form.FormInstance": [
+            {
+              "name": "validateFields",
+              "type": "(nameList?: [NamePath](#NamePath)[]) => Promise",
+              "default": "-",
+              "description": "Validate fields",
+              "descriptionZh": "触发表单验证"
+            },
+            {
+              "name": "setFieldValue",
+              "type": "(name: [NamePath](#NamePath), value: any) => void",
+              "default": "-",
+              "description": "Set fields value(Will directly pass to form store. If you do not want to modify passed object, please clone first)",
+              "since": "4.22.0",
+              "descriptionZh": "设置表单的值（该值将直接传入 form store 中。如果你不希望传入对象被修改，请克隆后传入）"
+            },
+            {
+              "name": "setFields",
+              "type": "(fields: [FieldData](#FieldData)[]) => void",
+              "default": "-",
+              "description": "Set fields status",
+              "descriptionZh": "设置一组字段状态"
+            },
+            {
+              "name": "scrollToField",
+              "type": "(name: [NamePath](#NamePath), options: [[ScrollOptions](https://github.com/stipsan/scroll-into-view-if-needed/tree/ece40bd9143f48caf4b99503425ecb16b0ad8249#options)]) => void",
+              "default": "-",
+              "description": "Scroll to field position",
+              "descriptionZh": "滚动到对应字段位置"
+            },
+            {
+              "name": "resetFields",
+              "type": "(fields?: [NamePath](#NamePath)[]) => void",
+              "default": "-",
+              "description": "Reset fields to `initialValues`",
+              "descriptionZh": "重置一组字段到 `initialValues`"
+            },
+            {
+              "name": "isFieldValidating",
+              "type": "(name: [NamePath](#NamePath)) => boolean",
+              "default": "-",
+              "description": "Check field if is in validating",
+              "descriptionZh": "检查对应字段是否正在校验"
+            },
+            {
+              "name": "isFieldTouched",
+              "type": "(name: [NamePath](#NamePath)) => boolean",
+              "default": "-",
+              "description": "Check if a field has been operated",
+              "descriptionZh": "检查对应字段是否被用户操作过"
+            },
+            {
+              "name": "isFieldsTouched",
+              "type": "(nameList?: [NamePath](#NamePath)[], allTouched?: boolean) => boolean",
+              "default": "-",
+              "description": "Check if fields have been operated. Check if all fields is touched when `allTouched` is `true`",
+              "descriptionZh": "检查一组字段是否被用户操作过，`allTouched` 为 `true` 时检查是否所有字段都被操作过"
+            },
+            {
+              "name": "getFieldValue",
+              "type": "(name: [NamePath](#NamePath)) => any",
+              "default": "-",
+              "description": "Get the value by the field name",
+              "descriptionZh": "获取对应字段名的值"
+            },
+            {
+              "name": "getFieldsValue",
+              "type": "(nameList?: [NamePath](#NamePath)[], filterFunc?: (meta: { touched: boolean, validating: boolean }) => boolean) => any",
+              "default": "-",
+              "description": "Get values by a set of field names. Return according to the corresponding structure. Default return mounted field value, but you can use `getFieldsValue(true)` to get all values",
+              "descriptionZh": "获取一组字段名对应的值，会按照对应结构返回。默认返回现存字段值，当调用 `getFieldsValue(true)` 时返回所有值"
+            },
+            {
+              "name": "getFieldsError",
+              "type": "(nameList?: [NamePath](#NamePath)[]) => FieldError[]",
+              "default": "-",
+              "description": "Get the error messages by the fields name. Return as an array",
+              "descriptionZh": "获取一组字段名对应的错误信息，返回为数组形式"
+            },
+            {
+              "name": "getFieldInstance",
+              "type": "(name: [NamePath](#NamePath)) => any",
+              "default": "-",
+              "description": "Get field instance",
+              "since": "4.4.0",
+              "descriptionZh": "获取对应字段实例"
+            },
+            {
+              "name": "getFieldError",
+              "type": "(name: [NamePath](#NamePath)) => string[]",
+              "default": "-",
+              "description": "Get the error messages by the field name",
+              "descriptionZh": "获取对应字段名的错误信息"
+            }
+          ],
+          "Form.FieldData": [
+            {
+              "name": "name",
+              "type": "[NamePath](#NamePath)[]",
+              "default": "-",
+              "description": "Field name path",
+              "descriptionZh": "字段名称"
+            }
+          ],
+          "Form.Rule": [
+            {
+              "name": "validator",
+              "type": "([rule](#Rule), value) => Promise",
+              "default": "-",
+              "description": "Customize validation rule. Accept Promise as return. See [example](#components-form-demo-register)",
+              "descriptionZh": "自定义校验，接收 Promise 作为返回值。[示例](#components-form-demo-register)参考"
+            },
+            {
+              "name": "message",
+              "type": "string",
+              "default": "-",
+              "description": "Error message. Will auto generate by [template](#validateMessages) if not provided",
+              "descriptionZh": "错误信息，不设置时会通过[模板](#validateMessages)自动生成"
+            },
+            {
+              "name": "fields",
+              "type": "Record<string, [rule](#Rule)>",
+              "default": "-",
+              "description": "Validate rule for child elements, valid when `type` is `array` or `object`",
+              "descriptionZh": "仅在 `type` 为 `array` 或 `object` 类型时有效，用于指定子元素的校验规则"
+            },
+            {
+              "name": "defaultField",
+              "type": "[rule](#Rule)",
+              "default": "-",
+              "description": "Validate rule for all array elements, valid when `type` is `array`",
+              "descriptionZh": "仅在 `type` 为 `array` 类型时有效，用于指定数组元素的校验规则"
+            }
+          ]
+        }
       }
     },
     {
@@ -6527,7 +6941,21 @@
       "nameZh": "图片",
       "since": "4.6.0",
       "doc": "\nPreviewable image.\n\n## When To Use\n\n- When you need to display pictures.\n- Display when loading a large image or fault tolerant handling when loading fail.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">Basic Usage</code>\n<code src=\"./demo/fallback.tsx\">Fault tolerant</code>\n<code src=\"./demo/placeholder.tsx\">Progressive Loading</code>\n<code src=\"./demo/preview-group.tsx\">Multiple image preview</code>\n<code src=\"./demo/preview-group-visible.tsx\">Preview from one image</code>\n<code src=\"./demo/previewSrc.tsx\">Custom preview image</code>\n<code src=\"./demo/controlled-preview.tsx\">Controlled Preview</code>\n<code src=\"./demo/preview-mask.tsx\" debug>Custom preview mask</code>\n<code src=\"./demo/preview-group-top-progress.tsx\" debug>Top progress customization when previewing multiple images</code>\n\n## API\n\n| Property | Description | Type | Default | Version |\n| --- | --- | --- | --- | --- |\n| alt | Image description | string | - | 4.6.0 |\n| fallback | Load failure fault-tolerant src | string | - | 4.6.0 |\n| height | Image height | string \\| number | - | 4.6.0 |\n| placeholder | Load placeholder, use default placeholder when set `true` | ReactNode | - | 4.6.0 |\n| preview | preview config, disabled when `false` | boolean \\| [previewType](#previewtype) | true | 4.6.0 [previewType](#previewtype):4.7.0 |\n| src | Image path | string | - | 4.6.0 |\n| width | Image width | string \\| number | - | 4.6.0 |\n| onError | Load failed callback | (event: Event) => void | - | 4.12.0 |\n| rootClassName | add custom className for image root DOM and preview mode root DOM | string | - | 4.20.0 |\n\n### previewType\n\n```js\n{\n visible?: boolean;\n onVisibleChange?: (visible, prevVisible) => void;\n getContainer?: string | HTMLElement | (() => HTMLElement); // v4.8.0\n src?: string; // v4.10.0\n mask?: ReactNode; // v4.9.0\n maskClassName?: string; // v4.11.0\n current?: number; // v4.12.0 Only support PreviewGroup\n countRender?: (current: number, total: number) => string // v4.20.0 Only support PreviewGroup\n scaleStep?: number;\n}\n```\n\nOther attributes [&lt;img>](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#Attributes)\n",
-      "docZh": "\n可预览的图片。\n\n## 何时使用\n\n- 需要展示图片时使用。\n- 加载显示大图或加载失败时容错处理。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本用法</code>\n<code src=\"./demo/fallback.tsx\">容错处理</code>\n<code src=\"./demo/placeholder.tsx\">渐进加载</code>\n<code src=\"./demo/preview-group.tsx\">多张图片预览</code>\n<code src=\"./demo/preview-group-visible.tsx\">相册模式</code>\n<code src=\"./demo/previewSrc.tsx\">自定义预览图片</code>\n<code src=\"./demo/controlled-preview.tsx\">受控的预览</code>\n<code src=\"./demo/preview-mask.tsx\" debug>自定义预览文本</code>\n<code src=\"./demo/preview-group-top-progress.tsx\" debug>多图预览时顶部进度自定义</code>\n\n## API\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| alt | 图像描述 | string | - | 4.6.0 |\n| fallback | 加载失败容错地址 | string | - | 4.6.0 |\n| height | 图像高度 | string \\| number | - | 4.6.0 |\n| placeholder | 加载占位, 为 `true` 时使用默认占位 | ReactNode | - | 4.6.0 |\n| preview | 预览参数，为 `false` 时禁用 | boolean \\| [previewType](#previewtype) | true | 4.6.0 [previewType](#previewtype):4.7.0 |\n| src | 图片地址 | string | - | 4.6.0 |\n| width | 图像宽度 | string \\| number | - | 4.6.0 |\n| onError | 加载错误回调 | (event: Event) => void | - | 4.12.0 |\n| rootClassName | 为展示图片根 DOM 和预览大图根 DOM 提供自定义 className | string | - | 4.20.0 |\n\n### previewType\n\n```js\n{\n visible?: boolean;\n onVisibleChange?: (visible, prevVisible) => void;\n getContainer?: string | HTMLElement | (() => HTMLElement); // v4.8.0\n src?: string; // v4.10.0\n mask?: ReactNode; // v4.9.0\n maskClassName?: string; // v4.11.0\n current?: number; // v4.12.0 仅支持 PreviewGroup\n countRender?: (current: number, total: number) => string // v4.20.0 仅支持 PreviewGroup\n scaleStep?: number;\n forceRender?: boolean;\n}\n```\n\n其他属性见 [&lt;img>](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#Attributes)\n"
+      "docZh": "\n可预览的图片。\n\n## 何时使用\n\n- 需要展示图片时使用。\n- 加载显示大图或加载失败时容错处理。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本用法</code>\n<code src=\"./demo/fallback.tsx\">容错处理</code>\n<code src=\"./demo/placeholder.tsx\">渐进加载</code>\n<code src=\"./demo/preview-group.tsx\">多张图片预览</code>\n<code src=\"./demo/preview-group-visible.tsx\">相册模式</code>\n<code src=\"./demo/previewSrc.tsx\">自定义预览图片</code>\n<code src=\"./demo/controlled-preview.tsx\">受控的预览</code>\n<code src=\"./demo/preview-mask.tsx\" debug>自定义预览文本</code>\n<code src=\"./demo/preview-group-top-progress.tsx\" debug>多图预览时顶部进度自定义</code>\n\n## API\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| alt | 图像描述 | string | - | 4.6.0 |\n| fallback | 加载失败容错地址 | string | - | 4.6.0 |\n| height | 图像高度 | string \\| number | - | 4.6.0 |\n| placeholder | 加载占位, 为 `true` 时使用默认占位 | ReactNode | - | 4.6.0 |\n| preview | 预览参数，为 `false` 时禁用 | boolean \\| [previewType](#previewtype) | true | 4.6.0 [previewType](#previewtype):4.7.0 |\n| src | 图片地址 | string | - | 4.6.0 |\n| width | 图像宽度 | string \\| number | - | 4.6.0 |\n| onError | 加载错误回调 | (event: Event) => void | - | 4.12.0 |\n| rootClassName | 为展示图片根 DOM 和预览大图根 DOM 提供自定义 className | string | - | 4.20.0 |\n\n### previewType\n\n```js\n{\n visible?: boolean;\n onVisibleChange?: (visible, prevVisible) => void;\n getContainer?: string | HTMLElement | (() => HTMLElement); // v4.8.0\n src?: string; // v4.10.0\n mask?: ReactNode; // v4.9.0\n maskClassName?: string; // v4.11.0\n current?: number; // v4.12.0 仅支持 PreviewGroup\n countRender?: (current: number, total: number) => string // v4.20.0 仅支持 PreviewGroup\n scaleStep?: number;\n forceRender?: boolean;\n}\n```\n\n其他属性见 [&lt;img>](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#Attributes)\n",
+      "apiHistory": {
+        "5.1.0": {
+          "Image": [
+            {
+              "name": "preview",
+              "type": "boolean | [previewType](#previewType)",
+              "default": "true",
+              "description": "preview config, disabled when `false`",
+              "since": "4.6.0 [previewType](#previewType):4.7.0",
+              "descriptionZh": "预览参数，为 `false` 时禁用"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Input",
@@ -6975,6 +7403,19 @@
             "descriptionZh": ""
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "Input.Password": [
+            {
+              "name": "visibilityToggle",
+              "type": "boolean | [VisibilityToggle](#VisibilityToggle)",
+              "default": "true",
+              "description": "Whether show toggle button or control password visible",
+              "descriptionZh": "是否显示切换按钮或者控制密码显隐"
+            }
+          ]
+        }
       }
     },
     {
@@ -7495,6 +7936,26 @@
             "descriptionZh": "展开-收起时的回调函数，有点击 trigger 以及响应式反馈两种方式可以触发"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "Layout.Sider": [
+            {
+              "name": "onBreakpoint",
+              "type": "(broken) => {}",
+              "default": "-",
+              "description": "The callback function, executed when [breakpoints](/components/grid/#API) changed",
+              "descriptionZh": "触发响应式布局[断点](/components/grid-cn#API)时的回调"
+            },
+            {
+              "name": "breakpoint",
+              "type": "`xs` | `sm` | `md` | `lg` | `xl` | `xxl`",
+              "default": "-",
+              "description": "[Breakpoints](/components/grid/#Col) of the responsive layout",
+              "descriptionZh": "触发响应式布局的[断点](/components/grid-cn#Col)"
+            }
+          ]
+        }
       }
     },
     {
@@ -7785,6 +8246,26 @@
             "descriptionZh": "列表元素的标题"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "List": [
+            {
+              "name": "loading",
+              "type": "boolean | [SpinProps](/components/spin/#API) ([more](https://github.com/ant-design/ant-design/issues/8659))",
+              "default": "false",
+              "description": "Shows a loading indicator while the contents of the list are being fetched",
+              "descriptionZh": "当卡片内容还在加载中时，可以用 `loading` 展示一个占位"
+            },
+            {
+              "name": "grid",
+              "type": "[object](#List-grid-props)",
+              "default": "-",
+              "description": "The grid type of list. You can set grid to something like {gutter: 16, column: 4}",
+              "descriptionZh": "列表栅格配置"
+            }
+          ]
+        }
       }
     },
     {
@@ -8055,6 +8536,20 @@
             "descriptionZh": "选项样式"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "Mentions": [
+            {
+              "name": "options",
+              "type": "[Options](#Option)",
+              "default": "[]",
+              "description": "Option Configuration",
+              "since": "5.1.0",
+              "descriptionZh": "选项配置"
+            }
+          ]
+        }
       }
     },
     {
@@ -8437,6 +8932,38 @@
             "descriptionZh": "是否虚线"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "Menu": [
+            {
+              "name": "items",
+              "type": "[ItemType[]](#ItemType)",
+              "default": "-",
+              "description": "Menu item content",
+              "since": "4.20.0",
+              "descriptionZh": "菜单内容"
+            }
+          ],
+          "Menu.SubMenuType": [
+            {
+              "name": "children",
+              "type": "[ItemType[]](#ItemType)",
+              "default": "-",
+              "description": "Sub-menus or sub-menu items",
+              "descriptionZh": "子菜单的菜单项"
+            }
+          ],
+          "Menu.MenuItemGroupType": [
+            {
+              "name": "children",
+              "type": "MenuItem[]",
+              "default": "-",
+              "description": "Sub-menu items",
+              "descriptionZh": "分组的菜单项"
+            }
+          ]
+        }
       }
     },
     {
@@ -9197,6 +9724,42 @@
             "descriptionZh": "点击确定回调，参数为关闭函数，返回 promise 时 resolve 后自动关闭"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "Modal": [
+            {
+              "name": "okButtonProps",
+              "type": "[ButtonProps](/components/button/#API)",
+              "default": "-",
+              "description": "The ok button props",
+              "descriptionZh": "ok 按钮 props"
+            },
+            {
+              "name": "cancelButtonProps",
+              "type": "[ButtonProps](/components/button/#API)",
+              "default": "-",
+              "description": "The cancel button props",
+              "descriptionZh": "cancel 按钮 props"
+            }
+          ],
+          "Modal.method()": [
+            {
+              "name": "okButtonProps",
+              "type": "[ButtonProps](/components/button/#API)",
+              "default": "-",
+              "description": "The ok button props",
+              "descriptionZh": "ok 按钮 props"
+            },
+            {
+              "name": "cancelButtonProps",
+              "type": "[ButtonProps](/components/button/#API)",
+              "default": "-",
+              "description": "The cancel button props",
+              "descriptionZh": "cancel 按钮 props"
+            }
+          ]
+        }
       }
     },
     {
@@ -9851,7 +10414,27 @@
       "nameZh": "气泡确认框",
       "since": "4.0.0",
       "doc": "\nA simple and compact confirmation dialog of an action.\n\n## When To Use\n\nA simple and compact dialog used for asking for user confirmation.\n\nThe difference with the `confirm` modal dialog is that it's more lightweight than the static popped full-screen confirm modal.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">Basic</code>\n<code src=\"./demo/locale.tsx\">Locale text</code>\n<code src=\"./demo/placement.tsx\">Placement</code>\n<code src=\"./demo/dynamic-trigger.tsx\">Conditional trigger</code>\n<code src=\"./demo/icon.tsx\">Customize icon</code>\n<code src=\"./demo/async.tsx\">Asynchronously close</code>\n<code src=\"./demo/promise.tsx\">Asynchronously close on Promise</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/wireframe.tsx\" debug>Wireframe</code>\n\n## API\n\n| Param | Description | Type | Default value | Version |\n| --- | --- | --- | --- | --- |\n| cancelButtonProps | The cancel button props | [ButtonProps](/components/button/#api) | - | |\n| cancelText | The text of the Cancel button | string | `Cancel` | |\n| disabled | Whether show popconfirm when click its childrenNode | boolean | false | |\n| icon | Customize icon of confirmation | ReactNode | &lt;ExclamationCircle /> | |\n| okButtonProps | The ok button props | [ButtonProps](/components/button/#api) | - | |\n| okText | The text of the Confirm button | string | `OK` | |\n| okType | Button `type` of the Confirm button | string | `primary` | |\n| showCancel | Show cancel button | boolean | true | 4.18.0 |\n| title | The title of the confirmation box | ReactNode \\| () => ReactNode | - | |\n| description | The description of the confirmation box title | ReactNode \\| () => ReactNode | - | 5.1.0 |\n| onCancel | A callback of cancel | function(e) | - | |\n| onConfirm | A callback of confirmation | function(e) | - | |\n\nConsult [Tooltip's documentation](/components/tooltip/#api) to find more APIs.\n\n## Note\n\nPlease ensure that the child node of `Popconfirm` accepts `onMouseEnter`, `onMouseLeave`, `onFocus`, `onClick` events.\n",
-      "docZh": "\n点击元素，弹出气泡式的确认框。\n\n## 何时使用\n\n目标元素的操作需要用户进一步的确认时，在目标元素附近弹出浮层提示，询问用户。\n\n和 `confirm` 弹出的全屏居中模态对话框相比，交互形式更轻量。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本</code>\n<code src=\"./demo/locale.tsx\">国际化</code>\n<code src=\"./demo/placement.tsx\">位置</code>\n<code src=\"./demo/dynamic-trigger.tsx\">条件触发</code>\n<code src=\"./demo/icon.tsx\">自定义 Icon 图标</code>\n<code src=\"./demo/async.tsx\">异步关闭</code>\n<code src=\"./demo/promise.tsx\">基于 Promise 的异步关闭</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/wireframe.tsx\" debug>线框风格</code>\n\n## API\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| cancelButtonProps | cancel 按钮 props | [ButtonProps](/components/button-cn#api) | - | |\n| cancelText | 取消按钮文字 | string | `取消` | |\n| disabled | 阻止点击 Popconfirm 子元素时弹出确认框 | boolean | false | |\n| icon | 自定义弹出气泡 Icon 图标 | ReactNode | &lt;ExclamationCircle /> | |\n| okButtonProps | ok 按钮 props | [ButtonProps](/components/button-cn#api) | - | |\n| okText | 确认按钮文字 | string | `确定` | |\n| okType | 确认按钮类型 | string | `primary` | |\n| showCancel | 是否显示取消按钮 | boolean | true | 4.18.0 |\n| title | 确认框标题 | ReactNode \\| () => ReactNode | - | |\n| description | 确认内容的详细描述 | ReactNode \\| () => ReactNode | - | 5.1.0 |\n| onCancel | 点击取消的回调 | function(e) | - | |\n| onConfirm | 点击确认的回调 | function(e) | - | |\n\n更多属性请参考 [Tooltip](/components/tooltip-cn/#api)。\n\n## 注意\n\n请确保 `Popconfirm` 的子元素能接受 `onMouseEnter`、`onMouseLeave`、`onFocus`、`onClick` 事件。\n"
+      "docZh": "\n点击元素，弹出气泡式的确认框。\n\n## 何时使用\n\n目标元素的操作需要用户进一步的确认时，在目标元素附近弹出浮层提示，询问用户。\n\n和 `confirm` 弹出的全屏居中模态对话框相比，交互形式更轻量。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本</code>\n<code src=\"./demo/locale.tsx\">国际化</code>\n<code src=\"./demo/placement.tsx\">位置</code>\n<code src=\"./demo/dynamic-trigger.tsx\">条件触发</code>\n<code src=\"./demo/icon.tsx\">自定义 Icon 图标</code>\n<code src=\"./demo/async.tsx\">异步关闭</code>\n<code src=\"./demo/promise.tsx\">基于 Promise 的异步关闭</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/wireframe.tsx\" debug>线框风格</code>\n\n## API\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| cancelButtonProps | cancel 按钮 props | [ButtonProps](/components/button-cn#api) | - | |\n| cancelText | 取消按钮文字 | string | `取消` | |\n| disabled | 阻止点击 Popconfirm 子元素时弹出确认框 | boolean | false | |\n| icon | 自定义弹出气泡 Icon 图标 | ReactNode | &lt;ExclamationCircle /> | |\n| okButtonProps | ok 按钮 props | [ButtonProps](/components/button-cn#api) | - | |\n| okText | 确认按钮文字 | string | `确定` | |\n| okType | 确认按钮类型 | string | `primary` | |\n| showCancel | 是否显示取消按钮 | boolean | true | 4.18.0 |\n| title | 确认框标题 | ReactNode \\| () => ReactNode | - | |\n| description | 确认内容的详细描述 | ReactNode \\| () => ReactNode | - | 5.1.0 |\n| onCancel | 点击取消的回调 | function(e) | - | |\n| onConfirm | 点击确认的回调 | function(e) | - | |\n\n更多属性请参考 [Tooltip](/components/tooltip-cn/#api)。\n\n## 注意\n\n请确保 `Popconfirm` 的子元素能接受 `onMouseEnter`、`onMouseLeave`、`onFocus`、`onClick` 事件。\n",
+      "apiHistory": {
+        "5.1.0": {
+          "Popconfirm": [
+            {
+              "name": "okButtonProps",
+              "type": "[ButtonProps](/components/button/#API)",
+              "default": "-",
+              "description": "The ok button props",
+              "descriptionZh": "ok 按钮 props"
+            },
+            {
+              "name": "cancelButtonProps",
+              "type": "[ButtonProps](/components/button/#API)",
+              "default": "-",
+              "description": "The cancel button props",
+              "descriptionZh": "cancel 按钮 props"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Popover",
@@ -10338,7 +10921,20 @@
         }
       ],
       "nameZh": "二维码",
-      "since": "5.1.0"
+      "since": "5.1.0",
+      "apiHistory": {
+        "5.1.0": {
+          "QRCode": [
+            {
+              "name": "status",
+              "type": "`active | expired | loading `",
+              "default": "`active`",
+              "description": "QRCode statu",
+              "descriptionZh": "二维码状态"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Radio",
@@ -11865,6 +12461,33 @@
             "descriptionZh": "设置输入框的大小"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "Skeleton": [
+            {
+              "name": "title",
+              "type": "boolean | [SkeletonTitleProps](#SkeletonTitleProps)",
+              "default": "true",
+              "description": "Show title placeholder",
+              "descriptionZh": "是否显示标题占位图"
+            },
+            {
+              "name": "paragraph",
+              "type": "boolean | [SkeletonParagraphProps](#SkeletonParagraphProps)",
+              "default": "true",
+              "description": "Show paragraph placeholder",
+              "descriptionZh": "是否显示段落占位图"
+            },
+            {
+              "name": "avatar",
+              "type": "boolean | [SkeletonAvatarProps](#SkeletonAvatarProps)",
+              "default": "false",
+              "description": "Show avatar placeholder",
+              "descriptionZh": "是否显示头像占位图"
+            }
+          ]
+        }
       }
     },
     {
@@ -12317,6 +12940,20 @@
             "descriptionZh": "子组件大小"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "Space": [
+            {
+              "name": "size",
+              "type": "[Size](#Size) | [Size[]](#Size)",
+              "default": "`small`",
+              "description": "The space size",
+              "since": "4.1.0 | Array: 4.9.0",
+              "descriptionZh": "间距大小"
+            }
+          ]
+        }
       }
     },
     {
@@ -12932,6 +13569,30 @@
             "descriptionZh": "标题"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "Steps": [
+            {
+              "name": "items",
+              "type": "[StepItem](#StepItem)",
+              "default": "[]",
+              "description": "StepItem content",
+              "since": "4.24.0",
+              "descriptionZh": "配置选项卡内容"
+            }
+          ],
+          "Steps.`type=\"inline\"`": [
+            {
+              "name": "items",
+              "type": "[StepItem](#StepItem)",
+              "default": "[]",
+              "description": "StepItem content. not supported: `icon` `subtitle`",
+              "since": "4.24.0",
+              "descriptionZh": "配置选项卡内容，不支持 `icon` `subtitle`"
+            }
+          ]
+        }
       }
     },
     {
@@ -14121,6 +14782,40 @@
             "descriptionZh": "选择项点击回调"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "Table": [
+            {
+              "name": "showSorterTooltip",
+              "type": "boolean | [Tooltip props](/components/tooltip/#API)",
+              "default": "true",
+              "description": "The header show next sorter direction tooltip. It will be set as the property of Tooltip if its type is object",
+              "descriptionZh": "表头是否显示下一次排序的 tooltip 提示。当参数类型为对象时，将被设置为 Tooltip 的属性"
+            },
+            {
+              "name": "rowSelection",
+              "type": "object",
+              "default": "-",
+              "description": "Row selection [config](#rowSelection)",
+              "descriptionZh": "表格行是否可选择，[配置项](#rowSelection)"
+            },
+            {
+              "name": "loading",
+              "type": "boolean | [Spin Props](/components/spin/#API)",
+              "default": "false",
+              "description": "Loading status of table",
+              "descriptionZh": "页面是否加载中"
+            },
+            {
+              "name": "columns",
+              "type": "[ColumnsType](#Column)[]",
+              "default": "-",
+              "description": "Columns of table",
+              "descriptionZh": "表格列的配置描述，具体项见下表"
+            }
+          ]
+        }
       }
     },
     {
@@ -14440,6 +15135,20 @@
             "descriptionZh": "选项卡头显示内容"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "Tabs": [
+            {
+              "name": "items",
+              "type": "[TabItemType](#TabItemType)",
+              "default": "[]",
+              "description": "Configure tab content",
+              "since": "4.23.0",
+              "descriptionZh": "配置选项卡内容"
+            }
+          ]
+        }
       }
     },
     {
@@ -15057,6 +15766,30 @@
             "descriptionZh": "始末时间是否自动排序"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "TimePicker": [
+            {
+              "name": "disabledTime",
+              "type": "[DisabledTime](#DisabledTime)",
+              "default": "-",
+              "description": "To specify the time that cannot be selected",
+              "since": "4.19.0",
+              "descriptionZh": "不可选择的时间"
+            }
+          ],
+          "TimePicker.RangePicker": [
+            {
+              "name": "disabledTime",
+              "type": "[RangeDisabledTime](#RangeDisabledTime)",
+              "default": "-",
+              "description": "To specify the time that cannot be selected",
+              "since": "4.19.0",
+              "descriptionZh": "不可选择的时间"
+            }
+          ]
+        }
       }
     },
     {
@@ -15235,7 +15968,21 @@
       "nameZh": "文字提示",
       "since": "4.0.0",
       "doc": "\nA simple text popup tip.\n\n## When To Use\n\n- The tip is shown on mouse enter, and is hidden on mouse leave. The Tooltip doesn't support complex text or operations.\n- To provide an explanation of a `button/text/operation`. It's often used instead of the html `title` attribute.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">Basic</code>\n<code src=\"./demo/placement.tsx\">Placement</code>\n<code src=\"./demo/arrow-point-at-center.tsx\">Arrow pointing at the center</code>\n<code src=\"./demo/auto-adjust-overflow.tsx\" debug>Adjust placement automatically</code>\n<code src=\"./demo/destroy-tooltip-on-hide.tsx\" debug>Destroy tooltip when hidden</code>\n<code src=\"./demo/colorful.tsx\">Colorful Tooltip</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n\n## API\n\n| Property | Description | Type | Default |\n| -------- | ----------------------------- | ---------------------------- | ------- |\n| title | The text shown in the tooltip | ReactNode \\| () => ReactNode | - |\n\n### Common API\n\nThe following APIs are shared by Tooltip, Popconfirm, Popover.\n\n| Property | Description | Type | Default | Version |\n| --- | --- | --- | --- | --- |\n| align | This value will be merged into placement's config, please refer to the settings [rc-tooltip](https://github.com/react-component/tooltip) | object | - | |\n| arrowPointAtCenter | Whether the arrow is pointed at the center of target | boolean | false | |\n| autoAdjustOverflow | Whether to adjust popup placement automatically when popup is off screen | boolean | true | |\n| color | The background color | string | - | 4.3.0 |\n| defaultOpen | Whether the floating tooltip card is open by default | boolean | false | 4.23.0 |\n| destroyTooltipOnHide | Whether destroy tooltip when hidden, parent container of tooltip will be destroyed when `keepParent` is false | boolean \\| { keepParent?: boolean } | false | |\n| getPopupContainer | The DOM container of the tip, the default behavior is to create a `div` element in `body` | (triggerNode: HTMLElement) => HTMLElement | () => document.body | |\n| mouseEnterDelay | Delay in seconds, before tooltip is shown on mouse enter | number | 0.1 | |\n| mouseLeaveDelay | Delay in seconds, before tooltip is hidden on mouse leave | number | 0.1 | |\n| overlayClassName | Class name of the tooltip card | string | - | |\n| overlayStyle | Style of the tooltip card | object | - | |\n| overlayInnerStyle | Style of the tooltip inner content | object | - | |\n| placement | The position of the tooltip relative to the target, which can be one of `top` `left` `right` `bottom` `topLeft` `topRight` `bottomLeft` `bottomRight` `leftTop` `leftBottom` `rightTop` `rightBottom` | string | `top` | |\n| trigger | Tooltip trigger mode. Could be multiple by passing an array | `hover` \\| `focus` \\| `click` \\| `contextMenu` \\| Array&lt;string> | `hover` | |\n| open | Whether the floating tooltip card is open or not. Use `visible` under 4.23.0 ([why?](/docs/react/faq#why-open)) | boolean | false | 4.23.0 |\n| zIndex | Config `z-index` of Tooltip | number | - | |\n| onOpenChange | Callback executed when visibility of the tooltip card is changed | (open: boolean) => void | - | 4.23.0 |\n\n## Note\n\nPlease ensure that the child node of `Tooltip` accepts `onMouseEnter`, `onMouseLeave`, `onFocus`, `onClick` events.\n",
-      "docZh": "\n简单的文字提示气泡框。\n\n## 何时使用\n\n鼠标移入则显示提示，移出消失，气泡浮层不承载复杂文本和操作。\n\n可用来代替系统默认的 `title` 提示，提供一个 `按钮/文字/操作` 的文案解释。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本</code>\n<code src=\"./demo/placement.tsx\">位置</code>\n<code src=\"./demo/arrow-point-at-center.tsx\">箭头指向</code>\n<code src=\"./demo/auto-adjust-overflow.tsx\" debug>自动调整位置</code>\n<code src=\"./demo/destroy-tooltip-on-hide.tsx\" debug>隐藏后销毁</code>\n<code src=\"./demo/colorful.tsx\">多彩文字提示</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n\n## API\n\n| 参数 | 说明 | 类型 | 默认值 |\n| ----- | -------- | ---------------------------- | ------ |\n| title | 提示文字 | ReactNode \\| () => ReactNode | - |\n\n### 共同的 API\n\n以下 API 为 Tooltip、Popconfirm、Popover 共享的 API。\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| align | 该值将合并到 placement 的配置中，设置参考 [rc-tooltip](https://github.com/react-component/tooltip) | object | - | |\n| arrowPointAtCenter | 箭头是否指向目标元素中心 | boolean | false | |\n| autoAdjustOverflow | 气泡被遮挡时自动调整位置 | boolean | true | |\n| color | 背景颜色 | string | - | 4.3.0 |\n| defaultOpen | 默认是否显隐 | boolean | false | 4.23.0 |\n| destroyTooltipOnHide | 关闭后是否销毁 Tooltip，当 `keepParent` 为 `false` 时销毁父容器 | boolean \\| { keepParent?: boolean } | false | |\n| getPopupContainer | 浮层渲染父节点，默认渲染到 body 上 | (triggerNode: HTMLElement) => HTMLElement | () => document.body | |\n| mouseEnterDelay | 鼠标移入后延时多少才显示 Tooltip，单位：秒 | number | 0.1 | |\n| mouseLeaveDelay | 鼠标移出后延时多少才隐藏 Tooltip，单位：秒 | number | 0.1 | |\n| overlayClassName | 卡片类名 | string | - | |\n| overlayStyle | 卡片样式 | object | - | |\n| overlayInnerStyle | 卡片内容区域的样式对象 | object | - | |\n| placement | 气泡框位置，可选 `top` `left` `right` `bottom` `topLeft` `topRight` `bottomLeft` `bottomRight` `leftTop` `leftBottom` `rightTop` `rightBottom` | string | `top` | |\n| trigger | 触发行为，可选 `hover` \\| `focus` \\| `click` \\| `contextMenu`，可使用数组设置多个触发行为 | string \\| string\\[] | `hover` | |\n| open | 用于手动控制浮层显隐，小于 4.23.0 使用 `visible`（[为什么?](/docs/react/faq#弹层类组件为什么要统一至-open-属性)） | boolean | false | 4.23.0 |\n| zIndex | 设置 Tooltip 的 `z-index` | number | - | |\n| onOpenChange | 显示隐藏的回调 | (open: boolean) => void | - | 4.23.0 |\n\n## 注意\n\n请确保 `Tooltip` 的子元素能接受 `onMouseEnter`、`onMouseLeave`、`onFocus`、`onClick` 事件。\n"
+      "docZh": "\n简单的文字提示气泡框。\n\n## 何时使用\n\n鼠标移入则显示提示，移出消失，气泡浮层不承载复杂文本和操作。\n\n可用来代替系统默认的 `title` 提示，提供一个 `按钮/文字/操作` 的文案解释。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本</code>\n<code src=\"./demo/placement.tsx\">位置</code>\n<code src=\"./demo/arrow-point-at-center.tsx\">箭头指向</code>\n<code src=\"./demo/auto-adjust-overflow.tsx\" debug>自动调整位置</code>\n<code src=\"./demo/destroy-tooltip-on-hide.tsx\" debug>隐藏后销毁</code>\n<code src=\"./demo/colorful.tsx\">多彩文字提示</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n\n## API\n\n| 参数 | 说明 | 类型 | 默认值 |\n| ----- | -------- | ---------------------------- | ------ |\n| title | 提示文字 | ReactNode \\| () => ReactNode | - |\n\n### 共同的 API\n\n以下 API 为 Tooltip、Popconfirm、Popover 共享的 API。\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| align | 该值将合并到 placement 的配置中，设置参考 [rc-tooltip](https://github.com/react-component/tooltip) | object | - | |\n| arrowPointAtCenter | 箭头是否指向目标元素中心 | boolean | false | |\n| autoAdjustOverflow | 气泡被遮挡时自动调整位置 | boolean | true | |\n| color | 背景颜色 | string | - | 4.3.0 |\n| defaultOpen | 默认是否显隐 | boolean | false | 4.23.0 |\n| destroyTooltipOnHide | 关闭后是否销毁 Tooltip，当 `keepParent` 为 `false` 时销毁父容器 | boolean \\| { keepParent?: boolean } | false | |\n| getPopupContainer | 浮层渲染父节点，默认渲染到 body 上 | (triggerNode: HTMLElement) => HTMLElement | () => document.body | |\n| mouseEnterDelay | 鼠标移入后延时多少才显示 Tooltip，单位：秒 | number | 0.1 | |\n| mouseLeaveDelay | 鼠标移出后延时多少才隐藏 Tooltip，单位：秒 | number | 0.1 | |\n| overlayClassName | 卡片类名 | string | - | |\n| overlayStyle | 卡片样式 | object | - | |\n| overlayInnerStyle | 卡片内容区域的样式对象 | object | - | |\n| placement | 气泡框位置，可选 `top` `left` `right` `bottom` `topLeft` `topRight` `bottomLeft` `bottomRight` `leftTop` `leftBottom` `rightTop` `rightBottom` | string | `top` | |\n| trigger | 触发行为，可选 `hover` \\| `focus` \\| `click` \\| `contextMenu`，可使用数组设置多个触发行为 | string \\| string\\[] | `hover` | |\n| open | 用于手动控制浮层显隐，小于 4.23.0 使用 `visible`（[为什么?](/docs/react/faq#弹层类组件为什么要统一至-open-属性)） | boolean | false | 4.23.0 |\n| zIndex | 设置 Tooltip 的 `z-index` | number | - | |\n| onOpenChange | 显示隐藏的回调 | (open: boolean) => void | - | 4.23.0 |\n\n## 注意\n\n请确保 `Tooltip` 的子元素能接受 `onMouseEnter`、`onMouseLeave`、`onFocus`、`onClick` 事件。\n",
+      "apiHistory": {
+        "5.1.2": {
+          "Tooltip": [
+            {
+              "name": "open",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the floating tooltip card is open or not. Use `visible` under 4.23.0 ([why?](/docs/react/faq#why-open))",
+              "since": "4.23.0",
+              "descriptionZh": "用于手动控制浮层显隐，小于 4.23.0 使用 `visible`（[为什么?](/docs/react/faq#why-open)）"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Tour",
@@ -15710,6 +16457,19 @@
             "descriptionZh": "勾选一组条目"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.1": {
+          "Transfer": [
+            {
+              "name": "filterOption",
+              "type": "(inputValue, option): boolean",
+              "default": "-",
+              "description": "A function to determine whether an item should show in search result list",
+              "descriptionZh": "接收 `inputValue` `option` 两个参数，当 `option` 符合筛选条件时，应返回 true，反之则返回 false"
+            }
+          ]
+        }
       }
     },
     {
@@ -17278,6 +18038,20 @@
             "descriptionZh": "点击展开时的回调"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "Typography.ellipsis": [
+            {
+              "name": "tooltip",
+              "type": "boolean | ReactNode | [TooltipProps](/components/tooltip/#API)",
+              "default": "-",
+              "description": "Show tooltip when ellipsis",
+              "since": "4.11.0",
+              "descriptionZh": "省略时，展示提示信息"
+            }
+          ]
+        }
       }
     },
     {
@@ -17719,6 +18493,34 @@
             "descriptionZh": "下载地址"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "Upload": [
+            {
+              "name": "onChange",
+              "type": "function",
+              "default": "-",
+              "description": "A callback function, can be executed when uploading state is changing, see [onChange](#onChange)",
+              "descriptionZh": "上传文件改变时的回调，详见 [onChange](#onChange)"
+            },
+            {
+              "name": "progress",
+              "type": "[ProgressProps](/components/progress/#API) (support `type=\"line\"` only)",
+              "default": "{ strokeWidth: 2, showInfo: false }",
+              "description": "Custom progress bar",
+              "since": "4.3.0",
+              "descriptionZh": "自定义进度条样式"
+            },
+            {
+              "name": "fileList",
+              "type": "[UploadFile](#UploadFile)[]",
+              "default": "-",
+              "description": "List of files that have been uploaded (controlled). Here is a common issue [#2423](https://github.com/ant-design/ant-design/issues/2423) when using it",
+              "descriptionZh": "已经上传的文件列表（受控），使用此参数时，如果遇到 `onChange` 只调用一次的问题，请参考 [#2423](https://github.com/ant-design/ant-design/issues/2423)"
+            }
+          ]
+        }
       }
     },
     {
@@ -17869,6 +18671,19 @@
             "descriptionZh": "字体样式"
           }
         ]
+      },
+      "apiHistory": {
+        "5.1.0": {
+          "Watermark": [
+            {
+              "name": "font",
+              "type": "[Font](#Font)",
+              "default": "[Font](#Font)",
+              "description": "Text style",
+              "descriptionZh": "文字样式"
+            }
+          ]
+        }
       }
     }
   ],

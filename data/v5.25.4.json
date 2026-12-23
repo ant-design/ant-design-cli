@@ -1,6 +1,13 @@
 {
   "version": "5.25.4",
   "majorVersion": "v5",
+  "apiVersions": [
+    "5.25.0",
+    "5.25.1",
+    "5.25.2",
+    "5.25.3",
+    "5.25.4"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -5572,6 +5579,32 @@
             "descriptionZh": ""
           }
         ]
+      },
+      "apiHistory": {
+        "5.25.1": {
+          "ConfigProvider.useConfig() `5.3.0+`": [
+            {
+              "name": "componentSize",
+              "type": "`small` | `middle` | `large`",
+              "default": "-",
+              "description": "antd component size state",
+              "since": "5.3.0",
+              "descriptionZh": "antd 组件大小状态"
+            },
+            {
+              "name": "componentDisabled",
+              "type": "boolean",
+              "default": "-",
+              "description": "antd component disabled state",
+              "since": "5.3.0",
+              "descriptionZh": "antd 组件禁用状态"
+            }
+          ],
+          "ConfigProvider.useConfig()": [
+            "componentSize",
+            "componentDisabled"
+          ]
+        }
       }
     },
     {

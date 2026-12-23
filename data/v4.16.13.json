@@ -1,6 +1,21 @@
 {
   "version": "4.16.13",
   "majorVersion": "v4",
+  "apiVersions": [
+    "4.16.0",
+    "4.16.1",
+    "4.16.2",
+    "4.16.3",
+    "4.16.5",
+    "4.16.6",
+    "4.16.7",
+    "4.16.8",
+    "4.16.9",
+    "4.16.10",
+    "4.16.11",
+    "4.16.12",
+    "4.16.13"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -850,7 +865,42 @@
           "descriptionZh": "支持三种类型：图片、Icon 以及字符，其中 Icon 和字符型可以自定义图标颜色及背景色。",
           "code": "import { Avatar, Image } from 'antd';\nimport { UserOutlined } from '@ant-design/icons';\n\nReactDOM.render(\n  <>\n    <Avatar icon={<UserOutlined />} />\n    <Avatar>U</Avatar>\n    <Avatar size={40}>USER</Avatar>\n    <Avatar src=\"https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png\" />\n    <Avatar\n      src={<Image src=\"https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png\" />}\n    />\n    <Avatar style={{ color: '#f56a00', backgroundColor: '#fde3cf' }}>U</Avatar>\n    <Avatar style={{ backgroundColor: '#87d068' }} icon={<UserOutlined />} />\n  </>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.16.6": {
+          "Avatar.Group (4.5.0+)": [
+            {
+              "name": "size",
+              "type": "number | `large` | `small` | `default` | { xs: number, sm: number, ...}",
+              "default": "`default`",
+              "description": "",
+              "since": "4.8.0",
+              "descriptionZh": "设置头像的大小"
+            },
+            {
+              "name": "maxStyle",
+              "type": "CSSProperties",
+              "default": "-",
+              "description": "",
+              "descriptionZh": "多余头像样式"
+            },
+            {
+              "name": "maxPopoverPlacement",
+              "type": "`top` | `bottom`",
+              "default": "`top`",
+              "description": "",
+              "descriptionZh": "多余头像气泡弹出位置"
+            },
+            {
+              "name": "maxCount",
+              "type": "number",
+              "default": "-",
+              "description": "",
+              "descriptionZh": "显示的最大头像个数"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "BackTop",
@@ -1604,7 +1654,20 @@
           "descriptionZh": "一个通用的日历面板，支持年/月切换。",
           "code": "import { Calendar, Alert } from 'antd';\nimport moment from 'moment';\n\nclass App extends React.Component {\n  state = {\n    value: moment('2017-01-25'),\n    selectedValue: moment('2017-01-25'),\n  };\n\n  onSelect = value => {\n    this.setState({\n      value,\n      selectedValue: value,\n    });\n  };\n\n  onPanelChange = value => {\n    this.setState({ value });\n  };\n\n  render() {\n    const { value, selectedValue } = this.state;\n    return (\n      <>\n        <Alert\n          message={`You selected date: ${selectedValue && selectedValue.format('YYYY-MM-DD')}`}\n        />\n        <Calendar value={value} onSelect={this.onSelect} onPanelChange={this.onPanelChange} />\n      </>\n    );\n  }\n}\n\nReactDOM.render(<App />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.16.3": {
+          "Calendar": [
+            {
+              "name": "disabledDate",
+              "type": "(currentDate: moment) => boolean",
+              "default": "-",
+              "description": "Function that specifies the dates that cannot be selected",
+              "descriptionZh": "不可选择的日期"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Card",
@@ -3690,7 +3753,20 @@
           "descriptionZh": "增加选择时间功能，当 `showTime` 为一个对象时，其属性会传递给内建的 `TimePicker`。",
           "code": "import { DatePicker, Space } from 'antd';\n\nconst { RangePicker } = DatePicker;\n\nfunction onChange(value, dateString) {\n  console.log('Selected Time: ', value);\n  console.log('Formatted Selected Time: ', dateString);\n}\n\nfunction onOk(value) {\n  console.log('onOk: ', value);\n}\n\nReactDOM.render(\n  <Space direction=\"vertical\" size={12}>\n    <DatePicker showTime onChange={onChange} onOk={onOk} />\n    <RangePicker\n      showTime={{ format: 'HH:mm' }}\n      format=\"YYYY-MM-DD HH:mm\"\n      onChange={onChange}\n      onOk={onOk}\n    />\n  </Space>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.16.0": {
+          "DatePicker.RangePicker": [
+            {
+              "name": "separator",
+              "type": "string",
+              "default": "`~`",
+              "description": "Set separator between inputs",
+              "descriptionZh": "设置分隔符"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Descriptions",
@@ -3854,7 +3930,31 @@
           "descriptionZh": "垂直的列表。",
           "code": "import { Descriptions } from 'antd';\n\nReactDOM.render(\n  <Descriptions title=\"User Info\" layout=\"vertical\">\n    <Descriptions.Item label=\"UserName\">Zhou Maomao</Descriptions.Item>\n    <Descriptions.Item label=\"Telephone\">1810000000</Descriptions.Item>\n    <Descriptions.Item label=\"Live\">Hangzhou, Zhejiang</Descriptions.Item>\n    <Descriptions.Item label=\"Address\" span={2}>\n      No. 18, Wantang Road, Xihu District, Hangzhou, Zhejiang, China\n    </Descriptions.Item>\n    <Descriptions.Item label=\"Remark\">empty</Descriptions.Item>\n  </Descriptions>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.16.11": {
+          "Descriptions": [
+            {
+              "name": "contentStyle",
+              "type": "CSSProperties",
+              "default": "-",
+              "description": "Customize label style",
+              "since": "4.10.0",
+              "descriptionZh": "自定义内容样式"
+            }
+          ],
+          "Descriptions.DescriptionItem": [
+            {
+              "name": "contentStyle",
+              "type": "CSSProperties",
+              "default": "-",
+              "description": "Customize label style",
+              "since": "4.9.0",
+              "descriptionZh": "自定义内容样式"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Divider",
@@ -4449,7 +4549,14 @@
           "descriptionZh": "默认是移入触发菜单，可以点击触发。",
           "code": "import { Menu, Dropdown } from 'antd';\nimport { DownOutlined } from '@ant-design/icons';\n\nconst menu = (\n  <Menu>\n    <Menu.Item key=\"0\">\n      <a href=\"https://www.antgroup.com\">1st menu item</a>\n    </Menu.Item>\n    <Menu.Item key=\"1\">\n      <a href=\"https://www.aliyun.com\">2nd menu item</a>\n    </Menu.Item>\n    <Menu.Divider />\n    <Menu.Item key=\"3\">3rd menu item</Menu.Item>\n  </Menu>\n);\n\nReactDOM.render(\n  <Dropdown overlay={menu} trigger={['click']}>\n    <a className=\"ant-dropdown-link\" onClick={e => e.preventDefault()}>\n      Click me <DownOutlined />\n    </a>\n  </Dropdown>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.16.10": {
+          "Dropdown": [
+            "destroyPopupOnHide"
+          ]
+        }
+      }
     },
     {
       "name": "Empty",
@@ -5457,7 +5564,56 @@
           "descriptionZh": "`Form` 具有自动收集数据并校验的功能，但如果您不需要这个功能，或者默认的行为无法满足业务需求，可以选择自行处理数据。",
           "code": "import React, { useState } from 'react';\nimport { Form, InputNumber } from 'antd';\n\ntype ValidateStatus = Parameters<typeof Form.Item>[0]['validateStatus'];\n\nfunction validatePrimeNumber(\n  number: number,\n): { validateStatus: ValidateStatus; errorMsg: string | null } {\n  if (number === 11) {\n    return {\n      validateStatus: 'success',\n      errorMsg: null,\n    };\n  }\n  return {\n    validateStatus: 'error',\n    errorMsg: 'The prime between 8 and 12 is 11!',\n  };\n}\n\nconst formItemLayout = {\n  labelCol: { span: 7 },\n  wrapperCol: { span: 12 },\n};\n\nconst RawForm = () => {\n  const [number, setNumber] = useState<{\n    value: number;\n    validateStatus?: ValidateStatus;\n    errorMsg?: string | null;\n  }>({\n    value: 11,\n  });\n\n  const tips =\n    'A prime is a natural number greater than 1 that has no positive divisors other than 1 and itself.';\n\n  const onNumberChange = (value: number) => {\n    setNumber({\n      ...validatePrimeNumber(value),\n      value,\n    });\n  };\n\n  return (\n    <Form>\n      <Form.Item\n        {...formItemLayout}\n        label=\"Prime between 8 & 12\"\n        validateStatus={number.validateStatus}\n        help={number.errorMsg || tips}\n      >\n        <InputNumber min={8} max={12} value={number.value} onChange={onNumberChange} />\n      </Form.Item>\n    </Form>\n  );\n};\n\nReactDOM.render(<RawForm />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.16.11": {
+          "Form.operation": [
+            {
+              "name": "remove",
+              "type": "(index: number | number[]) => void",
+              "default": "number[]: 4.5.0",
+              "description": "remove form item",
+              "descriptionZh": "删除表单项"
+            },
+            {
+              "name": "add",
+              "type": "(defaultValue?: any, insertIndex?: number) => void",
+              "default": "insertIndex: 4.6.0",
+              "description": "add form item",
+              "descriptionZh": "新增表单项"
+            }
+          ]
+        },
+        "4.16.6": {
+          "Form.Rule": [
+            {
+              "name": "whitespace",
+              "type": "boolean",
+              "default": "-",
+              "description": "Failed if only has whitespace",
+              "descriptionZh": "如果字段仅包含空格则校验不通过"
+            }
+          ]
+        },
+        "4.16.3": {
+          "Form.FormInstance": [
+            {
+              "name": "resetFields",
+              "type": "(fields?: [NamePath](#NamePath)[]) => void",
+              "default": "-",
+              "description": "Reset fields to `initialValues`",
+              "descriptionZh": "重置一组字段到 `initialValues`"
+            },
+            {
+              "name": "isFieldValidating",
+              "type": "(name: [NamePath](#NamePath)) => boolean",
+              "default": "-",
+              "description": "Check fields if is in validating",
+              "descriptionZh": "检查一组字段是否正在校验"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Grid",
@@ -7920,7 +8076,27 @@
           "descriptionZh": "可以通过唯一的 `key` 来更新内容。",
           "code": "import { Button, message } from 'antd';\n\nconst key = 'updatable';\n\nconst openMessage = () => {\n  message.loading({ content: 'Loading...', key });\n  setTimeout(() => {\n    message.success({ content: 'Loaded!', key, duration: 2 });\n  }, 1000);\n};\n\nReactDOM.render(\n  <Button type=\"primary\" onClick={openMessage}>\n    Open the message box\n  </Button>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.16.3": {
+          "message.config": [
+            {
+              "name": "top",
+              "type": "number",
+              "default": "24",
+              "description": "Distance from top",
+              "descriptionZh": "消息距离顶部的位置"
+            },
+            {
+              "name": "duration",
+              "type": "number",
+              "default": "1.5",
+              "description": "Time before auto-dismiss, in seconds",
+              "descriptionZh": "默认自动关闭延时，单位秒"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Modal",
@@ -10678,7 +10854,20 @@
           "descriptionZh": "tags select，随意输入的内容（scroll the menu）。",
           "code": "import { Select } from 'antd';\n\nconst { Option } = Select;\n\nconst children = [];\nfor (let i = 10; i < 36; i++) {\n  children.push(<Option key={i.toString(36) + i}>{i.toString(36) + i}</Option>);\n}\n\nfunction handleChange(value) {\n  console.log(`selected ${value}`);\n}\n\nReactDOM.render(\n  <Select mode=\"tags\" style={{ width: '100%' }} placeholder=\"Tags Mode\" onChange={handleChange}>\n    {children}\n  </Select>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.16.9": {
+          "Select": [
+            {
+              "name": "value",
+              "type": "string | string[]<br />number | number[]<br />LabeledValue | LabeledValue[]",
+              "default": "-",
+              "description": "Current selected option",
+              "descriptionZh": "指定当前选中的条目"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Skeleton",
@@ -11144,7 +11333,15 @@
           "descriptionZh": "垂直方向的 Slider。",
           "code": "import { Slider } from 'antd';\n\nconst style = {\n  display: 'inline-block',\n  height: 300,\n  marginLeft: 70,\n};\n\nconst marks = {\n  0: '0°C',\n  26: '26°C',\n  37: '37°C',\n  100: {\n    style: {\n      color: '#f50',\n    },\n    label: <strong>100°C</strong>,\n  },\n};\n\nReactDOM.render(\n  <>\n    <div style={style}>\n      <Slider vertical defaultValue={30} />\n    </div>\n    <div style={style}>\n      <Slider vertical range step={10} defaultValue={[20, 50]} />\n    </div>\n    <div style={style}>\n      <Slider vertical range marks={marks} defaultValue={[26, 37]} />\n    </div>\n  </>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.16.8": {
+          "Slider": [
+            "handleStyle",
+            "trackStyle"
+          ]
+        }
+      }
     },
     {
       "name": "Space",
@@ -11796,7 +11993,21 @@
           "descriptionZh": "简单的竖直方向的步骤条。",
           "code": "import { Steps } from 'antd';\n\nconst { Step } = Steps;\n\nReactDOM.render(\n  <Steps direction=\"vertical\" current={1}>\n    <Step title=\"Finished\" description=\"This is a description.\" />\n    <Step title=\"In Progress\" description=\"This is a description.\" />\n    <Step title=\"Waiting\" description=\"This is a description.\" />\n  </Steps>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.16.8": {
+          "Steps": [
+            {
+              "name": "responsive",
+              "type": "boolean",
+              "default": "-",
+              "description": "change to vertical direction when screen width smaller than `532px`",
+              "since": "true",
+              "descriptionZh": "当屏幕宽度小于 532px 时自动变为垂直模式"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Switch",
@@ -13224,7 +13435,14 @@
           "descriptionZh": "可以左右、上下滑动，容纳更多标签。",
           "code": "import { Tabs, Radio } from 'antd';\n\nconst { TabPane } = Tabs;\n\nclass SlidingTabsDemo extends React.Component {\n  constructor(props) {\n    super(props);\n    this.state = {\n      mode: 'top',\n    };\n  }\n\n  handleModeChange = e => {\n    const mode = e.target.value;\n    this.setState({ mode });\n  };\n\n  render() {\n    const { mode } = this.state;\n    return (\n      <div>\n        <Radio.Group onChange={this.handleModeChange} value={mode} style={{ marginBottom: 8 }}>\n          <Radio.Button value=\"top\">Horizontal</Radio.Button>\n          <Radio.Button value=\"left\">Vertical</Radio.Button>\n        </Radio.Group>\n        <Tabs defaultActiveKey=\"1\" tabPosition={mode} style={{ height: 220 }}>\n          {[...Array.from({ length: 30 }, (v, i) => i)].map(i => (\n            <TabPane tab={`Tab-${i}`} key={i} disabled={i === 28}>\n              Content of tab {i}\n            </TabPane>\n          ))}\n        </Tabs>\n      </div>\n    );\n  }\n}\n\nReactDOM.render(<SlidingTabsDemo />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.16.12": {
+          "Tabs": [
+            "destroyInactiveTabPane"
+          ]
+        }
+      }
     },
     {
       "name": "Tag",
@@ -13368,7 +13586,20 @@
           "descriptionZh": "预设五种状态颜色，可以通过设置 `color` 为 `success`、 `processing`、`error`、`default`、`warning` 来代表不同的状态。",
           "code": "import { Tag, Divider } from 'antd';\nimport {\n  CheckCircleOutlined,\n  SyncOutlined,\n  CloseCircleOutlined,\n  ExclamationCircleOutlined,\n  ClockCircleOutlined,\n  MinusCircleOutlined,\n} from '@ant-design/icons';\n\nReactDOM.render(\n  <>\n    <Divider orientation=\"left\">Without icon</Divider>\n    <div>\n      <Tag color=\"success\">success</Tag>\n      <Tag color=\"processing\">processing</Tag>\n      <Tag color=\"error\">error</Tag>\n      <Tag color=\"warning\">warning</Tag>\n      <Tag color=\"default\">default</Tag>\n    </div>\n    <Divider orientation=\"left\">With icon</Divider>\n    <div>\n      <Tag icon={<CheckCircleOutlined />} color=\"success\">\n        success\n      </Tag>\n      <Tag icon={<SyncOutlined spin />} color=\"processing\">\n        processing\n      </Tag>\n      <Tag icon={<CloseCircleOutlined />} color=\"error\">\n        error\n      </Tag>\n      <Tag icon={<ExclamationCircleOutlined />} color=\"warning\">\n        warning\n      </Tag>\n      <Tag icon={<ClockCircleOutlined />} color=\"default\">\n        waiting\n      </Tag>\n      <Tag icon={<MinusCircleOutlined />} color=\"default\">\n        stop\n      </Tag>\n    </div>\n  </>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.16.0": {
+          "Tag": [
+            {
+              "name": "onClose",
+              "type": "(e) => void",
+              "default": "-",
+              "description": "Callback executed when tag is closed",
+              "descriptionZh": "关闭时的回调（可通过 `e.preventdefault()` 来阻止默认行为）"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Timeline",
@@ -14013,7 +14244,14 @@
           "descriptionZh": "位置有 12 个方向。",
           "code": "import { Tooltip, Button } from 'antd';\n\nconst text = <span>prompt text</span>;\n\nconst buttonWidth = 70;\n\nReactDOM.render(\n  <div className=\"demo\">\n    <div style={{ marginLeft: buttonWidth, whiteSpace: 'nowrap' }}>\n      <Tooltip placement=\"topLeft\" title={text}>\n        <Button>TL</Button>\n      </Tooltip>\n      <Tooltip placement=\"top\" title={text}>\n        <Button>Top</Button>\n      </Tooltip>\n      <Tooltip placement=\"topRight\" title={text}>\n        <Button>TR</Button>\n      </Tooltip>\n    </div>\n    <div style={{ width: buttonWidth, float: 'left' }}>\n      <Tooltip placement=\"leftTop\" title={text}>\n        <Button>LT</Button>\n      </Tooltip>\n      <Tooltip placement=\"left\" title={text}>\n        <Button>Left</Button>\n      </Tooltip>\n      <Tooltip placement=\"leftBottom\" title={text}>\n        <Button>LB</Button>\n      </Tooltip>\n    </div>\n    <div style={{ width: buttonWidth, marginLeft: buttonWidth * 4 + 24 }}>\n      <Tooltip placement=\"rightTop\" title={text}>\n        <Button>RT</Button>\n      </Tooltip>\n      <Tooltip placement=\"right\" title={text}>\n        <Button>Right</Button>\n      </Tooltip>\n      <Tooltip placement=\"rightBottom\" title={text}>\n        <Button>RB</Button>\n      </Tooltip>\n    </div>\n    <div style={{ marginLeft: buttonWidth, clear: 'both', whiteSpace: 'nowrap' }}>\n      <Tooltip placement=\"bottomLeft\" title={text}>\n        <Button>BL</Button>\n      </Tooltip>\n      <Tooltip placement=\"bottom\" title={text}>\n        <Button>Bottom</Button>\n      </Tooltip>\n      <Tooltip placement=\"bottomRight\" title={text}>\n        <Button>BR</Button>\n      </Tooltip>\n    </div>\n  </div>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.16.5": {
+          "Tooltip": [
+            "overlayInnerStyle"
+          ]
+        }
+      }
     },
     {
       "name": "Transfer",
@@ -14759,7 +14997,14 @@
           "descriptionZh": "使用 `height` 属性则切换为虚拟滚动。",
           "code": "import { Tree } from 'antd';\n\nfunction dig(path = '0', level = 3) {\n  const list = [];\n  for (let i = 0; i < 10; i += 1) {\n    const key = `${path}-${i}`;\n    const treeNode = {\n      title: key,\n      key,\n    };\n\n    if (level > 0) {\n      treeNode.children = dig(key, level - 1);\n    }\n\n    list.push(treeNode);\n  }\n  return list;\n}\n\nconst treeData = dig();\n\nReactDOM.render(<Tree treeData={treeData} height={233} defaultExpandAll />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.16.7": {
+          "Tree": [
+            "treeLoadedKeys"
+          ]
+        }
+      }
     },
     {
       "name": "TreeSelect",

@@ -1,6 +1,12 @@
 {
   "version": "4.12.3",
   "majorVersion": "v4",
+  "apiVersions": [
+    "4.12.0",
+    "4.12.1",
+    "4.12.2",
+    "4.12.3"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -5416,7 +5422,15 @@
           "descriptionZh": "`Form` 具有自动收集数据并校验的功能，但如果您不需要这个功能，或者默认的行为无法满足业务需求，可以选择自行处理数据。",
           "code": "import React, { useState } from 'react';\nimport { Form, InputNumber } from 'antd';\n\ntype ValidateStatus = Parameters<typeof Form.Item>[0]['validateStatus'];\n\nfunction validatePrimeNumber(\n  number: number,\n): { validateStatus: ValidateStatus; errorMsg: string | null } {\n  if (number === 11) {\n    return {\n      validateStatus: 'success',\n      errorMsg: null,\n    };\n  }\n  return {\n    validateStatus: 'error',\n    errorMsg: 'The prime between 8 and 12 is 11!',\n  };\n}\n\nconst formItemLayout = {\n  labelCol: { span: 7 },\n  wrapperCol: { span: 12 },\n};\n\nconst RawForm = () => {\n  const [number, setNumber] = useState<{\n    value: number;\n    validateStatus?: ValidateStatus;\n    errorMsg?: string | null;\n  }>({\n    value: 11,\n  });\n\n  const tips =\n    'A prime is a natural number greater than 1 that has no positive divisors other than 1 and itself.';\n\n  const onNumberChange = (value: number) => {\n    setNumber({\n      ...validatePrimeNumber(value),\n      value,\n    });\n  };\n\n  return (\n    <Form>\n      <Form.Item\n        {...formItemLayout}\n        label=\"Prime between 8 & 12\"\n        validateStatus={number.validateStatus}\n        help={number.errorMsg || tips}\n      >\n        <InputNumber min={8} max={12} value={number.value} onChange={onNumberChange} />\n      </Form.Item>\n    </Form>\n  );\n};\n\nReactDOM.render(<RawForm />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.12.2": {
+          "Form.Rule": [
+            "fields",
+            "defaultField"
+          ]
+        }
+      }
     },
     {
       "name": "Grid",
@@ -7054,7 +7068,20 @@
           "descriptionZh": "通过设置 `itemLayout` 属性为 `vertical` 可实现竖排列表样式。",
           "code": "import { List, Avatar, Space } from 'antd';\nimport { MessageOutlined, LikeOutlined, StarOutlined } from '@ant-design/icons';\n\nconst listData = [];\nfor (let i = 0; i < 23; i++) {\n  listData.push({\n    href: 'https://ant.design',\n    title: `ant design part ${i}`,\n    avatar: 'https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png',\n    description:\n      'Ant Design, a design language for background applications, is refined by Ant UED Team.',\n    content:\n      'We supply a series of design principles, practical patterns and high quality design resources (Sketch and Axure), to help people create their product prototypes beautifully and efficiently.',\n  });\n}\n\nconst IconText = ({ icon, text }) => (\n  <Space>\n    {React.createElement(icon)}\n    {text}\n  </Space>\n);\n\nReactDOM.render(\n  <List\n    itemLayout=\"vertical\"\n    size=\"large\"\n    pagination={{\n      onChange: page => {\n        console.log(page);\n      },\n      pageSize: 3,\n    }}\n    dataSource={listData}\n    footer={\n      <div>\n        <b>ant design</b> footer part\n      </div>\n    }\n    renderItem={item => (\n      <List.Item\n        key={item.title}\n        actions={[\n          <IconText icon={StarOutlined} text=\"156\" key=\"list-vertical-star-o\" />,\n          <IconText icon={LikeOutlined} text=\"156\" key=\"list-vertical-like-o\" />,\n          <IconText icon={MessageOutlined} text=\"2\" key=\"list-vertical-message\" />,\n        ]}\n        extra={\n          <img\n            width={272}\n            alt=\"logo\"\n            src=\"https://gw.alipayobjects.com/zos/rmsportal/mqaQswcyDLcXyDKnZfES.png\"\n          />\n        }\n      >\n        <List.Item.Meta\n          avatar={<Avatar src={item.avatar} />}\n          title={<a href={item.href}>{item.title}</a>}\n          description={item.description}\n        />\n        {item.content}\n      </List.Item>\n    )}\n  />,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.12.2": {
+          "List": [
+            {
+              "name": "rowKey",
+              "type": "string | Function(record): string",
+              "default": "`key`",
+              "description": "Item's unique key, could be a string or function that returns a string",
+              "descriptionZh": ""
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Mentions",
@@ -10582,7 +10609,27 @@
           "descriptionZh": "tags select，随意输入的内容（scroll the menu）。",
           "code": "import { Select } from 'antd';\n\nconst { Option } = Select;\n\nconst children = [];\nfor (let i = 10; i < 36; i++) {\n  children.push(<Option key={i.toString(36) + i}>{i.toString(36) + i}</Option>);\n}\n\nfunction handleChange(value) {\n  console.log(`selected ${value}`);\n}\n\nReactDOM.render(\n  <Select mode=\"tags\" style={{ width: '100%' }} placeholder=\"Tags Mode\" onChange={handleChange}>\n    {children}\n  </Select>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.12.2": {
+          "Select": [
+            {
+              "name": "onSelect",
+              "type": "function(string | number | LabeledValue, option: Option)",
+              "default": "-",
+              "description": "Called when a option is selected, the params are option's value (or key) and option instance",
+              "descriptionZh": "被选中时调用，参数为选中项的 value (或 key) 值"
+            },
+            {
+              "name": "onDeselect",
+              "type": "function(string | number | LabeledValue)",
+              "default": "-",
+              "description": "Called when a option is deselected, param is the selected option's value. Only called for `multiple` or `tags`, effective in multiple or tags mode only",
+              "descriptionZh": "取消选中时调用，参数为选中项的 value (或 key) 值，仅在 `multiple` 或 `tags` 模式下生效"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Skeleton",
@@ -12792,7 +12839,20 @@
           "descriptionZh": "通过 `react-window` 引入虚拟滚动方案，实现 100000 条数据的高性能表格。",
           "code": "import React, { useState, useEffect, useRef } from 'react';\nimport { VariableSizeGrid as Grid } from 'react-window';\nimport ResizeObserver from 'rc-resize-observer';\nimport classNames from 'classnames';\nimport { Table } from 'antd';\n\nfunction VirtualTable(props: Parameters<typeof Table>[0]) {\n  const { columns, scroll } = props;\n  const [tableWidth, setTableWidth] = useState(0);\n\n  const widthColumnCount = columns!.filter(({ width }) => !width).length;\n  const mergedColumns = columns!.map(column => {\n    if (column.width) {\n      return column;\n    }\n\n    return {\n      ...column,\n      width: Math.floor(tableWidth / widthColumnCount),\n    };\n  });\n\n  const gridRef = useRef<any>();\n  const [connectObject] = useState<any>(() => {\n    const obj = {};\n    Object.defineProperty(obj, 'scrollLeft', {\n      get: () => null,\n      set: (scrollLeft: number) => {\n        if (gridRef.current) {\n          gridRef.current.scrollTo({ scrollLeft });\n        }\n      },\n    });\n\n    return obj;\n  });\n\n  const resetVirtualGrid = () => {\n    gridRef.current.resetAfterIndices({\n      columnIndex: 0,\n      shouldForceUpdate: false,\n    });\n  };\n\n  useEffect(() => resetVirtualGrid, [tableWidth]);\n\n  const renderVirtualList = (rawData: object[], { scrollbarSize, ref, onScroll }: any) => {\n    ref.current = connectObject;\n    const totalHeight = rawData.length * 54;\n\n    return (\n      <Grid\n        ref={gridRef}\n        className=\"virtual-grid\"\n        columnCount={mergedColumns.length}\n        columnWidth={(index: number) => {\n          const { width } = mergedColumns[index];\n          return totalHeight > scroll!.y! && index === mergedColumns.length - 1\n            ? (width as number) - scrollbarSize - 1\n            : (width as number);\n        }}\n        height={scroll!.y as number}\n        rowCount={rawData.length}\n        rowHeight={() => 54}\n        width={tableWidth}\n        onScroll={({ scrollLeft }: { scrollLeft: number }) => {\n          onScroll({ scrollLeft });\n        }}\n      >\n        {({\n          columnIndex,\n          rowIndex,\n          style,\n        }: {\n          columnIndex: number;\n          rowIndex: number;\n          style: React.CSSProperties;\n        }) => (\n          <div\n            className={classNames('virtual-table-cell', {\n              'virtual-table-cell-last': columnIndex === mergedColumns.length - 1,\n            })}\n            style={style}\n          >\n            {(rawData[rowIndex] as any)[(mergedColumns as any)[columnIndex].dataIndex]}\n          </div>\n        )}\n      </Grid>\n    );\n  };\n\n  return (\n    <ResizeObserver\n      onResize={({ width }) => {\n        setTableWidth(width);\n      }}\n    >\n      <Table\n        {...props}\n        className=\"virtual-table\"\n        columns={mergedColumns}\n        pagination={false}\n        components={{\n          body: renderVirtualList,\n        }}\n      />\n    </ResizeObserver>\n  );\n}\n\n// Usage\nconst columns = [\n  { title: 'A', dataIndex: 'key', width: 150 },\n  { title: 'B', dataIndex: 'key' },\n  { title: 'C', dataIndex: 'key' },\n  { title: 'D', dataIndex: 'key' },\n  { title: 'E', dataIndex: 'key', width: 200 },\n  { title: 'F', dataIndex: 'key', width: 100 },\n];\n\nconst data = Array.from({ length: 100000 }, (_, key) => ({ key }));\n\nReactDOM.render(\n  <VirtualTable columns={columns} dataSource={data} scroll={{ y: 300, x: '100vw' }} />,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.12.2": {
+          "Table.pagination": [
+            {
+              "name": "position",
+              "type": "Array",
+              "default": "[`bottomRight`]",
+              "description": "Specify the position of `Pagination`, could be `topLeft` | `topCenter` | `topRight` |`bottomLeft` | `bottomCenter` | `bottomRight`",
+              "descriptionZh": "指定分页显示的位置， 取值为`topLeft` | `topCenter` | `topRight` |`bottomLeft` | `bottomCenter` | `bottomRight`"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Tabs",

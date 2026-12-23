@@ -1,6 +1,10 @@
 {
   "version": "4.13.1",
   "majorVersion": "v4",
+  "apiVersions": [
+    "4.13.0",
+    "4.13.1"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -5426,7 +5430,21 @@
           "descriptionZh": "`Form` 具有自动收集数据并校验的功能，但如果您不需要这个功能，或者默认的行为无法满足业务需求，可以选择自行处理数据。",
           "code": "import React, { useState } from 'react';\nimport { Form, InputNumber } from 'antd';\n\ntype ValidateStatus = Parameters<typeof Form.Item>[0]['validateStatus'];\n\nfunction validatePrimeNumber(\n  number: number,\n): { validateStatus: ValidateStatus; errorMsg: string | null } {\n  if (number === 11) {\n    return {\n      validateStatus: 'success',\n      errorMsg: null,\n    };\n  }\n  return {\n    validateStatus: 'error',\n    errorMsg: 'The prime between 8 and 12 is 11!',\n  };\n}\n\nconst formItemLayout = {\n  labelCol: { span: 7 },\n  wrapperCol: { span: 12 },\n};\n\nconst RawForm = () => {\n  const [number, setNumber] = useState<{\n    value: number;\n    validateStatus?: ValidateStatus;\n    errorMsg?: string | null;\n  }>({\n    value: 11,\n  });\n\n  const tips =\n    'A prime is a natural number greater than 1 that has no positive divisors other than 1 and itself.';\n\n  const onNumberChange = (value: number) => {\n    setNumber({\n      ...validatePrimeNumber(value),\n      value,\n    });\n  };\n\n  return (\n    <Form>\n      <Form.Item\n        {...formItemLayout}\n        label=\"Prime between 8 & 12\"\n        validateStatus={number.validateStatus}\n        help={number.errorMsg || tips}\n      >\n        <InputNumber min={8} max={12} value={number.value} onChange={onNumberChange} />\n      </Form.Item>\n    </Form>\n  );\n};\n\nReactDOM.render(<RawForm />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.13.0": {
+          "Form.Item": [
+            {
+              "name": "messageVariables",
+              "type": "Record<string, string>",
+              "default": "-",
+              "description": "default validate filed info",
+              "since": "4.7.0",
+              "descriptionZh": "默认验证字段的信息"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Grid",
@@ -6588,7 +6606,20 @@
           "descriptionZh": "三种大小的数字输入框，当 size 分别为 `large` 和 `small` 时，输入框高度为 `40px` 和 `24px` ，默认高度为 `32px`。",
           "code": "import { InputNumber } from 'antd';\n\nfunction onChange(value) {\n  console.log('changed', value);\n}\n\nReactDOM.render(\n  <div className=\"site-input-number-wrapper\">\n    <InputNumber size=\"large\" min={1} max={100000} defaultValue={3} onChange={onChange} />\n    <InputNumber min={1} max={100000} defaultValue={3} onChange={onChange} />\n    <InputNumber size=\"small\" min={1} max={100000} defaultValue={3} onChange={onChange} />\n  </div>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.13.0": {
+          "InputNumber": [
+            {
+              "name": "precision",
+              "type": "number",
+              "default": "-",
+              "description": "The precision of input value",
+              "descriptionZh": "数值精度"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Layout",
@@ -7090,7 +7121,20 @@
           "descriptionZh": "通过设置 `itemLayout` 属性为 `vertical` 可实现竖排列表样式。",
           "code": "import { List, Avatar, Space } from 'antd';\nimport { MessageOutlined, LikeOutlined, StarOutlined } from '@ant-design/icons';\n\nconst listData = [];\nfor (let i = 0; i < 23; i++) {\n  listData.push({\n    href: 'https://ant.design',\n    title: `ant design part ${i}`,\n    avatar: 'https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png',\n    description:\n      'Ant Design, a design language for background applications, is refined by Ant UED Team.',\n    content:\n      'We supply a series of design principles, practical patterns and high quality design resources (Sketch and Axure), to help people create their product prototypes beautifully and efficiently.',\n  });\n}\n\nconst IconText = ({ icon, text }) => (\n  <Space>\n    {React.createElement(icon)}\n    {text}\n  </Space>\n);\n\nReactDOM.render(\n  <List\n    itemLayout=\"vertical\"\n    size=\"large\"\n    pagination={{\n      onChange: page => {\n        console.log(page);\n      },\n      pageSize: 3,\n    }}\n    dataSource={listData}\n    footer={\n      <div>\n        <b>ant design</b> footer part\n      </div>\n    }\n    renderItem={item => (\n      <List.Item\n        key={item.title}\n        actions={[\n          <IconText icon={StarOutlined} text=\"156\" key=\"list-vertical-star-o\" />,\n          <IconText icon={LikeOutlined} text=\"156\" key=\"list-vertical-like-o\" />,\n          <IconText icon={MessageOutlined} text=\"2\" key=\"list-vertical-message\" />,\n        ]}\n        extra={\n          <img\n            width={272}\n            alt=\"logo\"\n            src=\"https://gw.alipayobjects.com/zos/rmsportal/mqaQswcyDLcXyDKnZfES.png\"\n          />\n        }\n      >\n        <List.Item.Meta\n          avatar={<Avatar src={item.avatar} />}\n          title={<a href={item.href}>{item.title}</a>}\n          description={item.description}\n        />\n        {item.content}\n      </List.Item>\n    )}\n  />,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.13.0": {
+          "List": [
+            {
+              "name": "itemLayout",
+              "type": "string",
+              "default": "-",
+              "description": "The layout of list, default is `horizontal`, If a vertical list is desired, set the itemLayout property to `vertical`",
+              "descriptionZh": "设置 `List.Item` 布局, 设置成 `vertical` 则竖直样式显示, 默认横排"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Mentions",
@@ -13124,7 +13168,20 @@
           "descriptionZh": "可以左右、上下滑动，容纳更多标签。",
           "code": "import { Tabs, Radio } from 'antd';\n\nconst { TabPane } = Tabs;\n\nclass SlidingTabsDemo extends React.Component {\n  constructor(props) {\n    super(props);\n    this.state = {\n      mode: 'top',\n    };\n  }\n\n  handleModeChange = e => {\n    const mode = e.target.value;\n    this.setState({ mode });\n  };\n\n  render() {\n    const { mode } = this.state;\n    return (\n      <div>\n        <Radio.Group onChange={this.handleModeChange} value={mode} style={{ marginBottom: 8 }}>\n          <Radio.Button value=\"top\">Horizontal</Radio.Button>\n          <Radio.Button value=\"left\">Vertical</Radio.Button>\n        </Radio.Group>\n        <Tabs defaultActiveKey=\"1\" tabPosition={mode} style={{ height: 220 }}>\n          {[...Array.from({ length: 30 }, (v, i) => i)].map(i => (\n            <TabPane tab={`Tab-${i}`} key={i} disabled={i === 28}>\n              Content of tab {i}\n            </TabPane>\n          ))}\n        </Tabs>\n      </div>\n    );\n  }\n}\n\nReactDOM.render(<SlidingTabsDemo />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.13.0": {
+          "Tabs": [
+            {
+              "name": "keyboard",
+              "type": "boolean",
+              "default": "true",
+              "description": "Whether to turn on keyboard navigation",
+              "descriptionZh": "开启键盘切换功能"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Tag",

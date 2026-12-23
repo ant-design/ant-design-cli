@@ -1,6 +1,10 @@
 {
   "version": "4.14.1",
   "majorVersion": "v4",
+  "apiVersions": [
+    "4.14.0",
+    "4.14.1"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -16014,7 +16018,20 @@
           "descriptionZh": "使用阿里云 OSS 上传示例.",
           "code": "import { Form, Upload, message, Button } from 'antd';\nimport { UploadOutlined } from '@ant-design/icons';\n\nclass AliyunOSSUpload extends React.Component {\n  state = {\n    OSSData: {},\n  };\n\n  async componentDidMount() {\n    await this.init();\n  }\n\n  init = async () => {\n    try {\n      const OSSData = await this.mockGetOSSData();\n\n      this.setState({\n        OSSData,\n      });\n    } catch (error) {\n      message.error(error);\n    }\n  };\n\n  // Mock get OSS api\n  // https://help.aliyun.com/document_detail/31988.html\n  mockGetOSSData = () => ({\n    dir: 'user-dir/',\n    expire: '1577811661',\n    host: '//www.mocky.io/v2/5cc8019d300000980a055e76',\n    accessId: 'c2hhb2RhaG9uZw==',\n    policy: 'eGl4aWhhaGFrdWt1ZGFkYQ==',\n    signature: 'ZGFob25nc2hhbw==',\n  });\n\n  onChange = ({ fileList }) => {\n    const { onChange } = this.props;\n    console.log('Aliyun OSS:', fileList);\n    if (onChange) {\n      onChange([...fileList]);\n    }\n  };\n\n  onRemove = file => {\n    const { value, onChange } = this.props;\n\n    const files = value.filter(v => v.url !== file.url);\n\n    if (onChange) {\n      onChange(files);\n    }\n  };\n\n  getExtraData = file => {\n    const { OSSData } = this.state;\n\n    return {\n      key: file.url,\n      OSSAccessKeyId: OSSData.accessId,\n      policy: OSSData.policy,\n      Signature: OSSData.signature,\n    };\n  };\n\n  beforeUpload = async file => {\n    const { OSSData } = this.state;\n    const expire = OSSData.expire * 1000;\n\n    if (expire < Date.now()) {\n      await this.init();\n    }\n\n    const suffix = file.name.slice(file.name.lastIndexOf('.'));\n    const filename = Date.now() + suffix;\n    file.url = OSSData.dir + filename;\n\n    return file;\n  };\n\n  render() {\n    const { value } = this.props;\n    const props = {\n      name: 'file',\n      fileList: value,\n      action: this.state.OSSData.host,\n      onChange: this.onChange,\n      onRemove: this.onRemove,\n      data: this.getExtraData,\n      beforeUpload: this.beforeUpload,\n    };\n    return (\n      <Upload {...props}>\n        <Button icon={<UploadOutlined />}>Click to Upload</Button>\n      </Upload>\n    );\n  }\n}\n\nconst FormPage = () => (\n  <Form labelCol={{ span: 4 }}>\n    <Form.Item label=\"Photos\" name=\"photos\">\n      <AliyunOSSUpload />\n    </Form.Item>\n  </Form>\n);\n\nReactDOM.render(<FormPage />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.14.0": {
+          "Upload": [
+            {
+              "name": "beforeUpload",
+              "type": "(file, fileList) => boolean | Promise<File>",
+              "default": "-",
+              "description": "Hook function which will be executed before uploading. Uploading will be stopped with `false` or a rejected Promise returned. **Warning：this function is not supported in IE9**",
+              "descriptionZh": "上传文件之前的钩子，参数为上传的文件，若返回 `false` 则停止上传。支持返回一个 Promise 对象，Promise 对象 reject 时则停止上传，resolve 时开始上传（ resolve 传入 `File` 或 `Blob` 对象则上传 resolve 传入对象）。**注意：IE9 不支持该方法**"
+            }
+          ]
+        }
+      }
     }
   ],
   "changelog": [

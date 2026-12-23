@@ -1,6 +1,16 @@
 {
   "version": "4.21.7",
   "majorVersion": "v4",
+  "apiVersions": [
+    "4.21.0",
+    "4.21.1",
+    "4.21.2",
+    "4.21.3",
+    "4.21.4",
+    "4.21.5",
+    "4.21.6",
+    "4.21.7"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -718,7 +728,20 @@
           "descriptionZh": "[查询模式: 不确定类目](https://ant.design/docs/spec/reaction#Lookup-Patterns) 示例。",
           "code": "import { AutoComplete, Input } from 'antd';\nimport type { SelectProps } from 'antd/es/select';\nimport React, { useState } from 'react';\n\nconst getRandomInt = (max: number, min = 0) => Math.floor(Math.random() * (max - min + 1)) + min;\n\nconst searchResult = (query: string) =>\n  new Array(getRandomInt(5))\n    .join('.')\n    .split('.')\n    .map((_, idx) => {\n      const category = `${query}${idx}`;\n      return {\n        value: category,\n        label: (\n          <div\n            style={{\n              display: 'flex',\n              justifyContent: 'space-between',\n            }}\n          >\n            <span>\n              Found {query} on{' '}\n              <a\n                href={`https://s.taobao.com/search?q=${query}`}\n                target=\"_blank\"\n                rel=\"noopener noreferrer\"\n              >\n                {category}\n              </a>\n            </span>\n            <span>{getRandomInt(200, 100)} results</span>\n          </div>\n        ),\n      };\n    });\n\nconst App: React.FC = () => {\n  const [options, setOptions] = useState<SelectProps<object>['options']>([]);\n\n  const handleSearch = (value: string) => {\n    setOptions(value ? searchResult(value) : []);\n  };\n\n  const onSelect = (value: string) => {\n    console.log('onSelect', value);\n  };\n\n  return (\n    <AutoComplete\n      dropdownMatchSelectWidth={252}\n      style={{ width: 300 }}\n      options={options}\n      onSelect={onSelect}\n      onSearch={handleSearch}\n    >\n      <Input.Search size=\"large\" placeholder=\"input here\" enterButton />\n    </AutoComplete>\n  );\n};\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.21.0": {
+          "AutoComplete": [
+            {
+              "name": "onChange",
+              "type": "function(value)",
+              "default": "-",
+              "description": "Called when select an option or input value change, or value of input is changed",
+              "descriptionZh": "选中 option，或 input 的 value 变化时，调用此函数"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Avatar",
@@ -3199,7 +3222,20 @@
           "descriptionZh": "通过 css variable 修改全局主题色（你可以切换到组件页面查看更详细的样式展示），不支持 IE。自动生成的变量可能会根据设计调整，请勿直接依赖。详细配置请[点击查看](/docs/react/customize-theme-variable)。",
           "code": "import {\n  ClockCircleOutlined,\n  DownOutlined,\n  MailOutlined,\n  SettingOutlined,\n} from '@ant-design/icons';\nimport type { SpaceProps, TreeSelectProps } from 'antd';\nimport {\n  Alert,\n  Button,\n  Card,\n  Checkbox,\n  Col,\n  ConfigProvider,\n  DatePicker,\n  Divider,\n  Dropdown,\n  Form,\n  Input,\n  InputNumber,\n  Mentions,\n  Menu,\n  Pagination,\n  Progress,\n  Radio,\n  Row,\n  Select,\n  Slider,\n  Space,\n  Spin,\n  Steps,\n  Switch,\n  Table,\n  Tabs,\n  Tag,\n  Timeline,\n  TimePicker,\n  Transfer,\n  Tree,\n  TreeSelect,\n  Typography,\n} from 'antd';\nimport React, { useState } from 'react';\nimport { SketchPicker } from 'react-color';\n\nconst SplitSpace: React.FC<SpaceProps> = props => (\n  <Space split={<Divider type=\"vertical\" />} size={4} {...props} />\n);\n\nconst menuItems = [\n  {\n    key: 'mail',\n    icon: <MailOutlined />,\n    label: 'Mail',\n  },\n  {\n    key: 'SubMenu',\n    icon: <SettingOutlined />,\n    label: 'Submenu',\n    children: [\n      {\n        type: 'group',\n        label: 'Item 1',\n        children: [\n          {\n            key: 'setting:1',\n            label: 'Option 1',\n          },\n          {\n            key: 'setting:2',\n            label: 'Option 2',\n          },\n        ],\n      },\n    ],\n  },\n];\n\nconst inputProps = {\n  style: { width: 128 },\n};\n\nconst selectProps = {\n  ...inputProps,\n  options: [\n    { value: 'light', label: 'Light' },\n    { value: 'bamboo', label: 'Bamboo' },\n    { value: 'little', label: 'Little' },\n  ],\n};\n\nconst treeData = [\n  {\n    value: 'little',\n    key: 'little',\n    label: 'Little',\n    title: 'Little',\n    children: [\n      { value: 'light', key: 'light', label: 'Light', title: 'Light' },\n      { value: 'bamboo', key: 'bamboo', label: 'Bamboo', title: 'Bamboo' },\n    ],\n  },\n];\n\nconst treeSelectProps: TreeSelectProps = {\n  ...inputProps,\n  treeCheckable: true,\n  maxTagCount: 'responsive',\n  treeData,\n};\n\nconst carTabListNoTitle = [\n  {\n    key: 'article',\n    tab: 'article',\n  },\n  {\n    key: 'app',\n    tab: 'app',\n  },\n  {\n    key: 'project',\n    tab: 'project',\n  },\n];\n\nconst MyTransfer = () => {\n  const mockData = [];\n  for (let i = 0; i < 20; i++) {\n    mockData.push({\n      key: i.toString(),\n      title: `content${i + 1}`,\n      description: `description of content${i + 1}`,\n    });\n  }\n\n  return (\n    <Transfer\n      dataSource={mockData}\n      targetKeys={['18']}\n      selectedKeys={['3']}\n      render={item => item.title}\n    />\n  );\n};\n\nconst App: React.FC = () => {\n  const [color, setColor] = useState({\n    primaryColor: '#1890ff',\n    errorColor: '#ff4d4f',\n    warningColor: '#faad14',\n    successColor: '#52c41a',\n    infoColor: '#1890ff',\n  });\n\n  const onColorChange = (nextColor: Partial<typeof color>) => {\n    const mergedNextColor = {\n      ...color,\n      ...nextColor,\n    };\n    setColor(mergedNextColor);\n    ConfigProvider.config({\n      theme: mergedNextColor,\n    });\n  };\n\n  return (\n    <Row gutter={16} wrap={false}>\n      <Col flex=\"none\">\n        <Space direction=\"vertical\" align=\"center\">\n          {/* Primary Color */}\n          <SketchPicker\n            presetColors={['#1890ff', '#25b864', '#ff6f00']}\n            color={color.primaryColor}\n            onChange={({ hex }) => {\n              onColorChange({\n                primaryColor: hex,\n              });\n            }}\n          />\n\n          <span style={{ color: 'var(--ant-primary-color)' }}>var(`--ant-primary-color`)</span>\n\n          {/* Error Color */}\n          <SketchPicker\n            presetColors={['#ff4d4f']}\n            color={color.errorColor}\n            onChange={({ hex }) => {\n              onColorChange({\n                errorColor: hex,\n              });\n            }}\n          />\n\n          <span style={{ color: 'var(--ant-error-color)' }}>var(`--ant-error-color`)</span>\n\n          {/* Warning Color */}\n          <SketchPicker\n            presetColors={['#faad14']}\n            color={color.warningColor}\n            onChange={({ hex }) => {\n              onColorChange({\n                warningColor: hex,\n              });\n            }}\n          />\n\n          <span style={{ color: 'var(--ant-warning-color)' }}>var(`--ant-warning-color`)</span>\n\n          {/* Success Color */}\n          <SketchPicker\n            presetColors={['#52c41a']}\n            color={color.successColor}\n            onChange={({ hex }) => {\n              onColorChange({\n                successColor: hex,\n              });\n            }}\n          />\n\n          <span style={{ color: 'var(--ant-success-color)' }}>var(`--ant-success-color`)</span>\n\n          {/* Info Color */}\n          <SketchPicker\n            presetColors={['#1890ff']}\n            color={color.infoColor}\n            onChange={({ hex }) => {\n              onColorChange({\n                infoColor: hex,\n              });\n            }}\n          />\n\n          <span style={{ color: 'var(--ant-info-color)' }}>var(`--ant-info-color`)</span>\n        </Space>\n      </Col>\n\n      <Col flex=\"auto\">\n        <Space direction=\"vertical\" split={<Divider />} style={{ width: '100%' }} size={0}>\n          {/* Primary Button */}\n          <SplitSpace>\n            <Button type=\"primary\">Primary</Button>\n            <Button>Default</Button>\n            <Button type=\"dashed\">Dashed</Button>\n            <Button type=\"text\">Text</Button>\n            <Button type=\"link\">Link</Button>\n          </SplitSpace>\n\n          {/* Danger Button */}\n          <SplitSpace>\n            <Button danger type=\"primary\">\n              Primary\n            </Button>\n            <Button danger>Default</Button>\n            <Button danger type=\"dashed\">\n              Dashed\n            </Button>\n            <Button danger type=\"text\">\n              Text\n            </Button>\n            <Button danger type=\"link\">\n              Link\n            </Button>\n          </SplitSpace>\n\n          {/* Ghost Button */}\n          <SplitSpace style={{ background: 'rgb(190, 200, 200)' }}>\n            <Button type=\"primary\" ghost>\n              Primary\n            </Button>\n            <Button ghost>Default</Button>\n            <Button type=\"dashed\" ghost>\n              Dashed\n            </Button>\n            <Button type=\"primary\" ghost danger>\n              Primary\n            </Button>\n            <Button ghost danger>\n              Default\n            </Button>\n            <Button type=\"dashed\" ghost danger>\n              Dashed\n            </Button>\n          </SplitSpace>\n\n          {/* Typography */}\n          <SplitSpace>\n            <Typography.Text type=\"success\">Text (success)</Typography.Text>\n            <Typography.Text type=\"warning\">Text(warning)</Typography.Text>\n            <Typography.Text type=\"danger\">Text(danger)</Typography.Text>\n            <Typography.Link href=\"https://ant.design\" target=\"_blank\">\n              Link\n            </Typography.Link>\n            <Typography.Text copyable>Text</Typography.Text>\n\n            {/* Dropdown */}\n            <Dropdown\n              overlay={\n                <Menu\n                  items={[\n                    {\n                      key: '1',\n                      label: '1st menu item',\n                    },\n                    {\n                      key: '2',\n                      label: 'a danger item',\n                      danger: true,\n                    },\n                  ]}\n                />\n              }\n            >\n              <a onClick={e => e.preventDefault()}>\n                <Space>\n                  Hover me\n                  <DownOutlined />\n                </Space>\n              </a>\n            </Dropdown>\n\n            {/* Spin */}\n            <Spin />\n          </SplitSpace>\n\n          {/* Menu - horizontal */}\n          <Row gutter={16}>\n            <Col span={12}>\n              <Menu mode=\"horizontal\" defaultSelectedKeys={['mail']} items={menuItems} />\n            </Col>\n            <Col span={12}>\n              <Menu\n                mode=\"horizontal\"\n                theme=\"dark\"\n                defaultSelectedKeys={['mail']}\n                items={menuItems}\n              />\n            </Col>\n          </Row>\n\n          {/* Menu - vertical */}\n          <Row gutter={16}>\n            <Col span={12}>\n              <Menu mode=\"inline\" defaultSelectedKeys={['mail']} items={menuItems} />\n            </Col>\n            <Col span={12}>\n              <Menu mode=\"vertical\" theme=\"dark\" defaultSelectedKeys={['mail']} items={menuItems} />\n            </Col>\n          </Row>\n\n          {/* Pagination */}\n          <Pagination showQuickJumper defaultCurrent={2} total={500} />\n\n          {/* Steps */}\n          <Steps current={1} percent={60}>\n            <Steps.Step title=\"Finished\" description=\"This is a description.\" />\n            <Steps.Step\n              title=\"In Progress\"\n              subTitle=\"Left 00:00:08\"\n              description=\"This is a description.\"\n            />\n            <Steps.Step title=\"Waiting\" description=\"This is a description.\" />\n          </Steps>\n\n          {/* Steps - dot */}\n          <Steps current={2} status=\"error\" progressDot>\n            <Steps.Step title=\"Finished\" description=\"You can hover on the dot.\" />\n            <Steps.Step title=\"In Progress\" description=\"You can hover on the dot.\" />\n            <Steps.Step title=\"Error\" description=\"You can hover on the dot.\" />\n            <Steps.Step title=\"Waiting\" description=\"You can hover on the dot.\" />\n          </Steps>\n\n          {/* Form - Input */}\n          <Form>\n            <SplitSpace>\n              <Form.Item>\n                <Input {...inputProps} />\n              </Form.Item>\n              <Form.Item hasFeedback validateStatus=\"success\">\n                <Input {...inputProps} />\n              </Form.Item>\n              <Form.Item hasFeedback validateStatus=\"warning\">\n                <Input {...inputProps} />\n              </Form.Item>\n              <Form.Item hasFeedback validateStatus=\"error\">\n                <Input {...inputProps} />\n              </Form.Item>\n              <Form.Item hasFeedback validateStatus=\"validating\">\n                <Input {...inputProps} />\n              </Form.Item>\n            </SplitSpace>\n          </Form>\n\n          {/* Form - Select */}\n          <Form>\n            <SplitSpace>\n              <Form.Item>\n                <Select {...selectProps} />\n              </Form.Item>\n              <Form.Item hasFeedback validateStatus=\"success\">\n                <Select {...selectProps} />\n              </Form.Item>\n              <Form.Item hasFeedback validateStatus=\"warning\">\n                <Select {...selectProps} />\n              </Form.Item>\n              <Form.Item hasFeedback validateStatus=\"error\">\n                <Select {...selectProps} />\n              </Form.Item>\n              <Form.Item hasFeedback validateStatus=\"validating\">\n                <Select {...selectProps} />\n              </Form.Item>\n            </SplitSpace>\n          </Form>\n\n          {/* Form - TreeSelect */}\n          <Form>\n            <SplitSpace>\n              <Form.Item>\n                <TreeSelect {...treeSelectProps} />\n              </Form.Item>\n              <Form.Item hasFeedback validateStatus=\"success\">\n                <TreeSelect {...treeSelectProps} />\n              </Form.Item>\n              <Form.Item hasFeedback validateStatus=\"warning\">\n                <TreeSelect {...treeSelectProps} />\n              </Form.Item>\n              <Form.Item hasFeedback validateStatus=\"error\">\n                <TreeSelect {...treeSelectProps} />\n              </Form.Item>\n              <Form.Item hasFeedback validateStatus=\"validating\">\n                <TreeSelect {...treeSelectProps} />\n              </Form.Item>\n            </SplitSpace>\n          </Form>\n\n          {/* Form - InputNumber */}\n          <Form>\n            <SplitSpace>\n              <Form.Item>\n                <InputNumber />\n              </Form.Item>\n              <Form.Item hasFeedback validateStatus=\"success\">\n                <InputNumber />\n              </Form.Item>\n              <Form.Item hasFeedback validateStatus=\"warning\">\n                <InputNumber />\n              </Form.Item>\n              <Form.Item hasFeedback validateStatus=\"error\">\n                <InputNumber />\n              </Form.Item>\n              <Form.Item hasFeedback validateStatus=\"validating\">\n                <InputNumber />\n              </Form.Item>\n            </SplitSpace>\n          </Form>\n\n          {/* Form - DatePicker */}\n          <Form>\n            <SplitSpace>\n              <Form.Item>\n                <DatePicker />\n              </Form.Item>\n              <Form.Item hasFeedback validateStatus=\"success\">\n                <DatePicker />\n              </Form.Item>\n              <Form.Item hasFeedback validateStatus=\"warning\">\n                <DatePicker />\n              </Form.Item>\n              <Form.Item hasFeedback validateStatus=\"error\">\n                <DatePicker />\n              </Form.Item>\n              <Form.Item hasFeedback validateStatus=\"validating\">\n                <DatePicker />\n              </Form.Item>\n            </SplitSpace>\n          </Form>\n\n          <SplitSpace>\n            <Checkbox>Checkbox</Checkbox>\n\n            <Radio.Group defaultValue=\"bamboo\">\n              <Radio value=\"bamboo\">Bamboo</Radio>\n              <Radio value=\"light\">Light</Radio>\n              <Radio value=\"little\">Little</Radio>\n            </Radio.Group>\n\n            <Mentions placeholder=\"Mention by @\">\n              <Mentions.Option value=\"afc163\">afc163</Mentions.Option>\n              <Mentions.Option value=\"zombieJ\">zombieJ</Mentions.Option>\n              <Mentions.Option value=\"yesmeck\">yesmeck</Mentions.Option>\n            </Mentions>\n\n            <Slider defaultValue={30} style={{ width: 100 }} />\n\n            <Switch defaultChecked />\n          </SplitSpace>\n\n          <SplitSpace>\n            <DatePicker.RangePicker />\n            <TimePicker.RangePicker />\n          </SplitSpace>\n\n          <Row gutter={16}>\n            <Col span={8}>\n              {/* Card */}\n              <Card\n                style={{ width: '100%' }}\n                tabList={carTabListNoTitle}\n                tabBarExtraContent={<a href=\"#\">More</a>}\n              />\n            </Col>\n            <Col span={8}>\n              {/* Table */}\n              <Table\n                size=\"small\"\n                bordered\n                rowSelection={{}}\n                columns={[\n                  {\n                    title: 'Key',\n                    dataIndex: 'key',\n                    filters: [\n                      {\n                        text: 'Little',\n                        value: 'little',\n                      },\n                    ],\n                    sorter: (a, b) => a.key.length - b.key.length,\n                  },\n                ]}\n                dataSource={[\n                  {\n                    key: 'Bamboo',\n                  },\n                  {\n                    key: 'Light',\n                  },\n                  {\n                    key: 'Little',\n                  },\n                ]}\n              />\n            </Col>\n            <Col span={8}>\n              {/* Table */}\n              <Tabs defaultActiveKey=\"1\">\n                <Tabs.TabPane tab=\"Tab 1\" key=\"1\">\n                  Content of Tab Pane 1\n                </Tabs.TabPane>\n                <Tabs.TabPane tab=\"Tab 2\" key=\"2\">\n                  Content of Tab Pane 2\n                </Tabs.TabPane>\n                <Tabs.TabPane tab=\"Tab 3\" key=\"3\">\n                  Content of Tab Pane 3\n                </Tabs.TabPane>\n              </Tabs>\n            </Col>\n          </Row>\n\n          <SplitSpace>\n            <Tag color=\"success\">success</Tag>\n            <Tag color=\"processing\">processing</Tag>\n            <Tag color=\"error\">error</Tag>\n            <Tag color=\"warning\">warning</Tag>\n            <Tag color=\"default\">default</Tag>\n            <Tag.CheckableTag checked>CheckableTag</Tag.CheckableTag>\n          </SplitSpace>\n\n          <Row gutter={16}>\n            <Col span={16}>\n              <Timeline mode=\"alternate\">\n                <Timeline.Item>Create a services site 2015-09-01</Timeline.Item>\n                <Timeline.Item color=\"gray\">\n                  Solve initial network problems 2015-09-01\n                </Timeline.Item>\n                <Timeline.Item dot={<ClockCircleOutlined style={{ fontSize: '16px' }} />}>\n                  Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium\n                  doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore\n                  veritatis et quasi architecto beatae vitae dicta sunt explicabo.\n                </Timeline.Item>\n              </Timeline>\n            </Col>\n\n            <Col span={8}>\n              <Tree treeData={treeData} height={200} defaultExpandAll checkable />\n            </Col>\n          </Row>\n\n          {/* Alert */}\n          <Row gutter={16}>\n            <Col span={6}>\n              <Alert showIcon message=\"Success Text\" type=\"success\" />\n            </Col>\n            <Col span={6}>\n              <Alert showIcon message=\"Info Text\" type=\"info\" />\n            </Col>\n            <Col span={6}>\n              <Alert showIcon message=\"Warning Text\" type=\"warning\" />\n            </Col>\n            <Col span={6}>\n              <Alert showIcon message=\"Error Text\" type=\"error\" />\n            </Col>\n          </Row>\n\n          {/* Progress */}\n          <Row gutter={16}>\n            <Col flex=\"auto\">\n              <Progress percent={30} />\n              <Progress percent={70} status=\"exception\" />\n              <Progress percent={100} />\n            </Col>\n            <Col flex=\"none\">\n              <Progress type=\"circle\" percent={75} />\n              <Progress type=\"circle\" percent={70} status=\"exception\" />\n              <Progress type=\"circle\" percent={100} />\n            </Col>\n          </Row>\n\n          <MyTransfer />\n        </Space>\n      </Col>\n    </Row>\n  );\n};\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.21.5": {
+          "ConfigProvider": [
+            {
+              "name": "locale",
+              "type": "object",
+              "default": "-",
+              "description": "Language package setting, you can find the packages in [antd/lib/locale](http://unpkg.com/antd/lib/locale/)",
+              "descriptionZh": "语言包配置，语言包可到 [antd/lib/locale](http://unpkg.com/antd/lib/locale/) 目录下寻找"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "DatePicker",
@@ -5873,7 +5909,25 @@
           "descriptionZh": "`Form` 具有自动收集数据并校验的功能，但如果您不需要这个功能，或者默认的行为无法满足业务需求，可以选择自行处理数据。",
           "code": "import { Form, InputNumber } from 'antd';\nimport React, { useState } from 'react';\n\ntype ValidateStatus = Parameters<typeof Form.Item>[0]['validateStatus'];\n\nconst validatePrimeNumber = (\n  number: number,\n): {\n  validateStatus: ValidateStatus;\n  errorMsg: string | null;\n} => {\n  if (number === 11) {\n    return {\n      validateStatus: 'success',\n      errorMsg: null,\n    };\n  }\n  return {\n    validateStatus: 'error',\n    errorMsg: 'The prime between 8 and 12 is 11!',\n  };\n};\n\nconst formItemLayout = {\n  labelCol: { span: 7 },\n  wrapperCol: { span: 12 },\n};\n\nconst App: React.FC = () => {\n  const [number, setNumber] = useState<{\n    value: number;\n    validateStatus?: ValidateStatus;\n    errorMsg?: string | null;\n  }>({\n    value: 11,\n  });\n\n  const tips =\n    'A prime is a natural number greater than 1 that has no positive divisors other than 1 and itself.';\n\n  const onNumberChange = (value: number) => {\n    setNumber({\n      ...validatePrimeNumber(value),\n      value,\n    });\n  };\n\n  return (\n    <Form>\n      <Form.Item\n        {...formItemLayout}\n        label=\"Prime between 8 & 12\"\n        validateStatus={number.validateStatus}\n        help={number.errorMsg || tips}\n      >\n        <InputNumber min={8} max={12} value={number.value} onChange={onNumberChange} />\n      </Form.Item>\n    </Form>\n  );\n};\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.21.6": {
+          "Form.Item": [
+            {
+              "name": "labelCol",
+              "type": "[object](/components/grid/#Col)",
+              "default": "-",
+              "description": "The layout of label. You can set `span` `offset` to something like `{span: 3, offset: 12}` or `sm: {span: 3, offset: 12}` same as with `<Col>`. You can set `labelCol` on Form which will not affect nest Item. If both exists, use Item first",
+              "descriptionZh": "`label` 标签布局，同 `<Col>` 组件，设置 `span` `offset` 值，如 `{span: 3, offset: 12}` 或 `sm: {span: 3, offset: 12}`。你可以通过 Form 的 `labelCol` 进行统一设置，，不会作用于嵌套 Item。当和 Form 同时设置时，以 Item 为准"
+            }
+          ]
+        },
+        "4.21.5": {
+          "Form": [
+            "disabled"
+          ]
+        }
+      }
     },
     {
       "name": "Grid",
@@ -8287,7 +8341,20 @@
           "descriptionZh": "子菜单是弹出的形式。",
           "code": "import { AppstoreOutlined, MailOutlined, SettingOutlined } from '@ant-design/icons';\nimport type { MenuProps } from 'antd';\nimport { Menu } from 'antd';\nimport React from 'react';\n\ntype MenuItem = Required<MenuProps>['items'][number];\n\nfunction getItem(\n  label: React.ReactNode,\n  key?: React.Key | null,\n  icon?: React.ReactNode,\n  children?: MenuItem[],\n  type?: 'group',\n): MenuItem {\n  return {\n    key,\n    icon,\n    children,\n    label,\n    type,\n  } as MenuItem;\n}\n\nconst items: MenuItem[] = [\n  getItem('Navigation One', 'sub1', <MailOutlined />, [\n    getItem('Item 1', null, null, [getItem('Option 1', '1'), getItem('Option 2', '2')], 'group'),\n    getItem('Item 2', null, null, [getItem('Option 3', '3'), getItem('Option 4', '4')], 'group'),\n  ]),\n\n  getItem('Navigation Two', 'sub2', <AppstoreOutlined />, [\n    getItem('Option 5', '5'),\n    getItem('Option 6', '6'),\n    getItem('Submenu', 'sub3', null, [getItem('Option 7', '7'), getItem('Option 8', '8')]),\n  ]),\n\n  getItem('Navigation Three', 'sub4', <SettingOutlined />, [\n    getItem('Option 9', '9'),\n    getItem('Option 10', '10'),\n    getItem('Option 11', '11'),\n    getItem('Option 12', '12'),\n  ]),\n];\n\nconst onClick: MenuProps['onClick'] = e => {\n  console.log('click', e);\n};\n\nconst App: React.FC = () => (\n  <Menu onClick={onClick} style={{ width: 256 }} mode=\"vertical\" items={items} />\n);\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.21.1": {
+          "Menu.SubMenuType": [
+            {
+              "name": "title",
+              "type": "ReactNode",
+              "default": "-",
+              "description": "Title of sub menu",
+              "descriptionZh": ""
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Message",
@@ -10814,7 +10881,20 @@
           "descriptionZh": "给 Segmented Item 设置 Icon。",
           "code": "import { Segmented } from 'antd';\nimport { AppstoreOutlined, BarsOutlined } from '@ant-design/icons';\n\nexport default () => (\n  <Segmented\n    options={[\n      {\n        label: 'List',\n        value: 'List',\n        icon: <BarsOutlined />,\n      },\n      {\n        label: 'Kanban',\n        value: 'Kanban',\n        icon: <AppstoreOutlined />,\n      },\n    ]}\n  />\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.21.0": {
+          "Segmented": [
+            {
+              "name": "options",
+              "type": "string[] | number[] | Array<{ label: string value: string icon? ReactNode disabled?: boolean className?: string }>",
+              "default": "[]",
+              "description": "Set children optional",
+              "descriptionZh": "数据化配置选项内容"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Select",
@@ -11471,7 +11551,20 @@
           "descriptionZh": "tags select，随意输入的内容（scroll the menu）。",
           "code": "import { Select } from 'antd';\nimport React from 'react';\n\nconst { Option } = Select;\n\nconst children: React.ReactNode[] = [];\nfor (let i = 10; i < 36; i++) {\n  children.push(<Option key={i.toString(36) + i}>{i.toString(36) + i}</Option>);\n}\n\nconst handleChange = (value: string) => {\n  console.log(`selected ${value}`);\n};\n\nconst App: React.FC = () => (\n  <Select mode=\"tags\" style={{ width: '100%' }} placeholder=\"Tags Mode\" onChange={handleChange}>\n    {children}\n  </Select>\n);\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.21.6": {
+          "Select": [
+            {
+              "name": "showSearch",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether show search input in single mode",
+              "descriptionZh": "使单选模式可搜索"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Skeleton",
@@ -12351,7 +12444,29 @@
           "descriptionZh": "通过前缀和后缀添加单位。",
           "code": "import { LikeOutlined } from '@ant-design/icons';\nimport { Col, Row, Statistic } from 'antd';\nimport React from 'react';\n\nconst App: React.FC = () => (\n  <Row gutter={16}>\n    <Col span={12}>\n      <Statistic title=\"Feedback\" value={1128} prefix={<LikeOutlined />} />\n    </Col>\n    <Col span={12}>\n      <Statistic title=\"Unmerged\" value={93} suffix=\"/ 100\" />\n    </Col>\n  </Row>\n);\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.21.3": {
+          "Statistic": [
+            {
+              "name": "valueStyle",
+              "type": "CSSProperties",
+              "default": "-",
+              "description": "Set value css style",
+              "descriptionZh": "设置数值的样式"
+            }
+          ],
+          "Statistic.Countdown": [
+            {
+              "name": "valueStyle",
+              "type": "CSSProperties",
+              "default": "-",
+              "description": "Set value css style",
+              "descriptionZh": "设置数值的样式"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Steps",
@@ -16741,7 +16856,27 @@
           "descriptionZh": "展示不同级别的标题。",
           "code": "import { Typography } from 'antd';\nimport React from 'react';\n\nconst { Title } = Typography;\n\nconst App: React.FC = () => (\n  <>\n    <Title>h1. Ant Design</Title>\n    <Title level={2}>h2. Ant Design</Title>\n    <Title level={3}>h3. Ant Design</Title>\n    <Title level={4}>h4. Ant Design</Title>\n    <Title level={5}>h5. Ant Design</Title>\n  </>\n);\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.21.5": {
+          "Typography.editable": [
+            {
+              "name": "triggerType",
+              "type": "Array<`icon`|`text`>",
+              "default": "[`icon`]",
+              "description": "Edit mode trigger - icon, text or both (not specifying icon as trigger hides it)",
+              "descriptionZh": "Edit mode trigger - icon, text or both (not specifying icon as trigger hides it)"
+            },
+            {
+              "name": "onChange",
+              "type": "function(event)",
+              "default": "-",
+              "description": "Called when input at textarea",
+              "descriptionZh": "文本域编辑时触发"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Upload",
@@ -17182,7 +17317,20 @@
           "descriptionZh": "使用阿里云 OSS 上传示例.",
           "code": "import { UploadOutlined } from '@ant-design/icons';\nimport type { UploadProps } from 'antd';\nimport { Button, Form, message, Upload } from 'antd';\nimport type { UploadFile } from 'antd/es/upload/interface';\nimport React, { useEffect, useState } from 'react';\n\ninterface OSSDataType {\n  dir: string;\n  expire: string;\n  host: string;\n  accessId: string;\n  policy: string;\n  signature: string;\n}\n\ninterface AliyunOSSUploadProps {\n  value?: UploadFile[];\n  onChange?: (fileList: UploadFile[]) => void;\n}\n\nconst AliyunOSSUpload = ({ value, onChange }: AliyunOSSUploadProps) => {\n  const [OSSData, setOSSData] = useState<OSSDataType>();\n\n  // Mock get OSS api\n  // https://help.aliyun.com/document_detail/31988.html\n  const mockGetOSSData = () => ({\n    dir: 'user-dir/',\n    expire: '1577811661',\n    host: '//www.mocky.io/v2/5cc8019d300000980a055e76',\n    accessId: 'c2hhb2RhaG9uZw==',\n    policy: 'eGl4aWhhaGFrdWt1ZGFkYQ==',\n    signature: 'ZGFob25nc2hhbw==',\n  });\n\n  const init = async () => {\n    try {\n      const result = await mockGetOSSData();\n      setOSSData(result);\n    } catch (error) {\n      message.error(error);\n    }\n  };\n\n  useEffect(() => {\n    init();\n  }, []);\n\n  const handleChange: UploadProps['onChange'] = ({ fileList }) => {\n    console.log('Aliyun OSS:', fileList);\n    onChange?.([...fileList]);\n  };\n\n  const onRemove = (file: UploadFile) => {\n    const files = (value || []).filter(v => v.url !== file.url);\n\n    if (onChange) {\n      onChange(files);\n    }\n  };\n\n  const getExtraData: UploadProps['data'] = file => ({\n    key: file.url,\n    OSSAccessKeyId: OSSData?.accessId,\n    policy: OSSData?.policy,\n    Signature: OSSData?.signature,\n  });\n\n  const beforeUpload: UploadProps['beforeUpload'] = async file => {\n    if (!OSSData) return false;\n\n    const expire = Number(OSSData.expire) * 1000;\n\n    if (expire < Date.now()) {\n      await init();\n    }\n\n    const suffix = file.name.slice(file.name.lastIndexOf('.'));\n    const filename = Date.now() + suffix;\n    // @ts-ignore\n    file.url = OSSData.dir + filename;\n\n    return file;\n  };\n\n  const uploadProps: UploadProps = {\n    name: 'file',\n    fileList: value,\n    action: OSSData?.host,\n    onChange: handleChange,\n    onRemove,\n    data: getExtraData,\n    beforeUpload,\n  };\n\n  return (\n    <Upload {...uploadProps}>\n      <Button icon={<UploadOutlined />}>Click to Upload</Button>\n    </Upload>\n  );\n};\n\nconst App: React.FC = () => (\n  <Form labelCol={{ span: 4 }}>\n    <Form.Item label=\"Photos\" name=\"photos\">\n      <AliyunOSSUpload />\n    </Form.Item>\n  </Form>\n);\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.21.5": {
+          "Upload.UploadFile": [
+            {
+              "name": "status",
+              "type": "`error` | `success` | `done` | `uploading` | `removed`",
+              "default": "-",
+              "description": "Upload status. Show different style when configured",
+              "descriptionZh": "上传状态，不同状态展示颜色也会有所不同"
+            }
+          ]
+        }
+      }
     }
   ],
   "changelog": [

@@ -1,6 +1,14 @@
 {
   "version": "5.16.5",
   "majorVersion": "v5",
+  "apiVersions": [
+    "5.16.0",
+    "5.16.1",
+    "5.16.2",
+    "5.16.3",
+    "5.16.4",
+    "5.16.5"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -2738,57 +2746,20 @@
             "description": "Title content",
             "descriptionZh": "标题内容"
           }
-        ],
-        "Card.`styles` 和 `classNames` attribute": [
-          {
-            "name": "header",
-            "type": "",
-            "default": "-",
-            "description": "set `header` of card",
-            "since": "5.14.0",
-            "descriptionZh": ""
-          },
-          {
-            "name": "body",
-            "type": "",
-            "default": "-",
-            "description": "set `body` of card",
-            "since": "5.14.0",
-            "descriptionZh": ""
-          },
-          {
-            "name": "extra",
-            "type": "",
-            "default": "-",
-            "description": "set `extra` of card",
-            "since": "5.14.0",
-            "descriptionZh": ""
-          },
-          {
-            "name": "title",
-            "type": "",
-            "default": "-",
-            "description": "set `title` of card",
-            "since": "5.14.0",
-            "descriptionZh": ""
-          },
-          {
-            "name": "actions",
-            "type": "",
-            "default": "-",
-            "description": "set `actions` of card",
-            "since": "5.14.0",
-            "descriptionZh": ""
-          },
-          {
-            "name": "cover",
-            "type": "",
-            "default": "-",
-            "description": "set `cover` of card",
-            "since": "5.14.0",
-            "descriptionZh": ""
-          }
         ]
+      },
+      "apiHistory": {
+        "5.16.0": {
+          "Card": [
+            {
+              "name": "defaultActiveTabKey",
+              "type": "string",
+              "default": "-",
+              "description": "Initial active TabPane's key, if `activeTabKey` is not set",
+              "descriptionZh": "初始化选中页签的 key，如果没有设置 activeTabKey"
+            }
+          ]
+        }
       }
     },
     {
@@ -15424,6 +15395,29 @@
             "descriptionZh": "获取焦点"
           }
         ]
+      },
+      "apiHistory": {
+        "5.16.1": {
+          "Radio.Group": [
+            {
+              "name": "options",
+              "type": "string[] | number[] | Array<{ label: ReactNode; value: string; disabled?: boolean; }>",
+              "default": "-",
+              "description": "Set children optional",
+              "descriptionZh": "以配置形式设置子元素"
+            }
+          ],
+          "Radio.CheckboxOptionType": [
+            "required",
+            "onChange",
+            "id",
+            "title",
+            "disabled",
+            "style",
+            "value",
+            "label"
+          ]
+        }
       }
     },
     {
@@ -17484,6 +17478,23 @@
             "descriptionZh": "获取焦点"
           }
         ]
+      },
+      "apiHistory": {
+        "5.16.1": {
+          "Slider": [
+            {
+              "name": "autoAdjustOverflow",
+              "type": "boolean",
+              "default": "true",
+              "description": "Whether to automatically adjust the popup position",
+              "since": "5.8.0",
+              "descriptionZh": ""
+            }
+          ],
+          "Slider.tooltip": [
+            "autoAdjustOverflow"
+          ]
+        }
       }
     },
     {
@@ -20611,6 +20622,19 @@
             "descriptionZh": "是否显示选项卡的关闭按钮，在 `type=\"editable-card\"` 时有效"
           }
         ]
+      },
+      "apiHistory": {
+        "5.16.0": {
+          "Tabs": [
+            {
+              "name": "defaultActiveKey",
+              "type": "string",
+              "default": "-",
+              "description": "Initial active TabPane's key, if `activeKey` is not set",
+              "descriptionZh": "初始化选中面板的 key，如果没有设置 activeKey"
+            }
+          ]
+        }
       }
     },
     {
@@ -20774,6 +20798,19 @@
             "descriptionZh": "点击标签时触发的回调"
           }
         ]
+      },
+      "apiHistory": {
+        "5.16.0": {
+          "Tag": [
+            {
+              "name": "onClose",
+              "type": "(e) => void",
+              "default": "-",
+              "description": "Callback executed when tag is closed",
+              "descriptionZh": "关闭时的回调（可通过 `e.preventDefault()` 来阻止默认行为）"
+            }
+          ]
+        }
       }
     },
     {

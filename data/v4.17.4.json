@@ -1,6 +1,13 @@
 {
   "version": "4.17.4",
   "majorVersion": "v4",
+  "apiVersions": [
+    "4.17.0",
+    "4.17.1",
+    "4.17.2",
+    "4.17.3",
+    "4.17.4"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -2451,7 +2458,31 @@
           "descriptionZh": "不同大小的级联选择器。",
           "code": "import { Cascader } from 'antd';\n\nconst options = [\n  {\n    value: 'zhejiang',\n    label: 'Zhejiang',\n    children: [\n      {\n        value: 'hangzhou',\n        label: 'Hangzhou',\n        children: [\n          {\n            value: 'xihu',\n            label: 'West Lake',\n          },\n        ],\n      },\n    ],\n  },\n  {\n    value: 'jiangsu',\n    label: 'Jiangsu',\n    children: [\n      {\n        value: 'nanjing',\n        label: 'Nanjing',\n        children: [\n          {\n            value: 'zhonghuamen',\n            label: 'Zhong Hua Men',\n          },\n        ],\n      },\n    ],\n  },\n];\n\nfunction onChange(value) {\n  console.log(value);\n}\n\nReactDOM.render(\n  <>\n    <Cascader size=\"large\" options={options} onChange={onChange} />\n    <br />\n    <br />\n    <Cascader options={options} onChange={onChange} />\n    <br />\n    <br />\n    <Cascader size=\"small\" options={options} onChange={onChange} />\n    <br />\n    <br />\n  </>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.17.2": {
+          "Cascader": [
+            {
+              "name": "displayRender",
+              "type": "(label, selectedOptions) => ReactNode",
+              "default": "label => label.join(`/`)",
+              "description": "The render function of displaying selected options",
+              "descriptionZh": "选择后展示的渲染函数"
+            }
+          ]
+        },
+        "4.17.0": {
+          "Cascader": [
+            {
+              "name": "changeOnSelect",
+              "type": "boolean",
+              "default": "false",
+              "description": "Change value on each selection if set to true, see above demo for details",
+              "descriptionZh": "当此项为 true 时，点选每级菜单选项值都会发生变化，具体见上面的演示"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Checkbox",
@@ -4352,7 +4383,27 @@
           "descriptionZh": "需要快速预览对象概要时使用，点击遮罩区关闭。",
           "code": "import { Drawer, List, Avatar, Divider, Col, Row } from 'antd';\n\nconst DescriptionItem = ({ title, content }) => (\n  <div className=\"site-description-item-profile-wrapper\">\n    <p className=\"site-description-item-profile-p-label\">{title}:</p>\n    {content}\n  </div>\n);\n\nclass App extends React.Component {\n  state = { visible: false };\n\n  showDrawer = () => {\n    this.setState({\n      visible: true,\n    });\n  };\n\n  onClose = () => {\n    this.setState({\n      visible: false,\n    });\n  };\n\n  render() {\n    return (\n      <>\n        <List\n          dataSource={[\n            {\n              name: 'Lily',\n            },\n            {\n              name: 'Lily',\n            },\n          ]}\n          bordered\n          renderItem={item => (\n            <List.Item\n              key={item.id}\n              actions={[\n                <a onClick={this.showDrawer} key={`a-${item.id}`}>\n                  View Profile\n                </a>,\n              ]}\n            >\n              <List.Item.Meta\n                avatar={\n                  <Avatar src=\"https://gw.alipayobjects.com/zos/rmsportal/BiazfanxmamNRoxxVxka.png\" />\n                }\n                title={<a href=\"https://ant.design/index-cn\">{item.name}</a>}\n                description=\"Progresser XTech\"\n              />\n            </List.Item>\n          )}\n        />\n        <Drawer\n          width={640}\n          placement=\"right\"\n          closable={false}\n          onClose={this.onClose}\n          visible={this.state.visible}\n        >\n          <p className=\"site-description-item-profile-p\" style={{ marginBottom: 24 }}>\n            User Profile\n          </p>\n          <p className=\"site-description-item-profile-p\">Personal</p>\n          <Row>\n            <Col span={12}>\n              <DescriptionItem title=\"Full Name\" content=\"Lily\" />\n            </Col>\n            <Col span={12}>\n              <DescriptionItem title=\"Account\" content=\"AntDesign@example.com\" />\n            </Col>\n          </Row>\n          <Row>\n            <Col span={12}>\n              <DescriptionItem title=\"City\" content=\"HangZhou\" />\n            </Col>\n            <Col span={12}>\n              <DescriptionItem title=\"Country\" content=\"China🇨🇳\" />\n            </Col>\n          </Row>\n          <Row>\n            <Col span={12}>\n              <DescriptionItem title=\"Birthday\" content=\"February 2,1900\" />\n            </Col>\n            <Col span={12}>\n              <DescriptionItem title=\"Website\" content=\"-\" />\n            </Col>\n          </Row>\n          <Row>\n            <Col span={24}>\n              <DescriptionItem\n                title=\"Message\"\n                content=\"Make things as simple as possible but no simpler.\"\n              />\n            </Col>\n          </Row>\n          <Divider />\n          <p className=\"site-description-item-profile-p\">Company</p>\n          <Row>\n            <Col span={12}>\n              <DescriptionItem title=\"Position\" content=\"Programmer\" />\n            </Col>\n            <Col span={12}>\n              <DescriptionItem title=\"Responsibilities\" content=\"Coding\" />\n            </Col>\n          </Row>\n          <Row>\n            <Col span={12}>\n              <DescriptionItem title=\"Department\" content=\"XTech\" />\n            </Col>\n            <Col span={12}>\n              <DescriptionItem title=\"Supervisor\" content={<a>Lin</a>} />\n            </Col>\n          </Row>\n          <Row>\n            <Col span={24}>\n              <DescriptionItem\n                title=\"Skills\"\n                content=\"C / C + +, data structures, software engineering, operating systems, computer networks, databases, compiler theory, computer architecture, Microcomputer Principle and Interface Technology, Computer English, Java, ASP, etc.\"\n              />\n            </Col>\n          </Row>\n          <Divider />\n          <p className=\"site-description-item-profile-p\">Contacts</p>\n          <Row>\n            <Col span={12}>\n              <DescriptionItem title=\"Email\" content=\"AntDesign@example.com\" />\n            </Col>\n            <Col span={12}>\n              <DescriptionItem title=\"Phone Number\" content=\"+86 181 0000 0000\" />\n            </Col>\n          </Row>\n          <Row>\n            <Col span={24}>\n              <DescriptionItem\n                title=\"Github\"\n                content={\n                  <a href=\"http://github.com/ant-design/ant-design/\">\n                    github.com/ant-design/ant-design/\n                  </a>\n                }\n              />\n            </Col>\n          </Row>\n        </Drawer>\n      </>\n    );\n  }\n}\n\nReactDOM.render(<App />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.17.1": {
+          "Drawer": [
+            {
+              "name": "onClose",
+              "type": "function(e)",
+              "default": "-",
+              "description": "Specify a callback that will be called when a user clicks mask, close button or Cancel button",
+              "descriptionZh": "点击遮罩层或右上角叉或取消按钮的回调"
+            },
+            {
+              "name": "closable",
+              "type": "boolean",
+              "default": "true",
+              "description": "Whether a close (x) button is visible on top right of the Drawer dialog or not",
+              "descriptionZh": "是否显示右上角的关闭按钮"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Dropdown",
@@ -10919,7 +10970,20 @@
           "descriptionZh": "tags select，随意输入的内容（scroll the menu）。",
           "code": "import { Select } from 'antd';\n\nconst { Option } = Select;\n\nconst children = [];\nfor (let i = 10; i < 36; i++) {\n  children.push(<Option key={i.toString(36) + i}>{i.toString(36) + i}</Option>);\n}\n\nfunction handleChange(value) {\n  console.log(`selected ${value}`);\n}\n\nReactDOM.render(\n  <Select mode=\"tags\" style={{ width: '100%' }} placeholder=\"Tags Mode\" onChange={handleChange}>\n    {children}\n  </Select>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.17.2": {
+          "Select.Option props": [
+            {
+              "name": "title",
+              "type": "string",
+              "default": "-",
+              "description": "`title` of Select after select this Option",
+              "descriptionZh": "选中该 Option 后，Select 的 title"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Skeleton",

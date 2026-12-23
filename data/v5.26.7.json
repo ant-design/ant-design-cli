@@ -1,6 +1,16 @@
 {
   "version": "5.26.7",
   "majorVersion": "v5",
+  "apiVersions": [
+    "5.26.0",
+    "5.26.1",
+    "5.26.2",
+    "5.26.3",
+    "5.26.4",
+    "5.26.5",
+    "5.26.6",
+    "5.26.7"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -5578,6 +5588,28 @@
             "descriptionZh": ""
           }
         ]
+      },
+      "apiHistory": {
+        "5.26.2": {
+          "ConfigProvider.Component Config": [
+            {
+              "name": "timePicker",
+              "type": "{ className?: string, style?: React.CSSProperties, classNames?: [TimePickerConfig[\"classNames\"]](/components/time-picker#semantic-dom), styles?: [TimePickerConfig[\"styles\"]](/components/time-picker#semantic-dom) }",
+              "default": "-",
+              "description": "Set TimePicker common props",
+              "since": "5.7.0, `classNames` 和 `styles`: 5.25.0",
+              "descriptionZh": ""
+            },
+            {
+              "name": "datePicker",
+              "type": "{ className?: string, style?: React.CSSProperties, classNames?: [DatePickerConfig[\"classNames\"]](/components/date-picker#semantic-dom), styles?: [DatePickerConfig[\"styles\"]](/components/date-picker#semantic-dom) }",
+              "default": "-",
+              "description": "Set datePicker common props",
+              "since": "5.7.0, `classNames` 和 `styles`: 5.25.0",
+              "descriptionZh": ""
+            }
+          ]
+        }
       }
     },
     {
@@ -11857,6 +11889,71 @@
             "descriptionZh": ""
           }
         ]
+      },
+      "apiHistory": {
+        "5.26.2": {
+          "InputNumber": [
+            {
+              "name": "value",
+              "type": "number",
+              "default": "-",
+              "description": "The current value",
+              "descriptionZh": "当前值"
+            },
+            {
+              "name": "readOnly",
+              "type": "boolean",
+              "default": "false",
+              "description": "If readonly the input",
+              "descriptionZh": "只读"
+            },
+            {
+              "name": "keyboard",
+              "type": "boolean",
+              "default": "true",
+              "description": "If enable keyboard behavior",
+              "since": "4.12.0",
+              "descriptionZh": "是否启用键盘快捷行为"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "If disable the input",
+              "descriptionZh": "禁用"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "default": "-",
+              "description": "placeholder",
+              "descriptionZh": "占位符"
+            },
+            {
+              "name": "controls",
+              "type": "boolean | { upIcon?: React.ReactNode; downIcon?: React.ReactNode; }",
+              "default": "-",
+              "description": "Whether to show `+-` controls, or set custom arrows icon",
+              "since": "4.19.0",
+              "descriptionZh": "是否显示增减按钮，也可设置自定义箭头图标"
+            },
+            {
+              "name": "changeOnWheel",
+              "type": "boolean",
+              "default": "-",
+              "description": "Allow control with mouse wheel",
+              "since": "5.14.0",
+              "descriptionZh": "允许鼠标滚轮改变数值"
+            },
+            {
+              "name": "autoFocus",
+              "type": "boolean",
+              "default": "false",
+              "description": "If get focus when component mounted",
+              "descriptionZh": "自动获取焦点"
+            }
+          ]
+        }
       }
     },
     {
@@ -25022,6 +25119,68 @@
             "descriptionZh": "目录展开逻辑，可选：false | `click` | `doubleClick`"
           }
         ]
+      },
+      "apiHistory": {
+        "5.26.2": {
+          "Tree": [
+            {
+              "name": "showIcon",
+              "type": "boolean",
+              "default": "false",
+              "description": "Controls whether to display the `icon` node, no default style",
+              "descriptionZh": "控制是否展示 `icon` 节点，没有默认样式"
+            },
+            {
+              "name": "selectable",
+              "type": "boolean",
+              "default": "true",
+              "description": "Whether can be selected",
+              "descriptionZh": "是否可选中"
+            },
+            {
+              "name": "loadedKeys",
+              "type": "string[]",
+              "default": "[]",
+              "description": "(Controlled) Set loaded tree nodes. Need work with `loadData`",
+              "descriptionZh": "（受控）已经加载的节点，需要配合 `loadData` 使用"
+            },
+            {
+              "name": "height",
+              "type": "number",
+              "default": "-",
+              "description": "Config virtual scroll height. Will not support horizontal scroll when enable this",
+              "descriptionZh": "设置虚拟滚动容器高度，设置后内部节点不再支持横向滚动"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether disabled the tree",
+              "descriptionZh": "将树禁用"
+            },
+            "style",
+            "motion",
+            "className"
+          ],
+          "Tree.TreeNode props": [
+            {
+              "name": "isLeaf",
+              "type": "boolean",
+              "default": "-",
+              "description": "Determines if this is a leaf node(effective when `loadData` is specified). `false` will force trade TreeNode as a parent node",
+              "descriptionZh": "设置为叶子节点 (设置了 `loadData` 时有效)。为 `false` 时会强制将其作为父节点"
+            }
+          ],
+          "Tree.DirectoryTree props": [
+            {
+              "name": "expandAction",
+              "type": "string | boolean",
+              "default": "`click`",
+              "description": "Directory open logic, optional: false | `click` | `doubleClick`",
+              "descriptionZh": "目录展开逻辑，可选：false | `click` | `doubleClick`"
+            }
+          ]
+        }
       }
     },
     {

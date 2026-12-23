@@ -1,6 +1,14 @@
 {
   "version": "4.19.5",
   "majorVersion": "v4",
+  "apiVersions": [
+    "4.19.0",
+    "4.19.1",
+    "4.19.2",
+    "4.19.3",
+    "4.19.4",
+    "4.19.5"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -289,7 +297,21 @@
           "descriptionZh": "共有四种样式 `success`、`info`、`warning`、`error`。",
           "code": "import { Alert } from 'antd';\n\nReactDOM.render(\n  <>\n    <Alert message=\"Success Text\" type=\"success\" />\n    <Alert message=\"Info Text\" type=\"info\" />\n    <Alert message=\"Warning Text\" type=\"warning\" />\n    <Alert message=\"Error Text\" type=\"error\" />\n  </>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.19.2": {
+          "Alert": [
+            {
+              "name": "closeIcon",
+              "type": "ReactNode",
+              "default": "<CloseOutlined />",
+              "description": "Custom close icon",
+              "since": "4.17.0",
+              "descriptionZh": "自定义关闭 Icon"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Anchor",
@@ -2532,7 +2554,15 @@
           "descriptionZh": "使用 `status` 为 Cascader 添加状态，可选 `error` 或者 `warning`。",
           "code": "import { Cascader, Space } from 'antd';\n\nconst Validation: React.FC = () => (\n  <Space direction=\"vertical\">\n    <Cascader status=\"error\" placeholder=\"Error\" />\n    <Cascader status=\"warning\" multiple placeholder=\"Warning multiple\" />\n  </Space>\n);\n\nReactDOM.render(<Validation />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.19.2": {
+          "Cascader": [
+            "removeIcon",
+            "clearIcon"
+          ]
+        }
+      }
     },
     {
       "name": "Checkbox",
@@ -4478,7 +4508,41 @@
           "descriptionZh": "需要快速预览对象概要时使用，点击遮罩区关闭。",
           "code": "import { Drawer, List, Avatar, Divider, Col, Row } from 'antd';\n\nconst DescriptionItem = ({ title, content }) => (\n  <div className=\"site-description-item-profile-wrapper\">\n    <p className=\"site-description-item-profile-p-label\">{title}:</p>\n    {content}\n  </div>\n);\n\nclass App extends React.Component {\n  state = { visible: false };\n\n  showDrawer = () => {\n    this.setState({\n      visible: true,\n    });\n  };\n\n  onClose = () => {\n    this.setState({\n      visible: false,\n    });\n  };\n\n  render() {\n    return (\n      <>\n        <List\n          dataSource={[\n            {\n              name: 'Lily',\n            },\n            {\n              name: 'Lily',\n            },\n          ]}\n          bordered\n          renderItem={item => (\n            <List.Item\n              key={item.id}\n              actions={[\n                <a onClick={this.showDrawer} key={`a-${item.id}`}>\n                  View Profile\n                </a>,\n              ]}\n            >\n              <List.Item.Meta\n                avatar={\n                  <Avatar src=\"https://gw.alipayobjects.com/zos/rmsportal/BiazfanxmamNRoxxVxka.png\" />\n                }\n                title={<a href=\"https://ant.design/index-cn\">{item.name}</a>}\n                description=\"Progresser XTech\"\n              />\n            </List.Item>\n          )}\n        />\n        <Drawer\n          width={640}\n          placement=\"right\"\n          closable={false}\n          onClose={this.onClose}\n          visible={this.state.visible}\n        >\n          <p className=\"site-description-item-profile-p\" style={{ marginBottom: 24 }}>\n            User Profile\n          </p>\n          <p className=\"site-description-item-profile-p\">Personal</p>\n          <Row>\n            <Col span={12}>\n              <DescriptionItem title=\"Full Name\" content=\"Lily\" />\n            </Col>\n            <Col span={12}>\n              <DescriptionItem title=\"Account\" content=\"AntDesign@example.com\" />\n            </Col>\n          </Row>\n          <Row>\n            <Col span={12}>\n              <DescriptionItem title=\"City\" content=\"HangZhou\" />\n            </Col>\n            <Col span={12}>\n              <DescriptionItem title=\"Country\" content=\"China🇨🇳\" />\n            </Col>\n          </Row>\n          <Row>\n            <Col span={12}>\n              <DescriptionItem title=\"Birthday\" content=\"February 2,1900\" />\n            </Col>\n            <Col span={12}>\n              <DescriptionItem title=\"Website\" content=\"-\" />\n            </Col>\n          </Row>\n          <Row>\n            <Col span={24}>\n              <DescriptionItem\n                title=\"Message\"\n                content=\"Make things as simple as possible but no simpler.\"\n              />\n            </Col>\n          </Row>\n          <Divider />\n          <p className=\"site-description-item-profile-p\">Company</p>\n          <Row>\n            <Col span={12}>\n              <DescriptionItem title=\"Position\" content=\"Programmer\" />\n            </Col>\n            <Col span={12}>\n              <DescriptionItem title=\"Responsibilities\" content=\"Coding\" />\n            </Col>\n          </Row>\n          <Row>\n            <Col span={12}>\n              <DescriptionItem title=\"Department\" content=\"XTech\" />\n            </Col>\n            <Col span={12}>\n              <DescriptionItem title=\"Supervisor\" content={<a>Lin</a>} />\n            </Col>\n          </Row>\n          <Row>\n            <Col span={24}>\n              <DescriptionItem\n                title=\"Skills\"\n                content=\"C / C + +, data structures, software engineering, operating systems, computer networks, databases, compiler theory, computer architecture, Microcomputer Principle and Interface Technology, Computer English, Java, ASP, etc.\"\n              />\n            </Col>\n          </Row>\n          <Divider />\n          <p className=\"site-description-item-profile-p\">Contacts</p>\n          <Row>\n            <Col span={12}>\n              <DescriptionItem title=\"Email\" content=\"AntDesign@example.com\" />\n            </Col>\n            <Col span={12}>\n              <DescriptionItem title=\"Phone Number\" content=\"+86 181 0000 0000\" />\n            </Col>\n          </Row>\n          <Row>\n            <Col span={24}>\n              <DescriptionItem\n                title=\"Github\"\n                content={\n                  <a href=\"http://github.com/ant-design/ant-design/\">\n                    github.com/ant-design/ant-design/\n                  </a>\n                }\n              />\n            </Col>\n          </Row>\n        </Drawer>\n      </>\n    );\n  }\n}\n\nReactDOM.render(<App />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.19.3": {
+          "Drawer": [
+            {
+              "name": "height",
+              "type": "string | number",
+              "default": "256",
+              "description": "Placement is `top` or `bottom`, height of the Drawer dialog",
+              "descriptionZh": "高度, 在 `placement` 为 `top` 或 `bottom` 时使用"
+            },
+            {
+              "name": "headerStyle",
+              "type": "object",
+              "default": "-",
+              "description": "Style of the drawer header part",
+              "descriptionZh": "用于设置 Drawer 头部的样式"
+            },
+            {
+              "name": "drawerStyle",
+              "type": "object",
+              "default": "-",
+              "description": "Style of the popup layer element",
+              "descriptionZh": "用于设置 Drawer 弹出层的样式"
+            },
+            {
+              "name": "bodyStyle",
+              "type": "object",
+              "default": "-",
+              "description": "Style of the drawer content part",
+              "descriptionZh": "可用于设置 Drawer 内容部分的样式"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Dropdown",
@@ -6767,7 +6831,20 @@
           "descriptionZh": "结合 [Tooltip](/components/tooltip) 组件，实现一个数值输入框，方便内容超长时的全量展现。",
           "code": "import { Input, Tooltip } from 'antd';\n\nfunction formatNumber(value) {\n  value += '';\n  const list = value.split('.');\n  const prefix = list[0].charAt(0) === '-' ? '-' : '';\n  let num = prefix ? list[0].slice(1) : list[0];\n  let result = '';\n  while (num.length > 3) {\n    result = `,${num.slice(-3)}${result}`;\n    num = num.slice(0, num.length - 3);\n  }\n  if (num) {\n    result = num + result;\n  }\n  return `${prefix}${result}${list[1] ? `.${list[1]}` : ''}`;\n}\n\nclass NumericInput extends React.Component {\n  onChange = e => {\n    const { value } = e.target;\n    const reg = /^-?\\d*(\\.\\d*)?$/;\n    if ((!isNaN(value) && reg.test(value)) || value === '' || value === '-') {\n      this.props.onChange(value);\n    }\n  };\n\n  // '.' at the end or only '-' in the input box.\n  onBlur = () => {\n    const { value, onBlur, onChange } = this.props;\n    let valueTemp = value;\n    if (value.charAt(value.length - 1) === '.' || value === '-') {\n      valueTemp = value.slice(0, -1);\n    }\n    onChange(valueTemp.replace(/0*(\\d+)/, '$1'));\n    if (onBlur) {\n      onBlur();\n    }\n  };\n\n  render() {\n    const { value } = this.props;\n    const title = value ? (\n      <span className=\"numeric-input-title\">{value !== '-' ? formatNumber(value) : '-'}</span>\n    ) : (\n      'Input a number'\n    );\n    return (\n      <Tooltip\n        trigger={['focus']}\n        title={title}\n        placement=\"topLeft\"\n        overlayClassName=\"numeric-input\"\n      >\n        <Input\n          {...this.props}\n          onChange={this.onChange}\n          onBlur={this.onBlur}\n          placeholder=\"Input a number\"\n          maxLength={25}\n        />\n      </Tooltip>\n    );\n  }\n}\n\nclass NumericInputDemo extends React.Component {\n  constructor(props) {\n    super(props);\n    this.state = { value: '' };\n  }\n\n  onChange = value => {\n    this.setState({ value });\n  };\n\n  render() {\n    return (\n      <NumericInput style={{ width: 120 }} value={this.state.value} onChange={this.onChange} />\n    );\n  }\n}\n\nReactDOM.render(<NumericInputDemo />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.19.2": {
+          "Input": [
+            {
+              "name": "size",
+              "type": "`large` | `middle` | `small`",
+              "default": "-",
+              "description": "The size of the input box. Note: in the context of a form, the `large` size is used",
+              "descriptionZh": "控件大小。注：标准表单内的输入框大小限制为 `large`"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "InputNumber",
@@ -11233,7 +11310,21 @@
           "descriptionZh": "tags select，随意输入的内容（scroll the menu）。",
           "code": "import { Select } from 'antd';\n\nconst { Option } = Select;\n\nconst children = [];\nfor (let i = 10; i < 36; i++) {\n  children.push(<Option key={i.toString(36) + i}>{i.toString(36) + i}</Option>);\n}\n\nfunction handleChange(value) {\n  console.log(`selected ${value}`);\n}\n\nReactDOM.render(\n  <Select mode=\"tags\" style={{ width: '100%' }} placeholder=\"Tags Mode\" onChange={handleChange}>\n    {children}\n  </Select>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.19.1": {
+          "Select": [
+            {
+              "name": "fieldNames",
+              "type": "object",
+              "default": "{ label: `label`, key: `key`, options: `options` }",
+              "description": "Customize node title, key, options field name",
+              "since": "4.17.0",
+              "descriptionZh": "自定义节点 label、key、options 的字段"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Skeleton",
@@ -11933,7 +12024,20 @@
           "descriptionZh": "自定义描述文案。",
           "code": "import { Spin, Alert } from 'antd';\n\nReactDOM.render(\n  <Spin tip=\"Loading...\">\n    <Alert\n      message=\"Alert message title\"\n      description=\"Further details about the context of this alert.\"\n      type=\"info\"\n    />\n  </Spin>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.19.1": {
+          "Spin": [
+            {
+              "name": "spinning",
+              "type": "boolean",
+              "default": "true",
+              "description": "Whether Spin is spinning",
+              "descriptionZh": "是否为加载中状态"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Statistic",
@@ -13528,7 +13632,20 @@
           "descriptionZh": "通过 `react-window` 引入虚拟滚动方案，实现 100000 条数据的高性能表格。",
           "code": "import React, { useState, useEffect, useRef } from 'react';\nimport { VariableSizeGrid as Grid } from 'react-window';\nimport ResizeObserver from 'rc-resize-observer';\nimport classNames from 'classnames';\nimport { Table } from 'antd';\n\nfunction VirtualTable(props: Parameters<typeof Table>[0]) {\n  const { columns, scroll } = props;\n  const [tableWidth, setTableWidth] = useState(0);\n\n  const widthColumnCount = columns!.filter(({ width }) => !width).length;\n  const mergedColumns = columns!.map(column => {\n    if (column.width) {\n      return column;\n    }\n\n    return {\n      ...column,\n      width: Math.floor(tableWidth / widthColumnCount),\n    };\n  });\n\n  const gridRef = useRef<any>();\n  const [connectObject] = useState<any>(() => {\n    const obj = {};\n    Object.defineProperty(obj, 'scrollLeft', {\n      get: () => null,\n      set: (scrollLeft: number) => {\n        if (gridRef.current) {\n          gridRef.current.scrollTo({ scrollLeft });\n        }\n      },\n    });\n\n    return obj;\n  });\n\n  const resetVirtualGrid = () => {\n    gridRef.current.resetAfterIndices({\n      columnIndex: 0,\n      shouldForceUpdate: true,\n    });\n  };\n\n  useEffect(() => resetVirtualGrid, [tableWidth]);\n\n  const renderVirtualList = (rawData: object[], { scrollbarSize, ref, onScroll }: any) => {\n    ref.current = connectObject;\n    const totalHeight = rawData.length * 54;\n\n    return (\n      <Grid\n        ref={gridRef}\n        className=\"virtual-grid\"\n        columnCount={mergedColumns.length}\n        columnWidth={(index: number) => {\n          const { width } = mergedColumns[index];\n          return totalHeight > scroll!.y! && index === mergedColumns.length - 1\n            ? (width as number) - scrollbarSize - 1\n            : (width as number);\n        }}\n        height={scroll!.y as number}\n        rowCount={rawData.length}\n        rowHeight={() => 54}\n        width={tableWidth}\n        onScroll={({ scrollLeft }: { scrollLeft: number }) => {\n          onScroll({ scrollLeft });\n        }}\n      >\n        {({\n          columnIndex,\n          rowIndex,\n          style,\n        }: {\n          columnIndex: number;\n          rowIndex: number;\n          style: React.CSSProperties;\n        }) => (\n          <div\n            className={classNames('virtual-table-cell', {\n              'virtual-table-cell-last': columnIndex === mergedColumns.length - 1,\n            })}\n            style={style}\n          >\n            {(rawData[rowIndex] as any)[(mergedColumns as any)[columnIndex].dataIndex]}\n          </div>\n        )}\n      </Grid>\n    );\n  };\n\n  return (\n    <ResizeObserver\n      onResize={({ width }) => {\n        setTableWidth(width);\n      }}\n    >\n      <Table\n        {...props}\n        className=\"virtual-table\"\n        columns={mergedColumns}\n        pagination={false}\n        components={{\n          body: renderVirtualList,\n        }}\n      />\n    </ResizeObserver>\n  );\n}\n\n// Usage\nconst columns = [\n  { title: 'A', dataIndex: 'key', width: 150 },\n  { title: 'B', dataIndex: 'key' },\n  { title: 'C', dataIndex: 'key' },\n  { title: 'D', dataIndex: 'key' },\n  { title: 'E', dataIndex: 'key', width: 200 },\n  { title: 'F', dataIndex: 'key', width: 100 },\n];\n\nconst data = Array.from({ length: 100000 }, (_, key) => ({ key }));\n\nReactDOM.render(\n  <VirtualTable columns={columns} dataSource={data} scroll={{ y: 300, x: '100vw' }} />,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.19.1": {
+          "Table": [
+            {
+              "name": "components",
+              "type": "[TableComponents](https://git.io/fANxz)",
+              "default": "-",
+              "description": "Override default table elements",
+              "descriptionZh": "覆盖默认的 table 元素"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Tabs",
@@ -13828,7 +13945,20 @@
           "descriptionZh": "可以左右、上下滑动，容纳更多标签。",
           "code": "import { Tabs, Radio } from 'antd';\n\nconst { TabPane } = Tabs;\n\nclass SlidingTabsDemo extends React.Component {\n  constructor(props) {\n    super(props);\n    this.state = {\n      mode: 'top',\n    };\n  }\n\n  handleModeChange = e => {\n    const mode = e.target.value;\n    this.setState({ mode });\n  };\n\n  render() {\n    const { mode } = this.state;\n    return (\n      <div>\n        <Radio.Group onChange={this.handleModeChange} value={mode} style={{ marginBottom: 8 }}>\n          <Radio.Button value=\"top\">Horizontal</Radio.Button>\n          <Radio.Button value=\"left\">Vertical</Radio.Button>\n        </Radio.Group>\n        <Tabs defaultActiveKey=\"1\" tabPosition={mode} style={{ height: 220 }}>\n          {[...Array.from({ length: 30 }, (v, i) => i)].map(i => (\n            <TabPane tab={`Tab-${i}`} key={i} disabled={i === 28}>\n              Content of tab {i}\n            </TabPane>\n          ))}\n        </Tabs>\n      </div>\n    );\n  }\n}\n\nReactDOM.render(<SlidingTabsDemo />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.19.3": {
+          "Tabs": [
+            {
+              "name": "tabBarStyle",
+              "type": "object",
+              "default": "-",
+              "description": "Tab bar style object",
+              "descriptionZh": "tab bar 的样式对象"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Tag",
@@ -14107,7 +14237,20 @@
           "descriptionZh": "时间轴点可以在内容的右边。",
           "code": "import { Timeline } from 'antd';\nimport { ClockCircleOutlined } from '@ant-design/icons';\n\nReactDOM.render(\n  <Timeline mode=\"right\">\n    <Timeline.Item>Create a services site 2015-09-01</Timeline.Item>\n    <Timeline.Item>Solve initial network problems 2015-09-01</Timeline.Item>\n    <Timeline.Item dot={<ClockCircleOutlined style={{ fontSize: '16px' }} />} color=\"red\">\n      Technical testing 2015-09-01\n    </Timeline.Item>\n    <Timeline.Item>Network problems being solved 2015-09-01</Timeline.Item>\n  </Timeline>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.19.1": {
+          "Timeline.Item": [
+            {
+              "name": "color",
+              "type": "string",
+              "default": "`blue`",
+              "description": "Set the circle's color to `blue`, `red`, `green`, `gray` or other custom colors",
+              "descriptionZh": "指定圆圈颜色 `blue`, `red`, `green`, `gray`，或自定义的色值"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "TimePicker",
@@ -15400,7 +15543,20 @@
           "descriptionZh": "使用 `height` 属性则切换为虚拟滚动。",
           "code": "import { Tree } from 'antd';\n\nfunction dig(path = '0', level = 3) {\n  const list = [];\n  for (let i = 0; i < 10; i += 1) {\n    const key = `${path}-${i}`;\n    const treeNode = {\n      title: key,\n      key,\n    };\n\n    if (level > 0) {\n      treeNode.children = dig(key, level - 1);\n    }\n\n    list.push(treeNode);\n  }\n  return list;\n}\n\nconst treeData = dig();\n\nReactDOM.render(<Tree treeData={treeData} height={233} defaultExpandAll />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.19.2": {
+          "Tree": [
+            {
+              "name": "treeLoadedKeys",
+              "type": "string[]",
+              "default": "[]",
+              "description": "(Controlled) Set loaded tree nodes, work with `loadData` only",
+              "descriptionZh": "（受控）已经加载的节点，需要配合 `loadData` 使用"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "TreeSelect",
@@ -15914,7 +16070,14 @@
           "descriptionZh": "通过 `treeLine` 配置线性样式。",
           "code": "import { TreeSelect, Switch, Space } from 'antd';\n\nconst { TreeNode } = TreeSelect;\n\nconst Demo = () => {\n  const [treeLine, setTreeLine] = React.useState(true);\n  const [showLeafIcon, setShowLeafIcon] = React.useState(false);\n\n  return (\n    <Space direction=\"vertical\">\n      <Switch\n        checkedChildren=\"treeLine\"\n        unCheckedChildren=\"treeLine\"\n        checked={treeLine}\n        onChange={() => setTreeLine(!treeLine)}\n      />\n      <Switch\n        disabled={!treeLine}\n        checkedChildren=\"showLeafIcon\"\n        unCheckedChildren=\"showLeafIcon\"\n        checked={showLeafIcon}\n        onChange={() => setShowLeafIcon(!showLeafIcon)}\n      />\n      <TreeSelect treeLine={treeLine && { showLeafIcon }} style={{ width: 300 }}>\n        <TreeNode value=\"parent 1\" title=\"parent 1\">\n          <TreeNode value=\"parent 1-0\" title=\"parent 1-0\">\n            <TreeNode value=\"leaf1\" title=\"my leaf\" />\n            <TreeNode value=\"leaf2\" title=\"your leaf\" />\n          </TreeNode>\n          <TreeNode value=\"parent 1-1\" title=\"parent 1-1\">\n            <TreeNode value=\"sss\" title=\"sss\" />\n          </TreeNode>\n        </TreeNode>\n      </TreeSelect>\n    </Space>\n  );\n};\n\nReactDOM.render(<Demo />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.19.2": {
+          "TreeSelect": [
+            "treeLoadedKeys"
+          ]
+        }
+      }
     },
     {
       "name": "Typography",

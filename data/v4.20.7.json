@@ -1,6 +1,16 @@
 {
   "version": "4.20.7",
   "majorVersion": "v4",
+  "apiVersions": [
+    "4.20.0",
+    "4.20.1",
+    "4.20.2",
+    "4.20.3",
+    "4.20.4",
+    "4.20.5",
+    "4.20.6",
+    "4.20.7"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -2540,7 +2550,21 @@
           "descriptionZh": "使用 `status` 为 Cascader 添加状态，可选 `error` 或者 `warning`。",
           "code": "import React from 'react';\nimport { Cascader, Space } from 'antd';\n\nconst App: React.FC = () => (\n  <Space direction=\"vertical\">\n    <Cascader status=\"error\" placeholder=\"Error\" />\n    <Cascader status=\"warning\" multiple placeholder=\"Warning multiple\" />\n  </Space>\n);\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.20.3": {
+          "Cascader": [
+            {
+              "name": "tagRender",
+              "type": "(props) => ReactNode",
+              "default": "-",
+              "description": "Customize tag render when `multiple`",
+              "since": "4.17.0",
+              "descriptionZh": "自定义 tag 内容，多选时生效"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Checkbox",
@@ -2918,7 +2942,20 @@
           "descriptionZh": "你可以通过 `showArrow={false}` 隐藏 `CollapsePanel` 组件的箭头图标。",
           "code": "import React from 'react';\nimport { Collapse } from 'antd';\n\nconst { Panel } = Collapse;\n\nconst text = `\n  A dog is a type of domesticated animal.\n  Known for its loyalty and faithfulness,\n  it can be found as a welcome guest in many households across the world.\n`;\n\nconst App: React.FC = () => {\n  const onChange = (key: string | string[]) => {\n    console.log(key);\n  };\n\n  return (\n    <Collapse defaultActiveKey={['1']} onChange={onChange}>\n      <Panel header=\"This is panel header with arrow icon\" key=\"1\">\n        <p>{text}</p>\n      </Panel>\n      <Panel showArrow={false} header=\"This is panel header with no arrow icon\" key=\"2\">\n        <p>{text}</p>\n      </Panel>\n    </Collapse>\n  );\n};\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.20.6": {
+          "Collapse.Panel": [
+            {
+              "name": "forceRender",
+              "type": "boolean",
+              "default": "false",
+              "description": "Forced render of content on panel, instead of lazy rending after clicking on header",
+              "descriptionZh": "被隐藏时是否渲染 DOM 结构"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Comment",
@@ -10104,7 +10141,27 @@
           "descriptionZh": "带步骤的进度条。",
           "code": "import React from 'react';\nimport { Progress } from 'antd';\n\nconst App: React.FC = () => (\n  <>\n    <Progress percent={50} steps={3} />\n    <br />\n    <Progress percent={30} steps={5} />\n    <br />\n    <Progress percent={100} steps={5} size=\"small\" strokeColor=\"#52c41a\" />\n  </>\n);\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.20.5": {
+          "Progress": [
+            {
+              "name": "status",
+              "type": "string",
+              "default": "-",
+              "description": "To set the status of the progress, options: `success` `exception` `normal` `active`(line only)",
+              "descriptionZh": "状态，可选：`success` `exception` `normal` `active`(仅限 line)"
+            },
+            {
+              "name": "size",
+              "type": "`default` | `small`",
+              "default": "`default`",
+              "description": "To set the size of the progress",
+              "descriptionZh": "进度条大小"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Radio",
@@ -11423,7 +11480,20 @@
           "descriptionZh": "tags select，随意输入的内容（scroll the menu）。",
           "code": "import React from 'react';\nimport { Select } from 'antd';\n\nconst { Option } = Select;\n\nconst children: React.ReactNode[] = [];\nfor (let i = 10; i < 36; i++) {\n  children.push(<Option key={i.toString(36) + i}>{i.toString(36) + i}</Option>);\n}\n\nconst handleChange = (value: string) => {\n  console.log(`selected ${value}`);\n};\n\nconst App: React.FC = () => (\n  <Select mode=\"tags\" style={{ width: '100%' }} placeholder=\"Tags Mode\" onChange={handleChange}>\n    {children}\n  </Select>\n);\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.20.1": {
+          "Select": [
+            {
+              "name": "tokenSeparators",
+              "type": "string[]",
+              "default": "-",
+              "description": "Separator used to tokenize on `tag` and `multiple` mode",
+              "descriptionZh": "在 `tags` 和 `multiple` 模式下自动分词的分隔符"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Skeleton",
@@ -13729,7 +13799,25 @@
           "descriptionZh": "通过 `react-window` 引入虚拟滚动方案，实现 100000 条数据的高性能表格。",
           "code": "import React, { useState, useEffect, useRef } from 'react';\nimport { VariableSizeGrid as Grid } from 'react-window';\nimport ResizeObserver from 'rc-resize-observer';\nimport classNames from 'classnames';\nimport { Table } from 'antd';\n\nconst VirtualTable = (props: Parameters<typeof Table>[0]) => {\n  const { columns, scroll } = props;\n  const [tableWidth, setTableWidth] = useState(0);\n\n  const widthColumnCount = columns!.filter(({ width }) => !width).length;\n  const mergedColumns = columns!.map(column => {\n    if (column.width) {\n      return column;\n    }\n\n    return {\n      ...column,\n      width: Math.floor(tableWidth / widthColumnCount),\n    };\n  });\n\n  const gridRef = useRef<any>();\n  const [connectObject] = useState<any>(() => {\n    const obj = {};\n    Object.defineProperty(obj, 'scrollLeft', {\n      get: () => null,\n      set: (scrollLeft: number) => {\n        if (gridRef.current) {\n          gridRef.current.scrollTo({ scrollLeft });\n        }\n      },\n    });\n\n    return obj;\n  });\n\n  const resetVirtualGrid = () => {\n    gridRef.current.resetAfterIndices({\n      columnIndex: 0,\n      shouldForceUpdate: true,\n    });\n  };\n\n  useEffect(() => resetVirtualGrid, [tableWidth]);\n\n  const renderVirtualList = (rawData: object[], { scrollbarSize, ref, onScroll }: any) => {\n    ref.current = connectObject;\n    const totalHeight = rawData.length * 54;\n\n    return (\n      <Grid\n        ref={gridRef}\n        className=\"virtual-grid\"\n        columnCount={mergedColumns.length}\n        columnWidth={(index: number) => {\n          const { width } = mergedColumns[index];\n          return totalHeight > scroll!.y! && index === mergedColumns.length - 1\n            ? (width as number) - scrollbarSize - 1\n            : (width as number);\n        }}\n        height={scroll!.y as number}\n        rowCount={rawData.length}\n        rowHeight={() => 54}\n        width={tableWidth}\n        onScroll={({ scrollLeft }: { scrollLeft: number }) => {\n          onScroll({ scrollLeft });\n        }}\n      >\n        {({\n          columnIndex,\n          rowIndex,\n          style,\n        }: {\n          columnIndex: number;\n          rowIndex: number;\n          style: React.CSSProperties;\n        }) => (\n          <div\n            className={classNames('virtual-table-cell', {\n              'virtual-table-cell-last': columnIndex === mergedColumns.length - 1,\n            })}\n            style={style}\n          >\n            {(rawData[rowIndex] as any)[(mergedColumns as any)[columnIndex].dataIndex]}\n          </div>\n        )}\n      </Grid>\n    );\n  };\n\n  return (\n    <ResizeObserver\n      onResize={({ width }) => {\n        setTableWidth(width);\n      }}\n    >\n      <Table\n        {...props}\n        className=\"virtual-table\"\n        columns={mergedColumns}\n        pagination={false}\n        components={{\n          body: renderVirtualList,\n        }}\n      />\n    </ResizeObserver>\n  );\n};\n\n// Usage\nconst columns = [\n  { title: 'A', dataIndex: 'key', width: 150 },\n  { title: 'B', dataIndex: 'key' },\n  { title: 'C', dataIndex: 'key' },\n  { title: 'D', dataIndex: 'key' },\n  { title: 'E', dataIndex: 'key', width: 200 },\n  { title: 'F', dataIndex: 'key', width: 100 },\n];\n\nconst data = Array.from({ length: 100000 }, (_, key) => ({ key }));\n\nconst App: React.FC = () => (\n  <VirtualTable columns={columns} dataSource={data} scroll={{ y: 300, x: '100vw' }} />\n);\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.20.4": {
+          "Table.rowSelection": [
+            "onSelectMultiple"
+          ]
+        },
+        "4.20.3": {
+          "Table.Column": [
+            {
+              "name": "editable",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether column can be edited",
+              "descriptionZh": "是否可编辑"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Tabs",
@@ -14029,7 +14117,20 @@
           "descriptionZh": "可以左右、上下滑动，容纳更多标签。",
           "code": "import React, { useState } from 'react';\nimport { Tabs, Radio } from 'antd';\nimport type { RadioChangeEvent } from 'antd';\n\nconst { TabPane } = Tabs;\n\ntype TabPosition = 'left' | 'right' | 'top' | 'bottom';\n\nconst App: React.FC = () => {\n  const [mode, setMode] = useState<TabPosition>('top');\n\n  const handleModeChange = (e: RadioChangeEvent) => {\n    setMode(e.target.value);\n  };\n\n  return (\n    <div>\n      <Radio.Group onChange={handleModeChange} value={mode} style={{ marginBottom: 8 }}>\n        <Radio.Button value=\"top\">Horizontal</Radio.Button>\n        <Radio.Button value=\"left\">Vertical</Radio.Button>\n      </Radio.Group>\n      <Tabs defaultActiveKey=\"1\" tabPosition={mode} style={{ height: 220 }}>\n        {[...Array.from({ length: 30 }, (_, i) => i)].map(i => (\n          <TabPane tab={`Tab-${i}`} key={i} disabled={i === 28}>\n            Content of tab {i}\n          </TabPane>\n        ))}\n      </Tabs>\n    </div>\n  );\n};\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.20.1": {
+          "Tabs": [
+            {
+              "name": "onEdit",
+              "type": "(targetKey, action) => void",
+              "default": "-",
+              "description": "Callback executed when tab is added or removed. Only works while `type=\"editable-card\"`",
+              "descriptionZh": "新增和删除页签的回调，在 `type=\"editable-card\"` 时有效"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Tag",
@@ -15134,7 +15235,20 @@
           "descriptionZh": "使用 Tree 组件作为自定义渲染列表。",
           "code": "import React, { useState } from 'react';\nimport { Transfer, Tree } from 'antd';\nimport type { TransferDirection, TransferItem } from 'antd/es/transfer';\nimport type { DataNode } from 'antd/es/tree';\n\ninterface TreeTransferProps {\n  dataSource: DataNode[];\n  targetKeys: string[];\n  onChange: (targetKeys: string[], direction: TransferDirection, moveKeys: string[]) => void;\n}\n\n// Customize Table Transfer\nconst isChecked = (selectedKeys: (string | number)[], eventKey: string | number) =>\n  selectedKeys.includes(eventKey);\n\nconst generateTree = (treeNodes: DataNode[] = [], checkedKeys: string[] = []): DataNode[] =>\n  treeNodes.map(({ children, ...props }) => ({\n    ...props,\n    disabled: checkedKeys.includes(props.key as string),\n    children: generateTree(children, checkedKeys),\n  }));\n\nconst TreeTransfer = ({ dataSource, targetKeys, ...restProps }: TreeTransferProps) => {\n  const transferDataSource: TransferItem[] = [];\n  function flatten(list: DataNode[] = []) {\n    list.forEach(item => {\n      transferDataSource.push(item as TransferItem);\n      flatten(item.children);\n    });\n  }\n  flatten(dataSource);\n\n  return (\n    <Transfer\n      {...restProps}\n      targetKeys={targetKeys}\n      dataSource={transferDataSource}\n      className=\"tree-transfer\"\n      render={item => item.title!}\n      showSelectAll={false}\n    >\n      {({ direction, onItemSelect, selectedKeys }) => {\n        if (direction === 'left') {\n          const checkedKeys = [...selectedKeys, ...targetKeys];\n          return (\n            <Tree\n              blockNode\n              checkable\n              checkStrictly\n              defaultExpandAll\n              checkedKeys={checkedKeys}\n              treeData={generateTree(dataSource, targetKeys)}\n              onCheck={(_, { node: { key } }) => {\n                onItemSelect(key as string, !isChecked(checkedKeys, key));\n              }}\n              onSelect={(_, { node: { key } }) => {\n                onItemSelect(key as string, !isChecked(checkedKeys, key));\n              }}\n            />\n          );\n        }\n      }}\n    </Transfer>\n  );\n};\n\nconst treeData: DataNode[] = [\n  { key: '0-0', title: '0-0' },\n  {\n    key: '0-1',\n    title: '0-1',\n    children: [\n      { key: '0-1-0', title: '0-1-0' },\n      { key: '0-1-1', title: '0-1-1' },\n    ],\n  },\n  { key: '0-2', title: '0-3' },\n];\n\nconst App: React.FC = () => {\n  const [targetKeys, setTargetKeys] = useState<string[]>([]);\n  const onChange = (keys: string[]) => {\n    setTargetKeys(keys);\n  };\n  return <TreeTransfer dataSource={treeData} targetKeys={targetKeys} onChange={onChange} />;\n};\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.20.1": {
+          "Transfer": [
+            {
+              "name": "dataSource",
+              "type": "[RecordType extends TransferItem = TransferItem](https://git.io/vMM64)[]",
+              "default": "[]",
+              "description": "Used for setting the source data. The elements that are part of this array will be present the left column. Except the elements whose keys are included in `targetKeys` prop",
+              "descriptionZh": "数据源，其中的数据将会被渲染到左边一栏中，`targetKeys` 中指定的除外"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Tree",

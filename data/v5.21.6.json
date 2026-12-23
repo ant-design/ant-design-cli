@@ -1,6 +1,15 @@
 {
   "version": "5.21.6",
   "majorVersion": "v5",
+  "apiVersions": [
+    "5.21.0",
+    "5.21.1",
+    "5.21.2",
+    "5.21.3",
+    "5.21.4",
+    "5.21.5",
+    "5.21.6"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -2470,7 +2479,34 @@
       "nameZh": "日历",
       "since": "4.0.0",
       "doc": "\n## When To Use\n\nWhen data is in the form of dates, such as schedules, timetables, prices calendar, lunar calendar. This component also supports Year/Month switch.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\" clientOnly>Basic</code>\n<code src=\"./demo/notice-calendar.tsx\" clientOnly>Notice Calendar</code>\n<code src=\"./demo/card.tsx\" clientOnly>Card</code>\n<code src=\"./demo/select.tsx\" clientOnly>Selectable Calendar</code>\n<code src=\"./demo/lunar.tsx\" clientOnly>Lunar Calendar</code>\n<code src=\"./demo/customize-header.tsx\" clientOnly>Customize Header</code>\n<code src=\"./demo/component-token.tsx\" debug>Component Token</code>\n\n## API\n\nCommon props ref：[Common props](/docs/react/common-props)\n\n**Note:** Part of the Calendar's locale is read from `value`. So, please set the locale of `dayjs` correctly.\n\n```jsx\n// The default locale is en-US, if you want to use other locale, just set locale in entry file globally.\n// import dayjs from 'dayjs';\n// import 'dayjs/locale/zh-cn';\n// dayjs.locale('zh-cn');\n\n<Calendar cellRender={cellRender} onPanelChange={onPanelChange} onSelect={onSelect} />\n```\n\n| Property | Description | Type | Default | Version |\n| --- | --- | --- | --- | --- |\n| cellRender | Customize cell content | function(current: dayjs, today: dayjs, info: { originNode: React.ReactElement,today: DateType, range?: 'start' \\| 'end', type: PanelMode, locale?: Locale, subType?: 'hour' \\| 'minute' \\| 'second' \\| 'meridiem' }) => React.ReactNode | - | 5.4.0 |\n| dateFullCellRender | Customize the display of the date cell, the returned content will override the cell | function(date: Dayjs): ReactNode | - | |\n| fullCellRender | Customize cell content | function(current: dayjs, today: dayjs, info: { originNode: React.ReactElement,today: DateType, range?: 'start' \\| 'end', type: PanelMode, locale?: Locale, subType?: 'hour' \\| 'minute' \\| 'second' \\| 'meridiem' }) => React.ReactNode | - | 5.4.0 |\n| defaultValue | The date selected by default | [dayjs](https://day.js.org/) | - | |\n| disabledDate | Function that specifies the dates that cannot be selected, `currentDate` is same dayjs object as `value` prop which you shouldn't mutate it](https://github.com/ant-design/ant-design/issues/30987) | (currentDate: Dayjs) => boolean | - | |\n| fullscreen | Whether to display in full-screen | boolean | true | |\n| headerRender | Render custom header in panel | function(object:{value: Dayjs, type: string, onChange: f(), onTypeChange: f()}) | - | |\n| locale | The calendar's locale | object | [(default)](https://github.com/ant-design/ant-design/blob/master/components/date-picker/locale/example.json) | |\n| mode | The display mode of the calendar | `month` \\| `year` | `month` | |\n| validRange | To set valid range | \\[[dayjs](https://day.js.org/), [dayjs](https://day.js.org/)] | - | |\n| value | The current selected date | [dayjs](https://day.js.org/) | - | |\n| onChange | Callback for when date changes | function(date: Dayjs) | - | |\n| onPanelChange | Callback for when panel changes | function(date: Dayjs, mode: string) | - | |\n| onSelect | Callback for when a date is selected, include source info | function(date: Dayjs, info: { source: 'year' \\| 'month' \\| 'date' \\| 'customize' }) | - | `info`: 5.6.0 |\n\n## Design Token\n\n<ComponentTokenTable component=\"Calendar\"></ComponentTokenTable>\n\n## FAQ\n\n### How to use Calendar with customize date library?\n\nSee [Use custom date library](/docs/react/use-custom-date-library#calendar)\n\n### How to set locale for date-related components?\n\nSee [How to set locale for date-related components](/components/date-picker/#localization)\n\n### Date-related components locale is not working?\n\nSee FAQ [Date-related-components-locale-is-not-working?](/docs/react/faq#date-related-components-locale-is-not-working)\n\n### How to get date from panel click?\n\n`onSelect` provide `info.source` to help on this:\n\n```tsx\n<Calendar\n onSelect={(date, { source }) => {\n if (source === 'date') {\n console.log('Panel Select:', source);\n }\n }}\n/>\n```\n",
-      "docZh": "\n## 何时使用\n\n当数据是日期或按照日期划分时，例如日程、课表、价格日历等，农历等。目前支持年/月切换。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\" clientOnly>基本</code>\n<code src=\"./demo/notice-calendar.tsx\" clientOnly>通知事项日历</code>\n<code src=\"./demo/card.tsx\" clientOnly>卡片模式</code>\n<code src=\"./demo/select.tsx\" clientOnly>选择功能</code>\n<code src=\"./demo/lunar.tsx\" clientOnly>农历日历</code>\n<code src=\"./demo/customize-header.tsx\" clientOnly>自定义头部</code>\n<code src=\"./demo/component-token.tsx\" debug>组件 Token</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n**注意**：Calendar 部分 locale 是从 value 中读取，所以请先正确设置 dayjs 的 locale。\n\n```jsx\n// 默认语言为 en-US，所以如果需要使用其他语言，推荐在入口文件全局设置 locale\n// import dayjs from 'dayjs';\n// import 'dayjs/locale/zh-cn';\n// dayjs.locale('zh-cn');\n\n<Calendar cellRender={cellRender} onPanelChange={onPanelChange} onSelect={onSelect} />\n```\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| cellRender | 自定义单元格的内容 | function(current: dayjs, today: dayjs, info: { originNode: React.ReactElement,today: DateType, range?: 'start' \\| 'end', type: PanelMode, locale?: Locale, subType?: 'hour' \\| 'minute' \\| 'second' \\| 'meridiem' }) => React.ReactNode | - | 5.4.0 |\n| dateFullCellRender | 自定义渲染日期单元格，返回内容覆盖单元格，>= 5.4.0 请用 `fullCellRender` | function(date: Dayjs): ReactNode | - | < 5.4.0 |\n| fullCellRender | 自定义单元格的内容 | function(current: dayjs, today: dayjs, info: { originNode: React.ReactElement,today: DateType, range?: 'start' \\| 'end', type: PanelMode, locale?: Locale, subType?: 'hour' \\| 'minute' \\| 'second' \\| 'meridiem' }) => React.ReactNode | - | 5.4.0 |\n| defaultValue | 默认展示的日期 | [dayjs](https://day.js.org/) | - | |\n| disabledDate | 不可选择的日期，参数为当前 `value`，注意使用时[不要直接修改](https://github.com/ant-design/ant-design/issues/30987) | (currentDate: Dayjs) => boolean | - | |\n| fullscreen | 是否全屏显示 | boolean | true | |\n| headerRender | 自定义头部内容 | function(object:{value: Dayjs, type: string, onChange: f(), onTypeChange: f()}) | - | |\n| locale | 国际化配置 | object | [(默认配置)](https://github.com/ant-design/ant-design/blob/master/components/date-picker/locale/example.json) | |\n| mode | 初始模式 | `month` \\| `year` | `month` | |\n| validRange | 设置可以显示的日期 | \\[[dayjs](https://day.js.org/), [dayjs](https://day.js.org/)] | - | |\n| value | 展示日期 | [dayjs](https://day.js.org/) | - | |\n| onChange | 日期变化回调 | function(date: Dayjs) | - | |\n| onPanelChange | 日期面板变化回调 | function(date: Dayjs, mode: string) | - | |\n| onSelect | 选择日期回调，包含来源信息 | function(date: Dayjs, info: { source: 'year' \\| 'month' \\| 'date' \\| 'customize' }) | - | `info`: 5.6.0 |\n\n## 主题变量（Design Token）\n\n<ComponentTokenTable component=\"Calendar\"></ComponentTokenTable>\n\n## FAQ\n\n### 如何在 Calendar 中使用自定义日期库\n\n参考 [使用自定义日期库](/docs/react/use-custom-date-library#calendar)。\n\n### 如何给日期类组件配置国际化？\n\n参考 [如何给日期类组件配置国际化](/components/date-picker-cn#%E5%9B%BD%E9%99%85%E5%8C%96%E9%85%8D%E7%BD%AE)。\n\n### 为什么时间类组件的国际化 locale 设置不生效？\n\n参考 FAQ [为什么时间类组件的国际化 locale 设置不生效？](/docs/react/faq#为什么时间类组件的国际化-locale-设置不生效)。\n\n### 如何仅获取来自面板点击的日期？\n\n`onSelect` 事件提供额外的来源信息，你可以通过 `info.source` 来判断来源：\n\n```tsx\n<Calendar\n onSelect={(date, { source }) => {\n if (source === 'date') {\n console.log('Panel Select:', source);\n }\n }}\n/>\n```\n"
+      "docZh": "\n## 何时使用\n\n当数据是日期或按照日期划分时，例如日程、课表、价格日历等，农历等。目前支持年/月切换。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\" clientOnly>基本</code>\n<code src=\"./demo/notice-calendar.tsx\" clientOnly>通知事项日历</code>\n<code src=\"./demo/card.tsx\" clientOnly>卡片模式</code>\n<code src=\"./demo/select.tsx\" clientOnly>选择功能</code>\n<code src=\"./demo/lunar.tsx\" clientOnly>农历日历</code>\n<code src=\"./demo/customize-header.tsx\" clientOnly>自定义头部</code>\n<code src=\"./demo/component-token.tsx\" debug>组件 Token</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n**注意**：Calendar 部分 locale 是从 value 中读取，所以请先正确设置 dayjs 的 locale。\n\n```jsx\n// 默认语言为 en-US，所以如果需要使用其他语言，推荐在入口文件全局设置 locale\n// import dayjs from 'dayjs';\n// import 'dayjs/locale/zh-cn';\n// dayjs.locale('zh-cn');\n\n<Calendar cellRender={cellRender} onPanelChange={onPanelChange} onSelect={onSelect} />\n```\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| cellRender | 自定义单元格的内容 | function(current: dayjs, today: dayjs, info: { originNode: React.ReactElement,today: DateType, range?: 'start' \\| 'end', type: PanelMode, locale?: Locale, subType?: 'hour' \\| 'minute' \\| 'second' \\| 'meridiem' }) => React.ReactNode | - | 5.4.0 |\n| dateFullCellRender | 自定义渲染日期单元格，返回内容覆盖单元格，>= 5.4.0 请用 `fullCellRender` | function(date: Dayjs): ReactNode | - | < 5.4.0 |\n| fullCellRender | 自定义单元格的内容 | function(current: dayjs, today: dayjs, info: { originNode: React.ReactElement,today: DateType, range?: 'start' \\| 'end', type: PanelMode, locale?: Locale, subType?: 'hour' \\| 'minute' \\| 'second' \\| 'meridiem' }) => React.ReactNode | - | 5.4.0 |\n| defaultValue | 默认展示的日期 | [dayjs](https://day.js.org/) | - | |\n| disabledDate | 不可选择的日期，参数为当前 `value`，注意使用时[不要直接修改](https://github.com/ant-design/ant-design/issues/30987) | (currentDate: Dayjs) => boolean | - | |\n| fullscreen | 是否全屏显示 | boolean | true | |\n| headerRender | 自定义头部内容 | function(object:{value: Dayjs, type: string, onChange: f(), onTypeChange: f()}) | - | |\n| locale | 国际化配置 | object | [(默认配置)](https://github.com/ant-design/ant-design/blob/master/components/date-picker/locale/example.json) | |\n| mode | 初始模式 | `month` \\| `year` | `month` | |\n| validRange | 设置可以显示的日期 | \\[[dayjs](https://day.js.org/), [dayjs](https://day.js.org/)] | - | |\n| value | 展示日期 | [dayjs](https://day.js.org/) | - | |\n| onChange | 日期变化回调 | function(date: Dayjs) | - | |\n| onPanelChange | 日期面板变化回调 | function(date: Dayjs, mode: string) | - | |\n| onSelect | 选择日期回调，包含来源信息 | function(date: Dayjs, info: { source: 'year' \\| 'month' \\| 'date' \\| 'customize' }) | - | `info`: 5.6.0 |\n\n## 主题变量（Design Token）\n\n<ComponentTokenTable component=\"Calendar\"></ComponentTokenTable>\n\n## FAQ\n\n### 如何在 Calendar 中使用自定义日期库\n\n参考 [使用自定义日期库](/docs/react/use-custom-date-library#calendar)。\n\n### 如何给日期类组件配置国际化？\n\n参考 [如何给日期类组件配置国际化](/components/date-picker-cn#%E5%9B%BD%E9%99%85%E5%8C%96%E9%85%8D%E7%BD%AE)。\n\n### 为什么时间类组件的国际化 locale 设置不生效？\n\n参考 FAQ [为什么时间类组件的国际化 locale 设置不生效？](/docs/react/faq#为什么时间类组件的国际化-locale-设置不生效)。\n\n### 如何仅获取来自面板点击的日期？\n\n`onSelect` 事件提供额外的来源信息，你可以通过 `info.source` 来判断来源：\n\n```tsx\n<Calendar\n onSelect={(date, { source }) => {\n if (source === 'date') {\n console.log('Panel Select:', source);\n }\n }}\n/>\n```\n",
+      "apiHistory": {
+        "5.21.2": {
+          "Calendar": [
+            {
+              "name": "monthFullCellRender",
+              "type": "function(date: Dayjs): ReactNode",
+              "default": "-",
+              "description": "Customize the display of the month cell, the returned content will override the cell",
+              "descriptionZh": "自定义渲染月单元格，返回内容覆盖单元格，>= 5.4.0 请用 `fullCellRender`"
+            },
+            {
+              "name": "monthCellRender",
+              "type": "function(date: Dayjs): ReactNode",
+              "default": "-",
+              "description": "Customize the display of the month cell, the returned content will be appended to the cell",
+              "descriptionZh": "自定义渲染月单元格，返回内容会被追加到单元格，>= 5.4.0 请用 `cellRender`"
+            },
+            {
+              "name": "dateCellRender",
+              "type": "function(date: Dayjs): ReactNode",
+              "default": "-",
+              "description": "Customize the display of the date cell, the returned content will be appended to the cell",
+              "descriptionZh": "自定义渲染日期单元格，返回内容会被追加到单元格，>= 5.4.0 请用 `cellRender`"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Card",
@@ -4203,6 +4239,20 @@
             "descriptionZh": "是否展示当前面板上的箭头（为 false 时，collapsible 不能设为 icon）"
           }
         ]
+      },
+      "apiHistory": {
+        "5.21.2": {
+          "Collapse": [
+            {
+              "name": "collapsible",
+              "type": "`header` | `icon` | `disabled`",
+              "default": "-",
+              "description": "Specify whether the panels of children be collapsible or the trigger area of collapsible",
+              "since": "4.9.0",
+              "descriptionZh": "所有子面板是否可折叠或指定可折叠触发区域"
+            }
+          ]
+        }
       }
     },
     {
@@ -6468,6 +6518,25 @@
             "descriptionZh": "失焦时回调"
           }
         ]
+      },
+      "apiHistory": {
+        "5.21.5": {
+          "DatePicker.DatePicker\\[picker=week]": [
+            "showWeek"
+          ]
+        },
+        "5.21.0": {
+          "DatePicker": [
+            {
+              "name": "disabledDate",
+              "type": "(currentDate: dayjs, info: { from?: dayjs }) => boolean",
+              "default": "-",
+              "description": "Specify the date that cannot be selected",
+              "since": "`info`: 5.14.0",
+              "descriptionZh": "不可选择的日期"
+            }
+          ]
+        }
       }
     },
     {

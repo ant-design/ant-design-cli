@@ -1,6 +1,13 @@
 {
   "version": "4.0.4",
   "majorVersion": "v4",
+  "apiVersions": [
+    "4.0.0",
+    "4.0.1",
+    "4.0.2",
+    "4.0.3",
+    "4.0.4"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -1239,7 +1246,20 @@
           "descriptionZh": "按钮有大、中、小三种尺寸。\n\n通过设置 `size` 为 `large` `small` 分别把按钮设为大、小尺寸。若不设置 `size`，则尺寸为中。",
           "code": "import { Button, Radio } from 'antd';\nimport { DownloadOutlined } from '@ant-design/icons';\n\nclass ButtonSize extends React.Component {\n  state = {\n    size: 'large',\n  };\n\n  handleSizeChange = e => {\n    this.setState({ size: e.target.value });\n  };\n\n  render() {\n    const { size } = this.state;\n    return (\n      <div>\n        <Radio.Group value={size} onChange={this.handleSizeChange}>\n          <Radio.Button value=\"large\">Large</Radio.Button>\n          <Radio.Button value=\"default\">Default</Radio.Button>\n          <Radio.Button value=\"small\">Small</Radio.Button>\n        </Radio.Group>\n        <br />\n        <br />\n        <Button type=\"primary\" size={size}>\n          Primary\n        </Button>\n        <Button size={size}>Default</Button>\n        <Button type=\"dashed\" size={size}>\n          Dashed\n        </Button>\n        <br />\n        <Button type=\"link\" size={size}>\n          Link\n        </Button>\n        <br />\n        <Button type=\"primary\" icon={<DownloadOutlined />} size={size} />\n        <Button type=\"primary\" shape=\"circle\" icon={<DownloadOutlined />} size={size} />\n        <Button type=\"primary\" shape=\"round\" icon={<DownloadOutlined />} size={size} />\n        <Button type=\"primary\" shape=\"round\" icon={<DownloadOutlined />} size={size}>\n          Download\n        </Button>\n        <Button type=\"primary\" icon={<DownloadOutlined />} size={size}>\n          Download\n        </Button>\n      </div>\n    );\n  }\n}\n\nReactDOM.render(<ButtonSize />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.0.0": {
+          "Button": [
+            {
+              "name": "size",
+              "type": "string",
+              "default": "`default`",
+              "description": "can be set to `small` `large` or omitted",
+              "descriptionZh": "设置按钮大小，可选值为 `small` `large` 或者不设"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Calendar",
@@ -2128,7 +2148,20 @@
           "descriptionZh": "不同大小的级联选择器。",
           "code": "import { Cascader } from 'antd';\n\nconst options = [\n  {\n    value: 'zhejiang',\n    label: 'Zhejiang',\n    children: [\n      {\n        value: 'hangzhou',\n        label: 'Hangzhou',\n        children: [\n          {\n            value: 'xihu',\n            label: 'West Lake',\n          },\n        ],\n      },\n    ],\n  },\n  {\n    value: 'jiangsu',\n    label: 'Jiangsu',\n    children: [\n      {\n        value: 'nanjing',\n        label: 'Nanjing',\n        children: [\n          {\n            value: 'zhonghuamen',\n            label: 'Zhong Hua Men',\n          },\n        ],\n      },\n    ],\n  },\n];\n\nfunction onChange(value) {\n  console.log(value);\n}\n\nReactDOM.render(\n  <div>\n    <Cascader size=\"large\" options={options} onChange={onChange} />\n    <br />\n    <br />\n    <Cascader options={options} onChange={onChange} />\n    <br />\n    <br />\n    <Cascader size=\"small\" options={options} onChange={onChange} />\n    <br />\n    <br />\n  </div>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.0.0": {
+          "Cascader": [
+            {
+              "name": "size",
+              "type": "string",
+              "default": "`default`",
+              "description": "input size, one of `large` `default` `small`",
+              "descriptionZh": "输入框大小，可选 `large` `default` `small`"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Checkbox",
@@ -3264,7 +3297,36 @@
           "descriptionZh": "增加选择时间功能，当 `showTime` 为一个对象时，其属性会传递给内建的 `TimePicker`。",
           "code": "import { DatePicker } from 'antd';\n\nconst { RangePicker } = DatePicker;\n\nfunction onChange(value, dateString) {\n  console.log('Selected Time: ', value);\n  console.log('Formatted Selected Time: ', dateString);\n}\n\nfunction onOk(value) {\n  console.log('onOk: ', value);\n}\n\nReactDOM.render(\n  <div>\n    <DatePicker showTime onChange={onChange} onOk={onOk} />\n    <br />\n    <RangePicker\n      showTime={{ format: 'HH:mm' }}\n      format=\"YYYY-MM-DD HH:mm\"\n      onChange={onChange}\n      onOk={onOk}\n    />\n  </div>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.0.3": {
+          "DatePicker": [
+            {
+              "name": "onOpenChange",
+              "type": "function(status)",
+              "default": "-",
+              "description": "a callback function, can be executed whether the popup calendar is popped up or closed",
+              "descriptionZh": "弹出日历和关闭日历的回调"
+            }
+          ]
+        },
+        "4.0.2": {
+          "DatePicker": [
+            "inputReadOnly"
+          ]
+        },
+        "4.0.0": {
+          "DatePicker": [
+            {
+              "name": "size",
+              "type": "string",
+              "default": "-",
+              "description": "determine the size of the input box, the height of `large` and `small`, are 40px and 24px respectively, while default size is 32px",
+              "descriptionZh": "输入框大小，`large` 高度为 40px，`small` 为 24px，默认是 32px"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Descriptions",
@@ -3688,7 +3750,14 @@
           "descriptionZh": "需要快速预览对象概要时使用，点击遮罩区关闭。",
           "code": "import { Drawer, List, Avatar, Divider, Col, Row } from 'antd';\n\nconst pStyle = {\n  fontSize: 16,\n  lineHeight: '24px',\n  display: 'block',\n  marginBottom: 16,\n};\n\nconst DescriptionItem = ({ title, content }) => (\n  <div\n    className=\"site-description-item-profile-wrapper\"\n    style={{\n      fontSize: 14,\n      lineHeight: '22px',\n      marginBottom: 7,\n    }}\n  >\n    <p\n      className=\"site-description-item-profile-p\"\n      style={{\n        marginRight: 8,\n        display: 'inline-block',\n      }}\n    >\n      {title}:\n    </p>\n    {content}\n  </div>\n);\n\nclass App extends React.Component {\n  state = { visible: false };\n\n  showDrawer = () => {\n    this.setState({\n      visible: true,\n    });\n  };\n\n  onClose = () => {\n    this.setState({\n      visible: false,\n    });\n  };\n\n  render() {\n    return (\n      <div>\n        <List\n          dataSource={[\n            {\n              name: 'Lily',\n            },\n            {\n              name: 'Lily',\n            },\n          ]}\n          bordered\n          renderItem={item => (\n            <List.Item\n              key={item.id}\n              actions={[\n                <a onClick={this.showDrawer} key={`a-${item.id}`}>\n                  View Profile\n                </a>,\n              ]}\n            >\n              <List.Item.Meta\n                avatar={\n                  <Avatar src=\"https://gw.alipayobjects.com/zos/rmsportal/BiazfanxmamNRoxxVxka.png\" />\n                }\n                title={<a href=\"https://ant.design/index-cn\">{item.name}</a>}\n                description=\"Progresser XTech\"\n              />\n            </List.Item>\n          )}\n        />\n        <Drawer\n          width={640}\n          placement=\"right\"\n          closable={false}\n          onClose={this.onClose}\n          visible={this.state.visible}\n        >\n          <p className=\"site-description-item-profile-p\" style={{ ...pStyle, marginBottom: 24 }}>\n            User Profile\n          </p>\n          <p className=\"site-description-item-profile-p\" style={pStyle}>\n            Personal\n          </p>\n          <Row>\n            <Col span={12}>\n              <DescriptionItem title=\"Full Name\" content=\"Lily\" />\n            </Col>\n            <Col span={12}>\n              <DescriptionItem title=\"Account\" content=\"AntDesign@example.com\" />\n            </Col>\n          </Row>\n          <Row>\n            <Col span={12}>\n              <DescriptionItem title=\"City\" content=\"HangZhou\" />\n            </Col>\n            <Col span={12}>\n              <DescriptionItem title=\"Country\" content=\"China🇨🇳\" />\n            </Col>\n          </Row>\n          <Row>\n            <Col span={12}>\n              <DescriptionItem title=\"Birthday\" content=\"February 2,1900\" />\n            </Col>\n            <Col span={12}>\n              <DescriptionItem title=\"Website\" content=\"-\" />\n            </Col>\n          </Row>\n          <Row>\n            <Col span={24}>\n              <DescriptionItem\n                title=\"Message\"\n                content=\"Make things as simple as possible but no simpler.\"\n              />\n            </Col>\n          </Row>\n          <Divider />\n          <p className=\"site-description-item-profile-p\" style={pStyle}>\n            Company\n          </p>\n          <Row>\n            <Col span={12}>\n              <DescriptionItem title=\"Position\" content=\"Programmer\" />\n            </Col>\n            <Col span={12}>\n              <DescriptionItem title=\"Responsibilities\" content=\"Coding\" />\n            </Col>\n          </Row>\n          <Row>\n            <Col span={12}>\n              <DescriptionItem title=\"Department\" content=\"XTech\" />\n            </Col>\n            <Col span={12}>\n              <DescriptionItem title=\"Supervisor\" content={<a>Lin</a>} />\n            </Col>\n          </Row>\n          <Row>\n            <Col span={24}>\n              <DescriptionItem\n                title=\"Skills\"\n                content=\"C / C + +, data structures, software engineering, operating systems, computer networks, databases, compiler theory, computer architecture, Microcomputer Principle and Interface Technology, Computer English, Java, ASP, etc.\"\n              />\n            </Col>\n          </Row>\n          <Divider />\n          <p className=\"site-description-item-profile-p\" style={pStyle}>\n            Contacts\n          </p>\n          <Row>\n            <Col span={12}>\n              <DescriptionItem title=\"Email\" content=\"AntDesign@example.com\" />\n            </Col>\n            <Col span={12}>\n              <DescriptionItem title=\"Phone Number\" content=\"+86 181 0000 0000\" />\n            </Col>\n          </Row>\n          <Row>\n            <Col span={24}>\n              <DescriptionItem\n                title=\"Github\"\n                content={\n                  <a href=\"http://github.com/ant-design/ant-design/\">\n                    github.com/ant-design/ant-design/\n                  </a>\n                }\n              />\n            </Col>\n          </Row>\n        </Drawer>\n      </div>\n    );\n  }\n}\n\nReactDOM.render(<App />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.0.0": {
+          "Drawer": [
+            "forceRender"
+          ]
+        }
+      }
     },
     {
       "name": "Dropdown",
@@ -5104,7 +5173,14 @@
           "descriptionZh": "双色图标可以通过 `twoToneColor` 属性设置主题色。",
           "code": "import { SmileTwoTone, HeartTwoTone, CheckCircleTwoTone } from '@ant-design/icons';\n\nReactDOM.render(\n  <div className=\"icons-list\">\n    <SmileTwoTone />\n    <HeartTwoTone twoToneColor=\"#eb2f96\" />\n    <CheckCircleTwoTone twoToneColor=\"#52c41a\" />\n  </div>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.0.1": {
+          "Icon.Common Icon": [
+            "className"
+          ]
+        }
+      }
     },
     {
       "name": "Input",
@@ -5417,7 +5493,20 @@
           "descriptionZh": "结合 [Tooltip](/components/tooltip) 组件，实现一个数值输入框，方便内容超长时的全量展现。",
           "code": "import { Input, Tooltip } from 'antd';\n\nfunction formatNumber(value) {\n  value += '';\n  const list = value.split('.');\n  const prefix = list[0].charAt(0) === '-' ? '-' : '';\n  let num = prefix ? list[0].slice(1) : list[0];\n  let result = '';\n  while (num.length > 3) {\n    result = `,${num.slice(-3)}${result}`;\n    num = num.slice(0, num.length - 3);\n  }\n  if (num) {\n    result = num + result;\n  }\n  return `${prefix}${result}${list[1] ? `.${list[1]}` : ''}`;\n}\n\nclass NumericInput extends React.Component {\n  onChange = e => {\n    const { value } = e.target;\n    const reg = /^-?[0-9]*(\\.[0-9]*)?$/;\n    if ((!isNaN(value) && reg.test(value)) || value === '' || value === '-') {\n      this.props.onChange(value);\n    }\n  };\n\n  // '.' at the end or only '-' in the input box.\n  onBlur = () => {\n    const { value, onBlur, onChange } = this.props;\n    let valueTemp = value;\n    if (value.charAt(value.length - 1) === '.' || value === '-') {\n      valueTemp = value.slice(0, -1);\n    }\n    onChange(valueTemp.replace(/0*(\\d+)/, '$1'));\n    if (onBlur) {\n      onBlur();\n    }\n  };\n\n  render() {\n    const { value } = this.props;\n    const title = value ? (\n      <span className=\"numeric-input-title\">{value !== '-' ? formatNumber(value) : '-'}</span>\n    ) : (\n      'Input a number'\n    );\n    return (\n      <Tooltip\n        trigger={['focus']}\n        title={title}\n        placement=\"topLeft\"\n        overlayClassName=\"numeric-input\"\n      >\n        <Input\n          {...this.props}\n          onChange={this.onChange}\n          onBlur={this.onBlur}\n          placeholder=\"Input a number\"\n          maxLength={25}\n        />\n      </Tooltip>\n    );\n  }\n}\n\nclass NumericInputDemo extends React.Component {\n  constructor(props) {\n    super(props);\n    this.state = { value: '' };\n  }\n\n  onChange = value => {\n    this.setState({ value });\n  };\n\n  render() {\n    return (\n      <NumericInput style={{ width: 120 }} value={this.state.value} onChange={this.onChange} />\n    );\n  }\n}\n\nReactDOM.render(<NumericInputDemo />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.0.0": {
+          "Input": [
+            {
+              "name": "size",
+              "type": "string",
+              "default": "`default`",
+              "description": "The size of the input box. Note: in the context of a form, the `large` size is used. Available: `large` `default` `small`",
+              "descriptionZh": "控件大小。注：标准表单内的输入框大小限制为 `large`。可选 `large` `default` `small`"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "InputNumber",
@@ -5596,7 +5685,25 @@
           "descriptionZh": "三种大小的数字输入框，当 size 分别为 `large` 和 `small` 时，输入框高度为 `40px` 和 `24px` ，默认高度为 `32px`。",
           "code": "import { InputNumber } from 'antd';\n\nfunction onChange(value) {\n  console.log('changed', value);\n}\n\nReactDOM.render(\n  <div className=\"site-input-number-wrapper\">\n    <InputNumber size=\"large\" min={1} max={100000} defaultValue={3} onChange={onChange} />\n    <InputNumber min={1} max={100000} defaultValue={3} onChange={onChange} />\n    <InputNumber size=\"small\" min={1} max={100000} defaultValue={3} onChange={onChange} />\n  </div>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.0.2": {
+          "InputNumber": [
+            "type"
+          ]
+        },
+        "4.0.0": {
+          "InputNumber": [
+            {
+              "name": "size",
+              "type": "string",
+              "default": "-",
+              "description": "height of input box",
+              "descriptionZh": "输入框大小"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Layout",
@@ -6098,7 +6205,31 @@
           "descriptionZh": "通过设置 `itemLayout` 属性为 `vertical` 可实现竖排列表样式。",
           "code": "import { List, Avatar } from 'antd';\nimport { MessageOutlined, LikeOutlined, StarOutlined } from '@ant-design/icons';\n\nconst listData = [];\nfor (let i = 0; i < 23; i++) {\n  listData.push({\n    href: 'http://ant.design',\n    title: `ant design part ${i}`,\n    avatar: 'https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png',\n    description:\n      'Ant Design, a design language for background applications, is refined by Ant UED Team.',\n    content:\n      'We supply a series of design principles, practical patterns and high quality design resources (Sketch and Axure), to help people create their product prototypes beautifully and efficiently.',\n  });\n}\n\nconst IconText = ({ icon, text }) => (\n  <span>\n    {React.createElement(icon, { style: { marginRight: 8 } })}\n    {text}\n  </span>\n);\n\nReactDOM.render(\n  <List\n    itemLayout=\"vertical\"\n    size=\"large\"\n    pagination={{\n      onChange: page => {\n        console.log(page);\n      },\n      pageSize: 3,\n    }}\n    dataSource={listData}\n    footer={\n      <div>\n        <b>ant design</b> footer part\n      </div>\n    }\n    renderItem={item => (\n      <List.Item\n        key={item.title}\n        actions={[\n          <IconText icon={StarOutlined} text=\"156\" key=\"list-vertical-star-o\" />,\n          <IconText icon={LikeOutlined} text=\"156\" key=\"list-vertical-like-o\" />,\n          <IconText icon={MessageOutlined} text=\"2\" key=\"list-vertical-message\" />,\n        ]}\n        extra={\n          <img\n            width={272}\n            alt=\"logo\"\n            src=\"https://gw.alipayobjects.com/zos/rmsportal/mqaQswcyDLcXyDKnZfES.png\"\n          />\n        }\n      >\n        <List.Item.Meta\n          avatar={<Avatar src={item.avatar} />}\n          title={<a href={item.href}>{item.title}</a>}\n          description={item.description}\n        />\n        {item.content}\n      </List.Item>\n    )}\n  />,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.0.3": {
+          "List": [
+            {
+              "name": "loading",
+              "type": "boolean|[object](https://ant.design/components/spin-cn/#API) ([more](https://github.com/ant-design/ant-design/issues/8659))",
+              "default": "false",
+              "description": "Shows a loading indicator while the contents of the list are being fetched",
+              "descriptionZh": "当卡片内容还在加载中时，可以用 `loading` 展示一个占位"
+            }
+          ]
+        },
+        "4.0.1": {
+          "List": [
+            {
+              "name": "grid",
+              "type": "object",
+              "default": "-",
+              "description": "The grid type of list. You can set grid to something like {gutter: 16, column: 4}",
+              "descriptionZh": "列表栅格配置"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Mentions",
@@ -7558,7 +7689,20 @@
           "descriptionZh": "在不同大小的屏幕下，应该有不同的表现",
           "code": "import { PageHeader, Tabs, Button, Statistic, Descriptions } from 'antd';\n\nconst { TabPane } = Tabs;\n\nconst renderContent = (column = 2) => (\n  <Descriptions size=\"small\" column={column}>\n    <Descriptions.Item label=\"Created\">Lili Qu</Descriptions.Item>\n    <Descriptions.Item label=\"Association\">\n      <a>421421</a>\n    </Descriptions.Item>\n    <Descriptions.Item label=\"Creation Time\">2017-01-10</Descriptions.Item>\n    <Descriptions.Item label=\"Effective Time\">2017-10-10</Descriptions.Item>\n    <Descriptions.Item label=\"Remarks\">\n      Gonghu Road, Xihu District, Hangzhou, Zhejiang, China\n    </Descriptions.Item>\n  </Descriptions>\n);\n\nconst extraContent = (\n  <div\n    style={{\n      display: 'flex',\n      width: 'max-content',\n      justifyContent: 'flex-end',\n    }}\n  >\n    <Statistic\n      title=\"Status\"\n      value=\"Pending\"\n      style={{\n        marginRight: 32,\n      }}\n    />\n    <Statistic title=\"Price\" prefix=\"$\" value={568.08} />\n  </div>\n);\n\nconst Content = ({ children, extra }) => {\n  return (\n    <div className=\"content\">\n      <div className=\"main\">{children}</div>\n      <div className=\"extra\">{extra}</div>\n    </div>\n  );\n};\n\nReactDOM.render(\n  <div>\n    <PageHeader\n      className=\"site-page-header-responsive\"\n      onBack={() => window.history.back()}\n      title=\"Title\"\n      subTitle=\"This is a subtitle\"\n      extra={[\n        <Button key=\"3\">Operation</Button>,\n        <Button key=\"2\">Operation</Button>,\n        <Button key=\"1\" type=\"primary\">\n          Primary\n        </Button>,\n      ]}\n      footer={\n        <Tabs defaultActiveKey=\"1\">\n          <TabPane tab=\"Details\" key=\"1\" />\n          <TabPane tab=\"Rule\" key=\"2\" />\n        </Tabs>\n      }\n    >\n      <Content extra={extraContent}>{renderContent()}</Content>\n    </PageHeader>\n  </div>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.0.3": {
+          "PageHeader": [
+            {
+              "name": "backIcon",
+              "type": "ReactNode",
+              "default": "`<ArrowLeft />`",
+              "description": "Custom back icon, if false the back icon will not be displayed",
+              "descriptionZh": "自定义 back icon ，如果为 false 不渲染 back icon"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Pagination",
@@ -8215,7 +8359,27 @@
           "descriptionZh": "带步骤的进度条。",
           "code": "import { Progress } from 'antd';\n\nReactDOM.render(\n  <div>\n    <Progress percent={50} steps={3} strokeColor=\"#1890ff\" />\n    <br />\n    <Progress percent={30} steps={5} strokeColor=\"#1890ff\" />\n    <br />\n    <Progress percent={100} steps={5} size=\"small\" strokeColor=\"#1890ff\" />\n  </div>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.0.3": {
+          "Progress.`type=\"dashboard\"`": [
+            {
+              "name": "gapPosition",
+              "type": "string",
+              "default": "`top`",
+              "description": "the gap position, options: `top` `bottom` `left` `right`",
+              "descriptionZh": "仪表盘进度条缺口位置"
+            },
+            {
+              "name": "gapDegree",
+              "type": "number",
+              "default": "0",
+              "description": "the gap degree of half circle, 0 ~ 360",
+              "descriptionZh": "仪表盘进度条缺口角度，可取值 0 ~ 360"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Radio",
@@ -8414,7 +8578,20 @@
           "descriptionZh": "大中小三种组合，可以和表单输入框进行对应配合。",
           "code": "import { Radio } from 'antd';\n\nReactDOM.render(\n  <div>\n    <div>\n      <Radio.Group defaultValue=\"a\" size=\"large\">\n        <Radio.Button value=\"a\">Hangzhou</Radio.Button>\n        <Radio.Button value=\"b\">Shanghai</Radio.Button>\n        <Radio.Button value=\"c\">Beijing</Radio.Button>\n        <Radio.Button value=\"d\">Chengdu</Radio.Button>\n      </Radio.Group>\n    </div>\n    <div style={{ marginTop: 16 }}>\n      <Radio.Group defaultValue=\"a\">\n        <Radio.Button value=\"a\">Hangzhou</Radio.Button>\n        <Radio.Button value=\"b\">Shanghai</Radio.Button>\n        <Radio.Button value=\"c\">Beijing</Radio.Button>\n        <Radio.Button value=\"d\">Chengdu</Radio.Button>\n      </Radio.Group>\n    </div>\n    <div style={{ marginTop: 16 }}>\n      <Radio.Group defaultValue=\"a\" size=\"small\">\n        <Radio.Button value=\"a\">Hangzhou</Radio.Button>\n        <Radio.Button value=\"b\">Shanghai</Radio.Button>\n        <Radio.Button value=\"c\">Beijing</Radio.Button>\n        <Radio.Button value=\"d\">Chengdu</Radio.Button>\n      </Radio.Group>\n    </div>\n  </div>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.0.0": {
+          "Radio.Group": [
+            {
+              "name": "size",
+              "type": "`large` | `default` | `small`",
+              "default": "`default`",
+              "description": "size for radio button style",
+              "descriptionZh": "大小，只对按钮样式生效"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Rate",
@@ -9285,7 +9462,31 @@
           "descriptionZh": "tags select，随意输入的内容（scroll the menu）",
           "code": "import { Select } from 'antd';\n\nconst { Option } = Select;\n\nconst children = [];\nfor (let i = 10; i < 36; i++) {\n  children.push(<Option key={i.toString(36) + i}>{i.toString(36) + i}</Option>);\n}\n\nfunction handleChange(value) {\n  console.log(`selected ${value}`);\n}\n\nReactDOM.render(\n  <Select mode=\"tags\" style={{ width: '100%' }} placeholder=\"Tags Mode\" onChange={handleChange}>\n    {children}\n  </Select>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.0.1": {
+          "Select.Option props": [
+            {
+              "name": "key",
+              "type": "string",
+              "default": "-",
+              "description": "Same usage as `value`. If React request you to set this property, you can set it to value of option, and then omit value property.",
+              "descriptionZh": "和 value 含义一致。如果 React 需要你设置此项，此项值与 value 的值相同，然后可以省略 value 设置"
+            }
+          ]
+        },
+        "4.0.0": {
+          "Select": [
+            {
+              "name": "size",
+              "type": "string",
+              "default": "default",
+              "description": "Size of Select input. `default` `large` `small`",
+              "descriptionZh": "选择框大小，可选 `large` `small`"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Skeleton",
@@ -11193,7 +11394,44 @@
           "descriptionZh": "通过 `react-window` 引入虚拟滚动方案，实现 100000 条数据的高性能表格。",
           "code": "import React, { useState, useEffect, useRef } from 'react';\nimport { VariableSizeGrid as Grid } from 'react-window';\nimport ResizeObserver from 'rc-resize-observer';\nimport classNames from 'classnames';\nimport { Table } from 'antd';\n\nfunction VirtualTable(props) {\n  const { columns, scroll, className } = props;\n  const [tableWidth, setTableWidth] = useState(0);\n\n  const widthColumnCount = columns.filter(({ width }) => !width).length;\n  const mergedColumns = columns.map(column => {\n    if (column.width) {\n      return column;\n    }\n\n    return {\n      ...column,\n      width: Math.floor(tableWidth / widthColumnCount),\n    };\n  });\n\n  const gridRef = useRef<any>();\n  const [connectObject] = useState<any>(() => {\n    const obj = {};\n    Object.defineProperty(obj, 'scrollLeft', {\n      get: () => null,\n      set: (scrollLeft: number) => {\n        if (gridRef.current) {\n          gridRef.current.scrollTo({ scrollLeft });\n        }\n      },\n    });\n\n    return obj;\n  });\n\n  const resetVirtualGrid = () => {\n    gridRef.current.resetAfterIndices({\n      columnIndex: 0,\n      shouldForceUpdate: false,\n    });\n  };\n\n  useEffect(() => resetVirtualGrid, []);\n  useEffect(() => resetVirtualGrid, [tableWidth]);\n\n  const renderVirtualList = (rawData: object[], { scrollbarSize, ref, onScroll }: any) => {\n    ref.current = connectObject;\n\n    return (\n      <Grid\n        ref={gridRef}\n        className=\"virtual-grid\"\n        columnCount={mergedColumns.length}\n        columnWidth={index => {\n          const { width } = mergedColumns[index];\n          return index === mergedColumns.length - 1 ? width - scrollbarSize - 1 : width;\n        }}\n        height={scroll.y}\n        rowCount={rawData.length}\n        rowHeight={() => 54}\n        width={tableWidth}\n        onScroll={({ scrollLeft }) => {\n          onScroll({ scrollLeft });\n        }}\n      >\n        {({ columnIndex, rowIndex, style }) => (\n          <div\n            className={classNames('virtual-table-cell', {\n              'virtual-table-cell-last': columnIndex === mergedColumns.length - 1,\n            })}\n            style={style}\n          >\n            {rawData[rowIndex][mergedColumns[columnIndex].dataIndex]}\n          </div>\n        )}\n      </Grid>\n    );\n  };\n\n  return (\n    <ResizeObserver\n      onResize={({ width }) => {\n        setTableWidth(width);\n      }}\n    >\n      <Table\n        {...props}\n        className={classNames(className, 'virtual-table')}\n        columns={mergedColumns}\n        pagination={false}\n        components={{\n          body: renderVirtualList,\n        }}\n      />\n    </ResizeObserver>\n  );\n}\n\n// Usage\nconst columns = [\n  { title: 'A', dataIndex: 'key', width: 150 },\n  { title: 'B', dataIndex: 'key' },\n  { title: 'C', dataIndex: 'key' },\n  { title: 'D', dataIndex: 'key' },\n  { title: 'E', dataIndex: 'key', width: 200 },\n  { title: 'F', dataIndex: 'key', width: 100 },\n];\n\nconst data = [];\n\nfor (let i = 0; i < 100000; i += 1) {\n  data.push({\n    key: i,\n  });\n}\n\nReactDOM.render(\n  <VirtualTable columns={columns} dataSource={data} scroll={{ y: 300, x: '100vw' }} />,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.0.2": {
+          "Table.rowSelection": [
+            {
+              "name": "onSelectInvert",
+              "type": "Function(selectedRows)",
+              "default": "-",
+              "description": "Callback executed when row selection is inverted",
+              "descriptionZh": "用户手动选择反选的回调"
+            }
+          ]
+        },
+        "4.0.0": {
+          "Table": [
+            "sortDirections"
+          ],
+          "Table.Column": [
+            {
+              "name": "sortDirections",
+              "type": "Array",
+              "default": "`['ascend', 'descend']`",
+              "description": "supported sort way, could be `'ascend'`, `'descend'`",
+              "descriptionZh": "支持的排序方式，取值为 `'ascend'` `'descend'`"
+            }
+          ],
+          "Table.expandable": [
+            {
+              "name": "expandIcon",
+              "type": "Function(props):ReactNode",
+              "default": "-",
+              "description": "Customize row expand Icon. Ref [example](http://react-component.github.io/table/examples/expandIcon.html)",
+              "descriptionZh": "自定义展开图标，参考[示例](http://react-component.github.io/table/examples/expandIcon.html)"
+            },
+            "expandIconColumnIndex"
+          ]
+        }
+      }
     },
     {
       "name": "Tabs",
@@ -11723,7 +11961,20 @@
           "descriptionZh": "时间轴点可以在内容的右边。",
           "code": "import { Timeline } from 'antd';\nimport { ClockCircleOutlined } from '@ant-design/icons';\n\nReactDOM.render(\n  <Timeline mode=\"right\">\n    <Timeline.Item>Create a services site 2015-09-01</Timeline.Item>\n    <Timeline.Item>Solve initial network problems 2015-09-01</Timeline.Item>\n    <Timeline.Item dot={<ClockCircleOutlined style={{ fontSize: '16px' }} />} color=\"red\">\n      Technical testing 2015-09-01\n    </Timeline.Item>\n    <Timeline.Item>Network problems being solved 2015-09-01</Timeline.Item>\n  </Timeline>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.0.3": {
+          "Timeline": [
+            {
+              "name": "pendingDot",
+              "type": "string|ReactNode",
+              "default": "`<Icon type=\"loading\" />`",
+              "description": "Set the dot of the last ghost node when pending is true",
+              "descriptionZh": "当最后一个幽灵节点存在時，指定其时间图点"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "TimePicker",
@@ -12163,7 +12414,20 @@
           "descriptionZh": "位置有 12 个方向。",
           "code": "import { Tooltip, Button } from 'antd';\n\nconst text = <span>prompt text</span>;\n\nconst buttonWidth = 70;\n\nReactDOM.render(\n  <div className=\"demo\">\n    <div style={{ marginLeft: buttonWidth, whiteSpace: 'nowrap' }}>\n      <Tooltip placement=\"topLeft\" title={text}>\n        <Button>TL</Button>\n      </Tooltip>\n      <Tooltip placement=\"top\" title={text}>\n        <Button>Top</Button>\n      </Tooltip>\n      <Tooltip placement=\"topRight\" title={text}>\n        <Button>TR</Button>\n      </Tooltip>\n    </div>\n    <div style={{ width: buttonWidth, float: 'left' }}>\n      <Tooltip placement=\"leftTop\" title={text}>\n        <Button>LT</Button>\n      </Tooltip>\n      <Tooltip placement=\"left\" title={text}>\n        <Button>Left</Button>\n      </Tooltip>\n      <Tooltip placement=\"leftBottom\" title={text}>\n        <Button>LB</Button>\n      </Tooltip>\n    </div>\n    <div style={{ width: buttonWidth, marginLeft: buttonWidth * 4 + 24 }}>\n      <Tooltip placement=\"rightTop\" title={text}>\n        <Button>RT</Button>\n      </Tooltip>\n      <Tooltip placement=\"right\" title={text}>\n        <Button>Right</Button>\n      </Tooltip>\n      <Tooltip placement=\"rightBottom\" title={text}>\n        <Button>RB</Button>\n      </Tooltip>\n    </div>\n    <div style={{ marginLeft: buttonWidth, clear: 'both', whiteSpace: 'nowrap' }}>\n      <Tooltip placement=\"bottomLeft\" title={text}>\n        <Button>BL</Button>\n      </Tooltip>\n      <Tooltip placement=\"bottom\" title={text}>\n        <Button>Bottom</Button>\n      </Tooltip>\n      <Tooltip placement=\"bottomRight\" title={text}>\n        <Button>BR</Button>\n      </Tooltip>\n    </div>\n  </div>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.0.2": {
+          "Tooltip": [
+            {
+              "name": "trigger",
+              "type": "`hover` | `focus` | `click` | `contextMenu`",
+              "default": "`hover`",
+              "description": "Tooltip trigger mode",
+              "descriptionZh": "触发行为，可选 `hover/focus/click/contextMenu`"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Transfer",
@@ -12839,7 +13103,20 @@
           "descriptionZh": "使用 `height` 属性则切换为虚拟滚动。",
           "code": "import { Tree } from 'antd';\n\nfunction dig(path = '0', level = 3) {\n  const list = [];\n  for (let i = 0; i < 10; i += 1) {\n    const key = `${path}-${i}`;\n    const treeNode = {\n      title: key,\n      key,\n    };\n\n    if (level > 0) {\n      treeNode.children = dig(key, level - 1);\n    }\n\n    list.push(treeNode);\n  }\n  return list;\n}\n\nconst treeData = dig();\n\nReactDOM.render(<Tree treeData={treeData} height={233} defaultExpandAll />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.0.3": {
+          "Tree": [
+            {
+              "name": "switcherIcon",
+              "type": "React.ReactElement",
+              "default": "-",
+              "description": "customize collapse/expand icon of tree node",
+              "descriptionZh": "自定义树节点的展开/折叠图标"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "TreeSelect",
@@ -13247,7 +13524,25 @@
           "descriptionZh": "使用 `treeData` 把 JSON 数据直接生成树结构。",
           "code": "import { TreeSelect } from 'antd';\n\nconst treeData = [\n  {\n    title: 'Node1',\n    value: '0-0',\n    children: [\n      {\n        title: 'Child Node1',\n        value: '0-0-1',\n      },\n      {\n        title: 'Child Node2',\n        value: '0-0-2',\n      },\n    ],\n  },\n  {\n    title: 'Node2',\n    value: '0-1',\n  },\n];\n\nclass Demo extends React.Component {\n  state = {\n    value: undefined,\n  };\n\n  onChange = value => {\n    console.log(value);\n    this.setState({ value });\n  };\n\n  render() {\n    return (\n      <TreeSelect\n        style={{ width: '100%' }}\n        value={this.state.value}\n        dropdownStyle={{ maxHeight: 400, overflow: 'auto' }}\n        treeData={treeData}\n        placeholder=\"Please select\"\n        treeDefaultExpandAll\n        onChange={this.onChange}\n      />\n    );\n  }\n}\n\nReactDOM.render(<Demo />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.0.3": {
+          "TreeSelect": [
+            "switcherIcon"
+          ]
+        },
+        "4.0.0": {
+          "TreeSelect": [
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'default'",
+              "description": "To set the size of the select input, options: `large` `small`",
+              "descriptionZh": "选择框大小，可选 `large` `small`"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Typography",

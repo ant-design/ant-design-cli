@@ -1,6 +1,15 @@
 {
   "version": "4.8.6",
   "majorVersion": "v4",
+  "apiVersions": [
+    "4.8.0",
+    "4.8.1",
+    "4.8.2",
+    "4.8.3",
+    "4.8.4",
+    "4.8.5",
+    "4.8.6"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -2331,7 +2340,62 @@
           "descriptionZh": "不同大小的级联选择器。",
           "code": "import { Cascader } from 'antd';\n\nconst options = [\n  {\n    value: 'zhejiang',\n    label: 'Zhejiang',\n    children: [\n      {\n        value: 'hangzhou',\n        label: 'Hangzhou',\n        children: [\n          {\n            value: 'xihu',\n            label: 'West Lake',\n          },\n        ],\n      },\n    ],\n  },\n  {\n    value: 'jiangsu',\n    label: 'Jiangsu',\n    children: [\n      {\n        value: 'nanjing',\n        label: 'Nanjing',\n        children: [\n          {\n            value: 'zhonghuamen',\n            label: 'Zhong Hua Men',\n          },\n        ],\n      },\n    ],\n  },\n];\n\nfunction onChange(value) {\n  console.log(value);\n}\n\nReactDOM.render(\n  <>\n    <Cascader size=\"large\" options={options} onChange={onChange} />\n    <br />\n    <br />\n    <Cascader options={options} onChange={onChange} />\n    <br />\n    <br />\n    <Cascader size=\"small\" options={options} onChange={onChange} />\n    <br />\n    <br />\n  </>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.8.2": {
+          "Cascader": [
+            {
+              "name": "sort",
+              "type": "function(a, b, inputValue)",
+              "default": "-",
+              "description": "Used to sort filtered options",
+              "descriptionZh": "用于排序 filter 后的选项"
+            },
+            {
+              "name": "render",
+              "type": "function(inputValue, path): ReactNode",
+              "default": "-",
+              "description": "Used to render filtered options",
+              "descriptionZh": "用于渲染 filter 后的选项"
+            },
+            {
+              "name": "matchInputWidth",
+              "type": "boolean",
+              "default": "true",
+              "description": "Whether the width of list matches input, ([how it looks](https://github.com/ant-design/ant-design/issues/25779))",
+              "descriptionZh": "搜索结果列表是否与输入框同宽（[效果](https://github.com/ant-design/ant-design/issues/25779)）"
+            },
+            {
+              "name": "limit",
+              "type": "number | false",
+              "default": "50",
+              "description": "Set the count of filtered items",
+              "descriptionZh": "搜索结果展示数量"
+            },
+            {
+              "name": "filter",
+              "type": "function(inputValue, path): boolean",
+              "default": "-",
+              "description": "The function will receive two arguments, inputValue and option, if the function returns true, the option will be included in the filtered set; Otherwise, it will be excluded",
+              "descriptionZh": "接收 `inputValue` `path` 两个参数，当 `path` 符合筛选条件时，应返回 true，反之则返回 false"
+            },
+            {
+              "name": "showSearch",
+              "type": "boolean | object",
+              "default": "false",
+              "description": "Whether show search input in single mode",
+              "descriptionZh": "在选择框中显示搜索框"
+            }
+          ],
+          "Cascader.showSearch": [
+            "sort",
+            "render",
+            "matchInputWidth",
+            "limit",
+            "filter"
+          ]
+        }
+      }
     },
     {
       "name": "Checkbox",
@@ -7422,7 +7486,27 @@
           "descriptionZh": "子菜单是弹出的形式。",
           "code": "import { Menu } from 'antd';\nimport { MailOutlined, AppstoreOutlined, SettingOutlined } from '@ant-design/icons';\n\nconst { SubMenu } = Menu;\n\nfunction handleClick(e) {\n  console.log('click', e);\n}\n\nReactDOM.render(\n  <Menu onClick={handleClick} style={{ width: 256 }} mode=\"vertical\">\n    <SubMenu key=\"sub1\" icon={<MailOutlined />} title=\"Navigation One\">\n      <Menu.ItemGroup title=\"Item 1\">\n        <Menu.Item key=\"1\">Option 1</Menu.Item>\n        <Menu.Item key=\"2\">Option 2</Menu.Item>\n      </Menu.ItemGroup>\n      <Menu.ItemGroup title=\"Iteom 2\">\n        <Menu.Item key=\"3\">Option 3</Menu.Item>\n        <Menu.Item key=\"4\">Option 4</Menu.Item>\n      </Menu.ItemGroup>\n    </SubMenu>\n    <SubMenu key=\"sub2\" icon={<AppstoreOutlined />} title=\"Navigation Two\">\n      <Menu.Item key=\"5\">Option 5</Menu.Item>\n      <Menu.Item key=\"6\">Option 6</Menu.Item>\n      <SubMenu key=\"sub3\" title=\"Submenu\">\n        <Menu.Item key=\"7\">Option 7</Menu.Item>\n        <Menu.Item key=\"8\">Option 8</Menu.Item>\n      </SubMenu>\n    </SubMenu>\n    <SubMenu key=\"sub4\" icon={<SettingOutlined />} title=\"Navigation Three\">\n      <Menu.Item key=\"9\">Option 9</Menu.Item>\n      <Menu.Item key=\"10\">Option 10</Menu.Item>\n      <Menu.Item key=\"11\">Option 11</Menu.Item>\n      <Menu.Item key=\"12\">Option 12</Menu.Item>\n    </SubMenu>\n  </Menu>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.8.4": {
+          "Menu.SubMenu": [
+            {
+              "name": "popupOffset",
+              "type": "[number, number]",
+              "default": "-",
+              "description": "Sub-menu offset",
+              "descriptionZh": "子菜单偏移量"
+            },
+            {
+              "name": "popupClassName",
+              "type": "string",
+              "default": "-",
+              "description": "Sub-menu class name",
+              "descriptionZh": "子菜单样式"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Message",
@@ -8117,7 +8201,27 @@
           "descriptionZh": "使用 `width` 来设置模态对话框的宽度。",
           "code": "import React, { useState } from 'react';\nimport { Modal, Button } from 'antd';\n\nconst App = () => {\n  const [visible, setVisible] = useState(false);\n  return (\n    <>\n      <Button type=\"primary\" onClick={() => setVisible(true)}>\n        Open Modal of 1000px width\n      </Button>\n      <Modal\n        title=\"Modal 1000px width\"\n        centered\n        visible={visible}\n        onOk={() => setVisible(false)}\n        onCancel={() => setVisible(false)}\n        width={1000}\n      >\n        <p>some contents...</p>\n        <p>some contents...</p>\n        <p>some contents...</p>\n      </Modal>\n    </>\n  );\n};\n\nReactDOM.render(<App />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.8.5": {
+          "Modal.method()": [
+            {
+              "name": "onOk",
+              "type": "function(close)",
+              "default": "-",
+              "description": "Specify a function that will be called when the user clicks the OK button. The parameter of this function is a function whose execution should include closing the dialog. You can also just return a promise and when the promise is resolved, the modal dialog will also be closed",
+              "descriptionZh": "点击确定回调，参数为关闭函数，返回 promise 时 resolve 后自动关闭"
+            },
+            {
+              "name": "onCancel",
+              "type": "function(close)",
+              "default": "-",
+              "description": "Specify a function that will be called when the user clicks the Cancel button. The parameter of this function is a function whose execution should include closing the dialog. You can also just return a promise and when the promise is resolved, the modal dialog will also be closed",
+              "descriptionZh": "取消回调，参数为关闭函数，返回 promise 时 resolve 后自动关闭"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Notification",
@@ -10307,7 +10411,21 @@
           "descriptionZh": "tags select，随意输入的内容（scroll the menu）。",
           "code": "import { Select } from 'antd';\n\nconst { Option } = Select;\n\nconst children = [];\nfor (let i = 10; i < 36; i++) {\n  children.push(<Option key={i.toString(36) + i}>{i.toString(36) + i}</Option>);\n}\n\nfunction handleChange(value) {\n  console.log(`selected ${value}`);\n}\n\nReactDOM.render(\n  <Select mode=\"tags\" style={{ width: '100%' }} placeholder=\"Tags Mode\" onChange={handleChange}>\n    {children}\n  </Select>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.8.5": {
+          "Select": [
+            {
+              "name": "placeholder",
+              "type": "ReactNode",
+              "default": "-",
+              "description": "Placeholder of select",
+              "descriptionZh": "选择框默认文字"
+            },
+            "searchValue"
+          ]
+        }
+      }
     },
     {
       "name": "Skeleton",
@@ -12465,7 +12583,27 @@
           "descriptionZh": "通过 `react-window` 引入虚拟滚动方案，实现 100000 条数据的高性能表格。",
           "code": "import React, { useState, useEffect, useRef } from 'react';\nimport { VariableSizeGrid as Grid } from 'react-window';\nimport ResizeObserver from 'rc-resize-observer';\nimport classNames from 'classnames';\nimport { Table } from 'antd';\n\nfunction VirtualTable(props) {\n  const { columns, scroll } = props;\n  const [tableWidth, setTableWidth] = useState(0);\n\n  const widthColumnCount = columns.filter(({ width }) => !width).length;\n  const mergedColumns = columns.map(column => {\n    if (column.width) {\n      return column;\n    }\n\n    return {\n      ...column,\n      width: Math.floor(tableWidth / widthColumnCount),\n    };\n  });\n\n  const gridRef = useRef<any>();\n  const [connectObject] = useState<any>(() => {\n    const obj = {};\n    Object.defineProperty(obj, 'scrollLeft', {\n      get: () => null,\n      set: (scrollLeft: number) => {\n        if (gridRef.current) {\n          gridRef.current.scrollTo({ scrollLeft });\n        }\n      },\n    });\n\n    return obj;\n  });\n\n  const resetVirtualGrid = () => {\n    gridRef.current.resetAfterIndices({\n      columnIndex: 0,\n      shouldForceUpdate: false,\n    });\n  };\n\n  useEffect(() => resetVirtualGrid, [tableWidth]);\n\n  const renderVirtualList = (rawData: object[], { scrollbarSize, ref, onScroll }: any) => {\n    ref.current = connectObject;\n    const totalHeight = rawData.length * 54;\n\n    return (\n      <Grid\n        ref={gridRef}\n        className=\"virtual-grid\"\n        columnCount={mergedColumns.length}\n        columnWidth={index => {\n          const { width } = mergedColumns[index];\n          return totalHeight > scroll.y && index === mergedColumns.length - 1\n            ? width - scrollbarSize - 1\n            : width;\n        }}\n        height={scroll.y}\n        rowCount={rawData.length}\n        rowHeight={() => 54}\n        width={tableWidth}\n        onScroll={({ scrollLeft }) => {\n          onScroll({ scrollLeft });\n        }}\n      >\n        {({ columnIndex, rowIndex, style }) => (\n          <div\n            className={classNames('virtual-table-cell', {\n              'virtual-table-cell-last': columnIndex === mergedColumns.length - 1,\n            })}\n            style={style}\n          >\n            {rawData[rowIndex][mergedColumns[columnIndex].dataIndex]}\n          </div>\n        )}\n      </Grid>\n    );\n  };\n\n  return (\n    <ResizeObserver\n      onResize={({ width }) => {\n        setTableWidth(width);\n      }}\n    >\n      <Table\n        {...props}\n        className=\"virtual-table\"\n        columns={mergedColumns}\n        pagination={false}\n        components={{\n          body: renderVirtualList,\n        }}\n      />\n    </ResizeObserver>\n  );\n}\n\n// Usage\nconst columns = [\n  { title: 'A', dataIndex: 'key', width: 150 },\n  { title: 'B', dataIndex: 'key' },\n  { title: 'C', dataIndex: 'key' },\n  { title: 'D', dataIndex: 'key' },\n  { title: 'E', dataIndex: 'key', width: 200 },\n  { title: 'F', dataIndex: 'key', width: 100 },\n];\n\nconst data = Array.from({ length: 100000 }, (_, key) => ({ key }));\n\nReactDOM.render(\n  <VirtualTable columns={columns} dataSource={data} scroll={{ y: 300, x: '100vw' }} />,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.8.0": {
+          "Table.Column": [
+            {
+              "name": "sortDirections",
+              "type": "Array",
+              "default": "[`ascend`, `descend`]",
+              "description": "Supported sort way, override `sortDirections` in `Table`, could be `ascend`, `descend`",
+              "descriptionZh": "支持的排序方式，覆盖`Table`中`sortDirections`， 取值为 `ascend` `descend`"
+            },
+            {
+              "name": "showSorterTooltip",
+              "type": "boolean",
+              "default": "true",
+              "description": "If header show next sorter direction tooltip, override `showSorterTooltip` in table",
+              "descriptionZh": "表头显示下一次排序的 tooltip 提示, 覆盖 table 中`showSorterTooltip`"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Tabs",
@@ -13813,7 +13951,29 @@
           "descriptionZh": "使用 Tree 组件作为自定义渲染列表。",
           "code": "import React, { useState } from 'react';\nimport { Transfer, Tree } from 'antd';\n\n// Customize Table Transfer\nconst isChecked = (selectedKeys, eventKey) => selectedKeys.indexOf(eventKey) !== -1;\n\nconst generateTree = (treeNodes = [], checkedKeys = []) =>\n  treeNodes.map(({ children, ...props }) => ({\n    ...props,\n    disabled: checkedKeys.includes(props.key),\n    children: generateTree(children, checkedKeys),\n  }));\n\nconst TreeTransfer = ({ dataSource, targetKeys, ...restProps }) => {\n  const transferDataSource = [];\n  function flatten(list = []) {\n    list.forEach(item => {\n      transferDataSource.push(item);\n      flatten(item.children);\n    });\n  }\n  flatten(dataSource);\n\n  return (\n    <Transfer\n      {...restProps}\n      targetKeys={targetKeys}\n      dataSource={transferDataSource}\n      className=\"tree-transfer\"\n      render={item => item.title}\n      showSelectAll={false}\n    >\n      {({ direction, onItemSelect, selectedKeys }) => {\n        if (direction === 'left') {\n          const checkedKeys = [...selectedKeys, ...targetKeys];\n          return (\n            <Tree\n              blockNode\n              checkable\n              checkStrictly\n              defaultExpandAll\n              checkedKeys={checkedKeys}\n              treeData={generateTree(dataSource, targetKeys)}\n              onCheck={(_, { node: { key } }) => {\n                onItemSelect(key, !isChecked(checkedKeys, key));\n              }}\n              onSelect={(_, { node: { key } }) => {\n                onItemSelect(key, !isChecked(checkedKeys, key));\n              }}\n            />\n          );\n        }\n      }}\n    </Transfer>\n  );\n};\n\nconst treeData = [\n  { key: '0-0', title: '0-0' },\n  {\n    key: '0-1',\n    title: '0-1',\n    children: [\n      { key: '0-1-0', title: '0-1-0' },\n      { key: '0-1-1', title: '0-1-1' },\n    ],\n  },\n  { key: '0-2', title: '0-3' },\n];\n\nconst App = () => {\n  const [targetKeys, setTargetKeys] = useState([]);\n  const onChange = keys => {\n    setTargetKeys(keys);\n  };\n  return <TreeTransfer dataSource={treeData} targetKeys={targetKeys} onChange={onChange} />;\n};\n\nReactDOM.render(<App />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.8.0": {
+          "Transfer": [
+            {
+              "name": "dataSource",
+              "type": "[TransferItem](https://git.io/vMM64)[]",
+              "default": "[]",
+              "description": "Used for setting the source data. The elements that are part of this array will be present the left column. Except the elements whose keys are included in `targetKeys` prop",
+              "descriptionZh": "数据源，其中的数据将会被渲染到左边一栏中，`targetKeys` 中指定的除外"
+            }
+          ],
+          "Transfer.Render Props": [
+            {
+              "name": "filteredItems",
+              "type": "TransferItem[]",
+              "default": "-",
+              "description": "Filtered items",
+              "descriptionZh": "过滤后的数据"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Tree",
@@ -14264,7 +14424,20 @@
           "descriptionZh": "使用 `height` 属性则切换为虚拟滚动。",
           "code": "import { Tree } from 'antd';\n\nfunction dig(path = '0', level = 3) {\n  const list = [];\n  for (let i = 0; i < 10; i += 1) {\n    const key = `${path}-${i}`;\n    const treeNode = {\n      title: key,\n      key,\n    };\n\n    if (level > 0) {\n      treeNode.children = dig(key, level - 1);\n    }\n\n    list.push(treeNode);\n  }\n  return list;\n}\n\nconst treeData = dig();\n\nReactDOM.render(<Tree treeData={treeData} height={233} defaultExpandAll />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.8.0": {
+          "Tree": [
+            {
+              "name": "checkedKeys",
+              "type": "string[] | {checked: string[], halfChecked: string[]}",
+              "default": "[]",
+              "description": "(Controlled) Specifies the keys of the checked treeNodes (PS: When this specifies the key of a treeNode which is also a parent treeNode, all the children treeNodes of will be checked; and vice versa, when it specifies the key of a treeNode which is a child treeNode, its parent treeNode will also be checked. When `checkable` and `checkStrictly` is true, its object has `checked` and `halfChecked` property. Regardless of whether the child or parent treeNode is checked, they won't impact each other",
+              "descriptionZh": "（受控）选中复选框的树节点（注意：父子节点有关联，如果传入父节点 key，则子节点自动选中；相应当子节点 key 都传入，父节点也自动选中。当设置`checkable`和`checkStrictly`，它是一个有`checked`和`halfChecked`属性的对象，并且父子节点的选中与否不再关联"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "TreeSelect",
@@ -14701,7 +14874,14 @@
           "descriptionZh": "使用 `treeData` 把 JSON 数据直接生成树结构。",
           "code": "import { TreeSelect } from 'antd';\n\nconst treeData = [\n  {\n    title: 'Node1',\n    value: '0-0',\n    children: [\n      {\n        title: 'Child Node1',\n        value: '0-0-1',\n      },\n      {\n        title: 'Child Node2',\n        value: '0-0-2',\n      },\n    ],\n  },\n  {\n    title: 'Node2',\n    value: '0-1',\n  },\n];\n\nclass Demo extends React.Component {\n  state = {\n    value: undefined,\n  };\n\n  onChange = value => {\n    console.log(value);\n    this.setState({ value });\n  };\n\n  render() {\n    return (\n      <TreeSelect\n        style={{ width: '100%' }}\n        value={this.state.value}\n        dropdownStyle={{ maxHeight: 400, overflow: 'auto' }}\n        treeData={treeData}\n        placeholder=\"Please select\"\n        treeDefaultExpandAll\n        onChange={this.onChange}\n      />\n    );\n  }\n}\n\nReactDOM.render(<Demo />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.8.4": {
+          "TreeSelect": [
+            "onDropdownVisibleChange"
+          ]
+        }
+      }
     },
     {
       "name": "Typography",

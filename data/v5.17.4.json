@@ -1,6 +1,13 @@
 {
   "version": "5.17.4",
   "majorVersion": "v5",
+  "apiVersions": [
+    "5.17.0",
+    "5.17.1",
+    "5.17.2",
+    "5.17.3",
+    "5.17.4"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -617,7 +624,21 @@
       "nameZh": "包裹组件",
       "since": "5.1.0",
       "doc": "\n## When To Use\n\n- Provide reset styles based on `.ant-app` element.\n- You could use static methods of `message/notification/Modal` from `useApp` without writing `contextHolder` manually.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">Basic</code>\n<code src=\"./demo/config.tsx\">Hooks config</code>\n\n## How to use\n\n### Basic usage\n\nApp provides upstream and downstream method calls through `Context`, because useApp needs to be used as a subcomponent, we recommend encapsulating App at the top level in the application.\n\n```tsx\nimport React from 'react';\nimport { App } from 'antd';\n\nconst MyPage: React.FC = () => {\n const { message, notification, modal } = App.useApp();\n message.success('Good!');\n notification.info({ message: 'Good' });\n modal.warning({ title: 'Good' });\n //....\n // other message, notification, modal static function\n return <div>Hello word</div>;\n};\n\nconst MyApp: React.FC = () => (\n <App>\n <MyPage />\n </App>\n);\n\nexport default MyApp;\n```\n\nNote: App.useApp must be available under App.\n\n### Sequence with ConfigProvider\n\nThe App component can only use the token in the `ConfigProvider`, if you need to use the Token, the ConfigProvider and the App component must appear in pairs.\n\n```tsx\n<ConfigProvider theme={{... }}>\n <App>\n...\n </App>\n</ConfigProvider>\n```\n\n### Embedded usage scenarios (if not necessary, try not to do nesting)\n\n```tsx\n<App>\n <Space>\n...\n <App>...</App>\n </Space>\n</App>\n```\n\n### Global scene (redux scene)\n\n```tsx\n// Entry component\nimport { App } from 'antd';\nimport type { MessageInstance } from 'antd/es/message/interface';\nimport type { ModalStaticFunctions } from 'antd/es/modal/confirm';\nimport type { NotificationInstance } from 'antd/es/notification/interface';\n\nlet message: MessageInstance;\nlet notification: NotificationInstance;\nlet modal: Omit<ModalStaticFunctions, 'warn'>;\n\nexport default () => {\n const staticFunction = App.useApp();\n message = staticFunction.message;\n modal = staticFunction.modal;\n notification = staticFunction.notification;\n return null;\n};\n\nexport { message, modal, notification };\n```\n\n```tsx\n// sub page\nimport React from 'react';\nimport { Button, Space } from 'antd';\n\nimport { message } from './store';\n\nexport default () => {\n const showMessage = () => {\n message.success('Success!');\n };\n\n return (\n <Space>\n <Button type=\"primary\" onClick={showMessage}>\n Open message\n </Button>\n </Space>\n );\n};\n```\n\n## API\n\nCommon props ref：[Common props](/docs/react/common-props)\n\n> This component is available since `antd@5.1.0`.\n\n### App\n\n| Property | Description | Type | Default | Version |\n| --- | --- | --- | --- | --- |\n| component | Config render element, if `false` will not create DOM node | ComponentType \\| false | div | 5.11.0 |\n| message | Global config for Message | [MessageConfig](/components/message/#messageconfig) | - | 5.3.0 |\n| notification | Global config for Notification | [NotificationConfig](/components/notification/#notificationconfig) | - | 5.3.0 |\n\n## Design Token\n\n<ComponentTokenTable component=\"App\"></ComponentTokenTable>\n\n## FAQ\n\n### CSS Var doesn't work inside `<App component={false}>`\n\nMake sure the App `component` is a legit React component string, so when you're turning on CSS variables, there's a container to hold the CSS class name.\n",
-      "docZh": "\n## 何时使用\n\n- 提供可消费 React context 的 `message.xxx`、`Modal.xxx`、`notification.xxx` 的静态方法，可以简化 useMessage 等方法需要手动植入 `contextHolder` 的问题。\n- 提供基于 `.ant-app` 的默认重置样式，解决原生元素没有 antd 规范样式的问题。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本用法</code>\n<code src=\"./demo/config.tsx\">Hooks 配置</code>\n\n## 如何使用\n\n### 基础用法\n\nApp 组件通过 `Context` 提供上下文方法调用，因而 useApp 需要作为子组件才能使用，我们推荐在应用中顶层包裹 App。\n\n```tsx\nimport React from 'react';\nimport { App } from 'antd';\n\nconst MyPage: React.FC = () => {\n const { message, notification, modal } = App.useApp();\n message.success('Good!');\n notification.info({ message: 'Good' });\n modal.warning({ title: 'Good' });\n //....\n // other message, notification, modal static function\n return <div>Hello word</div>;\n};\n\nconst MyApp: React.FC = () => (\n <App>\n <MyPage />\n </App>\n);\n\nexport default MyApp;\n```\n\n注意：App.useApp 必须在 App 之下方可使用。\n\n### 与 ConfigProvider 先后顺序\n\nApp 组件只能在 `ConfigProvider` 之下才能使用 Design Token， 如果需要使用其样式重置能力，则 ConfigProvider 与 App 组件必须成对出现。\n\n```tsx\n<ConfigProvider theme={{... }}>\n <App>\n...\n </App>\n</ConfigProvider>\n```\n\n### 内嵌使用场景（如无必要，尽量不做嵌套）\n\n```tsx\n<App>\n <Space>\n...\n <App>...</App>\n </Space>\n</App>\n```\n\n### 全局场景（redux 场景）\n\n```tsx\n// Entry component\nimport { App } from 'antd';\nimport type { MessageInstance } from 'antd/es/message/interface';\nimport type { ModalStaticFunctions } from 'antd/es/modal/confirm';\nimport type { NotificationInstance } from 'antd/es/notification/interface';\n\nlet message: MessageInstance;\nlet notification: NotificationInstance;\nlet modal: Omit<ModalStaticFunctions, 'warn'>;\n\nexport default () => {\n const staticFunction = App.useApp();\n message = staticFunction.message;\n modal = staticFunction.modal;\n notification = staticFunction.notification;\n return null;\n};\n\nexport { message, notification, modal };\n```\n\n```tsx\n// sub page\nimport React from 'react';\nimport { Button, Space } from 'antd';\n\nimport { message } from './store';\n\nexport default () => {\n const showMessage = () => {\n message.success('Success!');\n };\n\n return (\n <Space>\n <Button type=\"primary\" onClick={showMessage}>\n Open message\n </Button>\n </Space>\n );\n};\n```\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n> 自 `antd@5.1.0` 版本开始提供该组件。\n\n### App\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| component | 设置渲染元素，为 `false` 则不创建 DOM 节点 | ComponentType \\| false | div | 5.11.0 |\n| message | App 内 Message 的全局配置 | [MessageConfig](/components/message-cn/#messageconfig) | - | 5.3.0 |\n| notification | App 内 Notification 的全局配置 | [NotificationConfig](/components/notification-cn/#notificationconfig) | - | 5.3.0 |\n\n## 主题变量（Design Token）\n\n<ComponentTokenTable component=\"App\"></ComponentTokenTable>\n\n## FAQ\n\n### CSS Var 在 `<App component={false}>` 内不起作用\n\n请确保 App 的 `component` 是一个有效的 React 组件字符串，以便在启用 CSS 变量时，有一个容器来承载 CSS 类名。\n"
+      "docZh": "\n## 何时使用\n\n- 提供可消费 React context 的 `message.xxx`、`Modal.xxx`、`notification.xxx` 的静态方法，可以简化 useMessage 等方法需要手动植入 `contextHolder` 的问题。\n- 提供基于 `.ant-app` 的默认重置样式，解决原生元素没有 antd 规范样式的问题。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本用法</code>\n<code src=\"./demo/config.tsx\">Hooks 配置</code>\n\n## 如何使用\n\n### 基础用法\n\nApp 组件通过 `Context` 提供上下文方法调用，因而 useApp 需要作为子组件才能使用，我们推荐在应用中顶层包裹 App。\n\n```tsx\nimport React from 'react';\nimport { App } from 'antd';\n\nconst MyPage: React.FC = () => {\n const { message, notification, modal } = App.useApp();\n message.success('Good!');\n notification.info({ message: 'Good' });\n modal.warning({ title: 'Good' });\n //....\n // other message, notification, modal static function\n return <div>Hello word</div>;\n};\n\nconst MyApp: React.FC = () => (\n <App>\n <MyPage />\n </App>\n);\n\nexport default MyApp;\n```\n\n注意：App.useApp 必须在 App 之下方可使用。\n\n### 与 ConfigProvider 先后顺序\n\nApp 组件只能在 `ConfigProvider` 之下才能使用 Design Token， 如果需要使用其样式重置能力，则 ConfigProvider 与 App 组件必须成对出现。\n\n```tsx\n<ConfigProvider theme={{... }}>\n <App>\n...\n </App>\n</ConfigProvider>\n```\n\n### 内嵌使用场景（如无必要，尽量不做嵌套）\n\n```tsx\n<App>\n <Space>\n...\n <App>...</App>\n </Space>\n</App>\n```\n\n### 全局场景（redux 场景）\n\n```tsx\n// Entry component\nimport { App } from 'antd';\nimport type { MessageInstance } from 'antd/es/message/interface';\nimport type { ModalStaticFunctions } from 'antd/es/modal/confirm';\nimport type { NotificationInstance } from 'antd/es/notification/interface';\n\nlet message: MessageInstance;\nlet notification: NotificationInstance;\nlet modal: Omit<ModalStaticFunctions, 'warn'>;\n\nexport default () => {\n const staticFunction = App.useApp();\n message = staticFunction.message;\n modal = staticFunction.modal;\n notification = staticFunction.notification;\n return null;\n};\n\nexport { message, notification, modal };\n```\n\n```tsx\n// sub page\nimport React from 'react';\nimport { Button, Space } from 'antd';\n\nimport { message } from './store';\n\nexport default () => {\n const showMessage = () => {\n message.success('Success!');\n };\n\n return (\n <Space>\n <Button type=\"primary\" onClick={showMessage}>\n Open message\n </Button>\n </Space>\n );\n};\n```\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n> 自 `antd@5.1.0` 版本开始提供该组件。\n\n### App\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| component | 设置渲染元素，为 `false` 则不创建 DOM 节点 | ComponentType \\| false | div | 5.11.0 |\n| message | App 内 Message 的全局配置 | [MessageConfig](/components/message-cn/#messageconfig) | - | 5.3.0 |\n| notification | App 内 Notification 的全局配置 | [NotificationConfig](/components/notification-cn/#notificationconfig) | - | 5.3.0 |\n\n## 主题变量（Design Token）\n\n<ComponentTokenTable component=\"App\"></ComponentTokenTable>\n\n## FAQ\n\n### CSS Var 在 `<App component={false}>` 内不起作用\n\n请确保 App 的 `component` 是一个有效的 React 组件字符串，以便在启用 CSS 变量时，有一个容器来承载 CSS 类名。\n",
+      "apiHistory": {
+        "5.17.0": {
+          "App": [
+            {
+              "name": "component",
+              "type": "ComponentType",
+              "default": "div",
+              "description": "Config render element, if `false` will not create DOM node",
+              "since": "5.11.0",
+              "descriptionZh": "设置渲染元素，为 `false` 则不创建 DOM 节点"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "AutoComplete",
@@ -2764,56 +2785,6 @@
             "description": "Title content",
             "descriptionZh": "标题内容"
           }
-        ],
-        "Card.`styles` 和 `classNames` attribute": [
-          {
-            "name": "header",
-            "type": "",
-            "default": "-",
-            "description": "set `header` of card",
-            "since": "5.14.0",
-            "descriptionZh": ""
-          },
-          {
-            "name": "body",
-            "type": "",
-            "default": "-",
-            "description": "set `body` of card",
-            "since": "5.14.0",
-            "descriptionZh": ""
-          },
-          {
-            "name": "extra",
-            "type": "",
-            "default": "-",
-            "description": "set `extra` of card",
-            "since": "5.14.0",
-            "descriptionZh": ""
-          },
-          {
-            "name": "title",
-            "type": "",
-            "default": "-",
-            "description": "set `title` of card",
-            "since": "5.14.0",
-            "descriptionZh": ""
-          },
-          {
-            "name": "actions",
-            "type": "",
-            "default": "-",
-            "description": "set `actions` of card",
-            "since": "5.14.0",
-            "descriptionZh": ""
-          },
-          {
-            "name": "cover",
-            "type": "",
-            "default": "-",
-            "description": "set `cover` of card",
-            "since": "5.14.0",
-            "descriptionZh": ""
-          }
         ]
       }
     },
@@ -3794,6 +3765,24 @@
             "descriptionZh": "返回 Checkbox 的 DOM 节点"
           }
         ]
+      },
+      "apiHistory": {
+        "5.17.3": {
+          "Checkbox.Group": [
+            {
+              "name": "onChange",
+              "type": "(checkedValue: CheckboxValueType[]) => void",
+              "default": "-",
+              "description": "The callback function that is triggered when the state changes",
+              "descriptionZh": "变化时的回调函数"
+            }
+          ]
+        },
+        "5.17.2": {
+          "Checkbox.Methods": [
+            "nativeElement"
+          ]
+        }
       }
     },
     {
@@ -4060,6 +4049,19 @@
             "descriptionZh": "是否展示当前面板上的箭头（为 false 时，collapsible 不能置为 icon）"
           }
         ]
+      },
+      "apiHistory": {
+        "5.17.2": {
+          "Collapse": [
+            {
+              "name": "activeKey",
+              "type": "string[] | string <br/> number[] | number",
+              "default": "No default value. In `accordion` mode, it's the key of the first panel",
+              "description": "Key of the active panel",
+              "descriptionZh": "当前激活 tab 面板的 key"
+            }
+          ]
+        }
       }
     },
     {
@@ -6985,7 +6987,21 @@
       "nameZh": "抽屉",
       "since": "4.0.0",
       "doc": "\n## When To Use\n\nA Drawer is a panel that is typically overlaid on top of a page and slides in from the side. It contains a set of information or actions. Since the user can interact with the Drawer without leaving the current page, tasks can be achieved more efficiently within the same context.\n\n- Use a Form to create or edit a set of information.\n- Processing subtasks. When subtasks are too heavy for a Popover and we still want to keep the subtasks in the context of the main task, Drawer comes very handy.\n- When the same Form is needed in multiple places.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic-right.tsx\">Basic</code>\n<code src=\"./demo/placement.tsx\">Custom Placement</code>\n<code src=\"./demo/loading.tsx\" version=\"5.17.0\">Loading</code>\n<code src=\"./demo/extra.tsx\">Extra Actions</code>\n<code src=\"./demo/render-in-current.tsx\">Render in current dom</code>\n<code src=\"./demo/form-in-drawer.tsx\">Submit form in drawer</code>\n<code src=\"./demo/user-profile.tsx\">Preview drawer</code>\n<code src=\"./demo/multi-level-drawer.tsx\">Multi-level drawer</code>\n<code src=\"./demo/size.tsx\">Preset size</code>\n<code src=\"./demo/classNames.tsx\">Customize className for build-in module</code>\n<code src=\"./demo/config-provider.tsx\" debug>ConfigProvider</code>\n<code src=\"./demo/no-mask.tsx\" debug>No mask</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/scroll-debug.tsx\" debug>Scroll Debug</code>\n<code src=\"./demo/component-token.tsx\" debug>Component Token</code>\n\n## API\n\nCommon props ref：[Common props](/docs/react/common-props)\n\n<!-- prettier-ignore -->\n:::info{title=注意}\nv5 use `rootClassName` & `rootStyle` to config wrapper style instead of `className` & `style` in v4 to align the API with Modal.\n:::\n\n| Props | Description | Type | Default | Version |\n| --- | --- | --- | --- | --- |\n| autoFocus | Whether Drawer should get focused after open | boolean | true | 4.17.0 |\n| afterOpenChange | Callback after the animation ends when switching drawers | function(open) | - | |\n| className | Config Drawer Panel className. Use `rootClassName` if want to config top DOM style | string | - | |\n| classNames | Semantic structure className | [Record<SemanticDOM, string>](#semantic-dom) | - | 5.10.0 |\n| closeIcon | Custom close icon. 5.7.0: close button will be hidden when setting to `null` or `false` | ReactNode | &lt;CloseOutlined /> | |\n| destroyOnClose | Whether to unmount child components on closing drawer or not | boolean | false | |\n| extra | Extra actions area at corner | ReactNode | - | 4.17.0 |\n| footer | The footer for Drawer | ReactNode | - | |\n| forceRender | Pre-render Drawer component forcibly | boolean | false | |\n| getContainer | mounted node and display window for Drawer | HTMLElement \\| () => HTMLElement \\| Selectors \\| false | body | |\n| headerStyle | Style of the drawer header part | CSSProperties | - | |\n| height | Placement is `top` or `bottom`, height of the Drawer dialog | string \\| number | 378 | |\n| keyboard | Whether support press esc to close | boolean | true | |\n| mask | Whether to show mask or not | boolean | true | |\n| maskClosable | Clicking on the mask (area outside the Drawer) to close the Drawer or not | boolean | true | |\n| placement | The placement of the Drawer | `top` \\| `right` \\| `bottom` \\| `left` | `right` | |\n| push | Nested drawers push behavior | boolean \\| { distance: string \\| number } | { distance: 180 } | 4.5.0+ |\n| rootStyle | Style of wrapper element which **contains mask** compare to `style` | CSSProperties | - | |\n| style | Style of Drawer panel. Use `bodyStyle` if want to config body only | CSSProperties | - | |\n| styles | Semantic structure style | [Record<SemanticDOM, CSSProperties>](#semantic-dom) | - | 5.10.0 |\n| size | preset size of drawer, default `378px` and large `736px` | 'default' \\| 'large' | 'default' | 4.17.0 |\n| title | The title for Drawer | ReactNode | - | |\n| loading | Show spinning indicator | boolean | false | 5.17.0 |\n| open | Whether the Drawer dialog is visible or not | boolean | false | |\n| width | Width of the Drawer dialog | string \\| number | 378 | |\n| zIndex | The `z-index` of the Drawer | number | 1000 | |\n| onClose | Specify a callback that will be called when a user clicks mask, close button or Cancel button | function(e) | - | |\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## Design Token\n\n<ComponentTokenTable component=\"Drawer\"></ComponentTokenTable>\n",
-      "docZh": "\n## 何时使用\n\n抽屉从父窗体边缘滑入，覆盖住部分父窗体内容。用户在抽屉内操作时不必离开当前任务，操作完成后，可以平滑地回到原任务。\n\n- 当需要一个附加的面板来控制父窗体内容，这个面板在需要时呼出。比如，控制界面展示样式，往界面中添加内容。\n- 当需要在当前任务流中插入临时任务，创建或预览附加内容。比如展示协议条款，创建子对象。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic-right.tsx\">基础抽屉</code>\n<code src=\"./demo/placement.tsx\">自定义位置</code>\n<code src=\"./demo/loading.tsx\" version=\"5.17.0\">加载中</code>\n<code src=\"./demo/extra.tsx\">额外操作</code>\n<code src=\"./demo/render-in-current.tsx\">渲染在当前 DOM</code>\n<code src=\"./demo/form-in-drawer.tsx\">抽屉表单</code>\n<code src=\"./demo/user-profile.tsx\">信息预览抽屉</code>\n<code src=\"./demo/multi-level-drawer.tsx\">多层抽屉</code>\n<code src=\"./demo/size.tsx\">预设宽度</code>\n<code src=\"./demo/classNames.tsx\">自定义内部样式</code>\n<code src=\"./demo/config-provider.tsx\" debug>ConfigProvider</code>\n<code src=\"./demo/no-mask.tsx\" debug>无遮罩</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/scroll-debug.tsx\" debug>滚动锁定调试</code>\n<code src=\"./demo/component-token.tsx\" debug>组件 Token</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n<!-- prettier-ignore -->\n:::info{title=注意}\nv5 使用 `rootClassName` 与 `rootStyle` 来配置最外层元素样式。原 v4 `className` 与 `style` 改至配置 Drawer 窗体样式以和 Modal 对齐。\n:::\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| autoFocus | 抽屉展开后是否将焦点切换至其 DOM 节点 | boolean | true | 4.17.0 |\n| afterOpenChange | 切换抽屉时动画结束后的回调 | function(open) | - | |\n| className | Drawer 容器外层 className 设置，如果需要设置最外层，请使用 rootClassName | string | - | |\n| classNames | 语义化结构 className | [Record<SemanticDOM, string>](#semantic-dom) | - | 5.10.0 |\n| closeIcon | 自定义关闭图标。5.7.0：设置为 `null` 或 `false` 时隐藏关闭按钮 | ReactNode | &lt;CloseOutlined /> | |\n| destroyOnClose | 关闭时销毁 Drawer 里的子元素 | boolean | false | |\n| extra | 抽屉右上角的操作区域 | ReactNode | - | 4.17.0 |\n| footer | 抽屉的页脚 | ReactNode | - | |\n| forceRender | 预渲染 Drawer 内元素 | boolean | false | |\n| getContainer | 指定 Drawer 挂载的节点，**并在容器内展现**，`false` 为挂载在当前位置 | HTMLElement \\| () => HTMLElement \\| Selectors \\| false | body | |\n| height | 高度，在 `placement` 为 `top` 或 `bottom` 时使用 | string \\| number | 378 | |\n| keyboard | 是否支持键盘 esc 关闭 | boolean | true | |\n| mask | 是否展示遮罩 | boolean | true | |\n| maskClosable | 点击蒙层是否允许关闭 | boolean | true | |\n| placement | 抽屉的方向 | `top` \\| `right` \\| `bottom` \\| `left` | `right` | |\n| push | 用于设置多层 Drawer 的推动行为 | boolean \\| { distance: string \\| number } | { distance: 180 } | 4.5.0+ |\n| rootStyle | 可用于设置 Drawer 最外层容器的样式，和 `style` 的区别是作用节点包括 `mask` | CSSProperties | - | |\n| size | 预设抽屉宽度（或高度），default `378px` 和 large `736px` | 'default' \\| 'large' | 'default' | 4.17.0 |\n| style | 设计 Drawer 容器样式，如果你只需要设置内容部分请使用 `bodyStyle` | CSSProperties | - | |\n| styles | 语义化结构 style | [Record<SemanticDOM, CSSProperties>](#semantic-dom) | - | 5.10.0 |\n| title | 标题 | ReactNode | - | |\n| loading | 显示旋转指示器 | boolean | false | 5.17.0 |\n| open | Drawer 是否可见 | boolean | - |\n| width | 宽度 | string \\| number | 378 | |\n| zIndex | 设置 Drawer 的 `z-index` | number | 1000 | |\n| onClose | 点击遮罩层或左上角叉或取消按钮的回调 | function(e) | - | |\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## 主题变量（Design Token）\n\n<ComponentTokenTable component=\"Drawer\"></ComponentTokenTable>\n"
+      "docZh": "\n## 何时使用\n\n抽屉从父窗体边缘滑入，覆盖住部分父窗体内容。用户在抽屉内操作时不必离开当前任务，操作完成后，可以平滑地回到原任务。\n\n- 当需要一个附加的面板来控制父窗体内容，这个面板在需要时呼出。比如，控制界面展示样式，往界面中添加内容。\n- 当需要在当前任务流中插入临时任务，创建或预览附加内容。比如展示协议条款，创建子对象。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic-right.tsx\">基础抽屉</code>\n<code src=\"./demo/placement.tsx\">自定义位置</code>\n<code src=\"./demo/loading.tsx\" version=\"5.17.0\">加载中</code>\n<code src=\"./demo/extra.tsx\">额外操作</code>\n<code src=\"./demo/render-in-current.tsx\">渲染在当前 DOM</code>\n<code src=\"./demo/form-in-drawer.tsx\">抽屉表单</code>\n<code src=\"./demo/user-profile.tsx\">信息预览抽屉</code>\n<code src=\"./demo/multi-level-drawer.tsx\">多层抽屉</code>\n<code src=\"./demo/size.tsx\">预设宽度</code>\n<code src=\"./demo/classNames.tsx\">自定义内部样式</code>\n<code src=\"./demo/config-provider.tsx\" debug>ConfigProvider</code>\n<code src=\"./demo/no-mask.tsx\" debug>无遮罩</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/scroll-debug.tsx\" debug>滚动锁定调试</code>\n<code src=\"./demo/component-token.tsx\" debug>组件 Token</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n<!-- prettier-ignore -->\n:::info{title=注意}\nv5 使用 `rootClassName` 与 `rootStyle` 来配置最外层元素样式。原 v4 `className` 与 `style` 改至配置 Drawer 窗体样式以和 Modal 对齐。\n:::\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| autoFocus | 抽屉展开后是否将焦点切换至其 DOM 节点 | boolean | true | 4.17.0 |\n| afterOpenChange | 切换抽屉时动画结束后的回调 | function(open) | - | |\n| className | Drawer 容器外层 className 设置，如果需要设置最外层，请使用 rootClassName | string | - | |\n| classNames | 语义化结构 className | [Record<SemanticDOM, string>](#semantic-dom) | - | 5.10.0 |\n| closeIcon | 自定义关闭图标。5.7.0：设置为 `null` 或 `false` 时隐藏关闭按钮 | ReactNode | &lt;CloseOutlined /> | |\n| destroyOnClose | 关闭时销毁 Drawer 里的子元素 | boolean | false | |\n| extra | 抽屉右上角的操作区域 | ReactNode | - | 4.17.0 |\n| footer | 抽屉的页脚 | ReactNode | - | |\n| forceRender | 预渲染 Drawer 内元素 | boolean | false | |\n| getContainer | 指定 Drawer 挂载的节点，**并在容器内展现**，`false` 为挂载在当前位置 | HTMLElement \\| () => HTMLElement \\| Selectors \\| false | body | |\n| height | 高度，在 `placement` 为 `top` 或 `bottom` 时使用 | string \\| number | 378 | |\n| keyboard | 是否支持键盘 esc 关闭 | boolean | true | |\n| mask | 是否展示遮罩 | boolean | true | |\n| maskClosable | 点击蒙层是否允许关闭 | boolean | true | |\n| placement | 抽屉的方向 | `top` \\| `right` \\| `bottom` \\| `left` | `right` | |\n| push | 用于设置多层 Drawer 的推动行为 | boolean \\| { distance: string \\| number } | { distance: 180 } | 4.5.0+ |\n| rootStyle | 可用于设置 Drawer 最外层容器的样式，和 `style` 的区别是作用节点包括 `mask` | CSSProperties | - | |\n| size | 预设抽屉宽度（或高度），default `378px` 和 large `736px` | 'default' \\| 'large' | 'default' | 4.17.0 |\n| style | 设计 Drawer 容器样式，如果你只需要设置内容部分请使用 `bodyStyle` | CSSProperties | - | |\n| styles | 语义化结构 style | [Record<SemanticDOM, CSSProperties>](#semantic-dom) | - | 5.10.0 |\n| title | 标题 | ReactNode | - | |\n| loading | 显示旋转指示器 | boolean | false | 5.17.0 |\n| open | Drawer 是否可见 | boolean | - |\n| width | 宽度 | string \\| number | 378 | |\n| zIndex | 设置 Drawer 的 `z-index` | number | 1000 | |\n| onClose | 点击遮罩层或左上角叉或取消按钮的回调 | function(e) | - | |\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## 主题变量（Design Token）\n\n<ComponentTokenTable component=\"Drawer\"></ComponentTokenTable>\n",
+      "apiHistory": {
+        "5.17.1": {
+          "Drawer": [
+            {
+              "name": "loading",
+              "type": "boolean | `Omit<SpinProp, 'fullScreen' | 'tip'>`",
+              "default": "false",
+              "description": "Show spinning indicator",
+              "since": "5.17.0",
+              "descriptionZh": "显示旋转指示器"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Dropdown",
@@ -9813,6 +9829,13 @@
             "descriptionZh": "当 `visible` 发生改变时的回调"
           }
         ]
+      },
+      "apiHistory": {
+        "5.17.0": {
+          "Image.PreviewType": [
+            "destroyOnClose"
+          ]
+        }
       }
     },
     {
@@ -10972,6 +10995,31 @@
             "descriptionZh": "获取原生 DOM 元素"
           }
         ]
+      },
+      "apiHistory": {
+        "5.17.2": {
+          "InputNumber.Methods": [
+            {
+              "name": "focus()",
+              "type": "",
+              "default": "-",
+              "description": "Get focus",
+              "descriptionZh": "获取焦点"
+            },
+            {
+              "name": "blur()",
+              "type": "",
+              "default": "-",
+              "description": "Remove focus",
+              "descriptionZh": "移除焦点"
+            }
+          ],
+          "InputNumber.Ref": [
+            "nativeElement",
+            "focus()",
+            "blur()"
+          ]
+        }
       }
     },
     {
@@ -16942,6 +16990,54 @@
             "descriptionZh": "选项上的原生 title 提示"
           }
         ]
+      },
+      "apiHistory": {
+        "5.17.3": {
+          "Select": [
+            {
+              "name": "onPopupScroll",
+              "type": "function",
+              "default": "-",
+              "description": "Called when dropdown scrolls",
+              "descriptionZh": "下拉列表滚动时的回调"
+            },
+            {
+              "name": "onMouseLeave",
+              "type": "function",
+              "default": "-",
+              "description": "Called when mouse leave",
+              "descriptionZh": "鼠标移出时回调"
+            },
+            {
+              "name": "onMouseEnter",
+              "type": "function",
+              "default": "-",
+              "description": "Called when mouse enter",
+              "descriptionZh": "鼠标移入时回调"
+            },
+            {
+              "name": "onInputKeyDown",
+              "type": "function",
+              "default": "-",
+              "description": "Called when key pressed",
+              "descriptionZh": "按键按下时回调"
+            },
+            {
+              "name": "onFocus",
+              "type": "function",
+              "default": "-",
+              "description": "Called when focus",
+              "descriptionZh": "获得焦点时回调"
+            },
+            {
+              "name": "onDropdownVisibleChange",
+              "type": "function(open)",
+              "default": "-",
+              "description": "Called when dropdown open",
+              "descriptionZh": "展开下拉菜单的回调"
+            }
+          ]
+        }
       }
     },
     {
@@ -22860,6 +22956,34 @@
             "descriptionZh": "目录展开逻辑，可选：false | `click` | `doubleClick`"
           }
         ]
+      },
+      "apiHistory": {
+        "5.17.3": {
+          "Tree": [
+            {
+              "name": "switcherIcon",
+              "type": "ReactNode | ((props: AntTreeNodeProps) => ReactNode)",
+              "default": "-",
+              "description": "Customize collapse/expand icon of tree node",
+              "since": "renderProps: 4.20.0",
+              "descriptionZh": "自定义树节点的展开/折叠图标"
+            },
+            {
+              "name": "showIcon",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the icon before a TreeNode's title. There is no default style; you must set a custom style for it if set to true",
+              "descriptionZh": "是否展示 TreeNode title 前的图标，没有默认样式，如设置为 true，需要自行定义图标相关样式"
+            },
+            {
+              "name": "icon",
+              "type": "ReactNode | (props) => ReactNode",
+              "default": "-",
+              "description": "Customize treeNode icon",
+              "descriptionZh": "自定义树节点图标。"
+            }
+          ]
+        }
       }
     },
     {
@@ -23427,6 +23551,20 @@
             "descriptionZh": "默认根据此属性值进行筛选（其值在整个树范围内唯一）"
           }
         ]
+      },
+      "apiHistory": {
+        "5.17.3": {
+          "TreeSelect": [
+            {
+              "name": "onPopupScroll",
+              "type": "(event: MouseEvent) => void",
+              "default": "-",
+              "description": "Called when dropdown scrolls",
+              "since": "5.17.0",
+              "descriptionZh": "下拉列表滚动时的回调"
+            }
+          ]
+        }
       }
     },
     {

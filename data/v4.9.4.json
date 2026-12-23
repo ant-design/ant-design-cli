@@ -1,6 +1,13 @@
 {
   "version": "4.9.4",
   "majorVersion": "v4",
+  "apiVersions": [
+    "4.9.0",
+    "4.9.1",
+    "4.9.2",
+    "4.9.3",
+    "4.9.4"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -682,7 +689,20 @@
           "descriptionZh": "[查询模式: 不确定类目](https://ant.design/docs/spec/reaction#Lookup-Patterns) 示例。",
           "code": "import React, { useState } from 'react';\nimport { Input, AutoComplete } from 'antd';\nimport { SelectProps } from 'antd/es/select';\n\nfunction getRandomInt(max: number, min: number = 0) {\n  return Math.floor(Math.random() * (max - min + 1)) + min; // eslint-disable-line no-mixed-operators\n}\n\nconst searchResult = (query: string) => {\n  return new Array(getRandomInt(5))\n    .join('.')\n    .split('.')\n    .map((item, idx) => {\n      const category = `${query}${idx}`;\n      return {\n        value: category,\n        label: (\n          <div\n            style={{\n              display: 'flex',\n              justifyContent: 'space-between',\n            }}\n          >\n            <span>\n              Found {query} on{' '}\n              <a\n                href={`https://s.taobao.com/search?q=${query}`}\n                target=\"_blank\"\n                rel=\"noopener noreferrer\"\n              >\n                {category}\n              </a>\n            </span>\n            <span>{getRandomInt(200, 100)} results</span>\n          </div>\n        ),\n      };\n    });\n};\n\nconst Complete: React.FC = () => {\n  const [options, setOptions] = useState<SelectProps<object>['options']>([]);\n\n  const handleSearch = (value: string) => {\n    setOptions(value ? searchResult(value) : []);\n  };\n\n  const onSelect = (value: string) => {\n    console.log('onSelect', value);\n  };\n\n  return (\n    <AutoComplete\n      dropdownMatchSelectWidth={252}\n      style={{ width: 300 }}\n      options={options}\n      onSelect={onSelect}\n      onSearch={handleSearch}\n    >\n      <Input.Search size=\"large\" placeholder=\"input here\" enterButton />\n    </AutoComplete>\n  );\n};\n\nReactDOM.render(<Complete />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.9.2": {
+          "AutoComplete": [
+            {
+              "name": "allowClear",
+              "type": "boolean",
+              "default": "false",
+              "description": "Show clear button, effective in multiple mode only",
+              "descriptionZh": "支持清除, 单选模式有效"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Avatar",
@@ -1247,7 +1267,14 @@
           "descriptionZh": "图标放在文字前面。",
           "code": "import { Breadcrumb } from 'antd';\nimport { HomeOutlined, UserOutlined } from '@ant-design/icons';\n\nReactDOM.render(\n  <Breadcrumb>\n    <Breadcrumb.Item href=\"\">\n      <HomeOutlined />\n    </Breadcrumb.Item>\n    <Breadcrumb.Item href=\"\">\n      <UserOutlined />\n      <span>Application List</span>\n    </Breadcrumb.Item>\n    <Breadcrumb.Item>Application</Breadcrumb.Item>\n  </Breadcrumb>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.9.1": {
+          "Breadcrumb.Item": [
+            "className"
+          ]
+        }
+      }
     },
     {
       "name": "Button",
@@ -5378,7 +5405,48 @@
           "descriptionZh": "`Form` 具有自动收集数据并校验的功能，但如果您不需要这个功能，或者默认的行为无法满足业务需求，可以选择自行处理数据。",
           "code": "import React, { useState } from 'react';\nimport { Form, InputNumber } from 'antd';\n\nfunction validatePrimeNumber(number) {\n  if (number === 11) {\n    return {\n      validateStatus: 'success',\n      errorMsg: null,\n    };\n  }\n  return {\n    validateStatus: 'error',\n    errorMsg: 'The prime between 8 and 12 is 11!',\n  };\n}\n\nconst formItemLayout = {\n  labelCol: { span: 7 },\n  wrapperCol: { span: 12 },\n};\n\nconst RawForm = () => {\n  const [number, setNumber] = useState({\n    value: 11,\n  });\n\n  const tips =\n    'A prime is a natural number greater than 1 that has no positive divisors other than 1 and itself.';\n\n  const onNumberChange = value => {\n    setNumber({\n      ...validatePrimeNumber(value),\n      value,\n    });\n  };\n\n  return (\n    <Form>\n      <Form.Item\n        {...formItemLayout}\n        label=\"Prime between 8 & 12\"\n        validateStatus={number.validateStatus}\n        help={number.errorMsg || tips}\n      >\n        <InputNumber min={8} max={12} value={number.value} onChange={onNumberChange} />\n      </Form.Item>\n    </Form>\n  );\n};\n\nReactDOM.render(<RawForm />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.9.2": {
+          "Form.Item": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "default": "`onChange`",
+              "description": "When to collect the value of children node",
+              "descriptionZh": "设置收集字段值变更的时机"
+            }
+          ]
+        },
+        "4.9.1": {
+          "Form.Item": [
+            {
+              "name": "normalize",
+              "type": "(value, prevValue, prevValues) => any",
+              "default": "-",
+              "description": "Normalize value from component value before passing to Form instance",
+              "descriptionZh": "组件获取值后进行转换，再放入 Form 中"
+            }
+          ],
+          "Form.List": [
+            {
+              "name": "initialValue",
+              "type": "string",
+              "default": "-",
+              "description": "Config sub default value. Form `initialValues` get higher priority when conflict",
+              "since": "4.9.0",
+              "descriptionZh": "设置子元素默认值，如果与 Form 的 `initialValues` 冲突则以 Form 为准"
+            },
+            {
+              "name": "children",
+              "type": "(fields: Field[], operation: { add, remove, move }) => React.ReactNode",
+              "default": "-",
+              "description": "Render function",
+              "descriptionZh": "渲染函数"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Grid",
@@ -14419,7 +14487,20 @@
           "descriptionZh": "使用 `height` 属性则切换为虚拟滚动。",
           "code": "import { Tree } from 'antd';\n\nfunction dig(path = '0', level = 3) {\n  const list = [];\n  for (let i = 0; i < 10; i += 1) {\n    const key = `${path}-${i}`;\n    const treeNode = {\n      title: key,\n      key,\n    };\n\n    if (level > 0) {\n      treeNode.children = dig(key, level - 1);\n    }\n\n    list.push(treeNode);\n  }\n  return list;\n}\n\nconst treeData = dig();\n\nReactDOM.render(<Tree treeData={treeData} height={233} defaultExpandAll />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.9.2": {
+          "Tree": [
+            {
+              "name": "draggable",
+              "type": "boolean",
+              "default": "false",
+              "description": "Specifies whether this Tree is draggable (IE > 8)",
+              "descriptionZh": "设置节点可拖拽（IE>8）"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "TreeSelect",
@@ -15672,7 +15753,34 @@
           "descriptionZh": "使用阿里云 OSS 上传示例.",
           "code": "import { Form, Upload, message, Button } from 'antd';\nimport { UploadOutlined } from '@ant-design/icons';\n\nclass AliyunOSSUpload extends React.Component {\n  state = {\n    OSSData: {},\n  };\n\n  async componentDidMount() {\n    await this.init();\n  }\n\n  init = async () => {\n    try {\n      const OSSData = await this.mockGetOSSData();\n\n      this.setState({\n        OSSData,\n      });\n    } catch (error) {\n      message.error(error);\n    }\n  };\n\n  // Mock get OSS api\n  // https://help.aliyun.com/document_detail/31988.html\n  mockGetOSSData = () => ({\n    dir: 'user-dir/',\n    expire: '1577811661',\n    host: '//www.mocky.io/v2/5cc8019d300000980a055e76',\n    accessId: 'c2hhb2RhaG9uZw==',\n    policy: 'eGl4aWhhaGFrdWt1ZGFkYQ==',\n    signature: 'ZGFob25nc2hhbw==',\n  });\n\n  onChange = ({ fileList }) => {\n    const { onChange } = this.props;\n    console.log('Aliyun OSS:', fileList);\n    if (onChange) {\n      onChange([...fileList]);\n    }\n  };\n\n  onRemove = file => {\n    const { value, onChange } = this.props;\n\n    const files = value.filter(v => v.url !== file.url);\n\n    if (onChange) {\n      onChange(files);\n    }\n  };\n\n  getExtraData = file => {\n    const { OSSData } = this.state;\n\n    return {\n      key: file.url,\n      OSSAccessKeyId: OSSData.accessId,\n      policy: OSSData.policy,\n      Signature: OSSData.signature,\n    };\n  };\n\n  beforeUpload = async file => {\n    const { OSSData } = this.state;\n    const expire = OSSData.expire * 1000;\n\n    if (expire < Date.now()) {\n      await this.init();\n    }\n\n    const suffix = file.name.slice(file.name.lastIndexOf('.'));\n    const filename = Date.now() + suffix;\n    file.url = OSSData.dir + filename;\n\n    return file;\n  };\n\n  render() {\n    const { value } = this.props;\n    const props = {\n      name: 'file',\n      fileList: value,\n      action: this.state.OSSData.host,\n      onChange: this.onChange,\n      onRemove: this.onRemove,\n      data: this.getExtraData,\n      beforeUpload: this.beforeUpload,\n    };\n    return (\n      <Upload {...props}>\n        <Button icon={<UploadOutlined />}>Click to Upload</Button>\n      </Upload>\n    );\n  }\n}\n\nconst FormPage = () => (\n  <Form labelCol={{ span: 4 }}>\n    <Form.Item label=\"Photos\" name=\"photos\">\n      <AliyunOSSUpload />\n    </Form.Item>\n  </Form>\n);\n\nReactDOM.render(<FormPage />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.9.3": {
+          "Upload": [
+            {
+              "name": "transformFile",
+              "type": "Function(file): string | Blob | File | Promise<string | Blob | File>",
+              "default": "-",
+              "description": "Customize transform file before request",
+              "descriptionZh": "在上传之前转换文件。支持返回一个 Promise 对象"
+            },
+            {
+              "name": "beforeUpload",
+              "type": "(file, fileList) => boolean | Promise",
+              "default": "-",
+              "description": "Hook function which will be executed before uploading. Uploading will be stopped with `false` or a rejected Promise returned. **Warning：this function is not supported in IE9**",
+              "descriptionZh": "上传文件之前的钩子，参数为上传的文件，若返回 `false` 则停止上传。支持返回一个 Promise 对象，Promise 对象 reject 时则停止上传，resolve 时开始上传（ resolve 传入 `File` 或 `Blob` 对象则上传 resolve 传入对象）。**注意：IE9 不支持该方法**"
+            },
+            {
+              "name": "action",
+              "type": "string | (file) => Promise",
+              "default": "-",
+              "description": "Uploading URL",
+              "descriptionZh": "上传的地址"
+            }
+          ]
+        }
+      }
     }
   ],
   "changelog": [

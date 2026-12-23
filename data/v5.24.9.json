@@ -1,6 +1,18 @@
 {
   "version": "5.24.9",
   "majorVersion": "v5",
+  "apiVersions": [
+    "5.24.0",
+    "5.24.1",
+    "5.24.2",
+    "5.24.3",
+    "5.24.4",
+    "5.24.5",
+    "5.24.6",
+    "5.24.7",
+    "5.24.8",
+    "5.24.9"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -1199,6 +1211,41 @@
             "descriptionZh": "设置头像的形状"
           }
         ]
+      },
+      "apiHistory": {
+        "5.24.5": {
+          "Avatar.Group (4.5.0+)": [
+            {
+              "name": "shape",
+              "type": "`circle` | `square`",
+              "default": "`circle`",
+              "description": "The shape of the avatar",
+              "since": "5.8.0",
+              "descriptionZh": "设置头像的形状"
+            },
+            {
+              "name": "size",
+              "type": "number | `large` | `small` | `default` | { xs: number, sm: number, ...}",
+              "default": "`default`",
+              "description": "The size of the avatar",
+              "since": "4.8.0",
+              "descriptionZh": "设置头像的大小"
+            },
+            {
+              "name": "max",
+              "type": "`{ count?: number; style?: CSSProperties; popover?: PopoverProps }`",
+              "default": "-",
+              "description": "Set maximum display related configurations, Before `5.18.0` you can use [parameters](https://github.com/ant-design/ant-design/blob/9d134859becbdae5b9ce276f6d9af4264691d81f/components/avatar/group.tsx#L35-L38)",
+              "since": "5.18.0",
+              "descriptionZh": "设置最多显示相关配置，`5.18.0` 前可使用 [参数](https://github.com/ant-design/ant-design/blob/9d134859becbdae5b9ce276f6d9af4264691d81f/components/avatar/group.tsx#L35-L38)"
+            }
+          ],
+          "Avatar.Group": [
+            "shape",
+            "size",
+            "max"
+          ]
+        }
       }
     },
     {
@@ -3188,6 +3235,19 @@
             "descriptionZh": "切换到上一面板"
           }
         ]
+      },
+      "apiHistory": {
+        "5.24.0": {
+          "Carousel": [
+            {
+              "name": "autoplay",
+              "type": "boolean | { dotDuration?: boolean }",
+              "default": "false",
+              "description": "Whether to scroll automatically, you can specify `autoplay={{ dotDuration: true }}` to display the progress bar",
+              "descriptionZh": "是否自动切换，如果为 object 可以指定 `dotDuration` 来展示指示点进度条"
+            }
+          ]
+        }
       }
     },
     {
@@ -3791,6 +3851,13 @@
             "descriptionZh": "获取焦点"
           }
         ]
+      },
+      "apiHistory": {
+        "5.24.6": {
+          "Cascader": [
+            "defaultOpen"
+          ]
+        }
       }
     },
     {
@@ -4688,7 +4755,28 @@
       "nameZh": "颜色选择器",
       "since": "5.5.0",
       "doc": "\n## When To Use\n\nUsed when the user needs to make a customized color selection.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/base.tsx\">Basic Usage</code>\n<code src=\"./demo/size.tsx\">Trigger size</code>\n<code src=\"./demo/controlled.tsx\">controlled mode</code>\n<code src=\"./demo/line-gradient.tsx\" version=\"5.20.0\">Line Gradient</code>\n<code src=\"./demo/text-render.tsx\">Rendering Trigger Text</code>\n<code src=\"./demo/disabled.tsx\">Disable</code>\n<code src=\"./demo/disabled-alpha.tsx\">Disabled Alpha</code>\n<code src=\"./demo/allowClear.tsx\">Clear Color</code>\n<code src=\"./demo/trigger.tsx\">Custom Trigger</code>\n<code src=\"./demo/trigger-event.tsx\">Custom Trigger Event</code>\n<code src=\"./demo/format.tsx\">Color Format</code>\n<code src=\"./demo/presets.tsx\">Preset Colors</code>\n<code src=\"./demo/panel-render.tsx\">Custom Render Panel</code>\n<code src=\"./demo/pure-panel.tsx\" debug>Pure Render</code>\n\n## API\n\nCommon props ref：[Common props](/docs/react/common-props)\n\n> This component is available since `antd@5.5.0`.\n\n<!-- prettier-ignore -->\n| Property | Description | Type | Default | Version |\n| :-- | :-- | :-- | :-- | :-- |\n| allowClear | \tAllow clearing color selected | boolean | false | |\n| arrow | Configuration for popup arrow | `boolean \\| { pointAtCenter: boolean }` | true | |\n| children | Trigger of ColorPicker | React.ReactNode | - | |\n| defaultValue | Default value of color | string \\| `Color` | - | |\n| defaultFormat | Default format of color | `rgb` \\| `hex` \\| `hsb` | `hex` | 5.9.0 |\n| disabled | Disable ColorPicker | boolean | - | |\n| disabledAlpha | Disable Alpha | boolean | - | 5.8.0 |\n| disabledFormat | Disable format of color | boolean | - | |\n| destroyTooltipOnHide | Whether destroy popover when hidden | `boolean` | false | 5.7.0 |\n| format | Format of color | `rgb` \\| `hex` \\| `hsb` | - | |\n| mode | Configure single or gradient color | `'single' \\| 'gradient' \\| ('single' \\| 'gradient')[]` | `single` | 5.20.0 |\n| open | Whether to show popup | boolean | - | |\n| presets | Preset colors | `{ label: ReactNode, colors: Array<string \\| Color>, defaultOpen?: boolean, key?: React.Key }[]` | - | `defaultOpen: 5.11.0, key: 5.23.0` |\n| placement | Placement of popup | The design of the [placement](/components/tooltip/#api) parameter is the same as the `Tooltips` component. | `bottomLeft` | |\n| panelRender | Custom Render Panel | `(panel: React.ReactNode, extra: { components: { Picker: FC; Presets: FC } }) => React.ReactNode` | - | 5.7.0 |\n| showText | Show color text | boolean \\| `(color: Color) => React.ReactNode` | - | 5.7.0 |\n| size | Setting the trigger size | `large` \\| `middle` \\| `small` | `middle` | 5.7.0 |\n| trigger | ColorPicker trigger mode | `hover` \\| `click` | `click` | |\n| value | Value of color | string \\| `Color` | - | |\n| onChange | Callback when `value` is changed | `(value: Color, css: string) => void` | - | |\n| onChangeComplete | Called when color pick ends. Will not change the display color when `value` controlled by `onChangeComplete` | `(value: Color) => void` | - | 5.7.0 |\n| onFormatChange | Callback when `format` is changed | `(format: 'hex' \\| 'rgb' \\| 'hsb') => void` | - | |\n| onOpenChange | Callback when `open` is changed | `(open: boolean) => void` | - | |\n| onClear | Called when clear | `() => void` | - | 5.6.0 |\n\n### Color\n\n<!-- prettier-ignore -->\n| Property | Description | Type | Version |\n| :-- | :-- | :-- | :-- |\n| toCssString | Convert to CSS support format | `() => string` | 5.20.0 |\n| toHex | Convert to `hex` format characters, the return type like: `1677ff` | `() => string` | - |\n| toHexString | Convert to `hex` format color string, the return type like: `#1677ff` | `() => string` | - |\n| toHsb | Convert to `hsb` object | `() => ({ h: number, s: number, b: number, a number })` | - |\n| toHsbString | Convert to `hsb` format color string, the return type like: `hsb(215, 91%, 100%)` | `() => string` | - |\n| toRgb | Convert to `rgb` object | `() => ({ r: number, g: number, b: number, a number })` | - |\n| toRgbString | Convert to `rgb` format color string, the return type like: `rgb(22, 119, 255)` | `() => string` | - |\n\n## FAQ\n\n### Questions about color assignment\n\nThe value of the color selector supports both string color values and selector-generated `Color` objects. However, since there is a precision error when converting color strings of different formats to each other, it is recommended to use selector-generated `Color` objects for assignment operations in controlled scenarios, so that the precision problem can be avoided and the values are guaranteed to be accurate and the selector can work as expected.\n",
-      "docZh": "\n## 何时使用 {#when-to-use}\n\n当用户需要自定义颜色选择的时候使用。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/base.tsx\">基本使用</code>\n<code src=\"./demo/size.tsx\">触发器尺寸大小</code>\n<code src=\"./demo/controlled.tsx\">受控模式</code>\n<code src=\"./demo/line-gradient.tsx\" version=\"5.20.0\">渐变色</code>\n<code src=\"./demo/text-render.tsx\">渲染触发器文本</code>\n<code src=\"./demo/disabled.tsx\">禁用</code>\n<code src=\"./demo/disabled-alpha.tsx\">禁用透明度</code>\n<code src=\"./demo/allowClear.tsx\">清除颜色</code>\n<code src=\"./demo/trigger.tsx\">自定义触发器</code>\n<code src=\"./demo/trigger-event.tsx\">自定义触发事件</code>\n<code src=\"./demo/format.tsx\">颜色编码</code>\n<code src=\"./demo/presets.tsx\">预设颜色</code>\n<code src=\"./demo/panel-render.tsx\">自定义面板</code>\n<code src=\"./demo/pure-panel.tsx\" debug>Pure Render</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n> 自 `antd@5.5.0` 版本开始提供该组件。\n\n<!-- prettier-ignore -->\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| :-- | :-- | :-- | :-- | :-- |\n| allowClear | 允许清除选择的颜色 | boolean | false | |\n| arrow | 配置弹出的箭头 | `boolean \\| { pointAtCenter: boolean }` | true | |\n| children | 颜色选择器的触发器 | React.ReactNode | - | |\n| defaultValue | 颜色默认的值 | string \\| `Color` | - | |\n| defaultFormat | 颜色格式默认的值 | `rgb` \\| `hex` \\| `hsb` | `hex` | 5.9.0 |\n| disabled | 禁用颜色选择器 | boolean | - | |\n| disabledAlpha | 禁用透明度 | boolean | - | 5.8.0 |\n| disabledFormat | 禁用选择颜色格式 | boolean | - | |\n| destroyTooltipOnHide | 关闭后是否销毁弹窗 | `boolean` | false | 5.7.0 |\n| format | 颜色格式 | `rgb` \\| `hex` \\| `hsb` | - | |\n| mode | 选择器模式，用于配置单色与渐变 | `'single' \\| 'gradient' \\| ('single' \\| 'gradient')[]` | `single` | 5.20.0 |\n| open | 是否显示弹出窗口 | boolean | - | |\n| presets | 预设的颜色 | `{ label: ReactNode, colors: Array<string \\| Color>, defaultOpen?: boolean, key?: React.Key }[]` | - | `defaultOpen: 5.11.0, key: 5.23.0` |\n| placement | 弹出窗口的位置 | 同 `Tooltips` 组件的 [placement](/components/tooltip-cn/#api) 参数设计 | `bottomLeft` | |\n| panelRender | 自定义渲染面板 | `(panel: React.ReactNode, extra: { components: { Picker: FC; Presets: FC } }) => React.ReactNode` | - | 5.7.0 |\n| showText | 显示颜色文本 | boolean \\| `(color: Color) => React.ReactNode` | - | 5.7.0 |\n| size | 设置触发器大小 | `large` \\| `middle` \\| `small` | `middle` | 5.7.0 |\n| trigger | 颜色选择器的触发模式 | `hover` \\| `click` | `click` | |\n| value | 颜色的值 | string \\| `Color` | - | |\n| onChange | 颜色变化的回调 | `(value: Color, css: string) => void` | - | |\n| onChangeComplete | 颜色选择完成的回调，通过 `onChangeComplete` 对 `value` 受控时拖拽不会改变展示颜色 | `(value: Color) => void` | - | 5.7.0 |\n| onFormatChange | 颜色格式变化的回调 | `(format: 'hex' \\| 'rgb' \\| 'hsb') => void` | - | |\n| onOpenChange | 当 `open` 被改变时的回调 | `(open: boolean) => void` | - | |\n| onClear | 清除的回调 | `() => void` | - | 5.6.0 |\n\n### Color\n\n<!-- prettier-ignore -->\n| 参数 | 说明 | 类型 | 版本 |\n| :-- | :-- | :-- | :-- |\n| toCssString | 转换成 CSS 支持的格式 | `() => string` | 5.20.0 |\n| toHex | 转换成 `hex` 格式字符，返回格式如：`1677ff` | `() => string` | - |\n| toHexString | 转换成 `hex` 格式颜色字符串，返回格式如：`#1677ff` | `() => string` | - |\n| toHsb | 转换成 `hsb` 对象 | `() => ({ h: number, s: number, b: number, a number })` | - |\n| toHsbString | 转换成 `hsb` 格式颜色字符串，返回格式如：`hsb(215, 91%, 100%)` | `() => string` | - |\n| toRgb | 转换成 `rgb` 对象 | `() => ({ r: number, g: number, b: number, a number })` | - |\n| toRgbString | 转换成 `rgb` 格式颜色字符串，返回格式如：`rgb(22, 119, 255)` | `() => string` | - |\n\n## FAQ\n\n### 关于颜色赋值的问题\n\n颜色选择器的值同时支持字符串色值和选择器生成的 `Color` 对象，但由于不同格式的颜色字符串互相转换会有精度误差问题，所以受控场景推荐使用选择器生成的 `Color` 对象来进行赋值操作，这样可以避免精度问题，保证取值是精准的，选择器也可以按照预期工作。\n"
+      "docZh": "\n## 何时使用 {#when-to-use}\n\n当用户需要自定义颜色选择的时候使用。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/base.tsx\">基本使用</code>\n<code src=\"./demo/size.tsx\">触发器尺寸大小</code>\n<code src=\"./demo/controlled.tsx\">受控模式</code>\n<code src=\"./demo/line-gradient.tsx\" version=\"5.20.0\">渐变色</code>\n<code src=\"./demo/text-render.tsx\">渲染触发器文本</code>\n<code src=\"./demo/disabled.tsx\">禁用</code>\n<code src=\"./demo/disabled-alpha.tsx\">禁用透明度</code>\n<code src=\"./demo/allowClear.tsx\">清除颜色</code>\n<code src=\"./demo/trigger.tsx\">自定义触发器</code>\n<code src=\"./demo/trigger-event.tsx\">自定义触发事件</code>\n<code src=\"./demo/format.tsx\">颜色编码</code>\n<code src=\"./demo/presets.tsx\">预设颜色</code>\n<code src=\"./demo/panel-render.tsx\">自定义面板</code>\n<code src=\"./demo/pure-panel.tsx\" debug>Pure Render</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n> 自 `antd@5.5.0` 版本开始提供该组件。\n\n<!-- prettier-ignore -->\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| :-- | :-- | :-- | :-- | :-- |\n| allowClear | 允许清除选择的颜色 | boolean | false | |\n| arrow | 配置弹出的箭头 | `boolean \\| { pointAtCenter: boolean }` | true | |\n| children | 颜色选择器的触发器 | React.ReactNode | - | |\n| defaultValue | 颜色默认的值 | string \\| `Color` | - | |\n| defaultFormat | 颜色格式默认的值 | `rgb` \\| `hex` \\| `hsb` | `hex` | 5.9.0 |\n| disabled | 禁用颜色选择器 | boolean | - | |\n| disabledAlpha | 禁用透明度 | boolean | - | 5.8.0 |\n| disabledFormat | 禁用选择颜色格式 | boolean | - | |\n| destroyTooltipOnHide | 关闭后是否销毁弹窗 | `boolean` | false | 5.7.0 |\n| format | 颜色格式 | `rgb` \\| `hex` \\| `hsb` | - | |\n| mode | 选择器模式，用于配置单色与渐变 | `'single' \\| 'gradient' \\| ('single' \\| 'gradient')[]` | `single` | 5.20.0 |\n| open | 是否显示弹出窗口 | boolean | - | |\n| presets | 预设的颜色 | `{ label: ReactNode, colors: Array<string \\| Color>, defaultOpen?: boolean, key?: React.Key }[]` | - | `defaultOpen: 5.11.0, key: 5.23.0` |\n| placement | 弹出窗口的位置 | 同 `Tooltips` 组件的 [placement](/components/tooltip-cn/#api) 参数设计 | `bottomLeft` | |\n| panelRender | 自定义渲染面板 | `(panel: React.ReactNode, extra: { components: { Picker: FC; Presets: FC } }) => React.ReactNode` | - | 5.7.0 |\n| showText | 显示颜色文本 | boolean \\| `(color: Color) => React.ReactNode` | - | 5.7.0 |\n| size | 设置触发器大小 | `large` \\| `middle` \\| `small` | `middle` | 5.7.0 |\n| trigger | 颜色选择器的触发模式 | `hover` \\| `click` | `click` | |\n| value | 颜色的值 | string \\| `Color` | - | |\n| onChange | 颜色变化的回调 | `(value: Color, css: string) => void` | - | |\n| onChangeComplete | 颜色选择完成的回调，通过 `onChangeComplete` 对 `value` 受控时拖拽不会改变展示颜色 | `(value: Color) => void` | - | 5.7.0 |\n| onFormatChange | 颜色格式变化的回调 | `(format: 'hex' \\| 'rgb' \\| 'hsb') => void` | - | |\n| onOpenChange | 当 `open` 被改变时的回调 | `(open: boolean) => void` | - | |\n| onClear | 清除的回调 | `() => void` | - | 5.6.0 |\n\n### Color\n\n<!-- prettier-ignore -->\n| 参数 | 说明 | 类型 | 版本 |\n| :-- | :-- | :-- | :-- |\n| toCssString | 转换成 CSS 支持的格式 | `() => string` | 5.20.0 |\n| toHex | 转换成 `hex` 格式字符，返回格式如：`1677ff` | `() => string` | - |\n| toHexString | 转换成 `hex` 格式颜色字符串，返回格式如：`#1677ff` | `() => string` | - |\n| toHsb | 转换成 `hsb` 对象 | `() => ({ h: number, s: number, b: number, a number })` | - |\n| toHsbString | 转换成 `hsb` 格式颜色字符串，返回格式如：`hsb(215, 91%, 100%)` | `() => string` | - |\n| toRgb | 转换成 `rgb` 对象 | `() => ({ r: number, g: number, b: number, a number })` | - |\n| toRgbString | 转换成 `rgb` 格式颜色字符串，返回格式如：`rgb(22, 119, 255)` | `() => string` | - |\n\n## FAQ\n\n### 关于颜色赋值的问题\n\n颜色选择器的值同时支持字符串色值和选择器生成的 `Color` 对象，但由于不同格式的颜色字符串互相转换会有精度误差问题，所以受控场景推荐使用选择器生成的 `Color` 对象来进行赋值操作，这样可以避免精度问题，保证取值是精准的，选择器也可以按照预期工作。\n",
+      "apiHistory": {
+        "5.24.5": {
+          "ColorPicker": [
+            {
+              "name": "format",
+              "type": "`rgb` | `hex` | `hsb`",
+              "default": "`hex`",
+              "description": "Format of color",
+              "descriptionZh": "颜色格式"
+            },
+            {
+              "name": "defaultFormat",
+              "type": "`rgb` | `hex` | `hsb`",
+              "default": "-",
+              "description": "Default format of color",
+              "since": "5.9.0",
+              "descriptionZh": "颜色格式默认的值"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "ConfigProvider",
@@ -5394,6 +5482,100 @@
             "descriptionZh": ""
           }
         ]
+      },
+      "apiHistory": {
+        "5.24.4": {
+          "ConfigProvider.Component Config": [
+            {
+              "name": "transfer",
+              "type": "{ className?: string, style?: React.CSSProperties, selectionsIcon?: React.ReactNode }",
+              "default": "-",
+              "description": "Set Transfer common props",
+              "since": "5.7.0, selectionsIcon: 5.14.0",
+              "descriptionZh": ""
+            },
+            {
+              "name": "tag",
+              "type": "{ className?: string, style?: React.CSSProperties, closeIcon?: React.ReactNode }",
+              "default": "-",
+              "description": "Set Tag common props",
+              "since": "5.7.0, closeIcon: 5.14.0",
+              "descriptionZh": ""
+            },
+            {
+              "name": "table",
+              "type": "{ className?: string, style?: React.CSSProperties, expandable?: { expandIcon?: props => React.ReactNode } }",
+              "default": "-",
+              "description": "Set Table common props",
+              "since": "5.7.0, expandable: 5.14.0",
+              "descriptionZh": ""
+            },
+            {
+              "name": "spin",
+              "type": "{ className?: string, style?: React.CSSProperties, indicator?: React.ReactElement }",
+              "default": "-",
+              "description": "Set Spin common props",
+              "since": "5.7.0, indicator: 5.20.0",
+              "descriptionZh": ""
+            },
+            {
+              "name": "menu",
+              "type": "{ className?: string, style?: React.CSSProperties, expandIcon?: ReactNode | props => ReactNode }",
+              "default": "-",
+              "description": "Set Menu common props",
+              "since": "5.7.0, expandIcon: 5.15.0",
+              "descriptionZh": ""
+            },
+            {
+              "name": "input",
+              "type": "{ autoComplete?: string, className?: string, style?: React.CSSProperties, allowClear?: boolean | { clearIcon?: ReactNode } }",
+              "default": "-",
+              "description": "Set Input common props",
+              "since": "4.2.0, allowClear: 5.15.0",
+              "descriptionZh": ""
+            },
+            {
+              "name": "image",
+              "type": "{ className?: string, style?: React.CSSProperties, preview?: { closeIcon?: React.ReactNode } }",
+              "default": "-",
+              "description": "Set Image common props",
+              "since": "5.7.0, closeIcon: 5.14.0",
+              "descriptionZh": ""
+            },
+            {
+              "name": "form",
+              "type": "{ className?: string, style?: React.CSSProperties, validateMessages?: [ValidateMessages](/components/form/#validatemessages), requiredMark?: boolean | `optional`, scrollToFirstError?: boolean | [Options](https://github.com/stipsan/scroll-into-view-if-needed/tree/ece40bd9143f48caf4b99503425ecb16b0ad8249#options) }",
+              "default": "-",
+              "description": "Set Form common props",
+              "since": "requiredMark: 4.8.0; colon: 4.18.0; scrollToFirstError: 5.2.0; className: 5.7.0; style: 5.7.0",
+              "descriptionZh": ""
+            },
+            {
+              "name": "collapse",
+              "type": "{ className?: string, style?: React.CSSProperties, expandIcon?: (props) => ReactNode }",
+              "default": "-",
+              "description": "Set Collapse common props",
+              "since": "5.7.0, expandIcon: 5.15.0",
+              "descriptionZh": ""
+            },
+            {
+              "name": "button",
+              "type": "{ className?: string, style?: React.CSSProperties, classNames?: [ButtonProps[\"classNames\"]](/components/button#api), styles?: [ButtonProps[\"styles\"]](/components/button#api), autoInsertSpace?: boolean }",
+              "default": "-",
+              "description": "Set Button common props",
+              "since": "5.6.0, autoInsertSpace: 5.17.0",
+              "descriptionZh": ""
+            },
+            {
+              "name": "alert",
+              "type": "{ className?: string, style?: React.CSSProperties, closeIcon?: React.ReactNode }",
+              "default": "-",
+              "description": "Set Alert common props",
+              "since": "5.7.0, closeIcon: 5.14.0",
+              "descriptionZh": ""
+            }
+          ]
+        }
       }
     },
     {
@@ -6652,6 +6834,13 @@
             "descriptionZh": "失焦时回调"
           }
         ]
+      },
+      "apiHistory": {
+        "5.24.6": {
+          "DatePicker": [
+            "defaultOpen"
+          ]
+        }
       }
     },
     {
@@ -6958,6 +7147,19 @@
             "descriptionZh": "包含列的数量（`filled` 铺满当前行剩余部分）"
           }
         ]
+      },
+      "apiHistory": {
+        "5.24.7": {
+          "Descriptions": [
+            {
+              "name": "column",
+              "type": "number | [Record<Breakpoint, number>](https://github.com/ant-design/ant-design/blob/84ca0d23ae52e4f0940f20b0e22eabe743f90dca/components/descriptions/index.tsx#L111C21-L111C56)",
+              "default": "3",
+              "description": "The number of `DescriptionItems` in a row,could be a number or a object like `{ xs: 8, sm: 16, md: 24}`,(Only set `bordered={true}` to take effect)",
+              "descriptionZh": "一行的 `DescriptionItems` 数量，可以写成像素值或支持响应式的对象写法 `{ xs: 8, sm: 16, md: 24}`"
+            }
+          ]
+        }
       }
     },
     {
@@ -7776,6 +7978,33 @@
             "descriptionZh": "点击左侧按钮的回调，和 [Button](/components/button-cn#api) 一致"
           }
         ]
+      },
+      "apiHistory": {
+        "5.24.1": {
+          "Dropdown.Button": [
+            {
+              "name": "onClick",
+              "type": "(event) => void",
+              "default": "-",
+              "description": "The same as [Button](/components/button/#api): called when you click the button on the left",
+              "descriptionZh": "点击左侧按钮的回调，和 [Button](/components/button-cn#api) 一致"
+            },
+            {
+              "name": "type",
+              "type": "string",
+              "default": "`default`",
+              "description": "Type of the button, the same as [Button](/components/button/#api)",
+              "descriptionZh": "按钮类型，和 [Button](/components/button-cn#api) 一致"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "`default`",
+              "description": "Size of the button, the same as [Button](/components/button/#api)",
+              "descriptionZh": "按钮大小，和 [Button](/components/button-cn#api) 一致"
+            }
+          ]
+        }
       }
     },
     {
@@ -10386,6 +10615,30 @@
             "descriptionZh": "当 `visible` 发生改变时的回调"
           }
         ]
+      },
+      "apiHistory": {
+        "5.24.3": {
+          "Image.PreviewType": [
+            {
+              "name": "rootClassName",
+              "type": "string",
+              "default": "-",
+              "description": "The classname of the preview root DOM",
+              "since": "5.4.0",
+              "descriptionZh": "预览图的根 DOM 类名"
+            }
+          ],
+          "Image.PreviewGroupType": [
+            {
+              "name": "rootClassName",
+              "type": "string",
+              "default": "-",
+              "description": "The classname of the preview root DOM",
+              "since": "5.4.0",
+              "descriptionZh": "预览图的根 DOM 类名"
+            }
+          ]
+        }
       }
     },
     {
@@ -11040,6 +11293,31 @@
             "descriptionZh": ""
           }
         ]
+      },
+      "apiHistory": {
+        "5.24.1": {
+          "Input.OTP": [
+            {
+              "name": "separator",
+              "type": "((index: number) => ReactNode) | ReactNode",
+              "default": "-",
+              "description": "render the separator after the input box of the specified index",
+              "since": "5.24.0",
+              "descriptionZh": "分隔符，在指定索引的输入框后渲染分隔符"
+            }
+          ]
+        },
+        "5.24.0": {
+          "Input.OTP": [
+            {
+              "name": "separator",
+              "type": "((index: number) => ReactNode) | ReactNode",
+              "default": "-",
+              "description": "render the separator after the input box of the specified index",
+              "descriptionZh": "分隔符，在指定索引的输入框后渲染分隔符"
+            }
+          ]
+        }
       }
     },
     {
@@ -12337,6 +12615,19 @@
             "descriptionZh": "列表元素的标题"
           }
         ]
+      },
+      "apiHistory": {
+        "5.24.5": {
+          "List": [
+            {
+              "name": "renderItem",
+              "type": "(item) => ReactNode",
+              "default": "-",
+              "description": "Customize list item when using `dataSource`",
+              "descriptionZh": "当使用 dataSource 时，可以用 `renderItem` 自定义渲染列表项"
+            }
+          ]
+        }
       }
     },
     {
@@ -14461,6 +14752,46 @@
             "descriptionZh": "点击确定回调，参数为关闭函数，若返回 promise 时 resolve 为正常关闭, reject 为不关闭"
           }
         ]
+      },
+      "apiHistory": {
+        "5.24.6": {
+          "Modal": [
+            {
+              "name": "footer",
+              "type": "React.ReactNode | ((params:[footerRenderParams](/components/modal#footerrenderparams))=> React.ReactNode)",
+              "default": "(OK and Cancel buttons)",
+              "description": "Footer content, set as `footer={null}` when you don't need default buttons",
+              "since": "renderFunction: 5.9.0",
+              "descriptionZh": "底部内容，当不需要默认底部按钮时，可以设为 `footer={null}`"
+            }
+          ],
+          "Modal.method()": [
+            {
+              "name": "footer",
+              "type": "React.ReactNode | ((params:[footerRenderParams](/components/modal#footerrenderparams))=> React.ReactNode)",
+              "default": "-",
+              "description": "Footer content, set as `footer: null` when you don't need default buttons",
+              "since": "renderFunction: 5.9.0",
+              "descriptionZh": "底部内容，当不需要默认底部按钮时，可以设为 `footer: null`"
+            }
+          ],
+          "Modal.footerRenderParams": [
+            {
+              "name": "extra",
+              "type": "{ OkBtn: FC; CancelBtn: FC }",
+              "default": "-",
+              "description": "extended options",
+              "descriptionZh": "扩展选项"
+            },
+            {
+              "name": "originNode",
+              "type": "React.ReactNode",
+              "default": "-",
+              "description": "default node",
+              "descriptionZh": "默认节点"
+            }
+          ]
+        }
       }
     },
     {
@@ -15513,7 +15844,34 @@
       "nameZh": "气泡确认框",
       "since": "4.0.0",
       "doc": "\n## When To Use\n\nA simple and compact dialog used for asking for user confirmation.\n\nThe difference with the `confirm` modal dialog is that it's more lightweight than the static popped full-screen confirm modal.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">Basic</code>\n<code src=\"./demo/locale.tsx\">Locale text</code>\n<code src=\"./demo/placement.tsx\">Placement</code>\n<code src=\"./demo/shift.tsx\" iframe=\"300\">Auto Shift</code>\n<code src=\"./demo/dynamic-trigger.tsx\">Conditional trigger</code>\n<code src=\"./demo/icon.tsx\">Customize icon</code>\n<code src=\"./demo/async.tsx\">Asynchronously close</code>\n<code src=\"./demo/promise.tsx\">Asynchronously close on Promise</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/wireframe.tsx\" debug>Wireframe</code>\n\n## API\n\nCommon props ref：[Common props](/docs/react/common-props)\n\n| Param | Description | Type | Default value | Version |\n| --- | --- | --- | --- | --- |\n| cancelButtonProps | The cancel button props | [ButtonProps](/components/button/#api) | - | |\n| cancelText | The text of the Cancel button | string | `Cancel` | |\n| disabled | Whether show popconfirm when click its childrenNode | boolean | false | |\n| icon | Customize icon of confirmation | ReactNode | &lt;ExclamationCircle /> | |\n| okButtonProps | The ok button props | [ButtonProps](/components/button/#api) | - | |\n| okText | The text of the Confirm button | string | `OK` | |\n| okType | Button `type` of the Confirm button | string | `primary` | |\n| showCancel | Show cancel button | boolean | true | 4.18.0 |\n| title | The title of the confirmation box | ReactNode \\| () => ReactNode | - | |\n| description | The description of the confirmation box title | ReactNode \\| () => ReactNode | - | 5.1.0 |\n| onCancel | A callback of cancel | function(e) | - | |\n| onConfirm | A callback of confirmation | function(e) | - | |\n| onPopupClick | A callback of popup click | function(e) | - | 5.5.0 |\n\n<!-- Common API -->\n\n<embed src=\"../tooltip/shared/sharedProps.en-US.md\"></embed>\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## Design Token\n\n<ComponentTokenTable component=\"Popconfirm\"></ComponentTokenTable>\n\n## FAQ\n\n<embed src=\"../tooltip/shared/sharedFAQ.en-US.md\"></embed>\n\nFor more questions, please refer to [Tooltip FAQ](/components/tooltip#faq).\n",
-      "docZh": "\n## 何时使用 {#when-to-use}\n\n目标元素的操作需要用户进一步的确认时，在目标元素附近弹出浮层提示，询问用户。\n\n和 `confirm` 弹出的全屏居中模态对话框相比，交互形式更轻量。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本</code>\n<code src=\"./demo/locale.tsx\">国际化</code>\n<code src=\"./demo/placement.tsx\">位置</code>\n<code src=\"./demo/shift.tsx\" iframe=\"300\">贴边偏移</code>\n<code src=\"./demo/dynamic-trigger.tsx\">条件触发</code>\n<code src=\"./demo/icon.tsx\">自定义 Icon 图标</code>\n<code src=\"./demo/async.tsx\">异步关闭</code>\n<code src=\"./demo/promise.tsx\">基于 Promise 的异步关闭</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/wireframe.tsx\" debug>线框风格</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| cancelButtonProps | cancel 按钮 props | [ButtonProps](/components/button-cn#api) | - | |\n| cancelText | 取消按钮文字 | string | `取消` | |\n| disabled | 阻止点击 Popconfirm 子元素时弹出确认框 | boolean | false | |\n| icon | 自定义弹出气泡 Icon 图标 | ReactNode | &lt;ExclamationCircle /> | |\n| okButtonProps | ok 按钮 props | [ButtonProps](/components/button-cn#api) | - | |\n| okText | 确认按钮文字 | string | `确定` | |\n| okType | 确认按钮类型 | string | `primary` | |\n| showCancel | 是否显示取消按钮 | boolean | true | 4.18.0 |\n| title | 确认框标题 | ReactNode \\| () => ReactNode | - | |\n| description | 确认内容的详细描述 | ReactNode \\| () => ReactNode | - | 5.1.0 |\n| onCancel | 点击取消的回调 | function(e) | - | |\n| onConfirm | 点击确认的回调 | function(e) | - | |\n| onPopupClick | 弹出气泡点击事件 | function(e) | - | 5.5.0 |\n\n<!-- 共同的 API -->\n\n<embed src=\"../tooltip/shared/sharedProps.zh-CN.md\"></embed>\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## 主题变量（Design Token）\n\n<ComponentTokenTable component=\"Popconfirm\"></ComponentTokenTable>\n\n## FAQ\n\n<embed src=\"../tooltip/shared/sharedFAQ.zh-CN.md\"></embed>\n\n更多问题，请参考 [Tooltip FAQ](/components/tooltip-cn#faq)。\n"
+      "docZh": "\n## 何时使用 {#when-to-use}\n\n目标元素的操作需要用户进一步的确认时，在目标元素附近弹出浮层提示，询问用户。\n\n和 `confirm` 弹出的全屏居中模态对话框相比，交互形式更轻量。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本</code>\n<code src=\"./demo/locale.tsx\">国际化</code>\n<code src=\"./demo/placement.tsx\">位置</code>\n<code src=\"./demo/shift.tsx\" iframe=\"300\">贴边偏移</code>\n<code src=\"./demo/dynamic-trigger.tsx\">条件触发</code>\n<code src=\"./demo/icon.tsx\">自定义 Icon 图标</code>\n<code src=\"./demo/async.tsx\">异步关闭</code>\n<code src=\"./demo/promise.tsx\">基于 Promise 的异步关闭</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/wireframe.tsx\" debug>线框风格</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| cancelButtonProps | cancel 按钮 props | [ButtonProps](/components/button-cn#api) | - | |\n| cancelText | 取消按钮文字 | string | `取消` | |\n| disabled | 阻止点击 Popconfirm 子元素时弹出确认框 | boolean | false | |\n| icon | 自定义弹出气泡 Icon 图标 | ReactNode | &lt;ExclamationCircle /> | |\n| okButtonProps | ok 按钮 props | [ButtonProps](/components/button-cn#api) | - | |\n| okText | 确认按钮文字 | string | `确定` | |\n| okType | 确认按钮类型 | string | `primary` | |\n| showCancel | 是否显示取消按钮 | boolean | true | 4.18.0 |\n| title | 确认框标题 | ReactNode \\| () => ReactNode | - | |\n| description | 确认内容的详细描述 | ReactNode \\| () => ReactNode | - | 5.1.0 |\n| onCancel | 点击取消的回调 | function(e) | - | |\n| onConfirm | 点击确认的回调 | function(e) | - | |\n| onPopupClick | 弹出气泡点击事件 | function(e) | - | 5.5.0 |\n\n<!-- 共同的 API -->\n\n<embed src=\"../tooltip/shared/sharedProps.zh-CN.md\"></embed>\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## 主题变量（Design Token）\n\n<ComponentTokenTable component=\"Popconfirm\"></ComponentTokenTable>\n\n## FAQ\n\n<embed src=\"../tooltip/shared/sharedFAQ.zh-CN.md\"></embed>\n\n更多问题，请参考 [Tooltip FAQ](/components/tooltip-cn#faq)。\n",
+      "apiHistory": {
+        "5.24.0": {
+          "Popconfirm": [
+            {
+              "name": "overlayInnerStyle",
+              "type": "React.CSSProperties",
+              "default": "-",
+              "description": "Style of the tooltip inner content",
+              "descriptionZh": "卡片内容区域的样式对象"
+            },
+            {
+              "name": "overlayStyle",
+              "type": "React.CSSProperties",
+              "default": "-",
+              "description": "Style of the tooltip card",
+              "descriptionZh": "卡片样式"
+            },
+            {
+              "name": "overlayClassName",
+              "type": "string",
+              "default": "-",
+              "description": "Class name of the tooltip card",
+              "descriptionZh": "卡片类名"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Popover",
@@ -15763,7 +16121,34 @@
       "nameZh": "气泡卡片",
       "since": "4.0.0",
       "doc": "\n## When To Use\n\nA simple popup menu to provide extra information or operations.\n\nComparing with `Tooltip`, besides information `Popover` card can also provide action elements like links and buttons.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">Basic</code>\n<code src=\"./demo/triggerType.tsx\">Three ways to trigger</code>\n<code src=\"./demo/placement.tsx\">Placement</code>\n<code src=\"./demo/arrow.tsx\">Arrow</code>\n<code src=\"./demo/arrow-point-at-center.tsx\" debug>Arrow.pointAtCenter</code>\n<code src=\"./demo/shift.tsx\" iframe=\"300\">Auto Shift</code>\n<code src=\"./demo/control.tsx\">Controlling the close of the dialog</code>\n<code src=\"./demo/hover-with-click.tsx\">Hover with click popover</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/wireframe.tsx\" debug>Wireframe</code>\n<code src=\"./demo/component-token.tsx\" debug>Component Token</code>\n\n## API\n\nCommon props ref：[Common props](/docs/react/common-props)\n\n| Param | Description | Type | Default value | Version |\n| ------- | ------------------- | ---------------------------- | ------------- | ------- |\n| content | Content of the card | ReactNode \\| () => ReactNode | - | |\n| title | Title of the card | ReactNode \\| () => ReactNode | - | |\n\n<!-- Common API -->\n\n<embed src=\"../tooltip/shared/sharedProps.en-US.md\"></embed>\n\n## Note\n\nPlease ensure that the child node of `Popover` accepts `onMouseEnter`, `onMouseLeave`, `onFocus`, `onClick` events.\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## Design Token\n\n<ComponentTokenTable component=\"Popover\"></ComponentTokenTable>\n\n## FAQ\n\n<embed src=\"../tooltip/shared/sharedFAQ.en-US.md\"></embed>\n\nFor more questions, please refer to [Tooltip FAQ](/components/tooltip#faq).\n",
-      "docZh": "\n## 何时使用 {#when-to-use}\n\n当目标元素有进一步的描述和相关操作时，可以收纳到卡片中，根据用户的操作行为进行展现。\n\n和 `Tooltip` 的区别是，用户可以对浮层上的元素进行操作，因此它可以承载更复杂的内容，比如链接或按钮等。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本</code>\n<code src=\"./demo/triggerType.tsx\">三种触发方式</code>\n<code src=\"./demo/placement.tsx\">位置</code>\n<code src=\"./demo/arrow.tsx\">箭头展示</code>\n<code src=\"./demo/arrow-point-at-center.tsx\" debug>Arrow.pointAtCenter</code>\n<code src=\"./demo/shift.tsx\" iframe=\"300\">贴边偏移</code>\n<code src=\"./demo/control.tsx\">从浮层内关闭</code>\n<code src=\"./demo/hover-with-click.tsx\">悬停点击弹出窗口</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/wireframe.tsx\" debug>线框风格</code>\n<code src=\"./demo/component-token.tsx\" debug>组件 Token</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| ------- | -------- | ---------------------------- | ------ | ---- |\n| content | 卡片内容 | ReactNode \\| () => ReactNode | - | |\n| title | 卡片标题 | ReactNode \\| () => ReactNode | - | |\n\n<!-- 共同的 API -->\n\n<embed src=\"../tooltip/shared/sharedProps.zh-CN.md\"></embed>\n\n## 注意\n\n请确保 `Popover` 的子元素能接受 `onMouseEnter`、`onMouseLeave`、`onFocus`、`onClick` 事件。\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## 主题变量（Design Token）\n\n<ComponentTokenTable component=\"Popover\"></ComponentTokenTable>\n\n## FAQ\n\n<embed src=\"../tooltip/shared/sharedFAQ.zh-CN.md\"></embed>\n\n更多问题，请参考 [Tooltip FAQ](/components/tooltip-cn#faq)。\n"
+      "docZh": "\n## 何时使用 {#when-to-use}\n\n当目标元素有进一步的描述和相关操作时，可以收纳到卡片中，根据用户的操作行为进行展现。\n\n和 `Tooltip` 的区别是，用户可以对浮层上的元素进行操作，因此它可以承载更复杂的内容，比如链接或按钮等。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本</code>\n<code src=\"./demo/triggerType.tsx\">三种触发方式</code>\n<code src=\"./demo/placement.tsx\">位置</code>\n<code src=\"./demo/arrow.tsx\">箭头展示</code>\n<code src=\"./demo/arrow-point-at-center.tsx\" debug>Arrow.pointAtCenter</code>\n<code src=\"./demo/shift.tsx\" iframe=\"300\">贴边偏移</code>\n<code src=\"./demo/control.tsx\">从浮层内关闭</code>\n<code src=\"./demo/hover-with-click.tsx\">悬停点击弹出窗口</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/wireframe.tsx\" debug>线框风格</code>\n<code src=\"./demo/component-token.tsx\" debug>组件 Token</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| ------- | -------- | ---------------------------- | ------ | ---- |\n| content | 卡片内容 | ReactNode \\| () => ReactNode | - | |\n| title | 卡片标题 | ReactNode \\| () => ReactNode | - | |\n\n<!-- 共同的 API -->\n\n<embed src=\"../tooltip/shared/sharedProps.zh-CN.md\"></embed>\n\n## 注意\n\n请确保 `Popover` 的子元素能接受 `onMouseEnter`、`onMouseLeave`、`onFocus`、`onClick` 事件。\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## 主题变量（Design Token）\n\n<ComponentTokenTable component=\"Popover\"></ComponentTokenTable>\n\n## FAQ\n\n<embed src=\"../tooltip/shared/sharedFAQ.zh-CN.md\"></embed>\n\n更多问题，请参考 [Tooltip FAQ](/components/tooltip-cn#faq)。\n",
+      "apiHistory": {
+        "5.24.0": {
+          "Popover": [
+            {
+              "name": "overlayInnerStyle",
+              "type": "React.CSSProperties",
+              "default": "-",
+              "description": "Style of the tooltip inner content",
+              "descriptionZh": "卡片内容区域的样式对象"
+            },
+            {
+              "name": "overlayStyle",
+              "type": "React.CSSProperties",
+              "default": "-",
+              "description": "Style of the tooltip card",
+              "descriptionZh": "卡片样式"
+            },
+            {
+              "name": "overlayClassName",
+              "type": "string",
+              "default": "-",
+              "description": "Class name of the tooltip card",
+              "descriptionZh": "卡片类名"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Progress",
@@ -16690,6 +17075,76 @@
             "descriptionZh": "获取焦点"
           }
         ]
+      },
+      "apiHistory": {
+        "5.24.1": {
+          "Radio.CheckboxOptionType": [
+            {
+              "name": "required",
+              "type": "`boolean`",
+              "default": "`false`",
+              "description": "Specifies whether the Radio option is required",
+              "since": "4.4.0",
+              "descriptionZh": ""
+            },
+            {
+              "name": "onChange",
+              "type": "`(e: CheckboxChangeEvent) => void;`",
+              "default": "-",
+              "description": "Triggered when the value of the Radio Group changes",
+              "since": "4.4.0",
+              "descriptionZh": ""
+            },
+            {
+              "name": "id",
+              "type": "`string`",
+              "default": "-",
+              "description": "Adds the Radio Id attribute value",
+              "since": "4.4.0",
+              "descriptionZh": ""
+            },
+            {
+              "name": "title",
+              "type": "`string`",
+              "default": "-",
+              "description": "Adds the Title attribute value",
+              "since": "4.4.0",
+              "descriptionZh": ""
+            },
+            {
+              "name": "disabled",
+              "type": "`boolean`",
+              "default": "`false`",
+              "description": "Specifies whether the Radio option is disabled",
+              "since": "4.4.0",
+              "descriptionZh": ""
+            },
+            {
+              "name": "style",
+              "type": "`React.CSSProperties`",
+              "default": "-",
+              "description": "The style to apply to the Radio option",
+              "since": "4.4.0",
+              "descriptionZh": ""
+            },
+            {
+              "name": "value",
+              "type": "`string` | `number` | `boolean`",
+              "default": "-",
+              "description": "The value associated with the Radio option",
+              "since": "4.4.0",
+              "descriptionZh": ""
+            },
+            {
+              "name": "label",
+              "type": "`string`",
+              "default": "-",
+              "description": "The text used to display as the Radio option",
+              "since": "4.4.0",
+              "descriptionZh": ""
+            }
+          ]
+        }
       }
     },
     {
@@ -23321,7 +23776,34 @@
       "nameZh": "文字提示",
       "since": "4.0.0",
       "doc": "\n## When To Use\n\n- The tip is shown on mouse enter, and is hidden on mouse leave. The Tooltip doesn't support complex text or operations.\n- To provide an explanation of a `button/text/operation`. It's often used instead of the html `title` attribute.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">Basic</code>\n<code src=\"./demo/placement.tsx\">Placement</code>\n<code src=\"./demo/arrow.tsx\">Arrow</code>\n<code src=\"./demo/shift.tsx\" iframe=\"300\">Auto Shift</code>\n<code src=\"./demo/auto-adjust-overflow.tsx\" debug>Adjust placement automatically</code>\n<code src=\"./demo/destroy-tooltip-on-hide.tsx\" debug>Destroy tooltip when hidden</code>\n<code src=\"./demo/colorful.tsx\">Colorful Tooltip</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/debug.tsx\" debug>Debug</code>\n<code src=\"./demo/disabled.tsx\">Disabled</code>\n<code src=\"./demo/disabled-children.tsx\" debug>Disabled children</code>\n<code src=\"./demo/wrap-custom-component.tsx\">Wrap custom component</code>\n\n## API\n\nCommon props ref：[Common props](/docs/react/common-props)\n\n| Property | Description | Type | Default |\n| -------- | ----------------------------- | ---------------------------- | ------- |\n| title | The text shown in the tooltip | ReactNode \\| () => ReactNode | - |\n\n### Common API\n\n<embed src=\"./shared/sharedProps.en-US.md\"></embed>\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## Design Token\n\n<ComponentTokenTable component=\"Tooltip\"></ComponentTokenTable>\n\n## FAQ\n\n### Why Tooltip not update content when close?\n\nTooltip will cache content when it is closed to avoid flicker when content is updated:\n\n```jsx\n// `title` will not blink when `user` is empty\n<Tooltip open={user} title={user?.name} />\n```\n\n<div>\n<img alt=\"no blink\" height=\"50\" src=\"https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*KVx7QLOYwVsAAAAAAAAAAAAADrJ8AQ/original\" />\n</div>\n\nIf need update content when close, you can set `fresh` property ([#44830](https://github.com/ant-design/ant-design/issues/44830)):\n\n```jsx\n<Tooltip open={user} title={user?.name} fresh />\n```\n\n<div>\n<img alt=\"no blink\" height=\"50\" src=\"https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*rUbsR4xWpMsAAAAAAAAAAAAADrJ8AQ/original\" />\n</div>\n\n---\n\n<!-- 请确保在 FAQ 最后 -->\n\n<embed src=\"./shared/sharedFAQ.en-US.md\"></embed>\n",
-      "docZh": "\n## 何时使用 {#when-to-use}\n\n鼠标移入则显示提示，移出消失，气泡浮层不承载复杂文本和操作。\n\n可用来代替系统默认的 `title` 提示，提供一个 `按钮/文字/操作` 的文案解释。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本</code>\n<code src=\"./demo/placement.tsx\">位置</code>\n<code src=\"./demo/arrow.tsx\">箭头展示</code>\n<code src=\"./demo/shift.tsx\" iframe=\"300\">贴边偏移</code>\n<code src=\"./demo/auto-adjust-overflow.tsx\" debug>自动调整位置</code>\n<code src=\"./demo/destroy-tooltip-on-hide.tsx\" debug>隐藏后销毁</code>\n<code src=\"./demo/colorful.tsx\">多彩文字提示</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/debug.tsx\" debug>Debug</code>\n<code src=\"./demo/disabled.tsx\">禁用</code>\n<code src=\"./demo/disabled-children.tsx\" debug>禁用子元素</code>\n<code src=\"./demo/wrap-custom-component.tsx\">自定义子组件</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n| 参数 | 说明 | 类型 | 默认值 |\n| ----- | -------- | ---------------------------- | ------ |\n| title | 提示文字 | ReactNode \\| () => ReactNode | - |\n\n### 共同的 API\n\n<embed src=\"./shared/sharedProps.zh-CN.md\"></embed>\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## 主题变量（Design Token）\n\n<ComponentTokenTable component=\"Tooltip\"></ComponentTokenTable>\n\n## FAQ\n\n### 为何 Tooltip 的内容在关闭时不会更新？\n\nTooltip 默认在关闭时会缓存内容，以防止内容更新时出现闪烁：\n\n```jsx\n// `title` 不会因为 `user` 置空而闪烁置空\n<Tooltip open={user} title={user?.name} />\n```\n\n<div>\n<img alt=\"no blink\" height=\"50\" src=\"https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*KVx7QLOYwVsAAAAAAAAAAAAADrJ8AQ/original\" />\n</div>\n\n如果需要在关闭时也更新内容，可以设置 `fresh` 属性（例如 [#44830](https://github.com/ant-design/ant-design/issues/44830) 中的场景）：\n\n```jsx\n<Tooltip open={user} title={user?.name} fresh />\n```\n\n<div>\n<img alt=\"no blink\" height=\"50\" src=\"https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*rUbsR4xWpMsAAAAAAAAAAAAADrJ8AQ/original\" />\n</div>\n\n---\n\n<!-- 请确保在 FAQ 最后 -->\n\n<embed src=\"./shared/sharedFAQ.zh-CN.md\"></embed>\n"
+      "docZh": "\n## 何时使用 {#when-to-use}\n\n鼠标移入则显示提示，移出消失，气泡浮层不承载复杂文本和操作。\n\n可用来代替系统默认的 `title` 提示，提供一个 `按钮/文字/操作` 的文案解释。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本</code>\n<code src=\"./demo/placement.tsx\">位置</code>\n<code src=\"./demo/arrow.tsx\">箭头展示</code>\n<code src=\"./demo/shift.tsx\" iframe=\"300\">贴边偏移</code>\n<code src=\"./demo/auto-adjust-overflow.tsx\" debug>自动调整位置</code>\n<code src=\"./demo/destroy-tooltip-on-hide.tsx\" debug>隐藏后销毁</code>\n<code src=\"./demo/colorful.tsx\">多彩文字提示</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/debug.tsx\" debug>Debug</code>\n<code src=\"./demo/disabled.tsx\">禁用</code>\n<code src=\"./demo/disabled-children.tsx\" debug>禁用子元素</code>\n<code src=\"./demo/wrap-custom-component.tsx\">自定义子组件</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n| 参数 | 说明 | 类型 | 默认值 |\n| ----- | -------- | ---------------------------- | ------ |\n| title | 提示文字 | ReactNode \\| () => ReactNode | - |\n\n### 共同的 API\n\n<embed src=\"./shared/sharedProps.zh-CN.md\"></embed>\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## 主题变量（Design Token）\n\n<ComponentTokenTable component=\"Tooltip\"></ComponentTokenTable>\n\n## FAQ\n\n### 为何 Tooltip 的内容在关闭时不会更新？\n\nTooltip 默认在关闭时会缓存内容，以防止内容更新时出现闪烁：\n\n```jsx\n// `title` 不会因为 `user` 置空而闪烁置空\n<Tooltip open={user} title={user?.name} />\n```\n\n<div>\n<img alt=\"no blink\" height=\"50\" src=\"https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*KVx7QLOYwVsAAAAAAAAAAAAADrJ8AQ/original\" />\n</div>\n\n如果需要在关闭时也更新内容，可以设置 `fresh` 属性（例如 [#44830](https://github.com/ant-design/ant-design/issues/44830) 中的场景）：\n\n```jsx\n<Tooltip open={user} title={user?.name} fresh />\n```\n\n<div>\n<img alt=\"no blink\" height=\"50\" src=\"https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*rUbsR4xWpMsAAAAAAAAAAAAADrJ8AQ/original\" />\n</div>\n\n---\n\n<!-- 请确保在 FAQ 最后 -->\n\n<embed src=\"./shared/sharedFAQ.zh-CN.md\"></embed>\n",
+      "apiHistory": {
+        "5.24.0": {
+          "Tooltip": [
+            {
+              "name": "overlayInnerStyle",
+              "type": "React.CSSProperties",
+              "default": "-",
+              "description": "Style of the tooltip inner content",
+              "descriptionZh": "卡片内容区域的样式对象"
+            },
+            {
+              "name": "overlayStyle",
+              "type": "React.CSSProperties",
+              "default": "-",
+              "description": "Style of the tooltip card",
+              "descriptionZh": "卡片样式"
+            },
+            {
+              "name": "overlayClassName",
+              "type": "string",
+              "default": "-",
+              "description": "Class name of the tooltip card",
+              "descriptionZh": "卡片类名"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Tour",
@@ -25173,6 +25655,14 @@
             "descriptionZh": "默认根据此属性值进行筛选（其值在整个树范围内唯一）"
           }
         ]
+      },
+      "apiHistory": {
+        "5.24.6": {
+          "TreeSelect": [
+            "open",
+            "defaultOpen"
+          ]
+        }
       }
     },
     {

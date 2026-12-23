@@ -1,6 +1,15 @@
 {
   "version": "4.23.6",
   "majorVersion": "v4",
+  "apiVersions": [
+    "4.23.0",
+    "4.23.1",
+    "4.23.2",
+    "4.23.3",
+    "4.23.4",
+    "4.23.5",
+    "4.23.6"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -4513,7 +4522,21 @@
           "descriptionZh": "需要快速预览对象概要时使用，点击遮罩区关闭。",
           "code": "import { Avatar, Col, Divider, Drawer, List, Row } from 'antd';\nimport React, { useState } from 'react';\n\ninterface DescriptionItemProps {\n  title: string;\n  content: React.ReactNode;\n}\n\nconst DescriptionItem = ({ title, content }: DescriptionItemProps) => (\n  <div className=\"site-description-item-profile-wrapper\">\n    <p className=\"site-description-item-profile-p-label\">{title}:</p>\n    {content}\n  </div>\n);\n\nconst App: React.FC = () => {\n  const [open, setOpen] = useState(false);\n\n  const showDrawer = () => {\n    setOpen(true);\n  };\n\n  const onClose = () => {\n    setOpen(false);\n  };\n\n  return (\n    <>\n      <List\n        dataSource={[\n          {\n            id: 1,\n            name: 'Lily',\n          },\n          {\n            id: 2,\n            name: 'Lily',\n          },\n        ]}\n        bordered\n        renderItem={item => (\n          <List.Item\n            key={item.id}\n            actions={[\n              <a onClick={showDrawer} key={`a-${item.id}`}>\n                View Profile\n              </a>,\n            ]}\n          >\n            <List.Item.Meta\n              avatar={\n                <Avatar src=\"https://gw.alipayobjects.com/zos/rmsportal/BiazfanxmamNRoxxVxka.png\" />\n              }\n              title={<a href=\"https://ant.design/index-cn\">{item.name}</a>}\n              description=\"Progresser XTech\"\n            />\n          </List.Item>\n        )}\n      />\n      <Drawer width={640} placement=\"right\" closable={false} onClose={onClose} open={open}>\n        <p className=\"site-description-item-profile-p\" style={{ marginBottom: 24 }}>\n          User Profile\n        </p>\n        <p className=\"site-description-item-profile-p\">Personal</p>\n        <Row>\n          <Col span={12}>\n            <DescriptionItem title=\"Full Name\" content=\"Lily\" />\n          </Col>\n          <Col span={12}>\n            <DescriptionItem title=\"Account\" content=\"AntDesign@example.com\" />\n          </Col>\n        </Row>\n        <Row>\n          <Col span={12}>\n            <DescriptionItem title=\"City\" content=\"HangZhou\" />\n          </Col>\n          <Col span={12}>\n            <DescriptionItem title=\"Country\" content=\"China🇨🇳\" />\n          </Col>\n        </Row>\n        <Row>\n          <Col span={12}>\n            <DescriptionItem title=\"Birthday\" content=\"February 2,1900\" />\n          </Col>\n          <Col span={12}>\n            <DescriptionItem title=\"Website\" content=\"-\" />\n          </Col>\n        </Row>\n        <Row>\n          <Col span={24}>\n            <DescriptionItem\n              title=\"Message\"\n              content=\"Make things as simple as possible but no simpler.\"\n            />\n          </Col>\n        </Row>\n        <Divider />\n        <p className=\"site-description-item-profile-p\">Company</p>\n        <Row>\n          <Col span={12}>\n            <DescriptionItem title=\"Position\" content=\"Programmer\" />\n          </Col>\n          <Col span={12}>\n            <DescriptionItem title=\"Responsibilities\" content=\"Coding\" />\n          </Col>\n        </Row>\n        <Row>\n          <Col span={12}>\n            <DescriptionItem title=\"Department\" content=\"XTech\" />\n          </Col>\n          <Col span={12}>\n            <DescriptionItem title=\"Supervisor\" content={<a>Lin</a>} />\n          </Col>\n        </Row>\n        <Row>\n          <Col span={24}>\n            <DescriptionItem\n              title=\"Skills\"\n              content=\"C / C + +, data structures, software engineering, operating systems, computer networks, databases, compiler theory, computer architecture, Microcomputer Principle and Interface Technology, Computer English, Java, ASP, etc.\"\n            />\n          </Col>\n        </Row>\n        <Divider />\n        <p className=\"site-description-item-profile-p\">Contacts</p>\n        <Row>\n          <Col span={12}>\n            <DescriptionItem title=\"Email\" content=\"AntDesign@example.com\" />\n          </Col>\n          <Col span={12}>\n            <DescriptionItem title=\"Phone Number\" content=\"+86 181 0000 0000\" />\n          </Col>\n        </Row>\n        <Row>\n          <Col span={24}>\n            <DescriptionItem\n              title=\"Github\"\n              content={\n                <a href=\"http://github.com/ant-design/ant-design/\">\n                  github.com/ant-design/ant-design/\n                </a>\n              }\n            />\n          </Col>\n        </Row>\n      </Drawer>\n    </>\n  );\n};\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.23.0": {
+          "Drawer": [
+            {
+              "name": "open",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the Drawer dialog is visible or not",
+              "since": "4.23.0",
+              "descriptionZh": "Drawer 是否可见"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Dropdown",
@@ -4821,7 +4844,50 @@
           "descriptionZh": "默认是移入触发菜单，可以点击触发。",
           "code": "import { DownOutlined } from '@ant-design/icons';\nimport { Dropdown, Menu, Space } from 'antd';\nimport React from 'react';\n\nconst menu = (\n  <Menu\n    items={[\n      {\n        label: <a href=\"https://www.antgroup.com\">1st menu item</a>,\n        key: '0',\n      },\n      {\n        label: <a href=\"https://www.aliyun.com\">2nd menu item</a>,\n        key: '1',\n      },\n      {\n        type: 'divider',\n      },\n      {\n        label: '3rd menu item',\n        key: '3',\n      },\n    ]}\n  />\n);\n\nconst App: React.FC = () => (\n  <Dropdown overlay={menu} trigger={['click']}>\n    <a onClick={e => e.preventDefault()}>\n      <Space>\n        Click me\n        <DownOutlined />\n      </Space>\n    </a>\n  </Dropdown>\n);\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.23.5": {
+          "Dropdown.Button": [
+            {
+              "name": "placement",
+              "type": "string",
+              "default": "`bottomLeft`",
+              "description": "Placement of popup menu: `bottom` `bottomLeft` `bottomRight` `top` `topLeft` `topRight`",
+              "descriptionZh": "菜单弹出位置：`bottom` `bottomLeft` `bottomRight` `top` `topLeft` `topRight`"
+            }
+          ]
+        },
+        "4.23.0": {
+          "Dropdown": [
+            {
+              "name": "onOpenChange",
+              "type": "(open: boolean) => void",
+              "default": "-",
+              "description": "Called when the open state is changed. Not trigger when hidden by click item",
+              "since": "4.23.0",
+              "descriptionZh": "菜单显示状态改变时调用，参数为 `visible`。点击菜单按钮导致的消失不会触发"
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "default": "-",
+              "description": "Whether the dropdown menu is currently open",
+              "since": "4.23.0",
+              "descriptionZh": "菜单是否显示"
+            }
+          ],
+          "Dropdown.Button": [
+            {
+              "name": "onOpenChange",
+              "type": "(open: boolean) => void",
+              "default": "-",
+              "description": "Called when the open state is changed",
+              "since": "4.23.0",
+              "descriptionZh": "菜单显示状态改变时调用，参数为 `visible`"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Empty",
@@ -9070,7 +9136,21 @@
           "descriptionZh": "使用 `width` 来设置模态对话框的宽度。",
           "code": "import { Button, Modal } from 'antd';\nimport React, { useState } from 'react';\n\nconst App: React.FC = () => {\n  const [open, setOpen] = useState(false);\n\n  return (\n    <>\n      <Button type=\"primary\" onClick={() => setOpen(true)}>\n        Open Modal of 1000px width\n      </Button>\n      <Modal\n        title=\"Modal 1000px width\"\n        centered\n        open={open}\n        onOk={() => setOpen(false)}\n        onCancel={() => setOpen(false)}\n        width={1000}\n      >\n        <p>some contents...</p>\n        <p>some contents...</p>\n        <p>some contents...</p>\n      </Modal>\n    </>\n  );\n};\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.23.0": {
+          "Modal": [
+            {
+              "name": "open",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the modal dialog is visible or not",
+              "since": "4.23.0",
+              "descriptionZh": "对话框是否可见"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Notification",
@@ -9337,7 +9417,14 @@
           "descriptionZh": "通知提醒框左侧有图标。",
           "code": "import { Button, notification, Space } from 'antd';\nimport React from 'react';\n\ntype NotificationType = 'success' | 'info' | 'warning' | 'error';\n\nconst openNotificationWithIcon = (type: NotificationType) => {\n  notification[type]({\n    message: 'Notification Title',\n    description:\n      'This is the content of the notification. This is the content of the notification. This is the content of the notification.',\n  });\n};\n\nconst App: React.FC = () => (\n  <Space>\n    <Button onClick={() => openNotificationWithIcon('success')}>Success</Button>\n    <Button onClick={() => openNotificationWithIcon('info')}>Info</Button>\n    <Button onClick={() => openNotificationWithIcon('warning')}>Warning</Button>\n    <Button onClick={() => openNotificationWithIcon('error')}>Error</Button>\n  </Space>\n);\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.23.4": {
+          "Notification": [
+            "props"
+          ]
+        }
+      }
     },
     {
       "name": "PageHeader",
@@ -14188,7 +14275,70 @@
           "descriptionZh": "可以左右、上下滑动，容纳更多标签。",
           "code": "import type { RadioChangeEvent } from 'antd';\nimport { Radio, Tabs } from 'antd';\nimport React, { useState } from 'react';\n\ntype TabPosition = 'left' | 'right' | 'top' | 'bottom';\n\nconst App: React.FC = () => {\n  const [mode, setMode] = useState<TabPosition>('top');\n\n  const handleModeChange = (e: RadioChangeEvent) => {\n    setMode(e.target.value);\n  };\n\n  return (\n    <div>\n      <Radio.Group onChange={handleModeChange} value={mode} style={{ marginBottom: 8 }}>\n        <Radio.Button value=\"top\">Horizontal</Radio.Button>\n        <Radio.Button value=\"left\">Vertical</Radio.Button>\n      </Radio.Group>\n      <Tabs\n        defaultActiveKey=\"1\"\n        tabPosition={mode}\n        style={{ height: 220 }}\n        items={new Array(30).fill(null).map((_, i) => {\n          const id = String(i);\n          return {\n            label: `Tab-${id}`,\n            key: id,\n            disabled: i === 28,\n            children: `Content of tab ${id}`,\n          };\n        })}\n      />\n    </div>\n  );\n};\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.23.4": {
+          "Tabs": [
+            "items"
+          ],
+          "Tabs.TabPane": [
+            {
+              "name": "tab",
+              "type": "ReactNode",
+              "default": "-",
+              "description": "Show text in TabPane's head",
+              "descriptionZh": ""
+            },
+            {
+              "name": "key",
+              "type": "string",
+              "default": "-",
+              "description": "TabPane's key",
+              "descriptionZh": ""
+            },
+            {
+              "name": "forceRender",
+              "type": "boolean",
+              "default": "false",
+              "description": "Forced render of content in tabs, not lazy render after clicking on tabs",
+              "descriptionZh": ""
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Set TabPane disabled",
+              "descriptionZh": ""
+            },
+            {
+              "name": "closeIcon",
+              "type": "ReactNode",
+              "default": "-",
+              "description": "Customize close icon in TabPane's head. Only works while `type=\"editable-card\"`",
+              "descriptionZh": ""
+            }
+          ],
+          "Tabs.TabItem": [
+            "children",
+            "label",
+            "key",
+            "forceRender",
+            "disabled",
+            "closeIcon"
+          ]
+        },
+        "4.23.3": {
+          "Tabs": [
+            {
+              "name": "size",
+              "type": "`large` | `default` | `small`",
+              "default": "`default`",
+              "description": "Preset tab bar size",
+              "descriptionZh": "大小，提供 `large` `default` 和 `small` 三种大小"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Tag",
@@ -14983,7 +15133,40 @@
           "descriptionZh": "位置有 12 个方向。",
           "code": "import { Button, Tooltip } from 'antd';\nimport React from 'react';\n\nconst text = <span>prompt text</span>;\n\nconst buttonWidth = 70;\n\nconst App: React.FC = () => (\n  <div className=\"demo\">\n    <div style={{ marginLeft: buttonWidth, whiteSpace: 'nowrap' }}>\n      <Tooltip placement=\"topLeft\" title={text}>\n        <Button>TL</Button>\n      </Tooltip>\n      <Tooltip placement=\"top\" title={text}>\n        <Button>Top</Button>\n      </Tooltip>\n      <Tooltip placement=\"topRight\" title={text}>\n        <Button>TR</Button>\n      </Tooltip>\n    </div>\n    <div style={{ width: buttonWidth, float: 'left' }}>\n      <Tooltip placement=\"leftTop\" title={text}>\n        <Button>LT</Button>\n      </Tooltip>\n      <Tooltip placement=\"left\" title={text}>\n        <Button>Left</Button>\n      </Tooltip>\n      <Tooltip placement=\"leftBottom\" title={text}>\n        <Button>LB</Button>\n      </Tooltip>\n    </div>\n    <div style={{ width: buttonWidth, marginLeft: buttonWidth * 4 + 24 }}>\n      <Tooltip placement=\"rightTop\" title={text}>\n        <Button>RT</Button>\n      </Tooltip>\n      <Tooltip placement=\"right\" title={text}>\n        <Button>Right</Button>\n      </Tooltip>\n      <Tooltip placement=\"rightBottom\" title={text}>\n        <Button>RB</Button>\n      </Tooltip>\n    </div>\n    <div style={{ marginLeft: buttonWidth, clear: 'both', whiteSpace: 'nowrap' }}>\n      <Tooltip placement=\"bottomLeft\" title={text}>\n        <Button>BL</Button>\n      </Tooltip>\n      <Tooltip placement=\"bottom\" title={text}>\n        <Button>Bottom</Button>\n      </Tooltip>\n      <Tooltip placement=\"bottomRight\" title={text}>\n        <Button>BR</Button>\n      </Tooltip>\n    </div>\n  </div>\n);\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.23.2": {
+          "Tooltip": [
+            {
+              "name": "onOpenChange",
+              "type": "(open) => void",
+              "default": "-",
+              "description": "Callback executed when visibility of the tooltip card is changed",
+              "since": "4.23.0",
+              "descriptionZh": "显示隐藏的回调"
+            },
+            {
+              "name": "getPopupContainer",
+              "type": "function(triggerNode)",
+              "default": "() => document.body",
+              "description": "The DOM container of the tip, the default behavior is to create a `div` element in `body`",
+              "descriptionZh": "浮层渲染父节点，默认渲染到 body 上"
+            }
+          ]
+        },
+        "4.23.0": {
+          "Tooltip": [
+            {
+              "name": "open",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the floating tooltip card is open or not",
+              "since": "4.23.0",
+              "descriptionZh": "用于手动控制浮层显隐"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Transfer",
@@ -15765,7 +15948,20 @@
           "descriptionZh": "使用 `height` 属性则切换为虚拟滚动。",
           "code": "import { Tree } from 'antd';\nimport type { DataNode } from 'antd/es/tree';\nimport React from 'react';\n\nconst dig = (path = '0', level = 3) => {\n  const list = [];\n  for (let i = 0; i < 10; i += 1) {\n    const key = `${path}-${i}`;\n    const treeNode: DataNode = {\n      title: key,\n      key,\n    };\n\n    if (level > 0) {\n      treeNode.children = dig(key, level - 1);\n    }\n\n    list.push(treeNode);\n  }\n  return list;\n};\n\nconst treeData = dig();\n\nconst App: React.FC = () => <Tree treeData={treeData} height={233} defaultExpandAll />;\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.23.2": {
+          "Tree": [
+            {
+              "name": "showLine",
+              "type": "boolean | {showLeafIcon: boolean}",
+              "default": "false",
+              "description": "Shows a connecting line",
+              "descriptionZh": "是否展示连接线"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "TreeSelect",
@@ -16833,7 +17029,21 @@
           "descriptionZh": "展示不同级别的标题。",
           "code": "import { Typography } from 'antd';\nimport React from 'react';\n\nconst { Title } = Typography;\n\nconst App: React.FC = () => (\n  <>\n    <Title>h1. Ant Design</Title>\n    <Title level={2}>h2. Ant Design</Title>\n    <Title level={3}>h3. Ant Design</Title>\n    <Title level={4}>h4. Ant Design</Title>\n    <Title level={5}>h5. Ant Design</Title>\n  </>\n);\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.23.2": {
+          "Typography.Text": [
+            {
+              "name": "ellipsis",
+              "type": "boolean | [Omit<ellipsis, 'expandable' | 'rows' | 'onExpand'>](#ellipsis)",
+              "default": "false",
+              "description": "Display ellipsis when text overflows，can't configure expandable、rows and onExpand by using object",
+              "since": "[ellipsis](#ellipsis)",
+              "descriptionZh": "自动溢出省略，为对象时不能设置省略行数、是否可展开、onExpand 展开事件"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Upload",
@@ -17274,7 +17484,20 @@
           "descriptionZh": "使用阿里云 OSS 上传示例.",
           "code": "import { UploadOutlined } from '@ant-design/icons';\nimport type { UploadProps } from 'antd';\nimport { Button, Form, message, Upload } from 'antd';\nimport type { UploadFile } from 'antd/es/upload/interface';\nimport React, { useEffect, useState } from 'react';\n\ninterface OSSDataType {\n  dir: string;\n  expire: string;\n  host: string;\n  accessId: string;\n  policy: string;\n  signature: string;\n}\n\ninterface AliyunOSSUploadProps {\n  value?: UploadFile[];\n  onChange?: (fileList: UploadFile[]) => void;\n}\n\nconst AliyunOSSUpload = ({ value, onChange }: AliyunOSSUploadProps) => {\n  const [OSSData, setOSSData] = useState<OSSDataType>();\n\n  // Mock get OSS api\n  // https://help.aliyun.com/document_detail/31988.html\n  const mockGetOSSData = () => ({\n    dir: 'user-dir/',\n    expire: '1577811661',\n    host: '//www.mocky.io/v2/5cc8019d300000980a055e76',\n    accessId: 'c2hhb2RhaG9uZw==',\n    policy: 'eGl4aWhhaGFrdWt1ZGFkYQ==',\n    signature: 'ZGFob25nc2hhbw==',\n  });\n\n  const init = async () => {\n    try {\n      const result = await mockGetOSSData();\n      setOSSData(result);\n    } catch (error) {\n      message.error(error);\n    }\n  };\n\n  useEffect(() => {\n    init();\n  }, []);\n\n  const handleChange: UploadProps['onChange'] = ({ fileList }) => {\n    console.log('Aliyun OSS:', fileList);\n    onChange?.([...fileList]);\n  };\n\n  const onRemove = (file: UploadFile) => {\n    const files = (value || []).filter(v => v.url !== file.url);\n\n    if (onChange) {\n      onChange(files);\n    }\n  };\n\n  const getExtraData: UploadProps['data'] = file => ({\n    key: file.url,\n    OSSAccessKeyId: OSSData?.accessId,\n    policy: OSSData?.policy,\n    Signature: OSSData?.signature,\n  });\n\n  const beforeUpload: UploadProps['beforeUpload'] = async file => {\n    if (!OSSData) return false;\n\n    const expire = Number(OSSData.expire) * 1000;\n\n    if (expire < Date.now()) {\n      await init();\n    }\n\n    const suffix = file.name.slice(file.name.lastIndexOf('.'));\n    const filename = Date.now() + suffix;\n    // @ts-ignore\n    file.url = OSSData.dir + filename;\n\n    return file;\n  };\n\n  const uploadProps: UploadProps = {\n    name: 'file',\n    fileList: value,\n    action: OSSData?.host,\n    onChange: handleChange,\n    onRemove,\n    data: getExtraData,\n    beforeUpload,\n  };\n\n  return (\n    <Upload {...uploadProps}>\n      <Button icon={<UploadOutlined />}>Click to Upload</Button>\n    </Upload>\n  );\n};\n\nconst App: React.FC = () => (\n  <Form labelCol={{ span: 4 }}>\n    <Form.Item label=\"Photos\" name=\"photos\">\n      <AliyunOSSUpload />\n    </Form.Item>\n  </Form>\n);\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.23.1": {
+          "Upload": [
+            {
+              "name": "onChange",
+              "type": "function",
+              "default": "-",
+              "description": "A callback function, can be executed when uploading state is changing, see [onChange](#onChange)",
+              "descriptionZh": "上传文件改变时的状态，详见 [onChange](#onChange)"
+            }
+          ]
+        }
+      }
     }
   ],
   "changelog": [

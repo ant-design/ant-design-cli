@@ -1,6 +1,13 @@
 {
   "version": "4.5.4",
   "majorVersion": "v4",
+  "apiVersions": [
+    "4.5.0",
+    "4.5.1",
+    "4.5.2",
+    "4.5.3",
+    "4.5.4"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -74,7 +81,20 @@
           "descriptionZh": "用 `target` 设置 `Affix` 需要监听其滚动事件的元素，默认为 `window`。",
           "code": "import React, { useState } from 'react';\nimport { Affix, Button } from 'antd';\n\nconst Demo: React.FC = () => {\n  const [container, setContainer] = useState(null);\n  return (\n    <div className=\"scrollable-container\" ref={setContainer}>\n      <div className=\"background\">\n        <Affix target={() => container}>\n          <Button type=\"primary\">Fixed at the top of container</Button>\n        </Affix>\n      </div>\n    </div>\n  );\n};\n\nReactDOM.render(<Demo />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.5.2": {
+          "Affix": [
+            {
+              "name": "onChange",
+              "type": "Function(affixed)",
+              "default": "-",
+              "description": "Callback for when Affix state is changed",
+              "descriptionZh": "固定状态改变时触发的回调函数"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Alert",
@@ -652,7 +672,20 @@
           "descriptionZh": "[查询模式: 不确定类目](https://ant.design/docs/spec/reaction#Lookup-Patterns) 示例。",
           "code": "import React, { useState } from 'react';\nimport { Input, AutoComplete } from 'antd';\nimport { SelectProps } from 'antd/es/select';\n\nfunction getRandomInt(max: number, min: number = 0) {\n  return Math.floor(Math.random() * (max - min + 1)) + min; // eslint-disable-line no-mixed-operators\n}\n\nconst searchResult = (query: string) => {\n  return new Array(getRandomInt(5))\n    .join('.')\n    .split('.')\n    .map((item, idx) => {\n      const category = `${query}${idx}`;\n      return {\n        value: category,\n        label: (\n          <div\n            style={{\n              display: 'flex',\n              justifyContent: 'space-between',\n            }}\n          >\n            <span>\n              Found {query} on{' '}\n              <a\n                href={`https://s.taobao.com/search?q=${query}`}\n                target=\"_blank\"\n                rel=\"noopener noreferrer\"\n              >\n                {category}\n              </a>\n            </span>\n            <span>{getRandomInt(200, 100)} results</span>\n          </div>\n        ),\n      };\n    });\n};\n\nconst Complete: React.FC = () => {\n  const [options, setOptions] = useState<SelectProps<object>['options']>([]);\n\n  const handleSearch = (value: string) => {\n    setOptions(value ? searchResult(value) : []);\n  };\n\n  const onSelect = (value: string) => {\n    console.log('onSelect', value);\n  };\n\n  return (\n    <AutoComplete\n      dropdownMatchSelectWidth={252}\n      style={{ width: 300 }}\n      options={options}\n      onSelect={onSelect}\n      onSearch={handleSearch}\n    >\n      <Input.Search size=\"large\" placeholder=\"input here\" enterButton />\n    </AutoComplete>\n  );\n};\n\nReactDOM.render(<Complete />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.5.2": {
+          "AutoComplete": [
+            {
+              "name": "filterOption",
+              "type": "boolean | function(inputValue, option)",
+              "default": "true",
+              "description": "If true, filter options by input, if function, filter options against it. The function will receive two arguments, `inputValue` and `option`, if the function returns `true`, the option will be included in the filtered set; Otherwise, it will be excluded",
+              "descriptionZh": "是否根据输入项进行筛选。当其为一个函数时，会接收 `inputValue` `option` 两个参数，当 `option` 符合筛选条件时，应返回 `true`，反之则返回 `false`"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Avatar",
@@ -1176,7 +1209,20 @@
           "descriptionZh": "图标放在文字前面。",
           "code": "import { Breadcrumb } from 'antd';\nimport { HomeOutlined, UserOutlined } from '@ant-design/icons';\n\nReactDOM.render(\n  <Breadcrumb>\n    <Breadcrumb.Item href=\"\">\n      <HomeOutlined />\n    </Breadcrumb.Item>\n    <Breadcrumb.Item href=\"\">\n      <UserOutlined />\n      <span>Application List</span>\n    </Breadcrumb.Item>\n    <Breadcrumb.Item>Application</Breadcrumb.Item>\n  </Breadcrumb>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.5.2": {
+          "Breadcrumb.Item": [
+            {
+              "name": "onClick",
+              "type": "(e:MouseEvent)=>void",
+              "default": "-",
+              "description": "Set the handler to handle `click` event",
+              "descriptionZh": "单击事件"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Button",
@@ -5189,7 +5235,39 @@
           "descriptionZh": "`Form` 具有自动收集数据并校验的功能，但如果您不需要这个功能，或者默认的行为无法满足业务需求，可以选择自行处理数据。",
           "code": "import React, { useState } from 'react';\nimport { Form, InputNumber } from 'antd';\n\nfunction validatePrimeNumber(number) {\n  if (number === 11) {\n    return {\n      validateStatus: 'success',\n      errorMsg: null,\n    };\n  }\n  return {\n    validateStatus: 'error',\n    errorMsg: 'The prime between 8 and 12 is 11!',\n  };\n}\n\nconst formItemLayout = {\n  labelCol: { span: 7 },\n  wrapperCol: { span: 12 },\n};\n\nconst RawForm = () => {\n  const [number, setNumber] = useState({\n    value: 11,\n  });\n\n  const tips =\n    'A prime is a natural number greater than 1 that has no positive divisors other than 1 and itself.';\n\n  const onNumberChange = value => {\n    setNumber({\n      ...validatePrimeNumber(value),\n      value,\n    });\n  };\n\n  return (\n    <Form>\n      <Form.Item\n        {...formItemLayout}\n        label=\"Prime between 8 & 12\"\n        validateStatus={number.validateStatus}\n        help={number.errorMsg || tips}\n      >\n        <InputNumber min={8} max={12} value={number.value} onChange={onNumberChange} />\n      </Form.Item>\n    </Form>\n  );\n};\n\nReactDOM.render(<RawForm />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.5.2": {
+          "Form.Provider": [
+            {
+              "name": "onFormFinish",
+              "type": "Function(formName: string, info: { values, forms })",
+              "default": "-",
+              "description": "Triggered when a sub form submits",
+              "descriptionZh": "子表单提交时触发"
+            },
+            {
+              "name": "onFormChange",
+              "type": "Function(formName: string, info: { changedFields, forms })",
+              "default": "-",
+              "description": "Triggered when a sub form field updates",
+              "descriptionZh": "子表单字段更新时触发"
+            }
+          ]
+        },
+        "4.5.1": {
+          "Form.FormInstance": [
+            {
+              "name": "getFieldInstance",
+              "type": "(name: [NamePath](#NamePath)) => any",
+              "default": "-",
+              "description": "Get field instance",
+              "since": "4.4.0",
+              "descriptionZh": "获取对应字段示例"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Grid",
@@ -5409,7 +5487,20 @@
           "descriptionZh": "使用 `useBreakpoint` Hook 个性化布局。",
           "code": "import { Grid, Tag } from 'antd';\n\nconst { useBreakpoint } = Grid;\n\nfunction UseBreakpointDemo() {\n  const screens = useBreakpoint();\n  return (\n    <>\n      Current break point:{' '}\n      {Object.entries(screens)\n        .filter(screen => !!screen[1])\n        .map(screen => (\n          <Tag color=\"blue\" key={screen[0]}>\n            {screen[0]}\n          </Tag>\n        ))}\n    </>\n  );\n}\n\nReactDOM.render(<UseBreakpointDemo />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.5.2": {
+          "Grid.Row": [
+            {
+              "name": "gutter",
+              "type": "number | object | array",
+              "default": "0",
+              "description": "Spacing between grids, could be a number or a object like `{ xs: 8, sm: 16, md: 24}`. or you can use array to make horizontal and vertical spacing work at the same time `[horizontal, vertical]`",
+              "descriptionZh": "栅格间隔，可以写成像素值或支持响应式的对象写法来设置水平间隔 `{ xs: 8, sm: 16, md: 24}`。或者使用数组形式同时设置 `[水平间距, 垂直间距]`。"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Icon",
@@ -5584,7 +5675,20 @@
           "descriptionZh": "双色图标可以通过 `twoToneColor` 属性设置主题色。",
           "code": "import { SmileTwoTone, HeartTwoTone, CheckCircleTwoTone } from '@ant-design/icons';\n\nReactDOM.render(\n  <div className=\"icons-list\">\n    <SmileTwoTone />\n    <HeartTwoTone twoToneColor=\"#eb2f96\" />\n    <CheckCircleTwoTone twoToneColor=\"#52c41a\" />\n  </div>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.5.2": {
+          "Icon.Custom Font Icon": [
+            {
+              "name": "extraCommonProps",
+              "type": "`{ [key: string]: any }`",
+              "default": "{}",
+              "description": "Define extra properties to the component",
+              "descriptionZh": ""
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Input",
@@ -8168,7 +8272,20 @@
           "descriptionZh": "在不同大小的屏幕下，应该有不同的表现",
           "code": "import { PageHeader, Tabs, Button, Statistic, Descriptions } from 'antd';\n\nconst { TabPane } = Tabs;\n\nconst renderContent = (column = 2) => (\n  <Descriptions size=\"small\" column={column}>\n    <Descriptions.Item label=\"Created\">Lili Qu</Descriptions.Item>\n    <Descriptions.Item label=\"Association\">\n      <a>421421</a>\n    </Descriptions.Item>\n    <Descriptions.Item label=\"Creation Time\">2017-01-10</Descriptions.Item>\n    <Descriptions.Item label=\"Effective Time\">2017-10-10</Descriptions.Item>\n    <Descriptions.Item label=\"Remarks\">\n      Gonghu Road, Xihu District, Hangzhou, Zhejiang, China\n    </Descriptions.Item>\n  </Descriptions>\n);\n\nconst extraContent = (\n  <div\n    style={{\n      display: 'flex',\n      width: 'max-content',\n      justifyContent: 'flex-end',\n    }}\n  >\n    <Statistic\n      title=\"Status\"\n      value=\"Pending\"\n      style={{\n        marginRight: 32,\n      }}\n    />\n    <Statistic title=\"Price\" prefix=\"$\" value={568.08} />\n  </div>\n);\n\nconst Content = ({ children, extra }) => {\n  return (\n    <div className=\"content\">\n      <div className=\"main\">{children}</div>\n      <div className=\"extra\">{extra}</div>\n    </div>\n  );\n};\n\nReactDOM.render(\n  <>\n    <PageHeader\n      className=\"site-page-header-responsive\"\n      onBack={() => window.history.back()}\n      title=\"Title\"\n      subTitle=\"This is a subtitle\"\n      extra={[\n        <Button key=\"3\">Operation</Button>,\n        <Button key=\"2\">Operation</Button>,\n        <Button key=\"1\" type=\"primary\">\n          Primary\n        </Button>,\n      ]}\n      footer={\n        <Tabs defaultActiveKey=\"1\">\n          <TabPane tab=\"Details\" key=\"1\" />\n          <TabPane tab=\"Rule\" key=\"2\" />\n        </Tabs>\n      }\n    >\n      <Content extra={extraContent}>{renderContent()}</Content>\n    </PageHeader>\n  </>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.5.3": {
+          "PageHeader": [
+            {
+              "name": "onBack",
+              "type": "()=>void",
+              "default": "()=>history.back()",
+              "description": "Back icon click event",
+              "descriptionZh": "返回按钮的点击事件"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Pagination",

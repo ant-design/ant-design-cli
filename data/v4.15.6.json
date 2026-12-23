@@ -1,6 +1,15 @@
 {
   "version": "4.15.6",
   "majorVersion": "v4",
+  "apiVersions": [
+    "4.15.0",
+    "4.15.1",
+    "4.15.2",
+    "4.15.3",
+    "4.15.4",
+    "4.15.5",
+    "4.15.6"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -846,7 +855,14 @@
           "descriptionZh": "支持三种类型：图片、Icon 以及字符，其中 Icon 和字符型可以自定义图标颜色及背景色。",
           "code": "import { Avatar, Image } from 'antd';\nimport { UserOutlined } from '@ant-design/icons';\n\nReactDOM.render(\n  <>\n    <Avatar icon={<UserOutlined />} />\n    <Avatar>U</Avatar>\n    <Avatar size={40}>USER</Avatar>\n    <Avatar src=\"https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png\" />\n    <Avatar\n      src={<Image src=\"https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png\" />}\n    />\n    <Avatar style={{ color: '#f56a00', backgroundColor: '#fde3cf' }}>U</Avatar>\n    <Avatar style={{ backgroundColor: '#87d068' }} icon={<UserOutlined />} />\n  </>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.15.0": {
+          "Avatar": [
+            "draggable"
+          ]
+        }
+      }
     },
     {
       "name": "BackTop",
@@ -3686,7 +3702,20 @@
           "descriptionZh": "增加选择时间功能，当 `showTime` 为一个对象时，其属性会传递给内建的 `TimePicker`。",
           "code": "import { DatePicker, Space } from 'antd';\n\nconst { RangePicker } = DatePicker;\n\nfunction onChange(value, dateString) {\n  console.log('Selected Time: ', value);\n  console.log('Formatted Selected Time: ', dateString);\n}\n\nfunction onOk(value) {\n  console.log('onOk: ', value);\n}\n\nReactDOM.render(\n  <Space direction=\"vertical\" size={12}>\n    <DatePicker showTime onChange={onChange} onOk={onOk} />\n    <RangePicker\n      showTime={{ format: 'HH:mm' }}\n      format=\"YYYY-MM-DD HH:mm\"\n      onChange={onChange}\n      onOk={onOk}\n    />\n  </Space>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.15.5": {
+          "DatePicker": [
+            {
+              "name": "size",
+              "type": "`large` | `middle` | `small`",
+              "default": "-",
+              "description": "The determine the size of the input box, the height of `large` and `small`, are 40px and 24px respectively, while default size is 32px",
+              "descriptionZh": "输入框大小，`large` 高度为 40px，`small` 为 24px，默认是 32px"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Descriptions",
@@ -5444,7 +5473,30 @@
           "descriptionZh": "`Form` 具有自动收集数据并校验的功能，但如果您不需要这个功能，或者默认的行为无法满足业务需求，可以选择自行处理数据。",
           "code": "import React, { useState } from 'react';\nimport { Form, InputNumber } from 'antd';\n\ntype ValidateStatus = Parameters<typeof Form.Item>[0]['validateStatus'];\n\nfunction validatePrimeNumber(\n  number: number,\n): { validateStatus: ValidateStatus; errorMsg: string | null } {\n  if (number === 11) {\n    return {\n      validateStatus: 'success',\n      errorMsg: null,\n    };\n  }\n  return {\n    validateStatus: 'error',\n    errorMsg: 'The prime between 8 and 12 is 11!',\n  };\n}\n\nconst formItemLayout = {\n  labelCol: { span: 7 },\n  wrapperCol: { span: 12 },\n};\n\nconst RawForm = () => {\n  const [number, setNumber] = useState<{\n    value: number;\n    validateStatus?: ValidateStatus;\n    errorMsg?: string | null;\n  }>({\n    value: 11,\n  });\n\n  const tips =\n    'A prime is a natural number greater than 1 that has no positive divisors other than 1 and itself.';\n\n  const onNumberChange = (value: number) => {\n    setNumber({\n      ...validatePrimeNumber(value),\n      value,\n    });\n  };\n\n  return (\n    <Form>\n      <Form.Item\n        {...formItemLayout}\n        label=\"Prime between 8 & 12\"\n        validateStatus={number.validateStatus}\n        help={number.errorMsg || tips}\n      >\n        <InputNumber min={8} max={12} value={number.value} onChange={onNumberChange} />\n      </Form.Item>\n    </Form>\n  );\n};\n\nReactDOM.render(<RawForm />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.15.1": {
+          "Form": [
+            {
+              "name": "validateTrigger",
+              "type": "string | string[]",
+              "default": "`onChange`",
+              "description": "Config field validate trigger",
+              "since": "4.3.0",
+              "descriptionZh": "统一设置字段校验规则"
+            }
+          ],
+          "Form.Item": [
+            {
+              "name": "hidden",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether to hide Form.Item (still collect and validate value)",
+              "descriptionZh": "是否隐藏字段（依然会收集和校验字段）"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Grid",
@@ -9043,7 +9095,20 @@
           "descriptionZh": "通过设置 `showTotal` 展示总共有多少数据。",
           "code": "import { Pagination } from 'antd';\n\nReactDOM.render(\n  <>\n    <Pagination\n      total={85}\n      showTotal={total => `Total ${total} items`}\n      defaultPageSize={20}\n      defaultCurrent={1}\n    />\n    <br />\n    <Pagination\n      total={85}\n      showTotal={(total, range) => `${range[0]}-${range[1]} of ${total} items`}\n      defaultPageSize={20}\n      defaultCurrent={1}\n    />\n  </>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.15.1": {
+          "Pagination": [
+            {
+              "name": "onChange",
+              "type": "function(page, pageSize)",
+              "default": "-",
+              "description": "Called when the page number is changed, and it takes the resulting page number and pageSize as its arguments",
+              "descriptionZh": "页码改变的回调，参数是改变后的页码及每页条数"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Popconfirm",
@@ -13305,7 +13370,27 @@
           "descriptionZh": "预设五种状态颜色，可以通过设置 `color` 为 `success`、 `processing`、`error`、`default`、`warning` 来代表不同的状态。",
           "code": "import { Tag, Divider } from 'antd';\nimport {\n  CheckCircleOutlined,\n  SyncOutlined,\n  CloseCircleOutlined,\n  ExclamationCircleOutlined,\n  ClockCircleOutlined,\n  MinusCircleOutlined,\n} from '@ant-design/icons';\n\nReactDOM.render(\n  <>\n    <Divider orientation=\"left\">Without icon</Divider>\n    <div>\n      <Tag color=\"success\">success</Tag>\n      <Tag color=\"processing\">processing</Tag>\n      <Tag color=\"error\">error</Tag>\n      <Tag color=\"warning\">warning</Tag>\n      <Tag color=\"default\">default</Tag>\n    </div>\n    <Divider orientation=\"left\">With icon</Divider>\n    <div>\n      <Tag icon={<CheckCircleOutlined />} color=\"success\">\n        success\n      </Tag>\n      <Tag icon={<SyncOutlined spin />} color=\"processing\">\n        processing\n      </Tag>\n      <Tag icon={<CloseCircleOutlined />} color=\"error\">\n        error\n      </Tag>\n      <Tag icon={<ExclamationCircleOutlined />} color=\"warning\">\n        warning\n      </Tag>\n      <Tag icon={<ClockCircleOutlined />} color=\"default\">\n        waiting\n      </Tag>\n      <Tag icon={<MinusCircleOutlined />} color=\"default\">\n        stop\n      </Tag>\n    </div>\n  </>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.15.0": {
+          "Tag": [
+            {
+              "name": "onClose",
+              "type": "(e) => void",
+              "default": "-",
+              "description": "Callback executed when tag is closed",
+              "descriptionZh": "关闭时的回调"
+            },
+            {
+              "name": "closable",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the Tag can be closed",
+              "descriptionZh": "标签是否可以关闭"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Timeline",
@@ -13943,7 +14028,14 @@
           "descriptionZh": "位置有 12 个方向。",
           "code": "import { Tooltip, Button } from 'antd';\n\nconst text = <span>prompt text</span>;\n\nconst buttonWidth = 70;\n\nReactDOM.render(\n  <div className=\"demo\">\n    <div style={{ marginLeft: buttonWidth, whiteSpace: 'nowrap' }}>\n      <Tooltip placement=\"topLeft\" title={text}>\n        <Button>TL</Button>\n      </Tooltip>\n      <Tooltip placement=\"top\" title={text}>\n        <Button>Top</Button>\n      </Tooltip>\n      <Tooltip placement=\"topRight\" title={text}>\n        <Button>TR</Button>\n      </Tooltip>\n    </div>\n    <div style={{ width: buttonWidth, float: 'left' }}>\n      <Tooltip placement=\"leftTop\" title={text}>\n        <Button>LT</Button>\n      </Tooltip>\n      <Tooltip placement=\"left\" title={text}>\n        <Button>Left</Button>\n      </Tooltip>\n      <Tooltip placement=\"leftBottom\" title={text}>\n        <Button>LB</Button>\n      </Tooltip>\n    </div>\n    <div style={{ width: buttonWidth, marginLeft: buttonWidth * 4 + 24 }}>\n      <Tooltip placement=\"rightTop\" title={text}>\n        <Button>RT</Button>\n      </Tooltip>\n      <Tooltip placement=\"right\" title={text}>\n        <Button>Right</Button>\n      </Tooltip>\n      <Tooltip placement=\"rightBottom\" title={text}>\n        <Button>RB</Button>\n      </Tooltip>\n    </div>\n    <div style={{ marginLeft: buttonWidth, clear: 'both', whiteSpace: 'nowrap' }}>\n      <Tooltip placement=\"bottomLeft\" title={text}>\n        <Button>BL</Button>\n      </Tooltip>\n      <Tooltip placement=\"bottom\" title={text}>\n        <Button>Bottom</Button>\n      </Tooltip>\n      <Tooltip placement=\"bottomRight\" title={text}>\n        <Button>BR</Button>\n      </Tooltip>\n    </div>\n  </div>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.15.4": {
+          "Tooltip": [
+            "zIndex"
+          ]
+        }
+      }
     },
     {
       "name": "Transfer",
@@ -15120,7 +15212,20 @@
           "descriptionZh": "使用 `treeData` 把 JSON 数据直接生成树结构。",
           "code": "import { TreeSelect } from 'antd';\n\nconst treeData = [\n  {\n    title: 'Node1',\n    value: '0-0',\n    children: [\n      {\n        title: 'Child Node1',\n        value: '0-0-1',\n      },\n      {\n        title: 'Child Node2',\n        value: '0-0-2',\n      },\n    ],\n  },\n  {\n    title: 'Node2',\n    value: '0-1',\n  },\n];\n\nclass Demo extends React.Component {\n  state = {\n    value: undefined,\n  };\n\n  onChange = value => {\n    console.log(value);\n    this.setState({ value });\n  };\n\n  render() {\n    return (\n      <TreeSelect\n        style={{ width: '100%' }}\n        value={this.state.value}\n        dropdownStyle={{ maxHeight: 400, overflow: 'auto' }}\n        treeData={treeData}\n        placeholder=\"Please select\"\n        treeDefaultExpandAll\n        onChange={this.onChange}\n      />\n    );\n  }\n}\n\nReactDOM.render(<Demo />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.15.0": {
+          "TreeSelect": [
+            {
+              "name": "treeDataSimpleMode",
+              "type": "false | object<{ id: string, pId: string, rootPId: string }>",
+              "default": "false",
+              "description": "Enable simple mode of treeData. Changes the `treeData` schema to: [{id:1, pId:0, value:'1', title:\"test1\",...},...] where pId is parent node's id). It is possible to replace the default `id` and `pId` keys by providing object to `treeDataSimpleMode`",
+              "descriptionZh": "使用简单格式的 treeData，具体设置参考可设置的类型 (此时 treeData 应变为这样的数据结构: [{id:1, pId:0, value:'1', title:\"test1\",...},...]， `pId` 是父节点的 id)"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Typography",

@@ -1,6 +1,12 @@
 {
   "version": "5.3.3",
   "majorVersion": "v5",
+  "apiVersions": [
+    "5.3.0",
+    "5.3.1",
+    "5.3.2",
+    "5.3.3"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -996,6 +1002,19 @@
             "descriptionZh": "设置头像的大小"
           }
         ]
+      },
+      "apiHistory": {
+        "5.3.0": {
+          "Avatar": [
+            {
+              "name": "draggable",
+              "type": "boolean | `'true'` | `'false'`",
+              "default": "-",
+              "description": "Whether the picture is allowed to be dragged",
+              "descriptionZh": "图片是否允许拖动"
+            }
+          ]
+        }
       }
     },
     {
@@ -2789,6 +2808,19 @@
             "descriptionZh": "获取焦点"
           }
         ]
+      },
+      "apiHistory": {
+        "5.3.0": {
+          "Checkbox.Group": [
+            {
+              "name": "value",
+              "type": "(string | number)[]",
+              "default": "[]",
+              "description": "Used for setting the currently selected value",
+              "descriptionZh": "指定选中的选项"
+            }
+          ]
+        }
       }
     },
     {
@@ -3984,6 +4016,64 @@
             "descriptionZh": "日期范围发生变化的回调"
           }
         ]
+      },
+      "apiHistory": {
+        "5.3.1": {
+          "DatePicker": [
+            {
+              "name": "format",
+              "type": "string | (value: dayjs) => string | (string | (value: dayjs) => string)[]",
+              "default": "`YYYY-MM-DD`",
+              "description": "To set the date format, refer to [dayjs](https://day.js.org/). When an array is provided, all values are used for parsing and first value is used for formatting, support [Custom Format](#components-date-picker-demo-format)",
+              "descriptionZh": "设置日期格式，为数组时支持多格式匹配，展示以第一个为准。配置参考 [dayjs](https://day.js.org/)，支持[自定义格式](#components-date-picker-demo-format)"
+            }
+          ],
+          "DatePicker.DatePicker\\[picker=year]": [
+            {
+              "name": "format",
+              "type": "string",
+              "default": "`YYYY`",
+              "description": "To set the date format, refer to [dayjs](https://day.js.org/)",
+              "descriptionZh": "展示的日期格式，配置参考 [dayjs](https://day.js.org/)"
+            }
+          ],
+          "DatePicker.DatePicker\\[picker=quarter]": [
+            {
+              "name": "format",
+              "type": "string",
+              "default": "`YYYY-\\QQ`",
+              "description": "To set the date format, refer to [dayjs](https://day.js.org/)",
+              "descriptionZh": "展示的日期格式，配置参考 [dayjs](https://day.js.org/)"
+            }
+          ],
+          "DatePicker.DatePicker\\[picker=month]": [
+            {
+              "name": "format",
+              "type": "string",
+              "default": "`YYYY-MM`",
+              "description": "To set the date format, refer to [dayjs](https://day.js.org/)",
+              "descriptionZh": "展示的日期格式，配置参考 [dayjs](https://day.js.org/)"
+            }
+          ],
+          "DatePicker.DatePicker\\[picker=week]": [
+            {
+              "name": "format",
+              "type": "string",
+              "default": "`YYYY-wo`",
+              "description": "To set the date format, refer to [dayjs](https://day.js.org/)",
+              "descriptionZh": "展示的日期格式，配置参考 [dayjs](https://day.js.org/)"
+            }
+          ],
+          "DatePicker.RangePicker": [
+            {
+              "name": "format",
+              "type": "string | string[]",
+              "default": "`YYYY-MM-DD HH:mm:ss`",
+              "description": "To set the date format, refer to [dayjs](https://day.js.org/). When an array is provided, all values are used for parsing and first value is used for formatting",
+              "descriptionZh": "展示的日期格式"
+            }
+          ]
+        }
       }
     },
     {
@@ -6131,6 +6221,13 @@
             "descriptionZh": "如果字段仅包含空格则校验不通过，只在 `type: 'string'` 时生效"
           }
         ]
+      },
+      "apiHistory": {
+        "5.3.1": {
+          "Form.FieldData": [
+            "warnings"
+          ]
+        }
       }
     },
     {
@@ -7113,6 +7210,26 @@
             "descriptionZh": ""
           }
         ]
+      },
+      "apiHistory": {
+        "5.3.0": {
+          "Input.Group": [
+            {
+              "name": "size",
+              "type": "string",
+              "default": "`default`",
+              "description": "The size of `Input.Group` specifies the size of the included `Input` fields. Available: `large` `default` `small`",
+              "descriptionZh": "`Input.Group` 中所有的 `Input` 的大小，可选 `large` `default` `small`"
+            },
+            {
+              "name": "compact",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether use compact style",
+              "descriptionZh": "是否用紧凑模式"
+            }
+          ]
+        }
       }
     },
     {
@@ -15250,6 +15367,13 @@
             "descriptionZh": "始末时间是否自动排序"
           }
         ]
+      },
+      "apiHistory": {
+        "5.3.1": {
+          "TimePicker": [
+            "size"
+          ]
+        }
       }
     },
     {
@@ -15662,6 +15786,19 @@
             "descriptionZh": ""
           }
         ]
+      },
+      "apiHistory": {
+        "5.3.0": {
+          "Tour": [
+            {
+              "name": "onChange",
+              "type": "`(current: number) => void`",
+              "default": "-",
+              "description": "Callback when the step changes. Current is the previous step",
+              "descriptionZh": "步骤改变时的回调，current 为当前前的步骤"
+            }
+          ]
+        }
       }
     },
     {

@@ -11,6 +11,21 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
   "to": "5.22.0",
   "diffs": [
     {
+      "component": "AutoComplete",
+      "added": [
+        {
+          "name": "dropdownRender",
+          "type": "(menus: ReactNode) => ReactNode"
+        },
+        {
+          "name": "getPopupContainer",
+          "type": "function(triggerNode)"
+        }
+      ],
+      "removed": [],
+      "changed": []
+    },
+    {
       "component": "Button",
       "added": [
         {
@@ -59,6 +74,21 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
       ]
     },
     {
+      "component": "Card",
+      "added": [],
+      "removed": [],
+      "changed": [
+        {
+          "name": "classNames",
+          "change": "Record<SemanticDOM, string> → [Record<SemanticDOM, string>](#semantic-dom)"
+        },
+        {
+          "name": "styles",
+          "change": "Record<SemanticDOM, string> → [Record<SemanticDOM, CSSProperties>](#semantic-dom)"
+        }
+      ]
+    },
+    {
       "component": "Cascader",
       "added": [
         {
@@ -67,12 +97,7 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
         }
       ],
       "removed": [],
-      "changed": [
-        {
-          "name": "notFoundContent",
-          "change": "string → ReactNode"
-        }
-      ]
+      "changed": []
     },
     {
       "component": "Checkbox",
@@ -133,7 +158,7 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
       "changed": [
         {
           "name": "items",
-          "change": "[ItemType](https://github.com/react-component/collapse/blob/27250ca5415faab16db412b9bff2c131bb4f32fc/src/interface.ts#L6) → [ItemType](#itemtype)"
+          "change": "[ItemType](https://github.com/react-component/collapse/blob/27250ca5415faab16db412b9bff2c131bb4f32fc/src/interface.ts#L6) → [ItemType](#ItemType)"
         }
       ]
     },
@@ -148,8 +173,8 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
       "removed": [],
       "changed": [
         {
-          "name": "mode",
-          "change": "\`('single' | 'gradient')[]\` → \`'single' | 'gradient' | ('single' | 'gradient')[]\`"
+          "name": "onChange",
+          "change": "\`(value: Color, hex: string) => void\` → \`(value: Color, css: string) => void\`"
         }
       ]
     },
@@ -162,7 +187,20 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
         }
       ],
       "removed": [],
-      "changed": []
+      "changed": [
+        {
+          "name": "ConfigProvider.Component Config.badge",
+          "change": "{ className?: string, style?: React.CSSProperties, classNames?: { count?: string, indicator?: string }, styles?: { count?: React.CSSProperties, indicator?: React.CSSProperties } } → { className?: string, style?: React.CSSProperties, classNames?: [BadgeProps[\\"classNames\\"]](/components/badge#api), styles?: [BadgeProps[\\"styles\\"]](/components/badge#api) }"
+        },
+        {
+          "name": "ConfigProvider.Component Config.button",
+          "change": "{ className?: string, style?: React.CSSProperties, classNames?: { icon: string }, styles?: { icon: React.CSSProperties }, autoInsertSpace?: boolean } → { className?: string, style?: React.CSSProperties, classNames?: [ButtonProps[\\"classNames\\"]](/components/button#api), styles?: [ButtonProps[\\"styles\\"]](/components/button#api), autoInsertSpace?: boolean }"
+        },
+        {
+          "name": "ConfigProvider.Component Config.space",
+          "change": "{ size: \`small\` | \`middle\` | \`large\` | \`number\`, className?: string, style?: React.CSSProperties, classNames?: { item: string }, styles?: { item: React.CSSProperties } } → { size: \`small\` | \`middle\` | \`large\` | \`number\`, className?: string, style?: React.CSSProperties, classNames?: [SpaceProps[\\"classNames\\"]](/components/space#api), styles?: [SpaceProps[\\"styles\\"]](/components/space#api) }"
+        }
+      ]
     },
     {
       "component": "DatePicker",
@@ -222,10 +260,6 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
         {
           "name": "scrollToFirstError",
           "change": "boolean | [Options](https://github.com/stipsan/scroll-into-view-if-needed/tree/ece40bd9143f48caf4b99503425ecb16b0ad8249#options) → boolean | [Options](https://github.com/stipsan/scroll-into-view-if-needed/tree/ece40bd9143f48caf4b99503425ecb16b0ad8249#options) | { focus: boolean }"
-        },
-        {
-          "name": "Form.Rule.message",
-          "change": "string → string | ReactElement"
         }
       ]
     },
@@ -269,6 +303,21 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
       ]
     },
     {
+      "component": "List",
+      "added": [],
+      "removed": [],
+      "changed": [
+        {
+          "name": "List.Item.classNames",
+          "change": "\`Record<actions | extra , string>\` → [\`Record<actions | extra, string>\`](#semantic-dom)"
+        },
+        {
+          "name": "List.Item.styles",
+          "change": "\`Record<actions | extra , CSSProperties>\` → [\`Record<actions | extra, CSSProperties>\`](#semantic-dom)"
+        }
+      ]
+    },
+    {
       "component": "Menu",
       "added": [
         {
@@ -296,6 +345,14 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
       "removed": [],
       "changed": [
         {
+          "name": "classNames",
+          "change": "\`header?: string; body?: string; footer?: string; mask?: string; content?: string; wrapper?: string;\` → [Record<SemanticDOM, string>](#semantic-dom)"
+        },
+        {
+          "name": "styles",
+          "change": "\`header?: CSSProperties; body?: CSSProperties; footer?: CSSProperties; mask?: CSSProperties; content?: CSSProperties; wrapper?: CSSProperties;\` → [Record<SemanticDOM, CSSProperties>](#semantic-dom)"
+        },
+        {
           "name": "closable",
           "change": "boolean | { closeIcon?: React.ReactNode } → boolean | { closeIcon?: React.ReactNode; disabled?: boolean; }"
         }
@@ -307,172 +364,10 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
       "removed": [],
       "changed": [
         {
-          "name": "pageSizeOptions",
-          "change": "string[] | number[] → number[]"
-        },
-        {
           "name": "showSizeChanger",
           "change": "boolean → boolean | [SelectProps](/components/select#api)"
         }
       ]
-    },
-    {
-      "component": "Popconfirm",
-      "added": [
-        {
-          "name": "align",
-          "type": "object"
-        },
-        {
-          "name": "arrow",
-          "type": "boolean | { pointAtCenter: boolean }"
-        },
-        {
-          "name": "autoAdjustOverflow",
-          "type": "boolean"
-        },
-        {
-          "name": "color",
-          "type": "string"
-        },
-        {
-          "name": "defaultOpen",
-          "type": "boolean"
-        },
-        {
-          "name": "destroyTooltipOnHide",
-          "type": "boolean"
-        },
-        {
-          "name": "fresh",
-          "type": "boolean"
-        },
-        {
-          "name": "getPopupContainer",
-          "type": "(triggerNode: HTMLElement) => HTMLElement"
-        },
-        {
-          "name": "mouseEnterDelay",
-          "type": "number"
-        },
-        {
-          "name": "mouseLeaveDelay",
-          "type": "number"
-        },
-        {
-          "name": "overlayClassName",
-          "type": "string"
-        },
-        {
-          "name": "overlayStyle",
-          "type": "React.CSSProperties"
-        },
-        {
-          "name": "overlayInnerStyle",
-          "type": "React.CSSProperties"
-        },
-        {
-          "name": "placement",
-          "type": "string"
-        },
-        {
-          "name": "trigger",
-          "type": "\`hover\` | \`focus\` | \`click\` | \`contextMenu\` | Array<string>"
-        },
-        {
-          "name": "open",
-          "type": "boolean"
-        },
-        {
-          "name": "zIndex",
-          "type": "number"
-        },
-        {
-          "name": "onOpenChange",
-          "type": "(open: boolean) => void"
-        }
-      ],
-      "removed": [],
-      "changed": []
-    },
-    {
-      "component": "Popover",
-      "added": [
-        {
-          "name": "align",
-          "type": "object"
-        },
-        {
-          "name": "arrow",
-          "type": "boolean | { pointAtCenter: boolean }"
-        },
-        {
-          "name": "autoAdjustOverflow",
-          "type": "boolean"
-        },
-        {
-          "name": "color",
-          "type": "string"
-        },
-        {
-          "name": "defaultOpen",
-          "type": "boolean"
-        },
-        {
-          "name": "destroyTooltipOnHide",
-          "type": "boolean"
-        },
-        {
-          "name": "fresh",
-          "type": "boolean"
-        },
-        {
-          "name": "getPopupContainer",
-          "type": "(triggerNode: HTMLElement) => HTMLElement"
-        },
-        {
-          "name": "mouseEnterDelay",
-          "type": "number"
-        },
-        {
-          "name": "mouseLeaveDelay",
-          "type": "number"
-        },
-        {
-          "name": "overlayClassName",
-          "type": "string"
-        },
-        {
-          "name": "overlayStyle",
-          "type": "React.CSSProperties"
-        },
-        {
-          "name": "overlayInnerStyle",
-          "type": "React.CSSProperties"
-        },
-        {
-          "name": "placement",
-          "type": "string"
-        },
-        {
-          "name": "trigger",
-          "type": "\`hover\` | \`focus\` | \`click\` | \`contextMenu\` | Array<string>"
-        },
-        {
-          "name": "open",
-          "type": "boolean"
-        },
-        {
-          "name": "zIndex",
-          "type": "number"
-        },
-        {
-          "name": "onOpenChange",
-          "type": "(open: boolean) => void"
-        }
-      ],
-      "removed": [],
-      "changed": []
     },
     {
       "component": "Radio",
@@ -505,7 +400,12 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
         }
       ],
       "removed": [],
-      "changed": []
+      "changed": [
+        {
+          "name": "labelRender",
+          "change": "(label: ReactNode) => ReactNode → (props: LabelInValueType) => ReactNode"
+        }
+      ]
     },
     {
       "component": "Table",
@@ -531,25 +431,10 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
       ],
       "changed": [
         {
-          "name": "Table.Column.render",
-          "change": "function(text, record, index) {} → function(value, record, index) {}"
-        },
-        {
           "name": "Table.expandable.expandedRowClassName",
           "change": "function(record, index, indent): string → string | (record, index, indent) => string"
         }
       ]
-    },
-    {
-      "component": "Tabs",
-      "added": [
-        {
-          "name": "Tabs.MoreProps.icon",
-          "type": "ReactNode"
-        }
-      ],
-      "removed": [],
-      "changed": []
     },
     {
       "component": "TimePicker",
@@ -563,19 +448,15 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
       "changed": []
     },
     {
-      "component": "Tooltip",
-      "added": [],
-      "removed": [],
-      "changed": [
+      "component": "Tour",
+      "added": [
         {
-          "name": "overlayStyle",
-          "change": "object → React.CSSProperties"
-        },
-        {
-          "name": "overlayInnerStyle",
-          "change": "object → React.CSSProperties"
+          "name": "gap",
+          "type": "\`{ offset?: number | [number, number]; radius?: number }\`"
         }
-      ]
+      ],
+      "removed": [],
+      "changed": []
     },
     {
       "component": "TreeSelect",
@@ -653,6 +534,15 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
 exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 "## API Diff: 5.20.0 → 5.22.0
 
+### AutoComplete
+
+**Added:**
+
+| Prop | Type |
+| --- | --- |
+| dropdownRender | (menus: ReactNode) => ReactNode |
+| getPopupContainer | function(triggerNode) |
+
 ### Button
 
 **Added:**
@@ -685,6 +575,15 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 | cellRender | function(current: dayjs, today: dayjs, info: { originNode: React.ReactElement,today: DateType, range?: 'start' \\| 'end', type: PanelMode, locale?: Locale, subType?: 'hour' \\| 'minute' \\| 'second' \\| 'meridiem' }) => React.ReactNode → function(current: dayjs, info: { prefixCls: string, originNode: React.ReactElement, today: dayjs, range?: 'start' \\| 'end', type: PanelMode, locale?: Locale, subType?: 'hour' \\| 'minute' \\| 'second' \\| 'meridiem' }) => React.ReactNode |
 | fullCellRender | function(current: dayjs, today: dayjs, info: { originNode: React.ReactElement,today: DateType, range?: 'start' \\| 'end', type: PanelMode, locale?: Locale, subType?: 'hour' \\| 'minute' \\| 'second' \\| 'meridiem' }) => React.ReactNode → function(current: dayjs, info: { prefixCls: string, originNode: React.ReactElement, today: dayjs, range?: 'start' \\| 'end', type: PanelMode, locale?: Locale, subType?: 'hour' \\| 'minute' \\| 'second' \\| 'meridiem' }) => React.ReactNode |
 
+### Card
+
+**Changed:**
+
+| Prop | Change |
+| --- | --- |
+| classNames | Record<SemanticDOM, string> → [Record<SemanticDOM, string>](#semantic-dom) |
+| styles | Record<SemanticDOM, string> → [Record<SemanticDOM, CSSProperties>](#semantic-dom) |
+
 ### Cascader
 
 **Added:**
@@ -692,12 +591,6 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 | Prop | Type |
 | --- | --- |
 | prefix | ReactNode |
-
-**Changed:**
-
-| Prop | Change |
-| --- | --- |
-| notFoundContent | string → ReactNode |
 
 ### Checkbox
 
@@ -728,7 +621,7 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 
 | Prop | Change |
 | --- | --- |
-| items | [ItemType](https://github.com/react-component/collapse/blob/27250ca5415faab16db412b9bff2c131bb4f32fc/src/interface.ts#L6) → [ItemType](#itemtype) |
+| items | [ItemType](https://github.com/react-component/collapse/blob/27250ca5415faab16db412b9bff2c131bb4f32fc/src/interface.ts#L6) → [ItemType](#ItemType) |
 
 ### ColorPicker
 
@@ -742,7 +635,7 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 
 | Prop | Change |
 | --- | --- |
-| mode | \`('single' \\| 'gradient')[]\` → \`'single' \\| 'gradient' \\| ('single' \\| 'gradient')[]\` |
+| onChange | \`(value: Color, hex: string) => void\` → \`(value: Color, css: string) => void\` |
 
 ### ConfigProvider
 
@@ -751,6 +644,14 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 | Prop | Type |
 | --- | --- |
 | ConfigProvider.Component Config.splitter | { className?: string, style?: React.CSSProperties } |
+
+**Changed:**
+
+| Prop | Change |
+| --- | --- |
+| ConfigProvider.Component Config.badge | { className?: string, style?: React.CSSProperties, classNames?: { count?: string, indicator?: string }, styles?: { count?: React.CSSProperties, indicator?: React.CSSProperties } } → { className?: string, style?: React.CSSProperties, classNames?: [BadgeProps["classNames"]](/components/badge#api), styles?: [BadgeProps["styles"]](/components/badge#api) } |
+| ConfigProvider.Component Config.button | { className?: string, style?: React.CSSProperties, classNames?: { icon: string }, styles?: { icon: React.CSSProperties }, autoInsertSpace?: boolean } → { className?: string, style?: React.CSSProperties, classNames?: [ButtonProps["classNames"]](/components/button#api), styles?: [ButtonProps["styles"]](/components/button#api), autoInsertSpace?: boolean } |
+| ConfigProvider.Component Config.space | { size: \`small\` \\| \`middle\` \\| \`large\` \\| \`number\`, className?: string, style?: React.CSSProperties, classNames?: { item: string }, styles?: { item: React.CSSProperties } } → { size: \`small\` \\| \`middle\` \\| \`large\` \\| \`number\`, className?: string, style?: React.CSSProperties, classNames?: [SpaceProps["classNames"]](/components/space#api), styles?: [SpaceProps["styles"]](/components/space#api) } |
 
 ### DatePicker
 
@@ -792,7 +693,6 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 | Prop | Change |
 | --- | --- |
 | scrollToFirstError | boolean \\| [Options](https://github.com/stipsan/scroll-into-view-if-needed/tree/ece40bd9143f48caf4b99503425ecb16b0ad8249#options) → boolean \\| [Options](https://github.com/stipsan/scroll-into-view-if-needed/tree/ece40bd9143f48caf4b99503425ecb16b0ad8249#options) \\| { focus: boolean } |
-| Form.Rule.message | string → string \\| ReactElement |
 
 ### Input
 
@@ -819,6 +719,15 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 | InputNumber.Ref.focus() |  → (option?: { preventScroll?: boolean, cursor?: 'start' \\| 'end' \\| 'all' }) |
 | InputNumber.Ref.nativeElement |  → - |
 
+### List
+
+**Changed:**
+
+| Prop | Change |
+| --- | --- |
+| List.Item.classNames | \`Record<actions \\| extra , string>\` → [\`Record<actions \\| extra, string>\`](#semantic-dom) |
+| List.Item.styles | \`Record<actions \\| extra , CSSProperties>\` → [\`Record<actions \\| extra, CSSProperties>\`](#semantic-dom) |
+
 ### Menu
 
 **Added:**
@@ -841,6 +750,8 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 
 | Prop | Change |
 | --- | --- |
+| classNames | \`header?: string; body?: string; footer?: string; mask?: string; content?: string; wrapper?: string;\` → [Record<SemanticDOM, string>](#semantic-dom) |
+| styles | \`header?: CSSProperties; body?: CSSProperties; footer?: CSSProperties; mask?: CSSProperties; content?: CSSProperties; wrapper?: CSSProperties;\` → [Record<SemanticDOM, CSSProperties>](#semantic-dom) |
 | closable | boolean \\| { closeIcon?: React.ReactNode } → boolean \\| { closeIcon?: React.ReactNode; disabled?: boolean; } |
 
 ### Pagination
@@ -849,58 +760,7 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 
 | Prop | Change |
 | --- | --- |
-| pageSizeOptions | string[] \\| number[] → number[] |
 | showSizeChanger | boolean → boolean \\| [SelectProps](/components/select#api) |
-
-### Popconfirm
-
-**Added:**
-
-| Prop | Type |
-| --- | --- |
-| align | object |
-| arrow | boolean \\| { pointAtCenter: boolean } |
-| autoAdjustOverflow | boolean |
-| color | string |
-| defaultOpen | boolean |
-| destroyTooltipOnHide | boolean |
-| fresh | boolean |
-| getPopupContainer | (triggerNode: HTMLElement) => HTMLElement |
-| mouseEnterDelay | number |
-| mouseLeaveDelay | number |
-| overlayClassName | string |
-| overlayStyle | React.CSSProperties |
-| overlayInnerStyle | React.CSSProperties |
-| placement | string |
-| trigger | \`hover\` \\| \`focus\` \\| \`click\` \\| \`contextMenu\` \\| Array<string> |
-| open | boolean |
-| zIndex | number |
-| onOpenChange | (open: boolean) => void |
-
-### Popover
-
-**Added:**
-
-| Prop | Type |
-| --- | --- |
-| align | object |
-| arrow | boolean \\| { pointAtCenter: boolean } |
-| autoAdjustOverflow | boolean |
-| color | string |
-| defaultOpen | boolean |
-| destroyTooltipOnHide | boolean |
-| fresh | boolean |
-| getPopupContainer | (triggerNode: HTMLElement) => HTMLElement |
-| mouseEnterDelay | number |
-| mouseLeaveDelay | number |
-| overlayClassName | string |
-| overlayStyle | React.CSSProperties |
-| overlayInnerStyle | React.CSSProperties |
-| placement | string |
-| trigger | \`hover\` \\| \`focus\` \\| \`click\` \\| \`contextMenu\` \\| Array<string> |
-| open | boolean |
-| zIndex | number |
-| onOpenChange | (open: boolean) => void |
 
 ### Radio
 
@@ -926,6 +786,12 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 | --- | --- |
 | prefix | ReactNode |
 
+**Changed:**
+
+| Prop | Change |
+| --- | --- |
+| labelRender | (label: ReactNode) => ReactNode → (props: LabelInValueType) => ReactNode |
+
 ### Table
 
 **Added:**
@@ -946,16 +812,7 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 
 | Prop | Change |
 | --- | --- |
-| Table.Column.render | function(text, record, index) {} → function(value, record, index) {} |
 | Table.expandable.expandedRowClassName | function(record, index, indent): string → string \\| (record, index, indent) => string |
-
-### Tabs
-
-**Added:**
-
-| Prop | Type |
-| --- | --- |
-| Tabs.MoreProps.icon | ReactNode |
 
 ### TimePicker
 
@@ -965,14 +822,13 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 | --- | --- |
 | prefix | ReactNode |
 
-### Tooltip
+### Tour
 
-**Changed:**
+**Added:**
 
-| Prop | Change |
+| Prop | Type |
 | --- | --- |
-| overlayStyle | object → React.CSSProperties |
-| overlayInnerStyle | object → React.CSSProperties |
+| gap | \`{ offset?: number \\| [number, number]; radius?: number }\` |
 
 ### TreeSelect
 
@@ -1011,6 +867,10 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 exports[`changelog > changelog 5.20.0 5.22.0 --format text 1`] = `
 "API Diff: 5.20.0 → 5.22.0
 
+  AutoComplete:
+    + dropdownRender: (menus: ReactNode) => ReactNode
+    + getPopupContainer: function(triggerNode)
+
   Button:
     + color: \`default\` | \`primary\` | \`danger\`
     + variant: \`outlined\` | \`dashed\` | \`solid\` | \`filled\` | \`text\` | \`link\`
@@ -1023,9 +883,12 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format text 1`] = `
     ~ cellRender: function(current: dayjs, today: dayjs, info: { originNode: React.ReactElement,today: DateType, range?: 'start' | 'end', type: PanelMode, locale?: Locale, subType?: 'hour' | 'minute' | 'second' | 'meridiem' }) => React.ReactNode → function(current: dayjs, info: { prefixCls: string, originNode: React.ReactElement, today: dayjs, range?: 'start' | 'end', type: PanelMode, locale?: Locale, subType?: 'hour' | 'minute' | 'second' | 'meridiem' }) => React.ReactNode
     ~ fullCellRender: function(current: dayjs, today: dayjs, info: { originNode: React.ReactElement,today: DateType, range?: 'start' | 'end', type: PanelMode, locale?: Locale, subType?: 'hour' | 'minute' | 'second' | 'meridiem' }) => React.ReactNode → function(current: dayjs, info: { prefixCls: string, originNode: React.ReactElement, today: dayjs, range?: 'start' | 'end', type: PanelMode, locale?: Locale, subType?: 'hour' | 'minute' | 'second' | 'meridiem' }) => React.ReactNode
 
+  Card:
+    ~ classNames: Record<SemanticDOM, string> → [Record<SemanticDOM, string>](#semantic-dom)
+    ~ styles: Record<SemanticDOM, string> → [Record<SemanticDOM, CSSProperties>](#semantic-dom)
+
   Cascader:
     + prefix: ReactNode
-    ~ notFoundContent: string → ReactNode
 
   Checkbox:
     + onBlur: function()
@@ -1041,14 +904,17 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format text 1`] = `
     + Collapse.ItemType.label: ReactNode
     + Collapse.ItemType.showArrow: boolean
     + Collapse.ItemType.styles: [\`Record<header | body, CSSProperties>\`](#semantic-dom)
-    ~ items: [ItemType](https://github.com/react-component/collapse/blob/27250ca5415faab16db412b9bff2c131bb4f32fc/src/interface.ts#L6) → [ItemType](#itemtype)
+    ~ items: [ItemType](https://github.com/react-component/collapse/blob/27250ca5415faab16db412b9bff2c131bb4f32fc/src/interface.ts#L6) → [ItemType](#ItemType)
 
   ColorPicker:
     + disabledFormat: boolean
-    ~ mode: \`('single' | 'gradient')[]\` → \`'single' | 'gradient' | ('single' | 'gradient')[]\`
+    ~ onChange: \`(value: Color, hex: string) => void\` → \`(value: Color, css: string) => void\`
 
   ConfigProvider:
     + ConfigProvider.Component Config.splitter: { className?: string, style?: React.CSSProperties }
+    ~ ConfigProvider.Component Config.badge: { className?: string, style?: React.CSSProperties, classNames?: { count?: string, indicator?: string }, styles?: { count?: React.CSSProperties, indicator?: React.CSSProperties } } → { className?: string, style?: React.CSSProperties, classNames?: [BadgeProps["classNames"]](/components/badge#api), styles?: [BadgeProps["styles"]](/components/badge#api) }
+    ~ ConfigProvider.Component Config.button: { className?: string, style?: React.CSSProperties, classNames?: { icon: string }, styles?: { icon: React.CSSProperties }, autoInsertSpace?: boolean } → { className?: string, style?: React.CSSProperties, classNames?: [ButtonProps["classNames"]](/components/button#api), styles?: [ButtonProps["styles"]](/components/button#api), autoInsertSpace?: boolean }
+    ~ ConfigProvider.Component Config.space: { size: \`small\` | \`middle\` | \`large\` | \`number\`, className?: string, style?: React.CSSProperties, classNames?: { item: string }, styles?: { item: React.CSSProperties } } → { size: \`small\` | \`middle\` | \`large\` | \`number\`, className?: string, style?: React.CSSProperties, classNames?: [SpaceProps["classNames"]](/components/space#api), styles?: [SpaceProps["styles"]](/components/space#api) }
 
   DatePicker:
     + prefix: ReactNode
@@ -1065,7 +931,6 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format text 1`] = `
 
   Form:
     ~ scrollToFirstError: boolean | [Options](https://github.com/stipsan/scroll-into-view-if-needed/tree/ece40bd9143f48caf4b99503425ecb16b0ad8249#options) → boolean | [Options](https://github.com/stipsan/scroll-into-view-if-needed/tree/ece40bd9143f48caf4b99503425ecb16b0ad8249#options) | { focus: boolean }
-    ~ Form.Rule.message: string → string | ReactElement
 
   Input:
     + bordered: boolean
@@ -1077,6 +942,10 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format text 1`] = `
     ~ InputNumber.Ref.focus():  → (option?: { preventScroll?: boolean, cursor?: 'start' | 'end' | 'all' })
     ~ InputNumber.Ref.nativeElement:  → -
 
+  List:
+    ~ List.Item.classNames: \`Record<actions | extra , string>\` → [\`Record<actions | extra, string>\`](#semantic-dom)
+    ~ List.Item.styles: \`Record<actions | extra , CSSProperties>\` → [\`Record<actions | extra, CSSProperties>\`](#semantic-dom)
+
   Menu:
     + Menu.MenuItemType.extra: ReactNode
 
@@ -1084,51 +953,12 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format text 1`] = `
     ~ message.config.top: number → string | number
 
   Modal:
+    ~ classNames: \`header?: string; body?: string; footer?: string; mask?: string; content?: string; wrapper?: string;\` → [Record<SemanticDOM, string>](#semantic-dom)
+    ~ styles: \`header?: CSSProperties; body?: CSSProperties; footer?: CSSProperties; mask?: CSSProperties; content?: CSSProperties; wrapper?: CSSProperties;\` → [Record<SemanticDOM, CSSProperties>](#semantic-dom)
     ~ closable: boolean | { closeIcon?: React.ReactNode } → boolean | { closeIcon?: React.ReactNode; disabled?: boolean; }
 
   Pagination:
-    ~ pageSizeOptions: string[] | number[] → number[]
     ~ showSizeChanger: boolean → boolean | [SelectProps](/components/select#api)
-
-  Popconfirm:
-    + align: object
-    + arrow: boolean | { pointAtCenter: boolean }
-    + autoAdjustOverflow: boolean
-    + color: string
-    + defaultOpen: boolean
-    + destroyTooltipOnHide: boolean
-    + fresh: boolean
-    + getPopupContainer: (triggerNode: HTMLElement) => HTMLElement
-    + mouseEnterDelay: number
-    + mouseLeaveDelay: number
-    + overlayClassName: string
-    + overlayStyle: React.CSSProperties
-    + overlayInnerStyle: React.CSSProperties
-    + placement: string
-    + trigger: \`hover\` | \`focus\` | \`click\` | \`contextMenu\` | Array<string>
-    + open: boolean
-    + zIndex: number
-    + onOpenChange: (open: boolean) => void
-
-  Popover:
-    + align: object
-    + arrow: boolean | { pointAtCenter: boolean }
-    + autoAdjustOverflow: boolean
-    + color: string
-    + defaultOpen: boolean
-    + destroyTooltipOnHide: boolean
-    + fresh: boolean
-    + getPopupContainer: (triggerNode: HTMLElement) => HTMLElement
-    + mouseEnterDelay: number
-    + mouseLeaveDelay: number
-    + overlayClassName: string
-    + overlayStyle: React.CSSProperties
-    + overlayInnerStyle: React.CSSProperties
-    + placement: string
-    + trigger: \`hover\` | \`focus\` | \`click\` | \`contextMenu\` | Array<string>
-    + open: boolean
-    + zIndex: number
-    + onOpenChange: (open: boolean) => void
 
   Radio:
     + Radio.Group.block: boolean
@@ -1138,24 +968,20 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format text 1`] = `
 
   Select:
     + prefix: ReactNode
+    ~ labelRender: (label: ReactNode) => ReactNode → (props: LabelInValueType) => ReactNode
 
   Table:
     + Table.Column.filterDropdownProps: [DropdownProps](/components/dropdown#api)
     + Table.Column.minWidth: number
     - Table.Column.filterDropdownOpen: boolean
     - Table.Column.onFilterDropdownOpenChange: function(visible) {}
-    ~ Table.Column.render: function(text, record, index) {} → function(value, record, index) {}
     ~ Table.expandable.expandedRowClassName: function(record, index, indent): string → string | (record, index, indent) => string
-
-  Tabs:
-    + Tabs.MoreProps.icon: ReactNode
 
   TimePicker:
     + prefix: ReactNode
 
-  Tooltip:
-    ~ overlayStyle: object → React.CSSProperties
-    ~ overlayInnerStyle: object → React.CSSProperties
+  Tour:
+    + gap: \`{ offset?: number | [number, number]; radius?: number }\`
 
   TreeSelect:
     + prefix: ReactNode
@@ -1185,152 +1011,162 @@ exports[`changelog > changelog 5.20.0..5.22.0 --format json 1`] = `
       {
         "component": "Form",
         "type": "feature",
-        "description": "- 🆕 Form.Item supports hiding labels. "
+        "description": "🆕 Form.Item supports hiding labels."
       },
       {
         "component": "Form",
         "type": "fix",
-        "description": "- 🐞 Form removes the div used to expand the error height, wraps errorDom and extraDom with a div, and sets a minimum height for the div. "
+        "description": "🐞 Form removes the div used to expand the error height, wraps errorDom and extraDom with a div, and sets a minimum height for the div."
       },
       {
         "component": "Form",
         "type": "fix",
-        "description": "- 🐞 Fix the problem that \`onValuesChange\` is still triggered when the Form field triggers change but the value does not change. "
+        "description": "🐞 Fix the problem that \`onValuesChange\` is still triggered when the Form field triggers change but the value does not change."
       },
       {
         "component": "Form",
         "type": "feature",
-        "description": "- 🆕 Form supports the focus property in scrollToFirstError when form validation fails. "
+        "description": "🆕 Form supports the focus property in scrollToFirstError when form validation fails."
       },
       {
         "component": "Table",
         "type": "feature",
-        "description": "- 🆕 Table column filter drop-down box supports \`filterDropdownProps\`. "
+        "description": "🆕 Table column filter drop-down box supports \`filterDropdownProps\`."
       },
       {
         "component": "Table",
         "type": "feature",
-        "description": "- 🆕 Table \`expandedRowClassName\` supports string. [-jia-nan](https://github.com/li-jia-nan)"
+        "description": "🆕 Table \`expandedRowClassName\` supports string ."
       },
       {
         "component": "Tree",
         "type": "style",
-        "description": "- 💄 Fix the problem of missing padding style for selected nodes in Tree. "
+        "description": "💄 Fix the problem of missing padding style for selected nodes in Tree."
       },
       {
         "component": "Tree",
         "type": "feature",
-        "description": "- 🆕 Tree component Token adds \`nodeHoverColor\` and \`nodeSelectedColor\` support. "
+        "description": "🆕 Tree component Token adds \`nodeHoverColor\` and \`nodeSelectedColor\` support."
       },
       {
         "component": "Tree",
         "type": "feature",
-        "description": "- 🆕 Tree adds \`indentSize\` token for custom indent width. "
+        "description": "🆕 Tree adds \`indentSize\` token for custom indent width."
       },
       {
         "component": "DatePicker",
         "type": "feature",
-        "description": "- 🆕 DatePicker supports prefix attribute. "
+        "description": "🆕 DatePicker supports prefix attribute."
       },
       {
         "component": "DatePicker",
         "type": "style",
-        "description": "- 💄 Fixed the issue of DatePicker.RangePicker flashing when the mouse moves between cells. "
+        "description": "💄 Fixed the issue of DatePicker.RangePicker flashing when the mouse moves between cells."
       },
       {
         "component": "DatePicker",
         "type": "feature",
-        "description": "- 🆕 In the \`Input.OTP\` component, add \`onInput\` event to get the value of each user input. At the same time, the relevant documentation has been updated. "
+        "description": "🆕 In the \`Input.OTP\` component, add \`onInput\` event to get the value of each user input. At the same time, the relevant documentation has been updated."
       },
       {
         "component": "DatePicker",
         "type": "fix",
-        "description": "- 🐞 Fixed the problem that Input.OTP cannot specify \`inputMode\`. [-rudzinski](https://github.com/alan-rudzinski)"
+        "description": "🐞 Fixed the problem that Input.OTP cannot specify \`inputMode\`."
       },
       {
-        "component": "DatePicker",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 ColorPicker supports \`disabledFormat\`. [-muzhi](https://github.com/su-muzhi)"
+        "description": "🆕 ColorPicker supports \`disabledFormat\`."
       },
       {
-        "component": "DatePicker",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 Add \`cursor\` configuration item to the \`focus\` method of InputNumber component to control the cursor position. "
+        "description": "🆕 Add \`cursor\` configuration item to the \`focus\` method of InputNumber component to control the cursor position."
       },
       {
-        "component": "DatePicker",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 Cascader adds \`disabled\` attribute to disable all first-level directory items of the component. "
+        "description": "🆕 Cascader adds \`disabled\` attribute to disable all first-level directory items of the component."
       },
       {
-        "component": "DatePicker",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 Descriptions supports single-line spreading. "
+        "description": "🆕 Descriptions supports single-line spreading."
       },
       {
-        "component": "DatePicker",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 Select/TreeSelect/Cascader components add \`prefix\` property to support custom prefix. "
+        "description": "🆕 Select/TreeSelect/Cascader components add \`prefix\` property to support custom prefix."
       },
       {
-        "component": "DatePicker",
+        "component": "General",
         "type": "fix",
-        "description": "🐞 Fix the problem that the preview image class name is lost when setting \`ImageProps.preview.rootClassName\` in Image. "
+        "description": "🐞 Fix the problem that the preview image class name is lost when setting \`ImageProps.preview.rootClassName\` in Image."
       },
       {
-        "component": "DatePicker",
+        "component": "General",
         "type": "fix",
-        "description": "🐞 Fixed the issue that the last item in the TimePicker panel column cannot be scrolled to the top. "
+        "description": "🐞 Fixed the issue that the last item in the TimePicker panel column cannot be scrolled to the top."
       },
       {
-        "component": "DatePicker",
+        "component": "TreeSelect",
         "type": "fix",
-        "description": "🐞 Fix TreeSelect dropdown height not enough. "
+        "description": "🐞 Fix TreeSelect dropdown height not enough."
       },
       {
-        "component": "DatePicker",
+        "component": "General",
         "type": "fix",
-        "description": "🐞 Fixed the issue that Typography is not updated immediately when the ConfigProvider language is switched. "
+        "description": "🐞 Fixed the issue that Typography is not updated immediately when the ConfigProvider language is switched."
       },
       {
-        "component": "DatePicker",
+        "component": "General",
         "type": "fix",
-        "description": "🐞 Fixed the issue that Upload \`itemRender\` calling \`action.preview\` will cause a crash. "
+        "description": "🐞 Fixed the issue that Upload \`itemRender\` calling \`action.preview\` will cause a crash."
       },
       {
-        "component": "DatePicker",
+        "component": "General",
         "type": "fix",
-        "description": "🐞 Fixed Splitter pseudo-element symbol issue. "
+        "description": "🐞 Fixed Splitter pseudo-element symbol issue."
       },
       {
-        "component": "DatePicker",
+        "component": "General",
         "type": "style",
-        "description": "💄 Optimize Collapse accessibility attribute and mouse hover style. "
+        "description": "💄 Optimize Collapse accessibility attribute and mouse hover style."
       },
       {
-        "component": "DatePicker",
+        "component": "General",
         "type": "style",
-        "description": "💄 Fix styling issue of Menu title content. [-ice](https://github.com/coding-ice)"
+        "description": "💄 Fix styling issue of Menu title content."
+      },
+      {
+        "component": "General",
+        "type": "other",
+        "description": "🇵🇹 Fix translation in Portuguese (pt_PT) localization file for better accuracy and consistency."
+      },
+      {
+        "component": "General",
+        "type": "other",
+        "description": "🇺🇿 Optimize uz_UZ internationalization."
       },
       {
         "component": "TypeScript",
         "type": "other",
-        "description": "- 🤖 Upload exports type DraggerProps. "
+        "description": "🤖 Upload exports type DraggerProps."
       },
       {
         "component": "TypeScript",
         "type": "other",
-        "description": "- 🤖 Add defaultValue property to TimePicker.RangePicker example. "
+        "description": "🤖 Add defaultValue property to TimePicker.RangePicker example."
       },
       {
         "component": "TypeScript",
         "type": "other",
-        "description": "- 🤖 Message Optimize the top type in message.config. "
+        "description": "🤖 Message Optimize the top type in message.config."
       },
       {
         "component": "TypeScript",
         "type": "other",
-        "description": "- 🤖 Optimize the TS definition of Tree and TreeSelect. "
+        "description": "🤖 Optimize the TS definition of Tree and TreeSelect."
       }
     ]
   },
@@ -1344,32 +1180,32 @@ exports[`changelog > changelog 5.20.0..5.22.0 --format json 1`] = `
         "description": "🐞 Fix Tree.DirectoryTree interactive area not being a whole row."
       },
       {
-        "component": "the",
+        "component": "General",
         "type": "fix",
         "description": "🐞 Fix the Button icon was not vertically centered."
       },
       {
-        "component": "the",
+        "component": "General",
         "type": "fix",
-        "description": "🐞 Fix the pointer style not set to \`not-allowed\` in the \`disabled\` state when \`variant\` of the Input was set to \`borderless\`. "
+        "description": "🐞 Fix the pointer style not set to \`not-allowed\` in the \`disabled\` state when \`variant\` of the Input was set to \`borderless\`."
       },
       {
         "component": "Splitter",
         "type": "style",
-        "description": "- 💄 Improve the pre-rendered style of Splitter under SSR."
+        "description": "💄 Improve the pre-rendered style of Splitter under SSR."
       },
       {
         "component": "Splitter",
         "type": "style",
-        "description": "- 💄 Increased the click area of ​​the Splitter collapse button to improve usability. "
+        "description": "💄 Increased the click area of ​​the Splitter collapse button to improve usability."
       },
       {
-        "component": "Splitter",
+        "component": "Checkbox",
         "type": "style",
-        "description": "💄 Improve Checkbox \`indeterminate\` to enhance accessibility experience. "
+        "description": "💄 Improve Checkbox \`indeterminate\` to enhance accessibility experience."
       },
       {
-        "component": "Splitter",
+        "component": "General",
         "type": "style",
         "description": "💄 Improve the \`title\` of the Empty preset svg image to improve accessibility experience."
       }
@@ -1382,47 +1218,47 @@ exports[`changelog > changelog 5.20.0..5.22.0 --format json 1`] = `
       {
         "component": "Cascader",
         "type": "fix",
-        "description": "🐞 Fix Cascader filter limitation not working when \`limit\` set to \`false\`. "
+        "description": "🐞 Fix Cascader filter limitation not working when \`limit\` set to \`false\`."
       },
       {
         "component": "DatePicker",
         "type": "fix",
-        "description": "🐞 Fix DatePicker disabled items cannot response mouse events bug. [-mparticle](https://github.com/ajenkins-mparticle)"
+        "description": "🐞 Fix DatePicker disabled items cannot response mouse events bug."
       },
       {
         "component": "FloatButton",
         "type": "fix",
-        "description": "🐞 Fix FloatButton menu problem what is difficult to click. "
+        "description": "🐞 Fix FloatButton menu problem what is difficult to click."
       },
       {
         "component": "QRCode",
         "type": "fix",
-        "description": "🐞 Fix QRCode \`onRefresh\` property not working properly. [-tang](https://github.com/kiner-tang)"
+        "description": "🐞 Fix QRCode \`onRefresh\` property not working properly."
       },
       {
         "component": "Typography",
         "type": "fix",
-        "description": "🐞 Fix Typography links cannot be selected by user. "
+        "description": "🐞 Fix Typography links cannot be selected by user."
       },
       {
         "component": "Badge",
         "type": "style",
-        "description": "💄 Fix Badge incorrect token of texts. "
+        "description": "💄 Fix Badge incorrect token of texts."
       },
       {
         "component": "Layout",
         "type": "style",
-        "description": "💄 Fix Layout lost styles of collapse button. "
+        "description": "💄 Fix Layout lost styles of collapse button."
       },
       {
         "component": "Button",
         "type": "feature",
-        "description": "🛠 Improve Button event handler declaration. "
+        "description": "🛠 Improve Button event handler declaration."
       },
       {
         "component": "Splitter",
         "type": "feature",
-        "description": "🛠 Improve Splitter style token semantic name. "
+        "description": "🛠 Improve Splitter style token semantic name."
       }
     ]
   },
@@ -1433,27 +1269,27 @@ exports[`changelog > changelog 5.20.0..5.22.0 --format json 1`] = `
       {
         "component": "General",
         "type": "fix",
-        "description": "🐞 Fixed Input.Search not applying the \`hoverBorderColor/activeBorderColor\` token for hover/active states. "
+        "description": "🐞 Fixed Input.Search not applying the \`hoverBorderColor/activeBorderColor\` token for hover/active states."
       },
       {
         "component": "Tree",
         "type": "fix",
-        "description": "🐞 Fix Tree icon align issue. "
+        "description": "🐞 Fix Tree icon align issue."
       },
       {
         "component": "Splitter",
         "type": "fix",
-        "description": "🐞 Fix Splitter occasionally shows unnecessary scrollbars in nested combinations. "
+        "description": "🐞 Fix Splitter occasionally shows unnecessary scrollbars in nested combinations."
       },
       {
         "component": "General",
         "type": "style",
-        "description": "💄 Modify Button \`textHoverBg\` hover background to \`colorFillTertiary\`. [-ice](https://github.com/coding-ice)"
+        "description": "💄 Modify Button \`textHoverBg\` hover background to \`colorFillTertiary\`."
       },
       {
         "component": "TypeScript",
         "type": "other",
-        "description": "- 🤖 Improve type of Switch \`eventHandler\`. "
+        "description": "🤖 Improve type of Switch \`eventHandler\`."
       }
     ]
   },
@@ -1464,47 +1300,47 @@ exports[`changelog > changelog 5.20.0..5.22.0 --format json 1`] = `
       {
         "component": "General",
         "type": "style",
-        "description": "💄 Added a scroll bar to Dropdown when having many items. [-Asdf](https://github.com/Cameron-Asdf)"
+        "description": "💄 Added a scroll bar to Dropdown when having many items."
       },
       {
         "component": "Slider",
         "type": "fix",
-        "description": "- 🐞 Fix Slider issue where the \`id\` prop is not supported."
+        "description": "🐞 Fix Slider issue where the \`id\` prop is not supported."
       },
       {
         "component": "Slider",
         "type": "fix",
-        "description": "- 🐞 Fix Slider to address the issue causing \`useLayoutEffect does nothing on the server\` warning when \`extractStyle\` is invoked."
+        "description": "🐞 Fix Slider to address the issue causing \`useLayoutEffect does nothing on the server\` warning when \`extractStyle\` is invoked."
       },
       {
         "component": "ColorPicker",
         "type": "fix",
-        "description": "🐞 Fix ColorPicker with gradient mode, sometimes handle color will be force sync back to first handle color issue. "
+        "description": "🐞 Fix ColorPicker with gradient mode, sometimes handle color will be force sync back to first handle color issue."
       },
       {
         "component": "Table",
         "type": "fix",
-        "description": "🐞 Fix Table \`onChange\` function receiving incorrect sorter value. "
+        "description": "🐞 Fix Table \`onChange\` function receiving incorrect sorter value."
       },
       {
         "component": "Splitter",
         "type": "fix",
-        "description": "- 🐞 Fix the issue about throw a warning when Splitter nested in a hidden tab panel. [-tang](https://github.com/kiner-tang)"
+        "description": "🐞 Fix the issue about throw a warning when Splitter nested in a hidden tab panel."
       },
       {
         "component": "Splitter",
         "type": "fix",
-        "description": "- 🐞 Fix the issue about Splitter had unexpected gaps in Flex. [-tang](https://github.com/kiner-tang)"
+        "description": "🐞 Fix the issue about Splitter had unexpected gaps in Flex."
       },
       {
-        "component": "Splitter",
+        "component": "General",
         "type": "fix",
-        "description": "🐞 MISC: Restore \`react\` and \`react-dom\` peerDependencies. "
+        "description": "🐞 MISC: Restore \`react\` and \`react-dom\` peerDependencies."
       },
       {
         "component": "TypeScript",
         "type": "other",
-        "description": "- 🤖 Improve type of Slider \`eventName\`. "
+        "description": "🤖 Improve type of Slider \`eventName\`."
       }
     ]
   },
@@ -1515,42 +1351,42 @@ exports[`changelog > changelog 5.20.0..5.22.0 --format json 1`] = `
       {
         "component": "Typography",
         "type": "fix",
-        "description": "🐞 Revert to fix Typography \`copyable\` icon align issue. "
+        "description": "🐞 Revert [#49221](https://github.com/ant-design/ant-design/pull/49221) to fix Typography \`copyable\` icon align issue."
       },
       {
         "component": "Tabs",
         "type": "fix",
-        "description": "🐞 Fix Tabs flicker when browser zoom is enabled. "
+        "description": "🐞 Fix Tabs flicker when browser zoom is enabled."
       },
       {
         "component": "Select",
         "type": "fix",
-        "description": "🐞 Fix Select incorrect \`activeBorderColor\` token when variant is filled. [-ice](https://github.com/coding-ice)"
+        "description": "🐞 Fix Select incorrect \`activeBorderColor\` token when variant is filled."
       },
       {
         "component": "General",
         "type": "fix",
-        "description": "🐞 Fixed Input.Search alignment issue between the input field and search button at different zoom levels. "
+        "description": "🐞 Fixed Input.Search alignment issue between the input field and search button at different zoom levels."
       },
       {
         "component": "General",
         "type": "style",
-        "description": "💄 MISC: Tweak outline width of focus style from \`4px\` to \`3px\`. "
+        "description": "💄 MISC: Tweak outline width of focus style from \`4px\` to \`3px\`."
       },
       {
         "component": "Splitter",
         "type": "fix",
-        "description": "- 🐞 Fixed the issue with Splitter dragging abnormally on touch screen devices. "
+        "description": "🐞 Fixed the issue with Splitter dragging abnormally on touch screen devices."
       },
       {
         "component": "Splitter",
         "type": "style",
-        "description": "- 💄 Fixed Splitter.Panel style is invalid error. "
+        "description": "💄 Fixed Splitter.Panel style is invalid error."
       },
       {
-        "component": "Splitter",
-        "type": "deprecation",
-        "description": "⚡️ Remove TransButton in Table/Transfer/Typography. "
+        "component": "General",
+        "type": "performance",
+        "description": "⚡️ Remove TransButton in Table/Transfer/Typography."
       }
     ]
   },
@@ -1561,17 +1397,22 @@ exports[`changelog > changelog 5.20.0..5.22.0 --format json 1`] = `
       {
         "component": "Button",
         "type": "fix",
-        "description": "🐞 Fix Button issue where \`type=\\"link\\"\` incorrectly used \`colorPrimary\`. [-ice](https://github.com/coding-ice)"
+        "description": "🐞 Fix Button issue where \`type=\\"link\\"\` incorrectly used \`colorPrimary\`."
       },
       {
         "component": "Button",
         "type": "fix",
-        "description": "🐞 Fix Button style class name weight issue that caused custom gradient styles to be overridden. [-ice](https://github.com/coding-ice)"
+        "description": "🐞 Fix Button style class name weight issue that caused custom gradient styles to be overridden."
       },
       {
         "component": "Transfer",
         "type": "fix",
-        "description": "🐞 Fix Transfer width issue when customized as TableTransfer. "
+        "description": "🐞 Fix Transfer width issue when customized as TableTransfer."
+      },
+      {
+        "component": "General",
+        "type": "other",
+        "description": "🇹🇷 Add Turkish text for \`filterCheckall\` in Table component."
       }
     ]
   },
@@ -1580,204 +1421,229 @@ exports[`changelog > changelog 5.20.0..5.22.0 --format json 1`] = `
     "date": "2024-09-22",
     "changes": [
       {
+        "component": "General",
+        "type": "feature",
+        "description": "🔥 **Introduce the new Splitter component**, draggale split panel."
+      },
+      {
+        "component": "Button",
+        "type": "feature",
+        "description": "🔥 Button supports \`variant\` and \`color\` properties for more combination styles."
+      },
+      {
         "component": "Button",
         "type": "style",
-        "description": "- 💄 Button adds \`textColor\`, \`textHoverColor\` and \` textActiveColor\` tokens. "
+        "description": "💄 Button adds \`textColor\`, \`textHoverColor\` and \` textActiveColor\` tokens."
       },
       {
         "component": "FloatButton",
         "type": "feature",
-        "description": "- 🆕 FloatButton supports \`placement\` property, allowing menus to pop up from multiple directions. [-jia-nan](https://github.com/li-jia-nan)"
+        "description": "🆕 FloatButton supports \`placement\` property, allowing menus to pop up from multiple directions."
       },
       {
         "component": "FloatButton",
         "type": "feature",
-        "description": "- 🆕 FloatButton supports \`htmlType\` prop. [-jia-nan](https://github.com/li-jia-nan)"
+        "description": "🆕 FloatButton supports \`htmlType\` prop."
       },
       {
         "component": "FloatButton",
         "type": "style",
-        "description": "- 💄 Unify FloatButton and FloatButton.Group button round style. "
+        "description": "💄 Unify FloatButton and FloatButton.Group button round style."
       },
       {
         "component": "FloatButton",
         "type": "style",
-        "description": "- 💄 Manage FloatButton's \`z-index\` with \`useZIndex\` to improve compatibility with other popup components. [-jia-nan](https://github.com/li-jia-nan)"
+        "description": "💄 Unify FloatButton's \`z-index\` with \`useZIndex\` to improve compatibility with other popup components."
       },
       {
         "component": "Menu",
         "type": "feature",
-        "description": "- 🆕 Menu.Item and Dropdown's \`menu\` supports \`extra\` prop now. [-ice](https://github.com/coding-ice)"
+        "description": "🆕 Menu.Item and Dropdown's \`menu\` supports \`extra\` prop now."
       },
       {
         "component": "Menu",
         "type": "fix",
-        "description": "- 🐞 Fix Menu \`popupStyle\` not working on SubMenu. "
+        "description": "🐞 Fix Menu \`popupStyle\` not working on SubMenu."
       },
       {
         "component": "Table",
         "type": "feature",
-        "description": "- 🆕 Table supports \`minWidth\` for columns. "
+        "description": "🆕 Table supports \`minWidth\` for columns."
       },
       {
         "component": "Table",
         "type": "fix",
-        "description": "- 🐞 Fix Table empty and shadow issues in virtual mode. "
+        "description": "🐞 Fix Table empty and shadow issues in virtual mode."
       },
       {
         "component": "Table",
         "type": "fix",
-        "description": "- 🐞 Fix Table column selection issue where deselection was not possible under certain circumstances. "
+        "description": "🐞 Fix Table column selection issue where deselection was not possible under certain circumstances."
       },
       {
         "component": "Input",
         "type": "feature",
-        "description": "- 🆕 Input.OTP support \`type\` to help handle some case need number only. "
+        "description": "🆕 Input.OTP support \`type\` to help handle some case need number only."
       },
       {
         "component": "Input",
         "type": "fix",
-        "description": "- 🐞 Fix Select inside Input addon text color when Select is focused. "
+        "description": "🐞 Fix Select inside Input addon text color when Select is focused."
       },
       {
         "component": "Modal",
         "type": "other",
-        "description": "- ⌨️ Fix Modal throws warning \`avoid using aria-hidden on a focused element or its ancestor\`. "
+        "description": "⌨️ Fix Modal throws warning \`avoid using aria-hidden on a focused element or its ancestor\`."
       },
       {
         "component": "Modal",
         "type": "feature",
-        "description": "- 🆕 Modal supports \`closable.disabled\` prop now. "
+        "description": "🆕 Modal supports \`closable.disabled\` prop now."
       },
       {
         "component": "Descriptions",
         "type": "fix",
-        "description": "- 🐞 Fix Descriptions column is missing in some cases. "
+        "description": "🐞 Fix Descriptions column is missing in some cases."
       },
       {
         "component": "Descriptions",
         "type": "fix",
-        "description": "- 🐞 Revert to fix the issue where the popup layer component inside Descriptions is being cut off. "
+        "description": "🐞 Revert [#49946](https://github.com/ant-design/ant-design/pull/49946) to fix the issue where the popup layer component inside Descriptions is being cut off."
       },
       {
         "component": "Upload",
         "type": "feature",
-        "description": "- 🆕 Upload will pass \`name\` prop to \`<input type=\\"file\\" />\`. "
+        "description": "🆕 Upload will pass \`name\` prop to \`<input type=\\"file\\" />\`."
       },
       {
         "component": "Upload",
         "type": "feature",
-        "description": "- 🆕 Upload \`showUploadList.showXxxIcon\` accept a function value now. "
+        "description": "🆕 Upload \`showUploadList.showXxxIcon\` accept a function value now."
       },
       {
         "component": "ColorPicker",
         "type": "fix",
-        "description": "- 🐞 Fix ColorPicker when type hex input may not get correct color with precision issue. "
+        "description": "🐞 Fix ColorPicker when type hex input may not get correct color with precision issue."
       },
       {
         "component": "ColorPicker",
         "type": "fix",
-        "description": "- 🐞 Adjust ColorPicker popup panel not lock by \`value\` to allow control mode with \`onChangeComplete\` scenarios. "
+        "description": "🐞 Adjust ColorPicker popup panel not lock by \`value\` to allow control mode with \`onChangeComplete\` scenarios."
       },
       {
         "component": "App",
         "type": "fix",
-        "description": "- 🐞 Fixed App warn about \`zIndex\` too large when using the \`modal\` with having popup component method via \`useApp\`. "
+        "description": "🐞 Fixed App warn about \`zIndex\` too large when using the \`modal\` with having popup component method via \`useApp\`."
       },
       {
         "component": "App",
         "type": "fix",
-        "description": "- 🐞 Fix App rtl style does not respect ConfigProvider direction prop. [-jia-nan](https://github.com/li-jia-nan)"
+        "description": "🐞 Fix App rtl style does not respect ConfigProvider direction prop."
       },
       {
         "component": "Pagination",
         "type": "feature",
-        "description": "- 🆕 Pagination \`showSizeChanger\` accepts Select props now. "
+        "description": "🆕 Pagination \`showSizeChanger\` accepts Select props now."
       },
       {
         "component": "Pagination",
         "type": "style",
-        "description": "- 💄 Remove Pagination default font family. "
+        "description": "💄 Remove Pagination default font family."
       },
       {
         "component": "Select",
         "type": "style",
-        "description": "- 💄 Add more tokens for Select to customize hover/focus style. [-tang](https://github.com/kiner-tang)"
+        "description": "💄 Add more tokens for Select to customize hover/focus style."
       },
       {
         "component": "Select",
         "type": "fix",
-        "description": "- 🐞 Fix Select search text overlap with arrow icon. "
+        "description": "🐞 Fix Select search text overlap with arrow icon."
       },
       {
         "component": "Select",
         "type": "fix",
-        "description": "- 🐞 Fix Select extra background of clear icon when enable \`allowClear\` and \`variant=\\"filled\\"\`. "
+        "description": "🐞 Fix Select extra background of clear icon when enable \`allowClear\` and \`variant=\\"filled\\"\`."
       },
       {
-        "component": "Select",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 Segmented adds \`vertical\` property and improves accessibility. "
+        "description": "🆕 Segmented adds \`vertical\` property and improves accessibility."
       },
       {
-        "component": "Select",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 Radio.Group supports \`block\` prop now. "
+        "description": "🆕 Radio.Group supports \`block\` prop now."
       },
       {
-        "component": "Select",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 ConfigProvider supports configuring the \`className\` and \`style\` properties of the Splitter component. [-jia-nan](https://github.com/li-jia-nan)"
+        "description": "🆕 ConfigProvider supports configuring the \`className\` and \`style\` properties of the Splitter component."
       },
       {
-        "component": "Select",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 Image add \`onActive\` to \`toolbarRender\` for toggling images. "
+        "description": "🆕 Image add \`onActive\` to \`toolbarRender\` for toggling images ."
       },
       {
-        "component": "Select",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 Add ref on List component. "
+        "description": "🆕 Add ref on List component."
       },
       {
-        "component": "Select",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 Collapse support \`classNames\` and \`styles\` for semantic style customization. "
+        "description": "🆕 Collapse support \`classNames\` and \`styles\` for semantic style customization."
       },
       {
-        "component": "Select",
+        "component": "General",
         "type": "style",
-        "description": "💄 Make Skeleton.Node custom node by remove it's default icon children. "
+        "description": "💄 Make Skeleton.Node custom node by remove it's default icon children."
       },
       {
-        "component": "Select",
+        "component": "Layout.Sider",
         "type": "fix",
-        "description": "🐞 Fix Layout.Sider can not modify theme when used alone. "
+        "description": "🐞 Fix Layout.Sider can not modify theme when used alone."
       },
       {
-        "component": "Select",
+        "component": "Typography",
         "type": "fix",
-        "description": "🐞 Fix Typography \`copyable\` with array \`children\` has additional \`,\` string issue. "
+        "description": "🐞 Fix Typography \`copyable\` with array \`children\` has additional \`,\` string issue."
       },
       {
-        "component": "Select",
+        "component": "Tour",
         "type": "fix",
-        "description": "🐞 Fix Tour where long title will overlap with close button. [-tang](https://github.com/kiner-tang)"
+        "description": "🐞 Fix Tour where long title will overlap with close button."
       },
       {
-        "component": "Select",
+        "component": "General",
         "type": "other",
-        "description": "🌐 Localization"
+        "description": "🇯🇵 Added \`ja_JP\` locale for DatePicker's \`shortWeekDays\` and \`shortMonths\` text."
+      },
+      {
+        "component": "General",
+        "type": "other",
+        "description": "🇪🇬 Added Arabic \`ar_EG\` text for Image preview feature."
+      },
+      {
+        "component": "General",
+        "type": "other",
+        "description": "🇬🇷 Added Greek text for the Form component."
+      },
+      {
+        "component": "General",
+        "type": "other",
+        "description": "🇪🇸 Added Spanish \`es_ES\` text for the Tour component."
       },
       {
         "component": "TypeScript",
         "type": "other",
-        "description": "- 🤖 Checkbox adds onFocus\` and \`onBlur\` in type definition. "
+        "description": "🤖 Checkbox adds onFocus\` and \`onBlur\` in type definition."
       },
       {
         "component": "TypeScript",
         "type": "other",
-        "description": "- 🤖 Fix Badge property type definition to support passing mouse events. "
+        "description": "🤖 Fix Badge property type definition to support passing mouse events."
       }
     ]
   },
@@ -1788,37 +1654,37 @@ exports[`changelog > changelog 5.20.0..5.22.0 --format json 1`] = `
       {
         "component": "Menu",
         "type": "fix",
-        "description": "🐞 Improve Menu collapse animation smoothness. "
+        "description": "🐞 Improve Menu collapse animation smoothness."
       },
       {
         "component": "Table",
         "type": "fix",
-        "description": "🐞 Fix Table cell overflow bug if edit with virtual scroll. "
+        "description": "🐞 Fix Table cell overflow bug if edit with virtual scroll."
       },
       {
         "component": "Input.Search",
         "type": "fix",
-        "description": "🐞 Fix Input.Search button radius not changing with \`size\`. "
+        "description": "🐞 Fix Input.Search button radius not changing with \`size\`."
       },
       {
         "component": "Form",
         "type": "fix",
-        "description": "🐞 Fix Form password still can be toggle show/hide even if disabled. "
+        "description": "🐞 Fix Form password still can be toggle show/hide even if disabled."
       },
       {
-        "component": "wrap",
+        "component": "General",
         "type": "fix",
-        "description": "🐞 Revert to fix wrap behavior for Dropdown, and re-fix wrap when out of screen edge. "
+        "description": "🐞 Revert [#49899](https://github.com/ant-design/ant-design/pull/49899) to fix wrap behavior for Dropdown, and re-fix wrap when out of screen edge."
       },
       {
         "component": "Badge",
         "type": "style",
-        "description": "💄 Fix Badge background transition when mouse out. [-ice](https://github.com/coding-ice)"
+        "description": "💄 Fix Badge background transition when mouse out."
       },
       {
         "component": "TypeScript",
         "type": "other",
-        "description": "- 🤖 Fix Collapse types for \`onChange\` arguments. "
+        "description": "🤖 Fix Collapse types for \`onChange\` arguments."
       }
     ]
   },
@@ -1827,9 +1693,9 @@ exports[`changelog > changelog 5.20.0..5.22.0 --format json 1`] = `
     "date": "2024-09-03",
     "changes": [
       {
-        "component": "internal",
+        "component": "General",
         "type": "feature",
-        "description": "🛠 Adjust Tree & TreeSelect \`defaultExpandAll\` logic to only add internal \`expandedKeys\` which \`treeNode\` has children instead to avoid perf issue when with large data or \`loadData\` case. "
+        "description": "🛠 Adjust Tree & TreeSelect \`defaultExpandAll\` logic to only add internal \`expandedKeys\` which \`treeNode\` has children instead to avoid perf issue when with large data or \`loadData\` case."
       },
       {
         "component": "Cascader",
@@ -1839,7 +1705,7 @@ exports[`changelog > changelog 5.20.0..5.22.0 --format json 1`] = `
       {
         "component": "Typography",
         "type": "fix",
-        "description": "🐞 Fix Typography \`ellipsis.tooltip.title\` with ReactNode will cause dead loop. "
+        "description": "🐞 Fix Typography \`ellipsis.tooltip.title\` with ReactNode will cause dead loop."
       }
     ]
   },
@@ -1850,37 +1716,37 @@ exports[`changelog > changelog 5.20.0..5.22.0 --format json 1`] = `
       {
         "component": "Menu",
         "type": "fix",
-        "description": "- 🐞 Fix Menu token \`itemPaddingInline inoperative\` not working. [-ice](https://github.com/coding-ice)"
+        "description": "🐞 Fix Menu token \`itemPaddingInline inoperative\` not working."
       },
       {
         "component": "Menu",
         "type": "fix",
-        "description": "- 🐞 Fix Menu missing \`hover\` transition style. "
+        "description": "🐞 Fix Menu missing \`hover\` transition style."
       },
       {
-        "component": "Menu",
+        "component": "General",
         "type": "style",
-        "description": "💄 Badge add transition effect to count node. "
+        "description": "💄 Badge add transition effect to count node."
       },
       {
-        "component": "Menu",
+        "component": "Table",
         "type": "style",
-        "description": "💄 Fix Table column header move with unexpected transition. "
+        "description": "💄 Fix Table column header move with unexpected transition."
       },
       {
-        "component": "Menu",
+        "component": "Typography",
         "type": "feature",
-        "description": "🛠 Refactor Typography code to optimize internal logic. "
+        "description": "🛠 Refactor Typography code to optimize internal logic."
       },
       {
-        "component": "Menu",
+        "component": "General",
         "type": "fix",
-        "description": "🐞 Disable the Rate component within Form.Item when the form is disabled. "
+        "description": "🐞 Disable the Rate component within Form.Item when the form is disabled."
       },
       {
-        "component": "Menu",
+        "component": "General",
         "type": "other",
-        "description": "🌐 Patch tr_TR \`Transfer.deselectAll\` locale. [-ice](https://github.com/coding-ice)"
+        "description": "🌐 Patch tr_TR \`Transfer.deselectAll\` locale."
       }
     ]
   },
@@ -1891,17 +1757,17 @@ exports[`changelog > changelog 5.20.0..5.22.0 --format json 1`] = `
       {
         "component": "Typography",
         "type": "fix",
-        "description": "🐞 Refactor Typography native css ellipsis measure logic to handle precision edge case. "
+        "description": "🐞 Refactor Typography native css ellipsis measure logic to handle precision edge case."
       },
       {
         "component": "ColorPicker",
         "type": "fix",
-        "description": "🐞 Fix ColorPicker \`onChangeComplete\` not correct when click directly without move on the picker panel. "
+        "description": "🐞 Fix ColorPicker \`onChangeComplete\` not correct when click directly without move on the picker panel."
       },
       {
         "component": "FloatButton.Group",
         "type": "fix",
-        "description": "🐞 Fix FloatButton.Group with controlled mode warning for nest updating issue. "
+        "description": "🐞 Fix FloatButton.Group with controlled mode warning for nest updating issue."
       }
     ]
   },
@@ -1910,39 +1776,44 @@ exports[`changelog > changelog 5.20.0..5.22.0 --format json 1`] = `
     "date": "2024-08-19",
     "changes": [
       {
-        "component": "the",
+        "component": "General",
         "type": "style",
-        "description": "💄 Fix the suffix style problem of InputNumber without control. [-ice](https://github.com/coding-ice)"
+        "description": "💄 Fix the suffix style problem of InputNumber without control."
       },
       {
         "component": "General",
         "type": "feature",
-        "description": "🆕 Form \`rule.message\` supports skipping variable substitution through \`\\\\\\\\\${}\`. "
+        "description": "🆕 Form \`rule.message\` supports skipping variable substitution through \`\\\\\\\\\${}\`."
       },
       {
         "component": "General",
         "type": "fix",
-        "description": "🐞 Fixed the issue where the rounded corners of the trigger element are missing when the FloatButton component has shape=\\"square\\" and in menu mode when the menu pops up. [-jia-nan](https://github.com/li-jia-nan)"
+        "description": "🐞 Fixed the issue where the rounded corners of the trigger element are missing when the FloatButton component has shape=\\"square\\" and in menu mode when the menu pops up."
       },
       {
         "component": "General",
         "type": "fix",
-        "description": "🐞 Fixed the problem that Upload.Dragger does not work when dragging and dropping upload folders. "
+        "description": "🐞 Fixed the problem that Upload.Dragger does not work when dragging and dropping upload folders."
       },
       {
         "component": "General",
         "type": "fix",
-        "description": "🐞 Fixed the issue where the arrow icon disappears after hovering when Select specifies \`getPopcontainer={node=node.parentNode}\`. "
+        "description": "🐞 Fixed the issue where the arrow icon disappears after hovering when Select specifies \`getPopcontainer={node=node.parentNode}\`."
       },
       {
         "component": "General",
         "type": "fix",
-        "description": "🐞 Fixed the arrow misalignment error when Popover sets the \`arrow.pointAtCenter\` property. "
+        "description": "🐞 Fixed the arrow misalignment error when Popover sets the \`arrow.pointAtCenter\` property."
+      },
+      {
+        "component": "General",
+        "type": "other",
+        "description": "📖 Transfer adds Russian and Ukrainian localization copy."
       },
       {
         "component": "TypeScript",
         "type": "other",
-        "description": "- 🤖 Roll back the Table partial generic constraint object to any to reduce break changes caused by. "
+        "description": "🤖 Roll back the Table partial generic constraint object to any to reduce break changes caused by [#50351](https://github.com/ant-design/ant-design/pull/50351)."
       }
     ]
   },
@@ -1953,62 +1824,62 @@ exports[`changelog > changelog 5.20.0..5.22.0 --format json 1`] = `
       {
         "component": "ColorPicker",
         "type": "fix",
-        "description": "- 🐞 Fix ColorPicker compile error of \`-design/fast-color\`. "
+        "description": "🐞 Fix ColorPicker compile error of \`@ant-design/fast-color\`."
       },
       {
         "component": "ColorPicker",
         "type": "style",
-        "description": "- 💄 Fix ColorPicker not adjust border style when under Space.Compact. "
+        "description": "💄 Fix ColorPicker not adjust border style when under Space.Compact."
       },
       {
-        "component": "ColorPicker",
+        "component": "Table",
         "type": "style",
-        "description": "💄 Fix Table \`zIndexTableFixed\` token not support CSS var. [-jia-nan](https://github.com/li-jia-nan)"
+        "description": "💄 Fix Table \`zIndexTableFixed\` token not support CSS var."
       },
       {
-        "component": "ColorPicker",
+        "component": "FloatButton",
         "type": "fix",
-        "description": "🐞 Fix FloatButton don't support \`zIndexPopupBase\` token. [-io](https://github.com/Yuzu-io)"
+        "description": "🐞 Fix FloatButton don't support \`zIndexPopupBase\` token."
       },
       {
-        "component": "ColorPicker",
+        "component": "Typography",
         "type": "fix",
-        "description": "🐞 Fix Typography \`tooltip\` not show with precision issue of \`ellipsis\`. "
+        "description": "🐞 Fix Typography \`tooltip\` not show with precision issue of \`ellipsis\`."
       },
       {
-        "component": "ColorPicker",
+        "component": "Form",
         "type": "fix",
-        "description": "🐞 Fix Form \`preserve={false}\` should not trigger \`shouldUpdate\` rerender. "
+        "description": "🐞 Fix Form \`preserve={false}\` should not trigger \`shouldUpdate\` rerender."
       },
       {
-        "component": "ColorPicker",
+        "component": "Tour",
         "type": "fix",
-        "description": "🐞 Fix Tour default \`z-index\` not follow \`zIndexPopup\` token issue. "
+        "description": "🐞 Fix Tour default \`z-index\` not follow \`zIndexPopup\` token issue."
       },
       {
-        "component": "ColorPicker",
+        "component": "Calendar",
         "type": "fix",
-        "description": "🐞 Fix Calendar \`locale\` should override \`locale\` from ConfigProvider. "
+        "description": "🐞 Fix Calendar \`locale\` should override \`locale\` from ConfigProvider."
       },
       {
-        "component": "ColorPicker",
+        "component": "Spin",
         "type": "fix",
-        "description": "🐞 Fix Spin align issue when setting \`percent\`. "
+        "description": "🐞 Fix Spin align issue when setting \`percent\`."
       },
       {
-        "component": "ColorPicker",
+        "component": "Tree",
         "type": "fix",
-        "description": "🐞 Fix Tree switcher position not ping at top when title break the line. "
+        "description": "🐞 Fix Tree switcher position not ping at top when title break the line."
       },
       {
-        "component": "ColorPicker",
+        "component": "General",
         "type": "other",
-        "description": "🌐 Locales"
+        "description": "🇦🇿 Fix missing spaces of \`az_AZ\` locale."
       },
       {
         "component": "TypeScript",
         "type": "other",
-        "description": "- 🤖 Refine Table all Record types from any to Object. [-jia-nan](https://github.com/li-jia-nan)"
+        "description": "🤖 Refine Table all Record types from any to Object."
       }
     ]
   },
@@ -2019,112 +1890,117 @@ exports[`changelog > changelog 5.20.0..5.22.0 --format json 1`] = `
       {
         "component": "ColorPicker",
         "type": "feature",
-        "description": "- 🛠 Replace ColorPicker internal \`/tinycolor\` with \`-design/fast-color\`."
+        "description": "🛠 Replace ColorPicker internal \`@ctrl/tinycolor\` with \`@ant-design/fast-color\`."
       },
       {
         "component": "ColorPicker",
         "type": "feature",
-        "description": "- 🆕 ColorPicker support gradient color type and fix controlled mode not working."
+        "description": "🆕 ColorPicker support gradient color type and fix controlled mode not working."
       },
       {
         "component": "ColorPicker",
         "type": "fix",
-        "description": "- 🐞 Fix the issue where line-height is not effective in cssinjs mode for ColorPicker. "
+        "description": "🐞 Fix the issue where line-height is not effective in cssinjs mode for ColorPicker."
       },
       {
         "component": "ColorPicker",
         "type": "fix",
-        "description": "- 🐞 Fix cursor disabled state for ColorPicker. [-ice](https://github.com/coding-ice)"
+        "description": "🐞 Fix cursor disabled state for ColorPicker."
       },
       {
         "component": "ColorPicker",
         "type": "style",
-        "description": "- 💄 Optimize ColorPicker when selecting a color from the \`transparent\` state, it defaults to using a bright color instead of black color to enhance the user interaction experience."
+        "description": "💄 Optimize ColorPicker when selecting a color from the \`transparent\` state, it defaults to using a bright color instead of black color to enhance the user interaction experience."
       },
       {
-        "component": "ColorPicker",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 ConfigProvider support indicator property for Spin. [-ice](https://github.com/coding-ice)"
+        "description": "🆕 ConfigProvider support indicator property for Spin."
       },
       {
-        "component": "ColorPicker",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 Upload \`showUploadList\` support \`extra\` for additional content. "
+        "description": "🆕 Upload \`showUploadList\` support \`extra\` for additional content."
       },
       {
-        "component": "ColorPicker",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 Tree support custom loading icon for tree nodes with new prop \`switcherLoadingIcon\`. [-ice](https://github.com/coding-ice)"
+        "description": "🆕 Tree support custom loading icon for tree nodes with new prop \`switcherLoadingIcon\`."
       },
       {
         "component": "Slider",
         "type": "feature",
-        "description": "- 🆕 Slider support \`range.editable\` to dynamic add/remove handles."
+        "description": "🆕 Slider support \`range.editable\` to dynamic add/remove handles."
       },
       {
         "component": "Slider",
         "type": "feature",
-        "description": "- 🆕 Slider \`range.editable\` support \`minCount\` and \`maxCount\`."
+        "description": "🆕 Slider \`range.editable\` support \`minCount\` and \`maxCount\`."
       },
       {
-        "component": "Slider",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 Support custom status render in QRCode. [-tang](https://github.com/kiner-tang)"
+        "description": "🆕 Support custom status render in QRCode."
       },
       {
-        "component": "Slider",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 Table component supports custom Filter dropdown box empty status. "
+        "description": "🆕 Table component supports custom Filter dropdown box empty status."
       },
       {
-        "component": "Slider",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 Allow user to add the Divider style of \`dashed\`, \`dotted\` or \`solid\`. [-08](https://github.com/pinaki-08)"
+        "description": "🆕 Allow user to add the Divider style of \`dashed\`, \`dotted\` or \`solid\`."
       },
       {
-        "component": "Slider",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 InputNumber supports \`suffix\` prop. [-ice](https://github.com/coding-ice)"
+        "description": "🆕 InputNumber supports \`suffix\` prop."
       },
       {
-        "component": "Slider",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 Input/TextArea/Mentions support \`onClear\` prop. [-jia-nan](https://github.com/li-jia-nan)"
+        "description": "🆕 Input/TextArea/Mentions support \`onClear\` prop."
       },
       {
-        "component": "Slider",
+        "component": "General",
         "type": "other",
-        "description": "⌨️ Optimize Input be changed repeatedly when hold the enter key in multi-mode. [rc-input#72](https://github.com/react-component/input/pull/72/files) "
+        "description": "⌨️ Optimize Input be changed repeatedly when hold the enter key in multi-mode."
       },
       {
-        "component": "Slider",
+        "component": "General",
         "type": "fix",
-        "description": "🐞 Fix grouping columns does not apply sorting for Table. "
+        "description": "🐞 Fix grouping columns does not apply sorting for Table."
       },
       {
-        "component": "Slider",
+        "component": "Popover",
         "type": "fix",
         "description": "🐞 Fix Popover/PopConfirm/Tooltip with \`topLeft\`, \`topRight\`, \`bottomLeft\`, \`bottomRight\` zoom in transform origin not correct when target element width is too large."
       },
       {
-        "component": "Slider",
+        "component": "Tree",
         "type": "style",
-        "description": "💄 Fix Tree filter node style lost. "
+        "description": "💄 Fix Tree filter node style lost."
       },
       {
         "component": "TypeScript",
         "type": "other",
-        "description": "- 🤖 Component Token support string and number. "
+        "description": "🤖 Component Token support string and number."
       },
       {
         "component": "TypeScript",
         "type": "other",
-        "description": "- 🤖 Improve Radio export types. "
+        "description": "🤖 Improve Radio export types."
       },
       {
-        "component": "TypeScript",
+        "component": "General",
         "type": "other",
-        "description": "🌐 Locales"
+        "description": "🇪🇸 Improve Spanish translation."
+      },
+      {
+        "component": "General",
+        "type": "other",
+        "description": "🇺🇦 Add missed translation in uk_UA."
       }
     ]
   }
@@ -2134,439 +2010,459 @@ exports[`changelog > changelog 5.20.0..5.22.0 --format json 1`] = `
 exports[`changelog > changelog 5.20.0..5.22.0 --format markdown 1`] = `
 "### 5.22.0 (2024-11-12)
 
-- [**feature**] **Form** - 🆕 Form.Item supports hiding labels. 
-- [**fix**] **Form** - 🐞 Form removes the div used to expand the error height, wraps errorDom and extraDom with a div, and sets a minimum height for the div. 
-- [**fix**] **Form** - 🐞 Fix the problem that \`onValuesChange\` is still triggered when the Form field triggers change but the value does not change. 
-- [**feature**] **Form** - 🆕 Form supports the focus property in scrollToFirstError when form validation fails. 
-- [**feature**] **Table** - 🆕 Table column filter drop-down box supports \`filterDropdownProps\`. 
-- [**feature**] **Table** - 🆕 Table \`expandedRowClassName\` supports string. [-jia-nan](https://github.com/li-jia-nan)
-- [style] **Tree** - 💄 Fix the problem of missing padding style for selected nodes in Tree. 
-- [**feature**] **Tree** - 🆕 Tree component Token adds \`nodeHoverColor\` and \`nodeSelectedColor\` support. 
-- [**feature**] **Tree** - 🆕 Tree adds \`indentSize\` token for custom indent width. 
-- [**feature**] **DatePicker** - 🆕 DatePicker supports prefix attribute. 
-- [style] **DatePicker** - 💄 Fixed the issue of DatePicker.RangePicker flashing when the mouse moves between cells. 
-- [**feature**] **DatePicker** - 🆕 In the \`Input.OTP\` component, add \`onInput\` event to get the value of each user input. At the same time, the relevant documentation has been updated. 
-- [**fix**] **DatePicker** - 🐞 Fixed the problem that Input.OTP cannot specify \`inputMode\`. [-rudzinski](https://github.com/alan-rudzinski)
-- [**feature**] **DatePicker** 🆕 ColorPicker supports \`disabledFormat\`. [-muzhi](https://github.com/su-muzhi)
-- [**feature**] **DatePicker** 🆕 Add \`cursor\` configuration item to the \`focus\` method of InputNumber component to control the cursor position. 
-- [**feature**] **DatePicker** 🆕 Cascader adds \`disabled\` attribute to disable all first-level directory items of the component. 
-- [**feature**] **DatePicker** 🆕 Descriptions supports single-line spreading. 
-- [**feature**] **DatePicker** 🆕 Select/TreeSelect/Cascader components add \`prefix\` property to support custom prefix. 
-- [**fix**] **DatePicker** 🐞 Fix the problem that the preview image class name is lost when setting \`ImageProps.preview.rootClassName\` in Image. 
-- [**fix**] **DatePicker** 🐞 Fixed the issue that the last item in the TimePicker panel column cannot be scrolled to the top. 
-- [**fix**] **DatePicker** 🐞 Fix TreeSelect dropdown height not enough. 
-- [**fix**] **DatePicker** 🐞 Fixed the issue that Typography is not updated immediately when the ConfigProvider language is switched. 
-- [**fix**] **DatePicker** 🐞 Fixed the issue that Upload \`itemRender\` calling \`action.preview\` will cause a crash. 
-- [**fix**] **DatePicker** 🐞 Fixed Splitter pseudo-element symbol issue. 
-- [style] **DatePicker** 💄 Optimize Collapse accessibility attribute and mouse hover style. 
-- [style] **DatePicker** 💄 Fix styling issue of Menu title content. [-ice](https://github.com/coding-ice)
-- [other] **TypeScript** - 🤖 Upload exports type DraggerProps. 
-- [other] **TypeScript** - 🤖 Add defaultValue property to TimePicker.RangePicker example. 
-- [other] **TypeScript** - 🤖 Message Optimize the top type in message.config. 
-- [other] **TypeScript** - 🤖 Optimize the TS definition of Tree and TreeSelect. 
+- [**feature**] **Form** 🆕 Form.Item supports hiding labels.
+- [**fix**] **Form** 🐞 Form removes the div used to expand the error height, wraps errorDom and extraDom with a div, and sets a minimum height for the div.
+- [**fix**] **Form** 🐞 Fix the problem that \`onValuesChange\` is still triggered when the Form field triggers change but the value does not change.
+- [**feature**] **Form** 🆕 Form supports the focus property in scrollToFirstError when form validation fails.
+- [**feature**] **Table** 🆕 Table column filter drop-down box supports \`filterDropdownProps\`.
+- [**feature**] **Table** 🆕 Table \`expandedRowClassName\` supports string .
+- [**style**] **Tree** 💄 Fix the problem of missing padding style for selected nodes in Tree.
+- [**feature**] **Tree** 🆕 Tree component Token adds \`nodeHoverColor\` and \`nodeSelectedColor\` support.
+- [**feature**] **Tree** 🆕 Tree adds \`indentSize\` token for custom indent width.
+- [**feature**] **DatePicker** 🆕 DatePicker supports prefix attribute.
+- [**style**] **DatePicker** 💄 Fixed the issue of DatePicker.RangePicker flashing when the mouse moves between cells.
+- [**feature**] **DatePicker** 🆕 In the \`Input.OTP\` component, add \`onInput\` event to get the value of each user input. At the same time, the relevant documentation has been updated.
+- [**fix**] **DatePicker** 🐞 Fixed the problem that Input.OTP cannot specify \`inputMode\`.
+- [**feature**] **General** 🆕 ColorPicker supports \`disabledFormat\`.
+- [**feature**] **General** 🆕 Add \`cursor\` configuration item to the \`focus\` method of InputNumber component to control the cursor position.
+- [**feature**] **General** 🆕 Cascader adds \`disabled\` attribute to disable all first-level directory items of the component.
+- [**feature**] **General** 🆕 Descriptions supports single-line spreading.
+- [**feature**] **General** 🆕 Select/TreeSelect/Cascader components add \`prefix\` property to support custom prefix.
+- [**fix**] **General** 🐞 Fix the problem that the preview image class name is lost when setting \`ImageProps.preview.rootClassName\` in Image.
+- [**fix**] **General** 🐞 Fixed the issue that the last item in the TimePicker panel column cannot be scrolled to the top.
+- [**fix**] **TreeSelect** 🐞 Fix TreeSelect dropdown height not enough.
+- [**fix**] **General** 🐞 Fixed the issue that Typography is not updated immediately when the ConfigProvider language is switched.
+- [**fix**] **General** 🐞 Fixed the issue that Upload \`itemRender\` calling \`action.preview\` will cause a crash.
+- [**fix**] **General** 🐞 Fixed Splitter pseudo-element symbol issue.
+- [**style**] **General** 💄 Optimize Collapse accessibility attribute and mouse hover style.
+- [**style**] **General** 💄 Fix styling issue of Menu title content.
+- [**other**] **General** 🇵🇹 Fix translation in Portuguese (pt_PT) localization file for better accuracy and consistency.
+- [**other**] **General** 🇺🇿 Optimize uz_UZ internationalization.
+- [**other**] **TypeScript** 🤖 Upload exports type DraggerProps.
+- [**other**] **TypeScript** 🤖 Add defaultValue property to TimePicker.RangePicker example.
+- [**other**] **TypeScript** 🤖 Message Optimize the top type in message.config.
+- [**other**] **TypeScript** 🤖 Optimize the TS definition of Tree and TreeSelect.
 
 ### 5.21.6 (2024-10-28)
 
 - [**fix**] **Tree.DirectoryTree** 🐞 Fix Tree.DirectoryTree interactive area not being a whole row.
-- [**fix**] **the** 🐞 Fix the Button icon was not vertically centered.
-- [**fix**] **the** 🐞 Fix the pointer style not set to \`not-allowed\` in the \`disabled\` state when \`variant\` of the Input was set to \`borderless\`. 
-- [style] **Splitter** - 💄 Improve the pre-rendered style of Splitter under SSR.
-- [style] **Splitter** - 💄 Increased the click area of ​​the Splitter collapse button to improve usability. 
-- [style] **Splitter** 💄 Improve Checkbox \`indeterminate\` to enhance accessibility experience. 
-- [style] **Splitter** 💄 Improve the \`title\` of the Empty preset svg image to improve accessibility experience.
+- [**fix**] **General** 🐞 Fix the Button icon was not vertically centered.
+- [**fix**] **General** 🐞 Fix the pointer style not set to \`not-allowed\` in the \`disabled\` state when \`variant\` of the Input was set to \`borderless\`.
+- [**style**] **Splitter** 💄 Improve the pre-rendered style of Splitter under SSR.
+- [**style**] **Splitter** 💄 Increased the click area of ​​the Splitter collapse button to improve usability.
+- [**style**] **Checkbox** 💄 Improve Checkbox \`indeterminate\` to enhance accessibility experience.
+- [**style**] **General** 💄 Improve the \`title\` of the Empty preset svg image to improve accessibility experience.
 
 ### 5.21.5 (2024-10-21)
 
-- [**fix**] **Cascader** 🐞 Fix Cascader filter limitation not working when \`limit\` set to \`false\`. 
-- [**fix**] **DatePicker** 🐞 Fix DatePicker disabled items cannot response mouse events bug. [-mparticle](https://github.com/ajenkins-mparticle)
-- [**fix**] **FloatButton** 🐞 Fix FloatButton menu problem what is difficult to click. 
-- [**fix**] **QRCode** 🐞 Fix QRCode \`onRefresh\` property not working properly. [-tang](https://github.com/kiner-tang)
-- [**fix**] **Typography** 🐞 Fix Typography links cannot be selected by user. 
-- [style] **Badge** 💄 Fix Badge incorrect token of texts. 
-- [style] **Layout** 💄 Fix Layout lost styles of collapse button. 
-- [**feature**] **Button** 🛠 Improve Button event handler declaration. 
-- [**feature**] **Splitter** 🛠 Improve Splitter style token semantic name. 
+- [**fix**] **Cascader** 🐞 Fix Cascader filter limitation not working when \`limit\` set to \`false\`.
+- [**fix**] **DatePicker** 🐞 Fix DatePicker disabled items cannot response mouse events bug.
+- [**fix**] **FloatButton** 🐞 Fix FloatButton menu problem what is difficult to click.
+- [**fix**] **QRCode** 🐞 Fix QRCode \`onRefresh\` property not working properly.
+- [**fix**] **Typography** 🐞 Fix Typography links cannot be selected by user.
+- [**style**] **Badge** 💄 Fix Badge incorrect token of texts.
+- [**style**] **Layout** 💄 Fix Layout lost styles of collapse button.
+- [**feature**] **Button** 🛠 Improve Button event handler declaration.
+- [**feature**] **Splitter** 🛠 Improve Splitter style token semantic name.
 
 ### 5.21.4 (2024-10-14)
 
-- [**fix**] **General** 🐞 Fixed Input.Search not applying the \`hoverBorderColor/activeBorderColor\` token for hover/active states. 
-- [**fix**] **Tree** 🐞 Fix Tree icon align issue. 
-- [**fix**] **Splitter** 🐞 Fix Splitter occasionally shows unnecessary scrollbars in nested combinations. 
-- [style] **General** 💄 Modify Button \`textHoverBg\` hover background to \`colorFillTertiary\`. [-ice](https://github.com/coding-ice)
-- [other] **TypeScript** - 🤖 Improve type of Switch \`eventHandler\`. 
+- [**fix**] **General** 🐞 Fixed Input.Search not applying the \`hoverBorderColor/activeBorderColor\` token for hover/active states.
+- [**fix**] **Tree** 🐞 Fix Tree icon align issue.
+- [**fix**] **Splitter** 🐞 Fix Splitter occasionally shows unnecessary scrollbars in nested combinations.
+- [**style**] **General** 💄 Modify Button \`textHoverBg\` hover background to \`colorFillTertiary\`.
+- [**other**] **TypeScript** 🤖 Improve type of Switch \`eventHandler\`.
 
 ### 5.21.3 (2024-10-09)
 
-- [style] **General** 💄 Added a scroll bar to Dropdown when having many items. [-Asdf](https://github.com/Cameron-Asdf)
-- [**fix**] **Slider** - 🐞 Fix Slider issue where the \`id\` prop is not supported.
-- [**fix**] **Slider** - 🐞 Fix Slider to address the issue causing \`useLayoutEffect does nothing on the server\` warning when \`extractStyle\` is invoked.
-- [**fix**] **ColorPicker** 🐞 Fix ColorPicker with gradient mode, sometimes handle color will be force sync back to first handle color issue. 
-- [**fix**] **Table** 🐞 Fix Table \`onChange\` function receiving incorrect sorter value. 
-- [**fix**] **Splitter** - 🐞 Fix the issue about throw a warning when Splitter nested in a hidden tab panel. [-tang](https://github.com/kiner-tang)
-- [**fix**] **Splitter** - 🐞 Fix the issue about Splitter had unexpected gaps in Flex. [-tang](https://github.com/kiner-tang)
-- [**fix**] **Splitter** 🐞 MISC: Restore \`react\` and \`react-dom\` peerDependencies. 
-- [other] **TypeScript** - 🤖 Improve type of Slider \`eventName\`. 
+- [**style**] **General** 💄 Added a scroll bar to Dropdown when having many items.
+- [**fix**] **Slider** 🐞 Fix Slider issue where the \`id\` prop is not supported.
+- [**fix**] **Slider** 🐞 Fix Slider to address the issue causing \`useLayoutEffect does nothing on the server\` warning when \`extractStyle\` is invoked.
+- [**fix**] **ColorPicker** 🐞 Fix ColorPicker with gradient mode, sometimes handle color will be force sync back to first handle color issue.
+- [**fix**] **Table** 🐞 Fix Table \`onChange\` function receiving incorrect sorter value.
+- [**fix**] **Splitter** 🐞 Fix the issue about throw a warning when Splitter nested in a hidden tab panel.
+- [**fix**] **Splitter** 🐞 Fix the issue about Splitter had unexpected gaps in Flex.
+- [**fix**] **General** 🐞 MISC: Restore \`react\` and \`react-dom\` peerDependencies.
+- [**other**] **TypeScript** 🤖 Improve type of Slider \`eventName\`.
 
 ### 5.21.2 (2024-10-01)
 
-- [**fix**] **Typography** 🐞 Revert to fix Typography \`copyable\` icon align issue. 
-- [**fix**] **Tabs** 🐞 Fix Tabs flicker when browser zoom is enabled. 
-- [**fix**] **Select** 🐞 Fix Select incorrect \`activeBorderColor\` token when variant is filled. [-ice](https://github.com/coding-ice)
-- [**fix**] **General** 🐞 Fixed Input.Search alignment issue between the input field and search button at different zoom levels. 
-- [style] **General** 💄 MISC: Tweak outline width of focus style from \`4px\` to \`3px\`. 
-- [**fix**] **Splitter** - 🐞 Fixed the issue with Splitter dragging abnormally on touch screen devices. 
-- [style] **Splitter** - 💄 Fixed Splitter.Panel style is invalid error. 
-- [deprecation] **Splitter** ⚡️ Remove TransButton in Table/Transfer/Typography. 
+- [**fix**] **Typography** 🐞 Revert [#49221](https://github.com/ant-design/ant-design/pull/49221) to fix Typography \`copyable\` icon align issue.
+- [**fix**] **Tabs** 🐞 Fix Tabs flicker when browser zoom is enabled.
+- [**fix**] **Select** 🐞 Fix Select incorrect \`activeBorderColor\` token when variant is filled.
+- [**fix**] **General** 🐞 Fixed Input.Search alignment issue between the input field and search button at different zoom levels.
+- [**style**] **General** 💄 MISC: Tweak outline width of focus style from \`4px\` to \`3px\`.
+- [**fix**] **Splitter** 🐞 Fixed the issue with Splitter dragging abnormally on touch screen devices.
+- [**style**] **Splitter** 💄 Fixed Splitter.Panel style is invalid error.
+- [**performance**] **General** ⚡️ Remove TransButton in Table/Transfer/Typography.
 
 ### 5.21.1 (2024-09-25)
 
-- [**fix**] **Button** 🐞 Fix Button issue where \`type="link"\` incorrectly used \`colorPrimary\`. [-ice](https://github.com/coding-ice)
-- [**fix**] **Button** 🐞 Fix Button style class name weight issue that caused custom gradient styles to be overridden. [-ice](https://github.com/coding-ice)
-- [**fix**] **Transfer** 🐞 Fix Transfer width issue when customized as TableTransfer. 
+- [**fix**] **Button** 🐞 Fix Button issue where \`type="link"\` incorrectly used \`colorPrimary\`.
+- [**fix**] **Button** 🐞 Fix Button style class name weight issue that caused custom gradient styles to be overridden.
+- [**fix**] **Transfer** 🐞 Fix Transfer width issue when customized as TableTransfer.
+- [**other**] **General** 🇹🇷 Add Turkish text for \`filterCheckall\` in Table component.
 
 ### 5.21.0 (2024-09-22)
 
-- [style] **Button** - 💄 Button adds \`textColor\`, \`textHoverColor\` and \` textActiveColor\` tokens. 
-- [**feature**] **FloatButton** - 🆕 FloatButton supports \`placement\` property, allowing menus to pop up from multiple directions. [-jia-nan](https://github.com/li-jia-nan)
-- [**feature**] **FloatButton** - 🆕 FloatButton supports \`htmlType\` prop. [-jia-nan](https://github.com/li-jia-nan)
-- [style] **FloatButton** - 💄 Unify FloatButton and FloatButton.Group button round style. 
-- [style] **FloatButton** - 💄 Manage FloatButton's \`z-index\` with \`useZIndex\` to improve compatibility with other popup components. [-jia-nan](https://github.com/li-jia-nan)
-- [**feature**] **Menu** - 🆕 Menu.Item and Dropdown's \`menu\` supports \`extra\` prop now. [-ice](https://github.com/coding-ice)
-- [**fix**] **Menu** - 🐞 Fix Menu \`popupStyle\` not working on SubMenu. 
-- [**feature**] **Table** - 🆕 Table supports \`minWidth\` for columns. 
-- [**fix**] **Table** - 🐞 Fix Table empty and shadow issues in virtual mode. 
-- [**fix**] **Table** - 🐞 Fix Table column selection issue where deselection was not possible under certain circumstances. 
-- [**feature**] **Input** - 🆕 Input.OTP support \`type\` to help handle some case need number only. 
-- [**fix**] **Input** - 🐞 Fix Select inside Input addon text color when Select is focused. 
-- [other] **Modal** - ⌨️ Fix Modal throws warning \`avoid using aria-hidden on a focused element or its ancestor\`. 
-- [**feature**] **Modal** - 🆕 Modal supports \`closable.disabled\` prop now. 
-- [**fix**] **Descriptions** - 🐞 Fix Descriptions column is missing in some cases. 
-- [**fix**] **Descriptions** - 🐞 Revert to fix the issue where the popup layer component inside Descriptions is being cut off. 
-- [**feature**] **Upload** - 🆕 Upload will pass \`name\` prop to \`<input type="file" />\`. 
-- [**feature**] **Upload** - 🆕 Upload \`showUploadList.showXxxIcon\` accept a function value now. 
-- [**fix**] **ColorPicker** - 🐞 Fix ColorPicker when type hex input may not get correct color with precision issue. 
-- [**fix**] **ColorPicker** - 🐞 Adjust ColorPicker popup panel not lock by \`value\` to allow control mode with \`onChangeComplete\` scenarios. 
-- [**fix**] **App** - 🐞 Fixed App warn about \`zIndex\` too large when using the \`modal\` with having popup component method via \`useApp\`. 
-- [**fix**] **App** - 🐞 Fix App rtl style does not respect ConfigProvider direction prop. [-jia-nan](https://github.com/li-jia-nan)
-- [**feature**] **Pagination** - 🆕 Pagination \`showSizeChanger\` accepts Select props now. 
-- [style] **Pagination** - 💄 Remove Pagination default font family. 
-- [style] **Select** - 💄 Add more tokens for Select to customize hover/focus style. [-tang](https://github.com/kiner-tang)
-- [**fix**] **Select** - 🐞 Fix Select search text overlap with arrow icon. 
-- [**fix**] **Select** - 🐞 Fix Select extra background of clear icon when enable \`allowClear\` and \`variant="filled"\`. 
-- [**feature**] **Select** 🆕 Segmented adds \`vertical\` property and improves accessibility. 
-- [**feature**] **Select** 🆕 Radio.Group supports \`block\` prop now. 
-- [**feature**] **Select** 🆕 ConfigProvider supports configuring the \`className\` and \`style\` properties of the Splitter component. [-jia-nan](https://github.com/li-jia-nan)
-- [**feature**] **Select** 🆕 Image add \`onActive\` to \`toolbarRender\` for toggling images. 
-- [**feature**] **Select** 🆕 Add ref on List component. 
-- [**feature**] **Select** 🆕 Collapse support \`classNames\` and \`styles\` for semantic style customization. 
-- [style] **Select** 💄 Make Skeleton.Node custom node by remove it's default icon children. 
-- [**fix**] **Select** 🐞 Fix Layout.Sider can not modify theme when used alone. 
-- [**fix**] **Select** 🐞 Fix Typography \`copyable\` with array \`children\` has additional \`,\` string issue. 
-- [**fix**] **Select** 🐞 Fix Tour where long title will overlap with close button. [-tang](https://github.com/kiner-tang)
-- [other] **Select** 🌐 Localization
-- [other] **TypeScript** - 🤖 Checkbox adds onFocus\` and \`onBlur\` in type definition. 
-- [other] **TypeScript** - 🤖 Fix Badge property type definition to support passing mouse events. 
+- [**feature**] **General** 🔥 **Introduce the new Splitter component**, draggale split panel.
+- [**feature**] **Button** 🔥 Button supports \`variant\` and \`color\` properties for more combination styles.
+- [**style**] **Button** 💄 Button adds \`textColor\`, \`textHoverColor\` and \` textActiveColor\` tokens.
+- [**feature**] **FloatButton** 🆕 FloatButton supports \`placement\` property, allowing menus to pop up from multiple directions.
+- [**feature**] **FloatButton** 🆕 FloatButton supports \`htmlType\` prop.
+- [**style**] **FloatButton** 💄 Unify FloatButton and FloatButton.Group button round style.
+- [**style**] **FloatButton** 💄 Unify FloatButton's \`z-index\` with \`useZIndex\` to improve compatibility with other popup components.
+- [**feature**] **Menu** 🆕 Menu.Item and Dropdown's \`menu\` supports \`extra\` prop now.
+- [**fix**] **Menu** 🐞 Fix Menu \`popupStyle\` not working on SubMenu.
+- [**feature**] **Table** 🆕 Table supports \`minWidth\` for columns.
+- [**fix**] **Table** 🐞 Fix Table empty and shadow issues in virtual mode.
+- [**fix**] **Table** 🐞 Fix Table column selection issue where deselection was not possible under certain circumstances.
+- [**feature**] **Input** 🆕 Input.OTP support \`type\` to help handle some case need number only.
+- [**fix**] **Input** 🐞 Fix Select inside Input addon text color when Select is focused.
+- [**other**] **Modal** ⌨️ Fix Modal throws warning \`avoid using aria-hidden on a focused element or its ancestor\`.
+- [**feature**] **Modal** 🆕 Modal supports \`closable.disabled\` prop now.
+- [**fix**] **Descriptions** 🐞 Fix Descriptions column is missing in some cases.
+- [**fix**] **Descriptions** 🐞 Revert [#49946](https://github.com/ant-design/ant-design/pull/49946) to fix the issue where the popup layer component inside Descriptions is being cut off.
+- [**feature**] **Upload** 🆕 Upload will pass \`name\` prop to \`<input type="file" />\`.
+- [**feature**] **Upload** 🆕 Upload \`showUploadList.showXxxIcon\` accept a function value now.
+- [**fix**] **ColorPicker** 🐞 Fix ColorPicker when type hex input may not get correct color with precision issue.
+- [**fix**] **ColorPicker** 🐞 Adjust ColorPicker popup panel not lock by \`value\` to allow control mode with \`onChangeComplete\` scenarios.
+- [**fix**] **App** 🐞 Fixed App warn about \`zIndex\` too large when using the \`modal\` with having popup component method via \`useApp\`.
+- [**fix**] **App** 🐞 Fix App rtl style does not respect ConfigProvider direction prop.
+- [**feature**] **Pagination** 🆕 Pagination \`showSizeChanger\` accepts Select props now.
+- [**style**] **Pagination** 💄 Remove Pagination default font family.
+- [**style**] **Select** 💄 Add more tokens for Select to customize hover/focus style.
+- [**fix**] **Select** 🐞 Fix Select search text overlap with arrow icon.
+- [**fix**] **Select** 🐞 Fix Select extra background of clear icon when enable \`allowClear\` and \`variant="filled"\`.
+- [**feature**] **General** 🆕 Segmented adds \`vertical\` property and improves accessibility.
+- [**feature**] **General** 🆕 Radio.Group supports \`block\` prop now.
+- [**feature**] **General** 🆕 ConfigProvider supports configuring the \`className\` and \`style\` properties of the Splitter component.
+- [**feature**] **General** 🆕 Image add \`onActive\` to \`toolbarRender\` for toggling images .
+- [**feature**] **General** 🆕 Add ref on List component.
+- [**feature**] **General** 🆕 Collapse support \`classNames\` and \`styles\` for semantic style customization.
+- [**style**] **General** 💄 Make Skeleton.Node custom node by remove it's default icon children.
+- [**fix**] **Layout.Sider** 🐞 Fix Layout.Sider can not modify theme when used alone.
+- [**fix**] **Typography** 🐞 Fix Typography \`copyable\` with array \`children\` has additional \`,\` string issue.
+- [**fix**] **Tour** 🐞 Fix Tour where long title will overlap with close button.
+- [**other**] **General** 🇯🇵 Added \`ja_JP\` locale for DatePicker's \`shortWeekDays\` and \`shortMonths\` text.
+- [**other**] **General** 🇪🇬 Added Arabic \`ar_EG\` text for Image preview feature.
+- [**other**] **General** 🇬🇷 Added Greek text for the Form component.
+- [**other**] **General** 🇪🇸 Added Spanish \`es_ES\` text for the Tour component.
+- [**other**] **TypeScript** 🤖 Checkbox adds onFocus\` and \`onBlur\` in type definition.
+- [**other**] **TypeScript** 🤖 Fix Badge property type definition to support passing mouse events.
 
 ### 5.20.6 (2024-09-09)
 
-- [**fix**] **Menu** 🐞 Improve Menu collapse animation smoothness. 
-- [**fix**] **Table** 🐞 Fix Table cell overflow bug if edit with virtual scroll. 
-- [**fix**] **Input.Search** 🐞 Fix Input.Search button radius not changing with \`size\`. 
-- [**fix**] **Form** 🐞 Fix Form password still can be toggle show/hide even if disabled. 
-- [**fix**] **wrap** 🐞 Revert to fix wrap behavior for Dropdown, and re-fix wrap when out of screen edge. 
-- [style] **Badge** 💄 Fix Badge background transition when mouse out. [-ice](https://github.com/coding-ice)
-- [other] **TypeScript** - 🤖 Fix Collapse types for \`onChange\` arguments. 
+- [**fix**] **Menu** 🐞 Improve Menu collapse animation smoothness.
+- [**fix**] **Table** 🐞 Fix Table cell overflow bug if edit with virtual scroll.
+- [**fix**] **Input.Search** 🐞 Fix Input.Search button radius not changing with \`size\`.
+- [**fix**] **Form** 🐞 Fix Form password still can be toggle show/hide even if disabled.
+- [**fix**] **General** 🐞 Revert [#49899](https://github.com/ant-design/ant-design/pull/49899) to fix wrap behavior for Dropdown, and re-fix wrap when out of screen edge.
+- [**style**] **Badge** 💄 Fix Badge background transition when mouse out.
+- [**other**] **TypeScript** 🤖 Fix Collapse types for \`onChange\` arguments.
 
 ### 5.20.5 (2024-09-03)
 
-- [**feature**] **internal** 🛠 Adjust Tree & TreeSelect \`defaultExpandAll\` logic to only add internal \`expandedKeys\` which \`treeNode\` has children instead to avoid perf issue when with large data or \`loadData\` case. 
+- [**feature**] **General** 🛠 Adjust Tree & TreeSelect \`defaultExpandAll\` logic to only add internal \`expandedKeys\` which \`treeNode\` has children instead to avoid perf issue when with large data or \`loadData\` case.
 - [**fix**] **Cascader** 🐞 Fix Cascader not show parent option in search when using \`multiple\`.
-- [**fix**] **Typography** 🐞 Fix Typography \`ellipsis.tooltip.title\` with ReactNode will cause dead loop. 
+- [**fix**] **Typography** 🐞 Fix Typography \`ellipsis.tooltip.title\` with ReactNode will cause dead loop.
 
 ### 5.20.4 (2024-09-02)
 
-- [**fix**] **Menu** - 🐞 Fix Menu token \`itemPaddingInline inoperative\` not working. [-ice](https://github.com/coding-ice)
-- [**fix**] **Menu** - 🐞 Fix Menu missing \`hover\` transition style. 
-- [style] **Menu** 💄 Badge add transition effect to count node. 
-- [style] **Menu** 💄 Fix Table column header move with unexpected transition. 
-- [**feature**] **Menu** 🛠 Refactor Typography code to optimize internal logic. 
-- [**fix**] **Menu** 🐞 Disable the Rate component within Form.Item when the form is disabled. 
-- [other] **Menu** 🌐 Patch tr_TR \`Transfer.deselectAll\` locale. [-ice](https://github.com/coding-ice)
+- [**fix**] **Menu** 🐞 Fix Menu token \`itemPaddingInline inoperative\` not working.
+- [**fix**] **Menu** 🐞 Fix Menu missing \`hover\` transition style.
+- [**style**] **General** 💄 Badge add transition effect to count node.
+- [**style**] **Table** 💄 Fix Table column header move with unexpected transition.
+- [**feature**] **Typography** 🛠 Refactor Typography code to optimize internal logic.
+- [**fix**] **General** 🐞 Disable the Rate component within Form.Item when the form is disabled.
+- [**other**] **General** 🌐 Patch tr_TR \`Transfer.deselectAll\` locale.
 
 ### 5.20.3 (2024-08-26)
 
-- [**fix**] **Typography** 🐞 Refactor Typography native css ellipsis measure logic to handle precision edge case. 
-- [**fix**] **ColorPicker** 🐞 Fix ColorPicker \`onChangeComplete\` not correct when click directly without move on the picker panel. 
-- [**fix**] **FloatButton.Group** 🐞 Fix FloatButton.Group with controlled mode warning for nest updating issue. 
+- [**fix**] **Typography** 🐞 Refactor Typography native css ellipsis measure logic to handle precision edge case.
+- [**fix**] **ColorPicker** 🐞 Fix ColorPicker \`onChangeComplete\` not correct when click directly without move on the picker panel.
+- [**fix**] **FloatButton.Group** 🐞 Fix FloatButton.Group with controlled mode warning for nest updating issue.
 
 ### 5.20.2 (2024-08-19)
 
-- [style] **the** 💄 Fix the suffix style problem of InputNumber without control. [-ice](https://github.com/coding-ice)
-- [**feature**] **General** 🆕 Form \`rule.message\` supports skipping variable substitution through \`\\\\\${}\`. 
-- [**fix**] **General** 🐞 Fixed the issue where the rounded corners of the trigger element are missing when the FloatButton component has shape="square" and in menu mode when the menu pops up. [-jia-nan](https://github.com/li-jia-nan)
-- [**fix**] **General** 🐞 Fixed the problem that Upload.Dragger does not work when dragging and dropping upload folders. 
-- [**fix**] **General** 🐞 Fixed the issue where the arrow icon disappears after hovering when Select specifies \`getPopcontainer={node=node.parentNode}\`. 
-- [**fix**] **General** 🐞 Fixed the arrow misalignment error when Popover sets the \`arrow.pointAtCenter\` property. 
-- [other] **TypeScript** - 🤖 Roll back the Table partial generic constraint object to any to reduce break changes caused by. 
+- [**style**] **General** 💄 Fix the suffix style problem of InputNumber without control.
+- [**feature**] **General** 🆕 Form \`rule.message\` supports skipping variable substitution through \`\\\\\${}\`.
+- [**fix**] **General** 🐞 Fixed the issue where the rounded corners of the trigger element are missing when the FloatButton component has shape="square" and in menu mode when the menu pops up.
+- [**fix**] **General** 🐞 Fixed the problem that Upload.Dragger does not work when dragging and dropping upload folders.
+- [**fix**] **General** 🐞 Fixed the issue where the arrow icon disappears after hovering when Select specifies \`getPopcontainer={node=node.parentNode}\`.
+- [**fix**] **General** 🐞 Fixed the arrow misalignment error when Popover sets the \`arrow.pointAtCenter\` property.
+- [**other**] **General** 📖 Transfer adds Russian and Ukrainian localization copy.
+- [**other**] **TypeScript** 🤖 Roll back the Table partial generic constraint object to any to reduce break changes caused by [#50351](https://github.com/ant-design/ant-design/pull/50351).
 
 ### 5.20.1 (2024-08-11)
 
-- [**fix**] **ColorPicker** - 🐞 Fix ColorPicker compile error of \`-design/fast-color\`. 
-- [style] **ColorPicker** - 💄 Fix ColorPicker not adjust border style when under Space.Compact. 
-- [style] **ColorPicker** 💄 Fix Table \`zIndexTableFixed\` token not support CSS var. [-jia-nan](https://github.com/li-jia-nan)
-- [**fix**] **ColorPicker** 🐞 Fix FloatButton don't support \`zIndexPopupBase\` token. [-io](https://github.com/Yuzu-io)
-- [**fix**] **ColorPicker** 🐞 Fix Typography \`tooltip\` not show with precision issue of \`ellipsis\`. 
-- [**fix**] **ColorPicker** 🐞 Fix Form \`preserve={false}\` should not trigger \`shouldUpdate\` rerender. 
-- [**fix**] **ColorPicker** 🐞 Fix Tour default \`z-index\` not follow \`zIndexPopup\` token issue. 
-- [**fix**] **ColorPicker** 🐞 Fix Calendar \`locale\` should override \`locale\` from ConfigProvider. 
-- [**fix**] **ColorPicker** 🐞 Fix Spin align issue when setting \`percent\`. 
-- [**fix**] **ColorPicker** 🐞 Fix Tree switcher position not ping at top when title break the line. 
-- [other] **ColorPicker** 🌐 Locales
-- [other] **TypeScript** - 🤖 Refine Table all Record types from any to Object. [-jia-nan](https://github.com/li-jia-nan)
+- [**fix**] **ColorPicker** 🐞 Fix ColorPicker compile error of \`@ant-design/fast-color\`.
+- [**style**] **ColorPicker** 💄 Fix ColorPicker not adjust border style when under Space.Compact.
+- [**style**] **Table** 💄 Fix Table \`zIndexTableFixed\` token not support CSS var.
+- [**fix**] **FloatButton** 🐞 Fix FloatButton don't support \`zIndexPopupBase\` token.
+- [**fix**] **Typography** 🐞 Fix Typography \`tooltip\` not show with precision issue of \`ellipsis\`.
+- [**fix**] **Form** 🐞 Fix Form \`preserve={false}\` should not trigger \`shouldUpdate\` rerender.
+- [**fix**] **Tour** 🐞 Fix Tour default \`z-index\` not follow \`zIndexPopup\` token issue.
+- [**fix**] **Calendar** 🐞 Fix Calendar \`locale\` should override \`locale\` from ConfigProvider.
+- [**fix**] **Spin** 🐞 Fix Spin align issue when setting \`percent\`.
+- [**fix**] **Tree** 🐞 Fix Tree switcher position not ping at top when title break the line.
+- [**other**] **General** 🇦🇿 Fix missing spaces of \`az_AZ\` locale.
+- [**other**] **TypeScript** 🤖 Refine Table all Record types from any to Object.
 
 ### 5.20.0 (2024-08-03)
 
-- [**feature**] **ColorPicker** - 🛠 Replace ColorPicker internal \`/tinycolor\` with \`-design/fast-color\`.
-- [**feature**] **ColorPicker** - 🆕 ColorPicker support gradient color type and fix controlled mode not working.
-- [**fix**] **ColorPicker** - 🐞 Fix the issue where line-height is not effective in cssinjs mode for ColorPicker. 
-- [**fix**] **ColorPicker** - 🐞 Fix cursor disabled state for ColorPicker. [-ice](https://github.com/coding-ice)
-- [style] **ColorPicker** - 💄 Optimize ColorPicker when selecting a color from the \`transparent\` state, it defaults to using a bright color instead of black color to enhance the user interaction experience.
-- [**feature**] **ColorPicker** 🆕 ConfigProvider support indicator property for Spin. [-ice](https://github.com/coding-ice)
-- [**feature**] **ColorPicker** 🆕 Upload \`showUploadList\` support \`extra\` for additional content. 
-- [**feature**] **ColorPicker** 🆕 Tree support custom loading icon for tree nodes with new prop \`switcherLoadingIcon\`. [-ice](https://github.com/coding-ice)
-- [**feature**] **Slider** - 🆕 Slider support \`range.editable\` to dynamic add/remove handles.
-- [**feature**] **Slider** - 🆕 Slider \`range.editable\` support \`minCount\` and \`maxCount\`.
-- [**feature**] **Slider** 🆕 Support custom status render in QRCode. [-tang](https://github.com/kiner-tang)
-- [**feature**] **Slider** 🆕 Table component supports custom Filter dropdown box empty status. 
-- [**feature**] **Slider** 🆕 Allow user to add the Divider style of \`dashed\`, \`dotted\` or \`solid\`. [-08](https://github.com/pinaki-08)
-- [**feature**] **Slider** 🆕 InputNumber supports \`suffix\` prop. [-ice](https://github.com/coding-ice)
-- [**feature**] **Slider** 🆕 Input/TextArea/Mentions support \`onClear\` prop. [-jia-nan](https://github.com/li-jia-nan)
-- [other] **Slider** ⌨️ Optimize Input be changed repeatedly when hold the enter key in multi-mode. [rc-input#72](https://github.com/react-component/input/pull/72/files) 
-- [**fix**] **Slider** 🐞 Fix grouping columns does not apply sorting for Table. 
-- [**fix**] **Slider** 🐞 Fix Popover/PopConfirm/Tooltip with \`topLeft\`, \`topRight\`, \`bottomLeft\`, \`bottomRight\` zoom in transform origin not correct when target element width is too large.
-- [style] **Slider** 💄 Fix Tree filter node style lost. 
-- [other] **TypeScript** - 🤖 Component Token support string and number. 
-- [other] **TypeScript** - 🤖 Improve Radio export types. 
-- [other] **TypeScript** 🌐 Locales"
+- [**feature**] **ColorPicker** 🛠 Replace ColorPicker internal \`@ctrl/tinycolor\` with \`@ant-design/fast-color\`.
+- [**feature**] **ColorPicker** 🆕 ColorPicker support gradient color type and fix controlled mode not working.
+- [**fix**] **ColorPicker** 🐞 Fix the issue where line-height is not effective in cssinjs mode for ColorPicker.
+- [**fix**] **ColorPicker** 🐞 Fix cursor disabled state for ColorPicker.
+- [**style**] **ColorPicker** 💄 Optimize ColorPicker when selecting a color from the \`transparent\` state, it defaults to using a bright color instead of black color to enhance the user interaction experience.
+- [**feature**] **General** 🆕 ConfigProvider support indicator property for Spin.
+- [**feature**] **General** 🆕 Upload \`showUploadList\` support \`extra\` for additional content.
+- [**feature**] **General** 🆕 Tree support custom loading icon for tree nodes with new prop \`switcherLoadingIcon\`.
+- [**feature**] **Slider** 🆕 Slider support \`range.editable\` to dynamic add/remove handles.
+- [**feature**] **Slider** 🆕 Slider \`range.editable\` support \`minCount\` and \`maxCount\`.
+- [**feature**] **General** 🆕 Support custom status render in QRCode.
+- [**feature**] **General** 🆕 Table component supports custom Filter dropdown box empty status.
+- [**feature**] **General** 🆕 Allow user to add the Divider style of \`dashed\`, \`dotted\` or \`solid\`.
+- [**feature**] **General** 🆕 InputNumber supports \`suffix\` prop.
+- [**feature**] **General** 🆕 Input/TextArea/Mentions support \`onClear\` prop.
+- [**other**] **General** ⌨️ Optimize Input be changed repeatedly when hold the enter key in multi-mode.
+- [**fix**] **General** 🐞 Fix grouping columns does not apply sorting for Table.
+- [**fix**] **Popover** 🐞 Fix Popover/PopConfirm/Tooltip with \`topLeft\`, \`topRight\`, \`bottomLeft\`, \`bottomRight\` zoom in transform origin not correct when target element width is too large.
+- [**style**] **Tree** 💄 Fix Tree filter node style lost.
+- [**other**] **TypeScript** 🤖 Component Token support string and number.
+- [**other**] **TypeScript** 🤖 Improve Radio export types.
+- [**other**] **General** 🇪🇸 Improve Spanish translation.
+- [**other**] **General** 🇺🇦 Add missed translation in uk_UA."
 `;
 
 exports[`changelog > changelog 5.20.0..5.22.0 --format text 1`] = `
 "## 5.22.0 (2024-11-12)
 
-  🆕 Form - 🆕 Form.Item supports hiding labels. 
-  🐞 Form - 🐞 Form removes the div used to expand the error height, wraps errorDom and extraDom with a div, and sets a minimum height for the div. 
-  🐞 Form - 🐞 Fix the problem that \`onValuesChange\` is still triggered when the Form field triggers change but the value does not change. 
-  🆕 Form - 🆕 Form supports the focus property in scrollToFirstError when form validation fails. 
-  🆕 Table - 🆕 Table column filter drop-down box supports \`filterDropdownProps\`. 
-  🆕 Table - 🆕 Table \`expandedRowClassName\` supports string. [-jia-nan](https://github.com/li-jia-nan)
-  💄 Tree - 💄 Fix the problem of missing padding style for selected nodes in Tree. 
-  🆕 Tree - 🆕 Tree component Token adds \`nodeHoverColor\` and \`nodeSelectedColor\` support. 
-  🆕 Tree - 🆕 Tree adds \`indentSize\` token for custom indent width. 
-  🆕 DatePicker - 🆕 DatePicker supports prefix attribute. 
-  💄 DatePicker - 💄 Fixed the issue of DatePicker.RangePicker flashing when the mouse moves between cells. 
-  🆕 DatePicker - 🆕 In the \`Input.OTP\` component, add \`onInput\` event to get the value of each user input. At the same time, the relevant documentation has been updated. 
-  🐞 DatePicker - 🐞 Fixed the problem that Input.OTP cannot specify \`inputMode\`. [-rudzinski](https://github.com/alan-rudzinski)
-  🆕 DatePicker 🆕 ColorPicker supports \`disabledFormat\`. [-muzhi](https://github.com/su-muzhi)
-  🆕 DatePicker 🆕 Add \`cursor\` configuration item to the \`focus\` method of InputNumber component to control the cursor position. 
-  🆕 DatePicker 🆕 Cascader adds \`disabled\` attribute to disable all first-level directory items of the component. 
-  🆕 DatePicker 🆕 Descriptions supports single-line spreading. 
-  🆕 DatePicker 🆕 Select/TreeSelect/Cascader components add \`prefix\` property to support custom prefix. 
-  🐞 DatePicker 🐞 Fix the problem that the preview image class name is lost when setting \`ImageProps.preview.rootClassName\` in Image. 
-  🐞 DatePicker 🐞 Fixed the issue that the last item in the TimePicker panel column cannot be scrolled to the top. 
-  🐞 DatePicker 🐞 Fix TreeSelect dropdown height not enough. 
-  🐞 DatePicker 🐞 Fixed the issue that Typography is not updated immediately when the ConfigProvider language is switched. 
-  🐞 DatePicker 🐞 Fixed the issue that Upload \`itemRender\` calling \`action.preview\` will cause a crash. 
-  🐞 DatePicker 🐞 Fixed Splitter pseudo-element symbol issue. 
-  💄 DatePicker 💄 Optimize Collapse accessibility attribute and mouse hover style. 
-  💄 DatePicker 💄 Fix styling issue of Menu title content. [-ice](https://github.com/coding-ice)
-  🛠 TypeScript - 🤖 Upload exports type DraggerProps. 
-  🛠 TypeScript - 🤖 Add defaultValue property to TimePicker.RangePicker example. 
-  🛠 TypeScript - 🤖 Message Optimize the top type in message.config. 
-  🛠 TypeScript - 🤖 Optimize the TS definition of Tree and TreeSelect. 
+  🆕 Form Form.Item supports hiding labels.
+  🐞 Form Form removes the div used to expand the error height, wraps errorDom and extraDom with a div, and sets a minimum height for the div.
+  🐞 Form Fix the problem that \`onValuesChange\` is still triggered when the Form field triggers change but the value does not change.
+  🆕 Form Form supports the focus property in scrollToFirstError when form validation fails.
+  🆕 Table Table column filter drop-down box supports \`filterDropdownProps\`.
+  🆕 Table Table \`expandedRowClassName\` supports string .
+  💄 Tree Fix the problem of missing padding style for selected nodes in Tree.
+  🆕 Tree Tree component Token adds \`nodeHoverColor\` and \`nodeSelectedColor\` support.
+  🆕 Tree Tree adds \`indentSize\` token for custom indent width.
+  🆕 DatePicker DatePicker supports prefix attribute.
+  💄 DatePicker Fixed the issue of DatePicker.RangePicker flashing when the mouse moves between cells.
+  🆕 DatePicker In the \`Input.OTP\` component, add \`onInput\` event to get the value of each user input. At the same time, the relevant documentation has been updated.
+  🐞 DatePicker Fixed the problem that Input.OTP cannot specify \`inputMode\`.
+  🆕 General ColorPicker supports \`disabledFormat\`.
+  🆕 General Add \`cursor\` configuration item to the \`focus\` method of InputNumber component to control the cursor position.
+  🆕 General Cascader adds \`disabled\` attribute to disable all first-level directory items of the component.
+  🆕 General Descriptions supports single-line spreading.
+  🆕 General Select/TreeSelect/Cascader components add \`prefix\` property to support custom prefix.
+  🐞 General Fix the problem that the preview image class name is lost when setting \`ImageProps.preview.rootClassName\` in Image.
+  🐞 General Fixed the issue that the last item in the TimePicker panel column cannot be scrolled to the top.
+  🐞 TreeSelect Fix TreeSelect dropdown height not enough.
+  🐞 General Fixed the issue that Typography is not updated immediately when the ConfigProvider language is switched.
+  🐞 General Fixed the issue that Upload \`itemRender\` calling \`action.preview\` will cause a crash.
+  🐞 General Fixed Splitter pseudo-element symbol issue.
+  💄 General Optimize Collapse accessibility attribute and mouse hover style.
+  💄 General Fix styling issue of Menu title content.
+  🇵🇹 General Fix translation in Portuguese (pt_PT) localization file for better accuracy and consistency.
+  🇺🇿 General Optimize uz_UZ internationalization.
+  🤖 TypeScript Upload exports type DraggerProps.
+  🤖 TypeScript Add defaultValue property to TimePicker.RangePicker example.
+  🤖 TypeScript Message Optimize the top type in message.config.
+  🤖 TypeScript Optimize the TS definition of Tree and TreeSelect.
 
 ## 5.21.6 (2024-10-28)
 
-  🐞 Tree.DirectoryTree 🐞 Fix Tree.DirectoryTree interactive area not being a whole row.
-  🐞 the 🐞 Fix the Button icon was not vertically centered.
-  🐞 the 🐞 Fix the pointer style not set to \`not-allowed\` in the \`disabled\` state when \`variant\` of the Input was set to \`borderless\`. 
-  💄 Splitter - 💄 Improve the pre-rendered style of Splitter under SSR.
-  💄 Splitter - 💄 Increased the click area of ​​the Splitter collapse button to improve usability. 
-  💄 Splitter 💄 Improve Checkbox \`indeterminate\` to enhance accessibility experience. 
-  💄 Splitter 💄 Improve the \`title\` of the Empty preset svg image to improve accessibility experience.
+  🐞 Tree.DirectoryTree Fix Tree.DirectoryTree interactive area not being a whole row.
+  🐞 General Fix the Button icon was not vertically centered.
+  🐞 General Fix the pointer style not set to \`not-allowed\` in the \`disabled\` state when \`variant\` of the Input was set to \`borderless\`.
+  💄 Splitter Improve the pre-rendered style of Splitter under SSR.
+  💄 Splitter Increased the click area of ​​the Splitter collapse button to improve usability.
+  💄 Checkbox Improve Checkbox \`indeterminate\` to enhance accessibility experience.
+  💄 General Improve the \`title\` of the Empty preset svg image to improve accessibility experience.
 
 ## 5.21.5 (2024-10-21)
 
-  🐞 Cascader 🐞 Fix Cascader filter limitation not working when \`limit\` set to \`false\`. 
-  🐞 DatePicker 🐞 Fix DatePicker disabled items cannot response mouse events bug. [-mparticle](https://github.com/ajenkins-mparticle)
-  🐞 FloatButton 🐞 Fix FloatButton menu problem what is difficult to click. 
-  🐞 QRCode 🐞 Fix QRCode \`onRefresh\` property not working properly. [-tang](https://github.com/kiner-tang)
-  🐞 Typography 🐞 Fix Typography links cannot be selected by user. 
-  💄 Badge 💄 Fix Badge incorrect token of texts. 
-  💄 Layout 💄 Fix Layout lost styles of collapse button. 
-  🆕 Button 🛠 Improve Button event handler declaration. 
-  🆕 Splitter 🛠 Improve Splitter style token semantic name. 
+  🐞 Cascader Fix Cascader filter limitation not working when \`limit\` set to \`false\`.
+  🐞 DatePicker Fix DatePicker disabled items cannot response mouse events bug.
+  🐞 FloatButton Fix FloatButton menu problem what is difficult to click.
+  🐞 QRCode Fix QRCode \`onRefresh\` property not working properly.
+  🐞 Typography Fix Typography links cannot be selected by user.
+  💄 Badge Fix Badge incorrect token of texts.
+  💄 Layout Fix Layout lost styles of collapse button.
+  🛠 Button Improve Button event handler declaration.
+  🛠 Splitter Improve Splitter style token semantic name.
 
 ## 5.21.4 (2024-10-14)
 
-  🐞 General 🐞 Fixed Input.Search not applying the \`hoverBorderColor/activeBorderColor\` token for hover/active states. 
-  🐞 Tree 🐞 Fix Tree icon align issue. 
-  🐞 Splitter 🐞 Fix Splitter occasionally shows unnecessary scrollbars in nested combinations. 
-  💄 General 💄 Modify Button \`textHoverBg\` hover background to \`colorFillTertiary\`. [-ice](https://github.com/coding-ice)
-  🛠 TypeScript - 🤖 Improve type of Switch \`eventHandler\`. 
+  🐞 General Fixed Input.Search not applying the \`hoverBorderColor/activeBorderColor\` token for hover/active states.
+  🐞 Tree Fix Tree icon align issue.
+  🐞 Splitter Fix Splitter occasionally shows unnecessary scrollbars in nested combinations.
+  💄 General Modify Button \`textHoverBg\` hover background to \`colorFillTertiary\`.
+  🤖 TypeScript Improve type of Switch \`eventHandler\`.
 
 ## 5.21.3 (2024-10-09)
 
-  💄 General 💄 Added a scroll bar to Dropdown when having many items. [-Asdf](https://github.com/Cameron-Asdf)
-  🐞 Slider - 🐞 Fix Slider issue where the \`id\` prop is not supported.
-  🐞 Slider - 🐞 Fix Slider to address the issue causing \`useLayoutEffect does nothing on the server\` warning when \`extractStyle\` is invoked.
-  🐞 ColorPicker 🐞 Fix ColorPicker with gradient mode, sometimes handle color will be force sync back to first handle color issue. 
-  🐞 Table 🐞 Fix Table \`onChange\` function receiving incorrect sorter value. 
-  🐞 Splitter - 🐞 Fix the issue about throw a warning when Splitter nested in a hidden tab panel. [-tang](https://github.com/kiner-tang)
-  🐞 Splitter - 🐞 Fix the issue about Splitter had unexpected gaps in Flex. [-tang](https://github.com/kiner-tang)
-  🐞 Splitter 🐞 MISC: Restore \`react\` and \`react-dom\` peerDependencies. 
-  🛠 TypeScript - 🤖 Improve type of Slider \`eventName\`. 
+  💄 General Added a scroll bar to Dropdown when having many items.
+  🐞 Slider Fix Slider issue where the \`id\` prop is not supported.
+  🐞 Slider Fix Slider to address the issue causing \`useLayoutEffect does nothing on the server\` warning when \`extractStyle\` is invoked.
+  🐞 ColorPicker Fix ColorPicker with gradient mode, sometimes handle color will be force sync back to first handle color issue.
+  🐞 Table Fix Table \`onChange\` function receiving incorrect sorter value.
+  🐞 Splitter Fix the issue about throw a warning when Splitter nested in a hidden tab panel.
+  🐞 Splitter Fix the issue about Splitter had unexpected gaps in Flex.
+  🐞 General MISC: Restore \`react\` and \`react-dom\` peerDependencies.
+  🤖 TypeScript Improve type of Slider \`eventName\`.
 
 ## 5.21.2 (2024-10-01)
 
-  🐞 Typography 🐞 Revert to fix Typography \`copyable\` icon align issue. 
-  🐞 Tabs 🐞 Fix Tabs flicker when browser zoom is enabled. 
-  🐞 Select 🐞 Fix Select incorrect \`activeBorderColor\` token when variant is filled. [-ice](https://github.com/coding-ice)
-  🐞 General 🐞 Fixed Input.Search alignment issue between the input field and search button at different zoom levels. 
-  💄 General 💄 MISC: Tweak outline width of focus style from \`4px\` to \`3px\`. 
-  🐞 Splitter - 🐞 Fixed the issue with Splitter dragging abnormally on touch screen devices. 
-  💄 Splitter - 💄 Fixed Splitter.Panel style is invalid error. 
-  🗑 Splitter ⚡️ Remove TransButton in Table/Transfer/Typography. 
+  🐞 Typography Revert [#49221](https://github.com/ant-design/ant-design/pull/49221) to fix Typography \`copyable\` icon align issue.
+  🐞 Tabs Fix Tabs flicker when browser zoom is enabled.
+  🐞 Select Fix Select incorrect \`activeBorderColor\` token when variant is filled.
+  🐞 General Fixed Input.Search alignment issue between the input field and search button at different zoom levels.
+  💄 General MISC: Tweak outline width of focus style from \`4px\` to \`3px\`.
+  🐞 Splitter Fixed the issue with Splitter dragging abnormally on touch screen devices.
+  💄 Splitter Fixed Splitter.Panel style is invalid error.
+  ⚡️ General Remove TransButton in Table/Transfer/Typography.
 
 ## 5.21.1 (2024-09-25)
 
-  🐞 Button 🐞 Fix Button issue where \`type="link"\` incorrectly used \`colorPrimary\`. [-ice](https://github.com/coding-ice)
-  🐞 Button 🐞 Fix Button style class name weight issue that caused custom gradient styles to be overridden. [-ice](https://github.com/coding-ice)
-  🐞 Transfer 🐞 Fix Transfer width issue when customized as TableTransfer. 
+  🐞 Button Fix Button issue where \`type="link"\` incorrectly used \`colorPrimary\`.
+  🐞 Button Fix Button style class name weight issue that caused custom gradient styles to be overridden.
+  🐞 Transfer Fix Transfer width issue when customized as TableTransfer.
+  🇹🇷 General Add Turkish text for \`filterCheckall\` in Table component.
 
 ## 5.21.0 (2024-09-22)
 
-  💄 Button - 💄 Button adds \`textColor\`, \`textHoverColor\` and \` textActiveColor\` tokens. 
-  🆕 FloatButton - 🆕 FloatButton supports \`placement\` property, allowing menus to pop up from multiple directions. [-jia-nan](https://github.com/li-jia-nan)
-  🆕 FloatButton - 🆕 FloatButton supports \`htmlType\` prop. [-jia-nan](https://github.com/li-jia-nan)
-  💄 FloatButton - 💄 Unify FloatButton and FloatButton.Group button round style. 
-  💄 FloatButton - 💄 Manage FloatButton's \`z-index\` with \`useZIndex\` to improve compatibility with other popup components. [-jia-nan](https://github.com/li-jia-nan)
-  🆕 Menu - 🆕 Menu.Item and Dropdown's \`menu\` supports \`extra\` prop now. [-ice](https://github.com/coding-ice)
-  🐞 Menu - 🐞 Fix Menu \`popupStyle\` not working on SubMenu. 
-  🆕 Table - 🆕 Table supports \`minWidth\` for columns. 
-  🐞 Table - 🐞 Fix Table empty and shadow issues in virtual mode. 
-  🐞 Table - 🐞 Fix Table column selection issue where deselection was not possible under certain circumstances. 
-  🆕 Input - 🆕 Input.OTP support \`type\` to help handle some case need number only. 
-  🐞 Input - 🐞 Fix Select inside Input addon text color when Select is focused. 
-  🛠 Modal - ⌨️ Fix Modal throws warning \`avoid using aria-hidden on a focused element or its ancestor\`. 
-  🆕 Modal - 🆕 Modal supports \`closable.disabled\` prop now. 
-  🐞 Descriptions - 🐞 Fix Descriptions column is missing in some cases. 
-  🐞 Descriptions - 🐞 Revert to fix the issue where the popup layer component inside Descriptions is being cut off. 
-  🆕 Upload - 🆕 Upload will pass \`name\` prop to \`<input type="file" />\`. 
-  🆕 Upload - 🆕 Upload \`showUploadList.showXxxIcon\` accept a function value now. 
-  🐞 ColorPicker - 🐞 Fix ColorPicker when type hex input may not get correct color with precision issue. 
-  🐞 ColorPicker - 🐞 Adjust ColorPicker popup panel not lock by \`value\` to allow control mode with \`onChangeComplete\` scenarios. 
-  🐞 App - 🐞 Fixed App warn about \`zIndex\` too large when using the \`modal\` with having popup component method via \`useApp\`. 
-  🐞 App - 🐞 Fix App rtl style does not respect ConfigProvider direction prop. [-jia-nan](https://github.com/li-jia-nan)
-  🆕 Pagination - 🆕 Pagination \`showSizeChanger\` accepts Select props now. 
-  💄 Pagination - 💄 Remove Pagination default font family. 
-  💄 Select - 💄 Add more tokens for Select to customize hover/focus style. [-tang](https://github.com/kiner-tang)
-  🐞 Select - 🐞 Fix Select search text overlap with arrow icon. 
-  🐞 Select - 🐞 Fix Select extra background of clear icon when enable \`allowClear\` and \`variant="filled"\`. 
-  🆕 Select 🆕 Segmented adds \`vertical\` property and improves accessibility. 
-  🆕 Select 🆕 Radio.Group supports \`block\` prop now. 
-  🆕 Select 🆕 ConfigProvider supports configuring the \`className\` and \`style\` properties of the Splitter component. [-jia-nan](https://github.com/li-jia-nan)
-  🆕 Select 🆕 Image add \`onActive\` to \`toolbarRender\` for toggling images. 
-  🆕 Select 🆕 Add ref on List component. 
-  🆕 Select 🆕 Collapse support \`classNames\` and \`styles\` for semantic style customization. 
-  💄 Select 💄 Make Skeleton.Node custom node by remove it's default icon children. 
-  🐞 Select 🐞 Fix Layout.Sider can not modify theme when used alone. 
-  🐞 Select 🐞 Fix Typography \`copyable\` with array \`children\` has additional \`,\` string issue. 
-  🐞 Select 🐞 Fix Tour where long title will overlap with close button. [-tang](https://github.com/kiner-tang)
-  🛠 Select 🌐 Localization
-  🛠 TypeScript - 🤖 Checkbox adds onFocus\` and \`onBlur\` in type definition. 
-  🛠 TypeScript - 🤖 Fix Badge property type definition to support passing mouse events. 
+  🔥 General **Introduce the new Splitter component**, draggale split panel.
+  🔥 Button Button supports \`variant\` and \`color\` properties for more combination styles.
+  💄 Button Button adds \`textColor\`, \`textHoverColor\` and \` textActiveColor\` tokens.
+  🆕 FloatButton FloatButton supports \`placement\` property, allowing menus to pop up from multiple directions.
+  🆕 FloatButton FloatButton supports \`htmlType\` prop.
+  💄 FloatButton Unify FloatButton and FloatButton.Group button round style.
+  💄 FloatButton Unify FloatButton's \`z-index\` with \`useZIndex\` to improve compatibility with other popup components.
+  🆕 Menu Menu.Item and Dropdown's \`menu\` supports \`extra\` prop now.
+  🐞 Menu Fix Menu \`popupStyle\` not working on SubMenu.
+  🆕 Table Table supports \`minWidth\` for columns.
+  🐞 Table Fix Table empty and shadow issues in virtual mode.
+  🐞 Table Fix Table column selection issue where deselection was not possible under certain circumstances.
+  🆕 Input Input.OTP support \`type\` to help handle some case need number only.
+  🐞 Input Fix Select inside Input addon text color when Select is focused.
+  ⌨️ Modal Fix Modal throws warning \`avoid using aria-hidden on a focused element or its ancestor\`.
+  🆕 Modal Modal supports \`closable.disabled\` prop now.
+  🐞 Descriptions Fix Descriptions column is missing in some cases.
+  🐞 Descriptions Revert [#49946](https://github.com/ant-design/ant-design/pull/49946) to fix the issue where the popup layer component inside Descriptions is being cut off.
+  🆕 Upload Upload will pass \`name\` prop to \`<input type="file" />\`.
+  🆕 Upload Upload \`showUploadList.showXxxIcon\` accept a function value now.
+  🐞 ColorPicker Fix ColorPicker when type hex input may not get correct color with precision issue.
+  🐞 ColorPicker Adjust ColorPicker popup panel not lock by \`value\` to allow control mode with \`onChangeComplete\` scenarios.
+  🐞 App Fixed App warn about \`zIndex\` too large when using the \`modal\` with having popup component method via \`useApp\`.
+  🐞 App Fix App rtl style does not respect ConfigProvider direction prop.
+  🆕 Pagination Pagination \`showSizeChanger\` accepts Select props now.
+  💄 Pagination Remove Pagination default font family.
+  💄 Select Add more tokens for Select to customize hover/focus style.
+  🐞 Select Fix Select search text overlap with arrow icon.
+  🐞 Select Fix Select extra background of clear icon when enable \`allowClear\` and \`variant="filled"\`.
+  🆕 General Segmented adds \`vertical\` property and improves accessibility.
+  🆕 General Radio.Group supports \`block\` prop now.
+  🆕 General ConfigProvider supports configuring the \`className\` and \`style\` properties of the Splitter component.
+  🆕 General Image add \`onActive\` to \`toolbarRender\` for toggling images .
+  🆕 General Add ref on List component.
+  🆕 General Collapse support \`classNames\` and \`styles\` for semantic style customization.
+  💄 General Make Skeleton.Node custom node by remove it's default icon children.
+  🐞 Layout.Sider Fix Layout.Sider can not modify theme when used alone.
+  🐞 Typography Fix Typography \`copyable\` with array \`children\` has additional \`,\` string issue.
+  🐞 Tour Fix Tour where long title will overlap with close button.
+  🇯🇵 General Added \`ja_JP\` locale for DatePicker's \`shortWeekDays\` and \`shortMonths\` text.
+  🇪🇬 General Added Arabic \`ar_EG\` text for Image preview feature.
+  🇬🇷 General Added Greek text for the Form component.
+  🇪🇸 General Added Spanish \`es_ES\` text for the Tour component.
+  🤖 TypeScript Checkbox adds onFocus\` and \`onBlur\` in type definition.
+  🤖 TypeScript Fix Badge property type definition to support passing mouse events.
 
 ## 5.20.6 (2024-09-09)
 
-  🐞 Menu 🐞 Improve Menu collapse animation smoothness. 
-  🐞 Table 🐞 Fix Table cell overflow bug if edit with virtual scroll. 
-  🐞 Input.Search 🐞 Fix Input.Search button radius not changing with \`size\`. 
-  🐞 Form 🐞 Fix Form password still can be toggle show/hide even if disabled. 
-  🐞 wrap 🐞 Revert to fix wrap behavior for Dropdown, and re-fix wrap when out of screen edge. 
-  💄 Badge 💄 Fix Badge background transition when mouse out. [-ice](https://github.com/coding-ice)
-  🛠 TypeScript - 🤖 Fix Collapse types for \`onChange\` arguments. 
+  🐞 Menu Improve Menu collapse animation smoothness.
+  🐞 Table Fix Table cell overflow bug if edit with virtual scroll.
+  🐞 Input.Search Fix Input.Search button radius not changing with \`size\`.
+  🐞 Form Fix Form password still can be toggle show/hide even if disabled.
+  🐞 General Revert [#49899](https://github.com/ant-design/ant-design/pull/49899) to fix wrap behavior for Dropdown, and re-fix wrap when out of screen edge.
+  💄 Badge Fix Badge background transition when mouse out.
+  🤖 TypeScript Fix Collapse types for \`onChange\` arguments.
 
 ## 5.20.5 (2024-09-03)
 
-  🆕 internal 🛠 Adjust Tree & TreeSelect \`defaultExpandAll\` logic to only add internal \`expandedKeys\` which \`treeNode\` has children instead to avoid perf issue when with large data or \`loadData\` case. 
-  🐞 Cascader 🐞 Fix Cascader not show parent option in search when using \`multiple\`.
-  🐞 Typography 🐞 Fix Typography \`ellipsis.tooltip.title\` with ReactNode will cause dead loop. 
+  🛠 General Adjust Tree & TreeSelect \`defaultExpandAll\` logic to only add internal \`expandedKeys\` which \`treeNode\` has children instead to avoid perf issue when with large data or \`loadData\` case.
+  🐞 Cascader Fix Cascader not show parent option in search when using \`multiple\`.
+  🐞 Typography Fix Typography \`ellipsis.tooltip.title\` with ReactNode will cause dead loop.
 
 ## 5.20.4 (2024-09-02)
 
-  🐞 Menu - 🐞 Fix Menu token \`itemPaddingInline inoperative\` not working. [-ice](https://github.com/coding-ice)
-  🐞 Menu - 🐞 Fix Menu missing \`hover\` transition style. 
-  💄 Menu 💄 Badge add transition effect to count node. 
-  💄 Menu 💄 Fix Table column header move with unexpected transition. 
-  🆕 Menu 🛠 Refactor Typography code to optimize internal logic. 
-  🐞 Menu 🐞 Disable the Rate component within Form.Item when the form is disabled. 
-  🛠 Menu 🌐 Patch tr_TR \`Transfer.deselectAll\` locale. [-ice](https://github.com/coding-ice)
+  🐞 Menu Fix Menu token \`itemPaddingInline inoperative\` not working.
+  🐞 Menu Fix Menu missing \`hover\` transition style.
+  💄 General Badge add transition effect to count node.
+  💄 Table Fix Table column header move with unexpected transition.
+  🛠 Typography Refactor Typography code to optimize internal logic.
+  🐞 General Disable the Rate component within Form.Item when the form is disabled.
+  🌐 General Patch tr_TR \`Transfer.deselectAll\` locale.
 
 ## 5.20.3 (2024-08-26)
 
-  🐞 Typography 🐞 Refactor Typography native css ellipsis measure logic to handle precision edge case. 
-  🐞 ColorPicker 🐞 Fix ColorPicker \`onChangeComplete\` not correct when click directly without move on the picker panel. 
-  🐞 FloatButton.Group 🐞 Fix FloatButton.Group with controlled mode warning for nest updating issue. 
+  🐞 Typography Refactor Typography native css ellipsis measure logic to handle precision edge case.
+  🐞 ColorPicker Fix ColorPicker \`onChangeComplete\` not correct when click directly without move on the picker panel.
+  🐞 FloatButton.Group Fix FloatButton.Group with controlled mode warning for nest updating issue.
 
 ## 5.20.2 (2024-08-19)
 
-  💄 the 💄 Fix the suffix style problem of InputNumber without control. [-ice](https://github.com/coding-ice)
-  🆕 General 🆕 Form \`rule.message\` supports skipping variable substitution through \`\\\\\${}\`. 
-  🐞 General 🐞 Fixed the issue where the rounded corners of the trigger element are missing when the FloatButton component has shape="square" and in menu mode when the menu pops up. [-jia-nan](https://github.com/li-jia-nan)
-  🐞 General 🐞 Fixed the problem that Upload.Dragger does not work when dragging and dropping upload folders. 
-  🐞 General 🐞 Fixed the issue where the arrow icon disappears after hovering when Select specifies \`getPopcontainer={node=node.parentNode}\`. 
-  🐞 General 🐞 Fixed the arrow misalignment error when Popover sets the \`arrow.pointAtCenter\` property. 
-  🛠 TypeScript - 🤖 Roll back the Table partial generic constraint object to any to reduce break changes caused by. 
+  💄 General Fix the suffix style problem of InputNumber without control.
+  🆕 General Form \`rule.message\` supports skipping variable substitution through \`\\\\\${}\`.
+  🐞 General Fixed the issue where the rounded corners of the trigger element are missing when the FloatButton component has shape="square" and in menu mode when the menu pops up.
+  🐞 General Fixed the problem that Upload.Dragger does not work when dragging and dropping upload folders.
+  🐞 General Fixed the issue where the arrow icon disappears after hovering when Select specifies \`getPopcontainer={node=node.parentNode}\`.
+  🐞 General Fixed the arrow misalignment error when Popover sets the \`arrow.pointAtCenter\` property.
+  📖 General Transfer adds Russian and Ukrainian localization copy.
+  🤖 TypeScript Roll back the Table partial generic constraint object to any to reduce break changes caused by [#50351](https://github.com/ant-design/ant-design/pull/50351).
 
 ## 5.20.1 (2024-08-11)
 
-  🐞 ColorPicker - 🐞 Fix ColorPicker compile error of \`-design/fast-color\`. 
-  💄 ColorPicker - 💄 Fix ColorPicker not adjust border style when under Space.Compact. 
-  💄 ColorPicker 💄 Fix Table \`zIndexTableFixed\` token not support CSS var. [-jia-nan](https://github.com/li-jia-nan)
-  🐞 ColorPicker 🐞 Fix FloatButton don't support \`zIndexPopupBase\` token. [-io](https://github.com/Yuzu-io)
-  🐞 ColorPicker 🐞 Fix Typography \`tooltip\` not show with precision issue of \`ellipsis\`. 
-  🐞 ColorPicker 🐞 Fix Form \`preserve={false}\` should not trigger \`shouldUpdate\` rerender. 
-  🐞 ColorPicker 🐞 Fix Tour default \`z-index\` not follow \`zIndexPopup\` token issue. 
-  🐞 ColorPicker 🐞 Fix Calendar \`locale\` should override \`locale\` from ConfigProvider. 
-  🐞 ColorPicker 🐞 Fix Spin align issue when setting \`percent\`. 
-  🐞 ColorPicker 🐞 Fix Tree switcher position not ping at top when title break the line. 
-  🛠 ColorPicker 🌐 Locales
-  🛠 TypeScript - 🤖 Refine Table all Record types from any to Object. [-jia-nan](https://github.com/li-jia-nan)
+  🐞 ColorPicker Fix ColorPicker compile error of \`@ant-design/fast-color\`.
+  💄 ColorPicker Fix ColorPicker not adjust border style when under Space.Compact.
+  💄 Table Fix Table \`zIndexTableFixed\` token not support CSS var.
+  🐞 FloatButton Fix FloatButton don't support \`zIndexPopupBase\` token.
+  🐞 Typography Fix Typography \`tooltip\` not show with precision issue of \`ellipsis\`.
+  🐞 Form Fix Form \`preserve={false}\` should not trigger \`shouldUpdate\` rerender.
+  🐞 Tour Fix Tour default \`z-index\` not follow \`zIndexPopup\` token issue.
+  🐞 Calendar Fix Calendar \`locale\` should override \`locale\` from ConfigProvider.
+  🐞 Spin Fix Spin align issue when setting \`percent\`.
+  🐞 Tree Fix Tree switcher position not ping at top when title break the line.
+  🇦🇿 General Fix missing spaces of \`az_AZ\` locale.
+  🤖 TypeScript Refine Table all Record types from any to Object.
 
 ## 5.20.0 (2024-08-03)
 
-  🆕 ColorPicker - 🛠 Replace ColorPicker internal \`/tinycolor\` with \`-design/fast-color\`.
-  🆕 ColorPicker - 🆕 ColorPicker support gradient color type and fix controlled mode not working.
-  🐞 ColorPicker - 🐞 Fix the issue where line-height is not effective in cssinjs mode for ColorPicker. 
-  🐞 ColorPicker - 🐞 Fix cursor disabled state for ColorPicker. [-ice](https://github.com/coding-ice)
-  💄 ColorPicker - 💄 Optimize ColorPicker when selecting a color from the \`transparent\` state, it defaults to using a bright color instead of black color to enhance the user interaction experience.
-  🆕 ColorPicker 🆕 ConfigProvider support indicator property for Spin. [-ice](https://github.com/coding-ice)
-  🆕 ColorPicker 🆕 Upload \`showUploadList\` support \`extra\` for additional content. 
-  🆕 ColorPicker 🆕 Tree support custom loading icon for tree nodes with new prop \`switcherLoadingIcon\`. [-ice](https://github.com/coding-ice)
-  🆕 Slider - 🆕 Slider support \`range.editable\` to dynamic add/remove handles.
-  🆕 Slider - 🆕 Slider \`range.editable\` support \`minCount\` and \`maxCount\`.
-  🆕 Slider 🆕 Support custom status render in QRCode. [-tang](https://github.com/kiner-tang)
-  🆕 Slider 🆕 Table component supports custom Filter dropdown box empty status. 
-  🆕 Slider 🆕 Allow user to add the Divider style of \`dashed\`, \`dotted\` or \`solid\`. [-08](https://github.com/pinaki-08)
-  🆕 Slider 🆕 InputNumber supports \`suffix\` prop. [-ice](https://github.com/coding-ice)
-  🆕 Slider 🆕 Input/TextArea/Mentions support \`onClear\` prop. [-jia-nan](https://github.com/li-jia-nan)
-  🛠 Slider ⌨️ Optimize Input be changed repeatedly when hold the enter key in multi-mode. [rc-input#72](https://github.com/react-component/input/pull/72/files) 
-  🐞 Slider 🐞 Fix grouping columns does not apply sorting for Table. 
-  🐞 Slider 🐞 Fix Popover/PopConfirm/Tooltip with \`topLeft\`, \`topRight\`, \`bottomLeft\`, \`bottomRight\` zoom in transform origin not correct when target element width is too large.
-  💄 Slider 💄 Fix Tree filter node style lost. 
-  🛠 TypeScript - 🤖 Component Token support string and number. 
-  🛠 TypeScript - 🤖 Improve Radio export types. 
-  🛠 TypeScript 🌐 Locales"
+  🛠 ColorPicker Replace ColorPicker internal \`@ctrl/tinycolor\` with \`@ant-design/fast-color\`.
+  🆕 ColorPicker ColorPicker support gradient color type and fix controlled mode not working.
+  🐞 ColorPicker Fix the issue where line-height is not effective in cssinjs mode for ColorPicker.
+  🐞 ColorPicker Fix cursor disabled state for ColorPicker.
+  💄 ColorPicker Optimize ColorPicker when selecting a color from the \`transparent\` state, it defaults to using a bright color instead of black color to enhance the user interaction experience.
+  🆕 General ConfigProvider support indicator property for Spin.
+  🆕 General Upload \`showUploadList\` support \`extra\` for additional content.
+  🆕 General Tree support custom loading icon for tree nodes with new prop \`switcherLoadingIcon\`.
+  🆕 Slider Slider support \`range.editable\` to dynamic add/remove handles.
+  🆕 Slider Slider \`range.editable\` support \`minCount\` and \`maxCount\`.
+  🆕 General Support custom status render in QRCode.
+  🆕 General Table component supports custom Filter dropdown box empty status.
+  🆕 General Allow user to add the Divider style of \`dashed\`, \`dotted\` or \`solid\`.
+  🆕 General InputNumber supports \`suffix\` prop.
+  🆕 General Input/TextArea/Mentions support \`onClear\` prop.
+  ⌨️ General Optimize Input be changed repeatedly when hold the enter key in multi-mode.
+  🐞 General Fix grouping columns does not apply sorting for Table.
+  🐞 Popover Fix Popover/PopConfirm/Tooltip with \`topLeft\`, \`topRight\`, \`bottomLeft\`, \`bottomRight\` zoom in transform origin not correct when target element width is too large.
+  💄 Tree Fix Tree filter node style lost.
+  🤖 TypeScript Component Token support string and number.
+  🤖 TypeScript Improve Radio export types.
+  🇪🇸 General Improve Spanish translation.
+  🇺🇦 General Add missed translation in uk_UA."
 `;
 
 exports[`changelog > changelog 5.21.0 --format json 1`] = `
@@ -2576,204 +2472,229 @@ exports[`changelog > changelog 5.21.0 --format json 1`] = `
     "date": "2024-09-22",
     "changes": [
       {
+        "component": "General",
+        "type": "feature",
+        "description": "🔥 **Introduce the new Splitter component**, draggale split panel."
+      },
+      {
+        "component": "Button",
+        "type": "feature",
+        "description": "🔥 Button supports \`variant\` and \`color\` properties for more combination styles."
+      },
+      {
         "component": "Button",
         "type": "style",
-        "description": "- 💄 Button adds \`textColor\`, \`textHoverColor\` and \` textActiveColor\` tokens. "
+        "description": "💄 Button adds \`textColor\`, \`textHoverColor\` and \` textActiveColor\` tokens."
       },
       {
         "component": "FloatButton",
         "type": "feature",
-        "description": "- 🆕 FloatButton supports \`placement\` property, allowing menus to pop up from multiple directions. [-jia-nan](https://github.com/li-jia-nan)"
+        "description": "🆕 FloatButton supports \`placement\` property, allowing menus to pop up from multiple directions."
       },
       {
         "component": "FloatButton",
         "type": "feature",
-        "description": "- 🆕 FloatButton supports \`htmlType\` prop. [-jia-nan](https://github.com/li-jia-nan)"
+        "description": "🆕 FloatButton supports \`htmlType\` prop."
       },
       {
         "component": "FloatButton",
         "type": "style",
-        "description": "- 💄 Unify FloatButton and FloatButton.Group button round style. "
+        "description": "💄 Unify FloatButton and FloatButton.Group button round style."
       },
       {
         "component": "FloatButton",
         "type": "style",
-        "description": "- 💄 Manage FloatButton's \`z-index\` with \`useZIndex\` to improve compatibility with other popup components. [-jia-nan](https://github.com/li-jia-nan)"
+        "description": "💄 Unify FloatButton's \`z-index\` with \`useZIndex\` to improve compatibility with other popup components."
       },
       {
         "component": "Menu",
         "type": "feature",
-        "description": "- 🆕 Menu.Item and Dropdown's \`menu\` supports \`extra\` prop now. [-ice](https://github.com/coding-ice)"
+        "description": "🆕 Menu.Item and Dropdown's \`menu\` supports \`extra\` prop now."
       },
       {
         "component": "Menu",
         "type": "fix",
-        "description": "- 🐞 Fix Menu \`popupStyle\` not working on SubMenu. "
+        "description": "🐞 Fix Menu \`popupStyle\` not working on SubMenu."
       },
       {
         "component": "Table",
         "type": "feature",
-        "description": "- 🆕 Table supports \`minWidth\` for columns. "
+        "description": "🆕 Table supports \`minWidth\` for columns."
       },
       {
         "component": "Table",
         "type": "fix",
-        "description": "- 🐞 Fix Table empty and shadow issues in virtual mode. "
+        "description": "🐞 Fix Table empty and shadow issues in virtual mode."
       },
       {
         "component": "Table",
         "type": "fix",
-        "description": "- 🐞 Fix Table column selection issue where deselection was not possible under certain circumstances. "
+        "description": "🐞 Fix Table column selection issue where deselection was not possible under certain circumstances."
       },
       {
         "component": "Input",
         "type": "feature",
-        "description": "- 🆕 Input.OTP support \`type\` to help handle some case need number only. "
+        "description": "🆕 Input.OTP support \`type\` to help handle some case need number only."
       },
       {
         "component": "Input",
         "type": "fix",
-        "description": "- 🐞 Fix Select inside Input addon text color when Select is focused. "
+        "description": "🐞 Fix Select inside Input addon text color when Select is focused."
       },
       {
         "component": "Modal",
         "type": "other",
-        "description": "- ⌨️ Fix Modal throws warning \`avoid using aria-hidden on a focused element or its ancestor\`. "
+        "description": "⌨️ Fix Modal throws warning \`avoid using aria-hidden on a focused element or its ancestor\`."
       },
       {
         "component": "Modal",
         "type": "feature",
-        "description": "- 🆕 Modal supports \`closable.disabled\` prop now. "
+        "description": "🆕 Modal supports \`closable.disabled\` prop now."
       },
       {
         "component": "Descriptions",
         "type": "fix",
-        "description": "- 🐞 Fix Descriptions column is missing in some cases. "
+        "description": "🐞 Fix Descriptions column is missing in some cases."
       },
       {
         "component": "Descriptions",
         "type": "fix",
-        "description": "- 🐞 Revert to fix the issue where the popup layer component inside Descriptions is being cut off. "
+        "description": "🐞 Revert [#49946](https://github.com/ant-design/ant-design/pull/49946) to fix the issue where the popup layer component inside Descriptions is being cut off."
       },
       {
         "component": "Upload",
         "type": "feature",
-        "description": "- 🆕 Upload will pass \`name\` prop to \`<input type=\\"file\\" />\`. "
+        "description": "🆕 Upload will pass \`name\` prop to \`<input type=\\"file\\" />\`."
       },
       {
         "component": "Upload",
         "type": "feature",
-        "description": "- 🆕 Upload \`showUploadList.showXxxIcon\` accept a function value now. "
+        "description": "🆕 Upload \`showUploadList.showXxxIcon\` accept a function value now."
       },
       {
         "component": "ColorPicker",
         "type": "fix",
-        "description": "- 🐞 Fix ColorPicker when type hex input may not get correct color with precision issue. "
+        "description": "🐞 Fix ColorPicker when type hex input may not get correct color with precision issue."
       },
       {
         "component": "ColorPicker",
         "type": "fix",
-        "description": "- 🐞 Adjust ColorPicker popup panel not lock by \`value\` to allow control mode with \`onChangeComplete\` scenarios. "
+        "description": "🐞 Adjust ColorPicker popup panel not lock by \`value\` to allow control mode with \`onChangeComplete\` scenarios."
       },
       {
         "component": "App",
         "type": "fix",
-        "description": "- 🐞 Fixed App warn about \`zIndex\` too large when using the \`modal\` with having popup component method via \`useApp\`. "
+        "description": "🐞 Fixed App warn about \`zIndex\` too large when using the \`modal\` with having popup component method via \`useApp\`."
       },
       {
         "component": "App",
         "type": "fix",
-        "description": "- 🐞 Fix App rtl style does not respect ConfigProvider direction prop. [-jia-nan](https://github.com/li-jia-nan)"
+        "description": "🐞 Fix App rtl style does not respect ConfigProvider direction prop."
       },
       {
         "component": "Pagination",
         "type": "feature",
-        "description": "- 🆕 Pagination \`showSizeChanger\` accepts Select props now. "
+        "description": "🆕 Pagination \`showSizeChanger\` accepts Select props now."
       },
       {
         "component": "Pagination",
         "type": "style",
-        "description": "- 💄 Remove Pagination default font family. "
+        "description": "💄 Remove Pagination default font family."
       },
       {
         "component": "Select",
         "type": "style",
-        "description": "- 💄 Add more tokens for Select to customize hover/focus style. [-tang](https://github.com/kiner-tang)"
+        "description": "💄 Add more tokens for Select to customize hover/focus style."
       },
       {
         "component": "Select",
         "type": "fix",
-        "description": "- 🐞 Fix Select search text overlap with arrow icon. "
+        "description": "🐞 Fix Select search text overlap with arrow icon."
       },
       {
         "component": "Select",
         "type": "fix",
-        "description": "- 🐞 Fix Select extra background of clear icon when enable \`allowClear\` and \`variant=\\"filled\\"\`. "
+        "description": "🐞 Fix Select extra background of clear icon when enable \`allowClear\` and \`variant=\\"filled\\"\`."
       },
       {
-        "component": "Select",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 Segmented adds \`vertical\` property and improves accessibility. "
+        "description": "🆕 Segmented adds \`vertical\` property and improves accessibility."
       },
       {
-        "component": "Select",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 Radio.Group supports \`block\` prop now. "
+        "description": "🆕 Radio.Group supports \`block\` prop now."
       },
       {
-        "component": "Select",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 ConfigProvider supports configuring the \`className\` and \`style\` properties of the Splitter component. [-jia-nan](https://github.com/li-jia-nan)"
+        "description": "🆕 ConfigProvider supports configuring the \`className\` and \`style\` properties of the Splitter component."
       },
       {
-        "component": "Select",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 Image add \`onActive\` to \`toolbarRender\` for toggling images. "
+        "description": "🆕 Image add \`onActive\` to \`toolbarRender\` for toggling images ."
       },
       {
-        "component": "Select",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 Add ref on List component. "
+        "description": "🆕 Add ref on List component."
       },
       {
-        "component": "Select",
+        "component": "General",
         "type": "feature",
-        "description": "🆕 Collapse support \`classNames\` and \`styles\` for semantic style customization. "
+        "description": "🆕 Collapse support \`classNames\` and \`styles\` for semantic style customization."
       },
       {
-        "component": "Select",
+        "component": "General",
         "type": "style",
-        "description": "💄 Make Skeleton.Node custom node by remove it's default icon children. "
+        "description": "💄 Make Skeleton.Node custom node by remove it's default icon children."
       },
       {
-        "component": "Select",
+        "component": "Layout.Sider",
         "type": "fix",
-        "description": "🐞 Fix Layout.Sider can not modify theme when used alone. "
+        "description": "🐞 Fix Layout.Sider can not modify theme when used alone."
       },
       {
-        "component": "Select",
+        "component": "Typography",
         "type": "fix",
-        "description": "🐞 Fix Typography \`copyable\` with array \`children\` has additional \`,\` string issue. "
+        "description": "🐞 Fix Typography \`copyable\` with array \`children\` has additional \`,\` string issue."
       },
       {
-        "component": "Select",
+        "component": "Tour",
         "type": "fix",
-        "description": "🐞 Fix Tour where long title will overlap with close button. [-tang](https://github.com/kiner-tang)"
+        "description": "🐞 Fix Tour where long title will overlap with close button."
       },
       {
-        "component": "Select",
+        "component": "General",
         "type": "other",
-        "description": "🌐 Localization"
+        "description": "🇯🇵 Added \`ja_JP\` locale for DatePicker's \`shortWeekDays\` and \`shortMonths\` text."
+      },
+      {
+        "component": "General",
+        "type": "other",
+        "description": "🇪🇬 Added Arabic \`ar_EG\` text for Image preview feature."
+      },
+      {
+        "component": "General",
+        "type": "other",
+        "description": "🇬🇷 Added Greek text for the Form component."
+      },
+      {
+        "component": "General",
+        "type": "other",
+        "description": "🇪🇸 Added Spanish \`es_ES\` text for the Tour component."
       },
       {
         "component": "TypeScript",
         "type": "other",
-        "description": "- 🤖 Checkbox adds onFocus\` and \`onBlur\` in type definition. "
+        "description": "🤖 Checkbox adds onFocus\` and \`onBlur\` in type definition."
       },
       {
         "component": "TypeScript",
         "type": "other",
-        "description": "- 🤖 Fix Badge property type definition to support passing mouse events. "
+        "description": "🤖 Fix Badge property type definition to support passing mouse events."
       }
     ]
   }
@@ -2783,91 +2704,101 @@ exports[`changelog > changelog 5.21.0 --format json 1`] = `
 exports[`changelog > changelog 5.21.0 --format markdown 1`] = `
 "### 5.21.0 (2024-09-22)
 
-- [style] **Button** - 💄 Button adds \`textColor\`, \`textHoverColor\` and \` textActiveColor\` tokens. 
-- [**feature**] **FloatButton** - 🆕 FloatButton supports \`placement\` property, allowing menus to pop up from multiple directions. [-jia-nan](https://github.com/li-jia-nan)
-- [**feature**] **FloatButton** - 🆕 FloatButton supports \`htmlType\` prop. [-jia-nan](https://github.com/li-jia-nan)
-- [style] **FloatButton** - 💄 Unify FloatButton and FloatButton.Group button round style. 
-- [style] **FloatButton** - 💄 Manage FloatButton's \`z-index\` with \`useZIndex\` to improve compatibility with other popup components. [-jia-nan](https://github.com/li-jia-nan)
-- [**feature**] **Menu** - 🆕 Menu.Item and Dropdown's \`menu\` supports \`extra\` prop now. [-ice](https://github.com/coding-ice)
-- [**fix**] **Menu** - 🐞 Fix Menu \`popupStyle\` not working on SubMenu. 
-- [**feature**] **Table** - 🆕 Table supports \`minWidth\` for columns. 
-- [**fix**] **Table** - 🐞 Fix Table empty and shadow issues in virtual mode. 
-- [**fix**] **Table** - 🐞 Fix Table column selection issue where deselection was not possible under certain circumstances. 
-- [**feature**] **Input** - 🆕 Input.OTP support \`type\` to help handle some case need number only. 
-- [**fix**] **Input** - 🐞 Fix Select inside Input addon text color when Select is focused. 
-- [other] **Modal** - ⌨️ Fix Modal throws warning \`avoid using aria-hidden on a focused element or its ancestor\`. 
-- [**feature**] **Modal** - 🆕 Modal supports \`closable.disabled\` prop now. 
-- [**fix**] **Descriptions** - 🐞 Fix Descriptions column is missing in some cases. 
-- [**fix**] **Descriptions** - 🐞 Revert to fix the issue where the popup layer component inside Descriptions is being cut off. 
-- [**feature**] **Upload** - 🆕 Upload will pass \`name\` prop to \`<input type="file" />\`. 
-- [**feature**] **Upload** - 🆕 Upload \`showUploadList.showXxxIcon\` accept a function value now. 
-- [**fix**] **ColorPicker** - 🐞 Fix ColorPicker when type hex input may not get correct color with precision issue. 
-- [**fix**] **ColorPicker** - 🐞 Adjust ColorPicker popup panel not lock by \`value\` to allow control mode with \`onChangeComplete\` scenarios. 
-- [**fix**] **App** - 🐞 Fixed App warn about \`zIndex\` too large when using the \`modal\` with having popup component method via \`useApp\`. 
-- [**fix**] **App** - 🐞 Fix App rtl style does not respect ConfigProvider direction prop. [-jia-nan](https://github.com/li-jia-nan)
-- [**feature**] **Pagination** - 🆕 Pagination \`showSizeChanger\` accepts Select props now. 
-- [style] **Pagination** - 💄 Remove Pagination default font family. 
-- [style] **Select** - 💄 Add more tokens for Select to customize hover/focus style. [-tang](https://github.com/kiner-tang)
-- [**fix**] **Select** - 🐞 Fix Select search text overlap with arrow icon. 
-- [**fix**] **Select** - 🐞 Fix Select extra background of clear icon when enable \`allowClear\` and \`variant="filled"\`. 
-- [**feature**] **Select** 🆕 Segmented adds \`vertical\` property and improves accessibility. 
-- [**feature**] **Select** 🆕 Radio.Group supports \`block\` prop now. 
-- [**feature**] **Select** 🆕 ConfigProvider supports configuring the \`className\` and \`style\` properties of the Splitter component. [-jia-nan](https://github.com/li-jia-nan)
-- [**feature**] **Select** 🆕 Image add \`onActive\` to \`toolbarRender\` for toggling images. 
-- [**feature**] **Select** 🆕 Add ref on List component. 
-- [**feature**] **Select** 🆕 Collapse support \`classNames\` and \`styles\` for semantic style customization. 
-- [style] **Select** 💄 Make Skeleton.Node custom node by remove it's default icon children. 
-- [**fix**] **Select** 🐞 Fix Layout.Sider can not modify theme when used alone. 
-- [**fix**] **Select** 🐞 Fix Typography \`copyable\` with array \`children\` has additional \`,\` string issue. 
-- [**fix**] **Select** 🐞 Fix Tour where long title will overlap with close button. [-tang](https://github.com/kiner-tang)
-- [other] **Select** 🌐 Localization
-- [other] **TypeScript** - 🤖 Checkbox adds onFocus\` and \`onBlur\` in type definition. 
-- [other] **TypeScript** - 🤖 Fix Badge property type definition to support passing mouse events."
+- [**feature**] **General** 🔥 **Introduce the new Splitter component**, draggale split panel.
+- [**feature**] **Button** 🔥 Button supports \`variant\` and \`color\` properties for more combination styles.
+- [**style**] **Button** 💄 Button adds \`textColor\`, \`textHoverColor\` and \` textActiveColor\` tokens.
+- [**feature**] **FloatButton** 🆕 FloatButton supports \`placement\` property, allowing menus to pop up from multiple directions.
+- [**feature**] **FloatButton** 🆕 FloatButton supports \`htmlType\` prop.
+- [**style**] **FloatButton** 💄 Unify FloatButton and FloatButton.Group button round style.
+- [**style**] **FloatButton** 💄 Unify FloatButton's \`z-index\` with \`useZIndex\` to improve compatibility with other popup components.
+- [**feature**] **Menu** 🆕 Menu.Item and Dropdown's \`menu\` supports \`extra\` prop now.
+- [**fix**] **Menu** 🐞 Fix Menu \`popupStyle\` not working on SubMenu.
+- [**feature**] **Table** 🆕 Table supports \`minWidth\` for columns.
+- [**fix**] **Table** 🐞 Fix Table empty and shadow issues in virtual mode.
+- [**fix**] **Table** 🐞 Fix Table column selection issue where deselection was not possible under certain circumstances.
+- [**feature**] **Input** 🆕 Input.OTP support \`type\` to help handle some case need number only.
+- [**fix**] **Input** 🐞 Fix Select inside Input addon text color when Select is focused.
+- [**other**] **Modal** ⌨️ Fix Modal throws warning \`avoid using aria-hidden on a focused element or its ancestor\`.
+- [**feature**] **Modal** 🆕 Modal supports \`closable.disabled\` prop now.
+- [**fix**] **Descriptions** 🐞 Fix Descriptions column is missing in some cases.
+- [**fix**] **Descriptions** 🐞 Revert [#49946](https://github.com/ant-design/ant-design/pull/49946) to fix the issue where the popup layer component inside Descriptions is being cut off.
+- [**feature**] **Upload** 🆕 Upload will pass \`name\` prop to \`<input type="file" />\`.
+- [**feature**] **Upload** 🆕 Upload \`showUploadList.showXxxIcon\` accept a function value now.
+- [**fix**] **ColorPicker** 🐞 Fix ColorPicker when type hex input may not get correct color with precision issue.
+- [**fix**] **ColorPicker** 🐞 Adjust ColorPicker popup panel not lock by \`value\` to allow control mode with \`onChangeComplete\` scenarios.
+- [**fix**] **App** 🐞 Fixed App warn about \`zIndex\` too large when using the \`modal\` with having popup component method via \`useApp\`.
+- [**fix**] **App** 🐞 Fix App rtl style does not respect ConfigProvider direction prop.
+- [**feature**] **Pagination** 🆕 Pagination \`showSizeChanger\` accepts Select props now.
+- [**style**] **Pagination** 💄 Remove Pagination default font family.
+- [**style**] **Select** 💄 Add more tokens for Select to customize hover/focus style.
+- [**fix**] **Select** 🐞 Fix Select search text overlap with arrow icon.
+- [**fix**] **Select** 🐞 Fix Select extra background of clear icon when enable \`allowClear\` and \`variant="filled"\`.
+- [**feature**] **General** 🆕 Segmented adds \`vertical\` property and improves accessibility.
+- [**feature**] **General** 🆕 Radio.Group supports \`block\` prop now.
+- [**feature**] **General** 🆕 ConfigProvider supports configuring the \`className\` and \`style\` properties of the Splitter component.
+- [**feature**] **General** 🆕 Image add \`onActive\` to \`toolbarRender\` for toggling images .
+- [**feature**] **General** 🆕 Add ref on List component.
+- [**feature**] **General** 🆕 Collapse support \`classNames\` and \`styles\` for semantic style customization.
+- [**style**] **General** 💄 Make Skeleton.Node custom node by remove it's default icon children.
+- [**fix**] **Layout.Sider** 🐞 Fix Layout.Sider can not modify theme when used alone.
+- [**fix**] **Typography** 🐞 Fix Typography \`copyable\` with array \`children\` has additional \`,\` string issue.
+- [**fix**] **Tour** 🐞 Fix Tour where long title will overlap with close button.
+- [**other**] **General** 🇯🇵 Added \`ja_JP\` locale for DatePicker's \`shortWeekDays\` and \`shortMonths\` text.
+- [**other**] **General** 🇪🇬 Added Arabic \`ar_EG\` text for Image preview feature.
+- [**other**] **General** 🇬🇷 Added Greek text for the Form component.
+- [**other**] **General** 🇪🇸 Added Spanish \`es_ES\` text for the Tour component.
+- [**other**] **TypeScript** 🤖 Checkbox adds onFocus\` and \`onBlur\` in type definition.
+- [**other**] **TypeScript** 🤖 Fix Badge property type definition to support passing mouse events."
 `;
 
 exports[`changelog > changelog 5.21.0 --format text 1`] = `
 "## 5.21.0 (2024-09-22)
 
-  💄 Button - 💄 Button adds \`textColor\`, \`textHoverColor\` and \` textActiveColor\` tokens. 
-  🆕 FloatButton - 🆕 FloatButton supports \`placement\` property, allowing menus to pop up from multiple directions. [-jia-nan](https://github.com/li-jia-nan)
-  🆕 FloatButton - 🆕 FloatButton supports \`htmlType\` prop. [-jia-nan](https://github.com/li-jia-nan)
-  💄 FloatButton - 💄 Unify FloatButton and FloatButton.Group button round style. 
-  💄 FloatButton - 💄 Manage FloatButton's \`z-index\` with \`useZIndex\` to improve compatibility with other popup components. [-jia-nan](https://github.com/li-jia-nan)
-  🆕 Menu - 🆕 Menu.Item and Dropdown's \`menu\` supports \`extra\` prop now. [-ice](https://github.com/coding-ice)
-  🐞 Menu - 🐞 Fix Menu \`popupStyle\` not working on SubMenu. 
-  🆕 Table - 🆕 Table supports \`minWidth\` for columns. 
-  🐞 Table - 🐞 Fix Table empty and shadow issues in virtual mode. 
-  🐞 Table - 🐞 Fix Table column selection issue where deselection was not possible under certain circumstances. 
-  🆕 Input - 🆕 Input.OTP support \`type\` to help handle some case need number only. 
-  🐞 Input - 🐞 Fix Select inside Input addon text color when Select is focused. 
-  🛠 Modal - ⌨️ Fix Modal throws warning \`avoid using aria-hidden on a focused element or its ancestor\`. 
-  🆕 Modal - 🆕 Modal supports \`closable.disabled\` prop now. 
-  🐞 Descriptions - 🐞 Fix Descriptions column is missing in some cases. 
-  🐞 Descriptions - 🐞 Revert to fix the issue where the popup layer component inside Descriptions is being cut off. 
-  🆕 Upload - 🆕 Upload will pass \`name\` prop to \`<input type="file" />\`. 
-  🆕 Upload - 🆕 Upload \`showUploadList.showXxxIcon\` accept a function value now. 
-  🐞 ColorPicker - 🐞 Fix ColorPicker when type hex input may not get correct color with precision issue. 
-  🐞 ColorPicker - 🐞 Adjust ColorPicker popup panel not lock by \`value\` to allow control mode with \`onChangeComplete\` scenarios. 
-  🐞 App - 🐞 Fixed App warn about \`zIndex\` too large when using the \`modal\` with having popup component method via \`useApp\`. 
-  🐞 App - 🐞 Fix App rtl style does not respect ConfigProvider direction prop. [-jia-nan](https://github.com/li-jia-nan)
-  🆕 Pagination - 🆕 Pagination \`showSizeChanger\` accepts Select props now. 
-  💄 Pagination - 💄 Remove Pagination default font family. 
-  💄 Select - 💄 Add more tokens for Select to customize hover/focus style. [-tang](https://github.com/kiner-tang)
-  🐞 Select - 🐞 Fix Select search text overlap with arrow icon. 
-  🐞 Select - 🐞 Fix Select extra background of clear icon when enable \`allowClear\` and \`variant="filled"\`. 
-  🆕 Select 🆕 Segmented adds \`vertical\` property and improves accessibility. 
-  🆕 Select 🆕 Radio.Group supports \`block\` prop now. 
-  🆕 Select 🆕 ConfigProvider supports configuring the \`className\` and \`style\` properties of the Splitter component. [-jia-nan](https://github.com/li-jia-nan)
-  🆕 Select 🆕 Image add \`onActive\` to \`toolbarRender\` for toggling images. 
-  🆕 Select 🆕 Add ref on List component. 
-  🆕 Select 🆕 Collapse support \`classNames\` and \`styles\` for semantic style customization. 
-  💄 Select 💄 Make Skeleton.Node custom node by remove it's default icon children. 
-  🐞 Select 🐞 Fix Layout.Sider can not modify theme when used alone. 
-  🐞 Select 🐞 Fix Typography \`copyable\` with array \`children\` has additional \`,\` string issue. 
-  🐞 Select 🐞 Fix Tour where long title will overlap with close button. [-tang](https://github.com/kiner-tang)
-  🛠 Select 🌐 Localization
-  🛠 TypeScript - 🤖 Checkbox adds onFocus\` and \`onBlur\` in type definition. 
-  🛠 TypeScript - 🤖 Fix Badge property type definition to support passing mouse events."
+  🔥 General **Introduce the new Splitter component**, draggale split panel.
+  🔥 Button Button supports \`variant\` and \`color\` properties for more combination styles.
+  💄 Button Button adds \`textColor\`, \`textHoverColor\` and \` textActiveColor\` tokens.
+  🆕 FloatButton FloatButton supports \`placement\` property, allowing menus to pop up from multiple directions.
+  🆕 FloatButton FloatButton supports \`htmlType\` prop.
+  💄 FloatButton Unify FloatButton and FloatButton.Group button round style.
+  💄 FloatButton Unify FloatButton's \`z-index\` with \`useZIndex\` to improve compatibility with other popup components.
+  🆕 Menu Menu.Item and Dropdown's \`menu\` supports \`extra\` prop now.
+  🐞 Menu Fix Menu \`popupStyle\` not working on SubMenu.
+  🆕 Table Table supports \`minWidth\` for columns.
+  🐞 Table Fix Table empty and shadow issues in virtual mode.
+  🐞 Table Fix Table column selection issue where deselection was not possible under certain circumstances.
+  🆕 Input Input.OTP support \`type\` to help handle some case need number only.
+  🐞 Input Fix Select inside Input addon text color when Select is focused.
+  ⌨️ Modal Fix Modal throws warning \`avoid using aria-hidden on a focused element or its ancestor\`.
+  🆕 Modal Modal supports \`closable.disabled\` prop now.
+  🐞 Descriptions Fix Descriptions column is missing in some cases.
+  🐞 Descriptions Revert [#49946](https://github.com/ant-design/ant-design/pull/49946) to fix the issue where the popup layer component inside Descriptions is being cut off.
+  🆕 Upload Upload will pass \`name\` prop to \`<input type="file" />\`.
+  🆕 Upload Upload \`showUploadList.showXxxIcon\` accept a function value now.
+  🐞 ColorPicker Fix ColorPicker when type hex input may not get correct color with precision issue.
+  🐞 ColorPicker Adjust ColorPicker popup panel not lock by \`value\` to allow control mode with \`onChangeComplete\` scenarios.
+  🐞 App Fixed App warn about \`zIndex\` too large when using the \`modal\` with having popup component method via \`useApp\`.
+  🐞 App Fix App rtl style does not respect ConfigProvider direction prop.
+  🆕 Pagination Pagination \`showSizeChanger\` accepts Select props now.
+  💄 Pagination Remove Pagination default font family.
+  💄 Select Add more tokens for Select to customize hover/focus style.
+  🐞 Select Fix Select search text overlap with arrow icon.
+  🐞 Select Fix Select extra background of clear icon when enable \`allowClear\` and \`variant="filled"\`.
+  🆕 General Segmented adds \`vertical\` property and improves accessibility.
+  🆕 General Radio.Group supports \`block\` prop now.
+  🆕 General ConfigProvider supports configuring the \`className\` and \`style\` properties of the Splitter component.
+  🆕 General Image add \`onActive\` to \`toolbarRender\` for toggling images .
+  🆕 General Add ref on List component.
+  🆕 General Collapse support \`classNames\` and \`styles\` for semantic style customization.
+  💄 General Make Skeleton.Node custom node by remove it's default icon children.
+  🐞 Layout.Sider Fix Layout.Sider can not modify theme when used alone.
+  🐞 Typography Fix Typography \`copyable\` with array \`children\` has additional \`,\` string issue.
+  🐞 Tour Fix Tour where long title will overlap with close button.
+  🇯🇵 General Added \`ja_JP\` locale for DatePicker's \`shortWeekDays\` and \`shortMonths\` text.
+  🇪🇬 General Added Arabic \`ar_EG\` text for Image preview feature.
+  🇬🇷 General Added Greek text for the Form component.
+  🇪🇸 General Added Spanish \`es_ES\` text for the Tour component.
+  🤖 TypeScript Checkbox adds onFocus\` and \`onBlur\` in type definition.
+  🤖 TypeScript Fix Badge property type definition to support passing mouse events."
 `;
 
 exports[`changelog > changelog 5.99.99 1`] = `

@@ -1,6 +1,13 @@
 {
   "version": "5.23.4",
   "majorVersion": "v5",
+  "apiVersions": [
+    "5.23.0",
+    "5.23.1",
+    "5.23.2",
+    "5.23.3",
+    "5.23.4"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -966,6 +973,16 @@
             "descriptionZh": "获取焦点"
           }
         ]
+      },
+      "apiHistory": {
+        "5.23.2": {
+          "AutoComplete": [
+            "onPopupScroll",
+            "onInputKeyDown",
+            "virtual",
+            "size"
+          ]
+        }
       }
     },
     {
@@ -6911,6 +6928,48 @@
             "descriptionZh": "包含列的数量（`filled` 铺满当前行剩余部分）"
           }
         ]
+      },
+      "apiHistory": {
+        "5.23.2": {
+          "Descriptions": [
+            {
+              "name": "labelStyle",
+              "type": "CSSProperties",
+              "default": "-",
+              "description": "Customize label style",
+              "since": "4.10.0",
+              "descriptionZh": "自定义标签样式"
+            },
+            {
+              "name": "contentStyle",
+              "type": "CSSProperties",
+              "default": "-",
+              "description": "Customize content style",
+              "since": "4.10.0",
+              "descriptionZh": "自定义内容样式"
+            },
+            "styles",
+            "classNames"
+          ],
+          "Descriptions.DescriptionItem": [
+            {
+              "name": "labelStyle",
+              "type": "CSSProperties",
+              "default": "-",
+              "description": "Customize label style",
+              "since": "4.9.0",
+              "descriptionZh": "自定义标签样式"
+            },
+            {
+              "name": "contentStyle",
+              "type": "CSSProperties",
+              "default": "-",
+              "description": "Customize content style",
+              "since": "4.9.0",
+              "descriptionZh": "自定义内容样式"
+            }
+          ]
+        }
       }
     },
     {
@@ -9657,6 +9716,54 @@
             "descriptionZh": "`窗口宽度 ≥ 1600px` 响应式栅格，可为栅格数或一个包含其他属性的对象"
           }
         ]
+      },
+      "apiHistory": {
+        "5.23.0": {
+          "Grid.Col": [
+            {
+              "name": "xxl",
+              "type": "number | object",
+              "default": "-",
+              "description": "`screen ≥ 1600px`, could be a `span` value or an object containing above props",
+              "descriptionZh": "`屏幕 ≥ 1600px` 响应式栅格，可为栅格数或一个包含其他属性的对象"
+            },
+            {
+              "name": "xl",
+              "type": "number | object",
+              "default": "-",
+              "description": "`screen ≥ 1200px`, could be a `span` value or an object containing above props",
+              "descriptionZh": "`屏幕 ≥ 1200px` 响应式栅格，可为栅格数或一个包含其他属性的对象"
+            },
+            {
+              "name": "lg",
+              "type": "number | object",
+              "default": "-",
+              "description": "`screen ≥ 992px`, could be a `span` value or an object containing above props",
+              "descriptionZh": "`屏幕 ≥ 992px` 响应式栅格，可为栅格数或一个包含其他属性的对象"
+            },
+            {
+              "name": "md",
+              "type": "number | object",
+              "default": "-",
+              "description": "`screen ≥ 768px`, could be a `span` value or an object containing above props",
+              "descriptionZh": "`屏幕 ≥ 768px` 响应式栅格，可为栅格数或一个包含其他属性的对象"
+            },
+            {
+              "name": "sm",
+              "type": "number | object",
+              "default": "-",
+              "description": "`screen ≥ 576px`, could be a `span` value or an object containing above props",
+              "descriptionZh": "`屏幕 ≥ 576px` 响应式栅格，可为栅格数或一个包含其他属性的对象"
+            },
+            {
+              "name": "xs",
+              "type": "number | object",
+              "default": "-",
+              "description": "`screen < 576px` and also default setting, could be a `span` value or an object containing above props",
+              "descriptionZh": "`屏幕 < 576px` 响应式栅格，可为栅格数或一个包含其他属性的对象"
+            }
+          ]
+        }
       }
     },
     {
@@ -10980,6 +11087,32 @@
             "descriptionZh": ""
           }
         ]
+      },
+      "apiHistory": {
+        "5.23.3": {
+          "Input.Search": [
+            {
+              "name": "enterButton",
+              "type": "ReactNode",
+              "default": "false",
+              "description": "Whether to show an enter button after input. This property conflicts with the `addonAfter` property",
+              "descriptionZh": "是否有确认按钮，可设为按钮文字。该属性会与 `addonAfter` 冲突。"
+            }
+          ]
+        },
+        "5.23.2": {
+          "Input": [
+            {
+              "name": "bordered",
+              "type": "boolean",
+              "default": "true",
+              "description": "Whether has border style",
+              "since": "4.5.0",
+              "deprecated": true,
+              "descriptionZh": "是否有边框"
+            }
+          ]
+        }
       }
     },
     {
@@ -14817,6 +14950,19 @@
             "descriptionZh": "最大显示数，超过限制时，最早的消息会被自动关闭"
           }
         ]
+      },
+      "apiHistory": {
+        "5.23.1": {
+          "Notification": [
+            {
+              "name": "placement",
+              "type": "string",
+              "default": "`topRight`",
+              "description": "Position of Notification, can be one of `top` `topLeft` `topRight` `bottom` `bottomLeft` `bottomRight`",
+              "descriptionZh": "弹出位置，可选 `top` `topLeft` `topRight` `bottom` `bottomLeft` `bottomRight`"
+            }
+          ]
+        }
       }
     },
     {
@@ -23559,6 +23705,19 @@
             "descriptionZh": ""
           }
         ]
+      },
+      "apiHistory": {
+        "5.23.1": {
+          "Tour.TourStep": [
+            {
+              "name": "target",
+              "type": "`() => HTMLElement` `HTMLElement`",
+              "default": "-",
+              "description": "Get the element the guide card points to. Empty makes it show in center of screen",
+              "descriptionZh": ""
+            }
+          ]
+        }
       }
     },
     {

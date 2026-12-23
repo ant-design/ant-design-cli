@@ -1,6 +1,17 @@
 {
   "version": "4.22.8",
   "majorVersion": "v4",
+  "apiVersions": [
+    "4.22.0",
+    "4.22.1",
+    "4.22.2",
+    "4.22.3",
+    "4.22.4",
+    "4.22.5",
+    "4.22.6",
+    "4.22.7",
+    "4.22.8"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -5883,7 +5894,20 @@
           "descriptionZh": "`Form` 具有自动收集数据并校验的功能，但如果您不需要这个功能，或者默认的行为无法满足业务需求，可以选择自行处理数据。",
           "code": "import { Form, InputNumber } from 'antd';\nimport React, { useState } from 'react';\n\ntype ValidateStatus = Parameters<typeof Form.Item>[0]['validateStatus'];\n\nconst validatePrimeNumber = (\n  number: number,\n): {\n  validateStatus: ValidateStatus;\n  errorMsg: string | null;\n} => {\n  if (number === 11) {\n    return {\n      validateStatus: 'success',\n      errorMsg: null,\n    };\n  }\n  return {\n    validateStatus: 'error',\n    errorMsg: 'The prime between 8 and 12 is 11!',\n  };\n};\n\nconst formItemLayout = {\n  labelCol: { span: 7 },\n  wrapperCol: { span: 12 },\n};\n\nconst App: React.FC = () => {\n  const [number, setNumber] = useState<{\n    value: number;\n    validateStatus?: ValidateStatus;\n    errorMsg?: string | null;\n  }>({\n    value: 11,\n  });\n\n  const tips =\n    'A prime is a natural number greater than 1 that has no positive divisors other than 1 and itself.';\n\n  const onNumberChange = (value: number) => {\n    setNumber({\n      ...validatePrimeNumber(value),\n      value,\n    });\n  };\n\n  return (\n    <Form>\n      <Form.Item\n        {...formItemLayout}\n        label=\"Prime between 8 & 12\"\n        validateStatus={number.validateStatus}\n        help={number.errorMsg || tips}\n      >\n        <InputNumber min={8} max={12} value={number.value} onChange={onNumberChange} />\n      </Form.Item>\n    </Form>\n  );\n};\n\nexport default App;"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.22.2": {
+          "Form": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Set form component disable, only available for antd components",
+              "descriptionZh": "设置表单组件禁用，仅对 antd 组件有效"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Grid",

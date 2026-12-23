@@ -1,6 +1,12 @@
 {
   "version": "4.7.3",
   "majorVersion": "v4",
+  "apiVersions": [
+    "4.7.0",
+    "4.7.1",
+    "4.7.2",
+    "4.7.3"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -1400,7 +1406,31 @@
           "descriptionZh": "按钮有大、中、小三种尺寸。\n\n通过设置 `size` 为 `large` `small` 分别把按钮设为大、小尺寸。若不设置 `size`，则尺寸为中。",
           "code": "import { Button, Radio } from 'antd';\nimport { DownloadOutlined } from '@ant-design/icons';\n\nclass ButtonSize extends React.Component {\n  state = {\n    size: 'large',\n  };\n\n  handleSizeChange = e => {\n    this.setState({ size: e.target.value });\n  };\n\n  render() {\n    const { size } = this.state;\n    return (\n      <>\n        <Radio.Group value={size} onChange={this.handleSizeChange}>\n          <Radio.Button value=\"large\">Large</Radio.Button>\n          <Radio.Button value=\"default\">Default</Radio.Button>\n          <Radio.Button value=\"small\">Small</Radio.Button>\n        </Radio.Group>\n        <br />\n        <br />\n        <Button type=\"primary\" size={size}>\n          Primary\n        </Button>\n        <Button size={size}>Default</Button>\n        <Button type=\"dashed\" size={size}>\n          Dashed\n        </Button>\n        <br />\n        <Button type=\"link\" size={size}>\n          Link\n        </Button>\n        <br />\n        <Button type=\"primary\" icon={<DownloadOutlined />} size={size} />\n        <Button type=\"primary\" shape=\"circle\" icon={<DownloadOutlined />} size={size} />\n        <Button type=\"primary\" shape=\"round\" icon={<DownloadOutlined />} size={size} />\n        <Button type=\"primary\" shape=\"round\" icon={<DownloadOutlined />} size={size}>\n          Download\n        </Button>\n        <Button type=\"primary\" icon={<DownloadOutlined />} size={size}>\n          Download\n        </Button>\n      </>\n    );\n  }\n}\n\nReactDOM.render(<ButtonSize />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.7.2": {
+          "Button": [
+            {
+              "name": "size",
+              "type": "`large` | `middle` | `small`",
+              "default": "-",
+              "description": "Set the size of button",
+              "descriptionZh": "设置按钮大小"
+            }
+          ]
+        },
+        "4.7.0": {
+          "Button": [
+            {
+              "name": "shape",
+              "type": "string",
+              "default": "-",
+              "description": "Can be set to `circle`, `round` or omitted",
+              "descriptionZh": "设置按钮形状，可选值为 `circle`、 `round` 或者不设"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Calendar",
@@ -4323,7 +4353,77 @@
           "descriptionZh": "默认是移入触发菜单，可以点击触发。",
           "code": "import { Menu, Dropdown } from 'antd';\nimport { DownOutlined } from '@ant-design/icons';\n\nconst menu = (\n  <Menu>\n    <Menu.Item key=\"0\">\n      <a href=\"http://www.alipay.com/\">1st menu item</a>\n    </Menu.Item>\n    <Menu.Item key=\"1\">\n      <a href=\"http://www.taobao.com/\">2nd menu item</a>\n    </Menu.Item>\n    <Menu.Divider />\n    <Menu.Item key=\"3\">3rd menu item</Menu.Item>\n  </Menu>\n);\n\nReactDOM.render(\n  <Dropdown overlay={menu} trigger={['click']}>\n    <a className=\"ant-dropdown-link\" onClick={e => e.preventDefault()}>\n      Click me <DownOutlined />\n    </a>\n  </Dropdown>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.7.1": {
+          "Dropdown": [
+            {
+              "name": "onVisibleChange",
+              "type": "function(visible)",
+              "default": "-",
+              "description": "Called when the visible state is changed",
+              "descriptionZh": "菜单显示状态改变时调用，参数为 `visible`"
+            },
+            {
+              "name": "getPopupContainer",
+              "type": "function(triggerNode)",
+              "default": "() => document.body",
+              "description": "To set the container of the dropdown menu. The default is to create a div element in body, but you can reset it to the scrolling area and make a relative reposition. [Example on CodePen](https://codepen.io/afc163/pen/zEjNOy?editors=0010)",
+              "descriptionZh": "菜单渲染父节点。默认渲染到 body 上，如果你遇到菜单滚动定位问题，试试修改为滚动的区域，并相对其定位。[示例](https://codepen.io/afc163/pen/zEjNOy?editors=0010)"
+            }
+          ],
+          "Dropdown.Button": [
+            {
+              "name": "type",
+              "type": "string",
+              "default": "`default`",
+              "description": "Type of the button, the same as [Button](/components/button)",
+              "descriptionZh": "按钮类型，和 [Button](/components/button/) 一致"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "`default`",
+              "description": "Size of the button, the same as [Button](/components/button)",
+              "descriptionZh": "按钮大小，和 [Button](/components/button/) 一致"
+            },
+            {
+              "name": "onVisibleChange",
+              "type": "function",
+              "default": "-",
+              "description": "Called when the visible state is changed",
+              "descriptionZh": "菜单显示状态改变时调用，参数为 `visible`"
+            },
+            {
+              "name": "onClick",
+              "type": "function",
+              "default": "-",
+              "description": "The same as [Button](/components/button): called when you click the button on the left",
+              "descriptionZh": "点击左侧按钮的回调，和 [Button](/components/button/) 一致"
+            }
+          ]
+        },
+        "4.7.0": {
+          "Dropdown": [
+            {
+              "name": "overlayStyle",
+              "type": "object",
+              "default": "-",
+              "description": "The style of the dropdown root element",
+              "descriptionZh": "下拉根元素的样式"
+            }
+          ],
+          "Dropdown.Button": [
+            {
+              "name": "buttonsRender",
+              "type": "([buttons: ReactNode[]]) => ReactNode",
+              "default": "-",
+              "description": "Custom buttons inside Dropdown.Button",
+              "descriptionZh": "自定义左右两个按钮"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Empty",
@@ -5294,7 +5394,29 @@
           "descriptionZh": "`Form` 具有自动收集数据并校验的功能，但如果您不需要这个功能，或者默认的行为无法满足业务需求，可以选择自行处理数据。",
           "code": "import React, { useState } from 'react';\nimport { Form, InputNumber } from 'antd';\n\nfunction validatePrimeNumber(number) {\n  if (number === 11) {\n    return {\n      validateStatus: 'success',\n      errorMsg: null,\n    };\n  }\n  return {\n    validateStatus: 'error',\n    errorMsg: 'The prime between 8 and 12 is 11!',\n  };\n}\n\nconst formItemLayout = {\n  labelCol: { span: 7 },\n  wrapperCol: { span: 12 },\n};\n\nconst RawForm = () => {\n  const [number, setNumber] = useState({\n    value: 11,\n  });\n\n  const tips =\n    'A prime is a natural number greater than 1 that has no positive divisors other than 1 and itself.';\n\n  const onNumberChange = value => {\n    setNumber({\n      ...validatePrimeNumber(value),\n      value,\n    });\n  };\n\n  return (\n    <Form>\n      <Form.Item\n        {...formItemLayout}\n        label=\"Prime between 8 & 12\"\n        validateStatus={number.validateStatus}\n        help={number.errorMsg || tips}\n      >\n        <InputNumber min={8} max={12} value={number.value} onChange={onNumberChange} />\n      </Form.Item>\n    </Form>\n  );\n};\n\nReactDOM.render(<RawForm />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.7.0": {
+          "Form.Item": [
+            "hidden",
+            "wrapperCol",
+            "valuePropName",
+            "validateTrigger",
+            "validateStatus",
+            "validateFirst",
+            "trigger",
+            "tooltip",
+            "shouldUpdate",
+            "rules",
+            "required",
+            "preserve",
+            "normalize",
+            "name",
+            "messageVariables",
+            "labelCol"
+          ]
+        }
+      }
     },
     {
       "name": "Grid",
@@ -6154,7 +6276,27 @@
           "descriptionZh": "结合 [Tooltip](/components/tooltip) 组件，实现一个数值输入框，方便内容超长时的全量展现。",
           "code": "import { Input, Tooltip } from 'antd';\n\nfunction formatNumber(value) {\n  value += '';\n  const list = value.split('.');\n  const prefix = list[0].charAt(0) === '-' ? '-' : '';\n  let num = prefix ? list[0].slice(1) : list[0];\n  let result = '';\n  while (num.length > 3) {\n    result = `,${num.slice(-3)}${result}`;\n    num = num.slice(0, num.length - 3);\n  }\n  if (num) {\n    result = num + result;\n  }\n  return `${prefix}${result}${list[1] ? `.${list[1]}` : ''}`;\n}\n\nclass NumericInput extends React.Component {\n  onChange = e => {\n    const { value } = e.target;\n    const reg = /^-?\\d*(\\.\\d*)?$/;\n    if ((!isNaN(value) && reg.test(value)) || value === '' || value === '-') {\n      this.props.onChange(value);\n    }\n  };\n\n  // '.' at the end or only '-' in the input box.\n  onBlur = () => {\n    const { value, onBlur, onChange } = this.props;\n    let valueTemp = value;\n    if (value.charAt(value.length - 1) === '.' || value === '-') {\n      valueTemp = value.slice(0, -1);\n    }\n    onChange(valueTemp.replace(/0*(\\d+)/, '$1'));\n    if (onBlur) {\n      onBlur();\n    }\n  };\n\n  render() {\n    const { value } = this.props;\n    const title = value ? (\n      <span className=\"numeric-input-title\">{value !== '-' ? formatNumber(value) : '-'}</span>\n    ) : (\n      'Input a number'\n    );\n    return (\n      <Tooltip\n        trigger={['focus']}\n        title={title}\n        placement=\"topLeft\"\n        overlayClassName=\"numeric-input\"\n      >\n        <Input\n          {...this.props}\n          onChange={this.onChange}\n          onBlur={this.onBlur}\n          placeholder=\"Input a number\"\n          maxLength={25}\n        />\n      </Tooltip>\n    );\n  }\n}\n\nclass NumericInputDemo extends React.Component {\n  constructor(props) {\n    super(props);\n    this.state = { value: '' };\n  }\n\n  onChange = value => {\n    this.setState({ value });\n  };\n\n  render() {\n    return (\n      <NumericInput style={{ width: 120 }} value={this.state.value} onChange={this.onChange} />\n    );\n  }\n}\n\nReactDOM.render(<NumericInputDemo />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.7.2": {
+          "Input.TextArea": [
+            {
+              "name": "maxLength",
+              "type": "number",
+              "default": "-",
+              "description": "The max length",
+              "descriptionZh": "内容最大长度"
+            },
+            {
+              "name": "showCount",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether show text count",
+              "descriptionZh": "是否展示字数"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "InputNumber",
@@ -6341,7 +6483,20 @@
           "descriptionZh": "三种大小的数字输入框，当 size 分别为 `large` 和 `small` 时，输入框高度为 `40px` 和 `24px` ，默认高度为 `32px`。",
           "code": "import { InputNumber } from 'antd';\n\nfunction onChange(value) {\n  console.log('changed', value);\n}\n\nReactDOM.render(\n  <div className=\"site-input-number-wrapper\">\n    <InputNumber size=\"large\" min={1} max={100000} defaultValue={3} onChange={onChange} />\n    <InputNumber min={1} max={100000} defaultValue={3} onChange={onChange} />\n    <InputNumber size=\"small\" min={1} max={100000} defaultValue={3} onChange={onChange} />\n  </div>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.7.2": {
+          "InputNumber": [
+            {
+              "name": "onStep",
+              "type": "`(value: number, info: { offset: number, type: 'up'",
+              "default": "'down' }) => void`",
+              "description": "The callback function that is triggered when click up or down buttons",
+              "descriptionZh": "点击上下箭头的回调"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Layout",
@@ -7068,7 +7223,20 @@
           "descriptionZh": "通过 `disabled` 属性设置是否生效。通过 `readOnly` 属性设置是否只读。",
           "code": "import { Mentions } from 'antd';\n\nconst { Option } = Mentions;\n\nfunction getOptions() {\n  return ['afc163', 'zombiej', 'yesmeck'].map(value => (\n    <Option key={value} value={value}>\n      {value}\n    </Option>\n  ));\n}\n\nfunction App() {\n  return (\n    <>\n      <div style={{ marginBottom: 10 }}>\n        <Mentions style={{ width: '100%' }} placeholder=\"this is disabled Mentions\" disabled>\n          {getOptions()}\n        </Mentions>\n      </div>\n      <Mentions style={{ width: '100%' }} placeholder=\"this is readOnly Mentions\" readOnly>\n        {getOptions()}\n      </Mentions>\n    </>\n  );\n}\n\nReactDOM.render(<App />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.7.2": {
+          "Mentions": [
+            {
+              "name": "split",
+              "type": "string",
+              "default": "``",
+              "description": "Set split string before and after selected mention",
+              "descriptionZh": "设置选中项前后分隔符"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Menu",
@@ -7402,7 +7570,23 @@
           "descriptionZh": "子菜单是弹出的形式。",
           "code": "import { Menu } from 'antd';\nimport { MailOutlined, AppstoreOutlined, SettingOutlined } from '@ant-design/icons';\n\nconst { SubMenu } = Menu;\n\nfunction handleClick(e) {\n  console.log('click', e);\n}\n\nReactDOM.render(\n  <Menu onClick={handleClick} style={{ width: 256 }} mode=\"vertical\">\n    <SubMenu key=\"sub1\" icon={<MailOutlined />} title=\"Navigation One\">\n      <Menu.ItemGroup title=\"Item 1\">\n        <Menu.Item key=\"1\">Option 1</Menu.Item>\n        <Menu.Item key=\"2\">Option 2</Menu.Item>\n      </Menu.ItemGroup>\n      <Menu.ItemGroup title=\"Iteom 2\">\n        <Menu.Item key=\"3\">Option 3</Menu.Item>\n        <Menu.Item key=\"4\">Option 4</Menu.Item>\n      </Menu.ItemGroup>\n    </SubMenu>\n    <SubMenu key=\"sub2\" icon={<AppstoreOutlined />} title=\"Navigation Two\">\n      <Menu.Item key=\"5\">Option 5</Menu.Item>\n      <Menu.Item key=\"6\">Option 6</Menu.Item>\n      <SubMenu key=\"sub3\" title=\"Submenu\">\n        <Menu.Item key=\"7\">Option 7</Menu.Item>\n        <Menu.Item key=\"8\">Option 8</Menu.Item>\n      </SubMenu>\n    </SubMenu>\n    <SubMenu key=\"sub4\" icon={<SettingOutlined />} title=\"Navigation Three\">\n      <Menu.Item key=\"9\">Option 9</Menu.Item>\n      <Menu.Item key=\"10\">Option 10</Menu.Item>\n      <Menu.Item key=\"11\">Option 11</Menu.Item>\n      <Menu.Item key=\"12\">Option 12</Menu.Item>\n    </SubMenu>\n  </Menu>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.7.0": {
+          "Menu": [
+            {
+              "name": "mode",
+              "type": "`vertical` | `horizontal` | `inline`",
+              "default": "`vertical`",
+              "description": "Type of menu; `vertical`, `horizontal`, or `inline`",
+              "descriptionZh": "菜单类型，现在支持垂直、水平、和内嵌模式三种"
+            }
+          ],
+          "Menu.SubMenu": [
+            "popupOffset"
+          ]
+        }
+      }
     },
     {
       "name": "Message",
@@ -8089,7 +8273,38 @@
           "descriptionZh": "使用 `width` 来设置模态对话框的宽度。",
           "code": "import React, { useState } from 'react';\nimport { Modal, Button } from 'antd';\n\nconst App = () => {\n  const [visible, setVisible] = useState(false);\n  return (\n    <>\n      <Button type=\"primary\" onClick={() => setVisible(true)}>\n        Open Modal of 1000px width\n      </Button>\n      <Modal\n        title=\"Modal 1000px width\"\n        centered\n        visible={visible}\n        onOk={() => setVisible(false)}\n        onCancel={() => setVisible(false)}\n        width={1000}\n      >\n        <p>some contents...</p>\n        <p>some contents...</p>\n        <p>some contents...</p>\n      </Modal>\n    </>\n  );\n};\n\nReactDOM.render(<App />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.7.2": {
+          "Modal": [
+            {
+              "name": "maskStyle",
+              "type": "object",
+              "default": "{}",
+              "description": "Style for modal's mask element",
+              "descriptionZh": "遮罩样式"
+            },
+            {
+              "name": "bodyStyle",
+              "type": "CSSProperties",
+              "default": "{}",
+              "description": "Body style for modal body element. Such as height, padding etc",
+              "descriptionZh": "Modal body 样式"
+            }
+          ]
+        },
+        "4.7.0": {
+          "Modal": [
+            {
+              "name": "modalRender",
+              "type": "(node: ReactNode) => ReactNode",
+              "default": "-",
+              "description": "Custom modal content render",
+              "descriptionZh": "自定义渲染对话框"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Notification",
@@ -8826,7 +9041,20 @@
           "descriptionZh": "位置有十二个方向。如需箭头指向目标元素中心，可以设置 `arrowPointAtCenter`。",
           "code": "import { Popconfirm, message, Button } from 'antd';\n\nconst text = 'Are you sure to delete this task?';\n\nfunction confirm() {\n  message.info('Clicked on Yes.');\n}\n\nReactDOM.render(\n  <div className=\"demo\">\n    <div style={{ marginLeft: 70, whiteSpace: 'nowrap' }}>\n      <Popconfirm placement=\"topLeft\" title={text} onConfirm={confirm} okText=\"Yes\" cancelText=\"No\">\n        <Button>TL</Button>\n      </Popconfirm>\n      <Popconfirm placement=\"top\" title={text} onConfirm={confirm} okText=\"Yes\" cancelText=\"No\">\n        <Button>Top</Button>\n      </Popconfirm>\n      <Popconfirm\n        placement=\"topRight\"\n        title={text}\n        onConfirm={confirm}\n        okText=\"Yes\"\n        cancelText=\"No\"\n      >\n        <Button>TR</Button>\n      </Popconfirm>\n    </div>\n    <div style={{ width: 70, float: 'left' }}>\n      <Popconfirm placement=\"leftTop\" title={text} onConfirm={confirm} okText=\"Yes\" cancelText=\"No\">\n        <Button>LT</Button>\n      </Popconfirm>\n      <Popconfirm placement=\"left\" title={text} onConfirm={confirm} okText=\"Yes\" cancelText=\"No\">\n        <Button>Left</Button>\n      </Popconfirm>\n      <Popconfirm\n        placement=\"leftBottom\"\n        title={text}\n        onConfirm={confirm}\n        okText=\"Yes\"\n        cancelText=\"No\"\n      >\n        <Button>LB</Button>\n      </Popconfirm>\n    </div>\n    <div style={{ width: 70, marginLeft: 304 }}>\n      <Popconfirm\n        placement=\"rightTop\"\n        title={text}\n        onConfirm={confirm}\n        okText=\"Yes\"\n        cancelText=\"No\"\n      >\n        <Button>RT</Button>\n      </Popconfirm>\n      <Popconfirm placement=\"right\" title={text} onConfirm={confirm} okText=\"Yes\" cancelText=\"No\">\n        <Button>Right</Button>\n      </Popconfirm>\n      <Popconfirm\n        placement=\"rightBottom\"\n        title={text}\n        onConfirm={confirm}\n        okText=\"Yes\"\n        cancelText=\"No\"\n      >\n        <Button>RB</Button>\n      </Popconfirm>\n    </div>\n    <div style={{ marginLeft: 70, clear: 'both', whiteSpace: 'nowrap' }}>\n      <Popconfirm\n        placement=\"bottomLeft\"\n        title={text}\n        onConfirm={confirm}\n        okText=\"Yes\"\n        cancelText=\"No\"\n      >\n        <Button>BL</Button>\n      </Popconfirm>\n      <Popconfirm placement=\"bottom\" title={text} onConfirm={confirm} okText=\"Yes\" cancelText=\"No\">\n        <Button>Bottom</Button>\n      </Popconfirm>\n      <Popconfirm\n        placement=\"bottomRight\"\n        title={text}\n        onConfirm={confirm}\n        okText=\"Yes\"\n        cancelText=\"No\"\n      >\n        <Button>BR</Button>\n      </Popconfirm>\n    </div>\n  </div>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.7.0": {
+          "Popconfirm": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether show popconfirm when click its childrenNode",
+              "descriptionZh": "点击 Popconfirm 子元素是否弹出气泡确认框"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Popover",
@@ -10264,7 +10492,20 @@
           "descriptionZh": "tags select，随意输入的内容（scroll the menu）。",
           "code": "import { Select } from 'antd';\n\nconst { Option } = Select;\n\nconst children = [];\nfor (let i = 10; i < 36; i++) {\n  children.push(<Option key={i.toString(36) + i}>{i.toString(36) + i}</Option>);\n}\n\nfunction handleChange(value) {\n  console.log(`selected ${value}`);\n}\n\nReactDOM.render(\n  <Select mode=\"tags\" style={{ width: '100%' }} placeholder=\"Tags Mode\" onChange={handleChange}>\n    {children}\n  </Select>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.7.2": {
+          "Select": [
+            {
+              "name": "size",
+              "type": "`large` | `middle` | `small`",
+              "default": "-",
+              "description": "Size of Select input",
+              "descriptionZh": "选择框大小"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Skeleton",
@@ -10794,7 +11035,21 @@
           "descriptionZh": "相邻组件垂直间距。\n\n可以设置 `width: 100%` 独占一行。",
           "code": "import { Space, Card } from 'antd';\n\nfunction SpaceVertical() {\n  return (\n    <Space direction=\"vertical\">\n      <Card title=\"Card\" style={{ width: 300 }}>\n        <p>Card content</p>\n        <p>Card content</p>\n      </Card>\n      <Card title=\"Card\" style={{ width: 300 }}>\n        <p>Card content</p>\n        <p>Card content</p>\n      </Card>\n    </Space>\n  );\n}\n\nReactDOM.render(<SpaceVertical />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.7.2": {
+          "Space": [
+            {
+              "name": "size",
+              "type": "`small` | `middle` | `large` | `number`",
+              "default": "`small`",
+              "description": "The space size",
+              "since": "4.1.0",
+              "descriptionZh": "间距大小"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Spin",
@@ -12414,7 +12669,31 @@
           "descriptionZh": "通过 `react-window` 引入虚拟滚动方案，实现 100000 条数据的高性能表格。",
           "code": "import React, { useState, useEffect, useRef } from 'react';\nimport { VariableSizeGrid as Grid } from 'react-window';\nimport ResizeObserver from 'rc-resize-observer';\nimport classNames from 'classnames';\nimport { Table } from 'antd';\n\nfunction VirtualTable(props) {\n  const { columns, scroll } = props;\n  const [tableWidth, setTableWidth] = useState(0);\n\n  const widthColumnCount = columns.filter(({ width }) => !width).length;\n  const mergedColumns = columns.map(column => {\n    if (column.width) {\n      return column;\n    }\n\n    return {\n      ...column,\n      width: Math.floor(tableWidth / widthColumnCount),\n    };\n  });\n\n  const gridRef = useRef<any>();\n  const [connectObject] = useState<any>(() => {\n    const obj = {};\n    Object.defineProperty(obj, 'scrollLeft', {\n      get: () => null,\n      set: (scrollLeft: number) => {\n        if (gridRef.current) {\n          gridRef.current.scrollTo({ scrollLeft });\n        }\n      },\n    });\n\n    return obj;\n  });\n\n  const resetVirtualGrid = () => {\n    gridRef.current.resetAfterIndices({\n      columnIndex: 0,\n      shouldForceUpdate: false,\n    });\n  };\n\n  useEffect(() => resetVirtualGrid, [tableWidth]);\n\n  const renderVirtualList = (rawData: object[], { scrollbarSize, ref, onScroll }: any) => {\n    ref.current = connectObject;\n    const totalHeight = rawData.length * 54;\n\n    return (\n      <Grid\n        ref={gridRef}\n        className=\"virtual-grid\"\n        columnCount={mergedColumns.length}\n        columnWidth={index => {\n          const { width } = mergedColumns[index];\n          return totalHeight > scroll.y && index === mergedColumns.length - 1\n            ? width - scrollbarSize - 1\n            : width;\n        }}\n        height={scroll.y}\n        rowCount={rawData.length}\n        rowHeight={() => 54}\n        width={tableWidth}\n        onScroll={({ scrollLeft }) => {\n          onScroll({ scrollLeft });\n        }}\n      >\n        {({ columnIndex, rowIndex, style }) => (\n          <div\n            className={classNames('virtual-table-cell', {\n              'virtual-table-cell-last': columnIndex === mergedColumns.length - 1,\n            })}\n            style={style}\n          >\n            {rawData[rowIndex][mergedColumns[columnIndex].dataIndex]}\n          </div>\n        )}\n      </Grid>\n    );\n  };\n\n  return (\n    <ResizeObserver\n      onResize={({ width }) => {\n        setTableWidth(width);\n      }}\n    >\n      <Table\n        {...props}\n        className=\"virtual-table\"\n        columns={mergedColumns}\n        pagination={false}\n        components={{\n          body: renderVirtualList,\n        }}\n      />\n    </ResizeObserver>\n  );\n}\n\n// Usage\nconst columns = [\n  { title: 'A', dataIndex: 'key', width: 150 },\n  { title: 'B', dataIndex: 'key' },\n  { title: 'C', dataIndex: 'key' },\n  { title: 'D', dataIndex: 'key' },\n  { title: 'E', dataIndex: 'key', width: 200 },\n  { title: 'F', dataIndex: 'key', width: 100 },\n];\n\nconst data = Array.from({ length: 100000 }, (_, key) => ({ key }));\n\nReactDOM.render(\n  <VirtualTable columns={columns} dataSource={data} scroll={{ y: 300, x: '100vw' }} />,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.7.2": {
+          "Table.expandable": [
+            {
+              "name": "childrenColumnName",
+              "type": "string[]",
+              "default": "children",
+              "description": "The column contains children to display",
+              "descriptionZh": "指定树形结构的列名"
+            }
+          ]
+        },
+        "4.7.0": {
+          "Table.Column": [
+            {
+              "name": "onFilter",
+              "type": "function",
+              "default": "-",
+              "description": "Callback executed when the confirm filter button is clicked",
+              "descriptionZh": "本地模式下，确定筛选的运行函数"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Tabs",
@@ -12705,7 +12984,32 @@
           "descriptionZh": "可以左右、上下滑动，容纳更多标签。",
           "code": "import { Tabs, Radio } from 'antd';\n\nconst { TabPane } = Tabs;\n\nclass SlidingTabsDemo extends React.Component {\n  constructor(props) {\n    super(props);\n    this.state = {\n      mode: 'top',\n    };\n  }\n\n  handleModeChange = e => {\n    const mode = e.target.value;\n    this.setState({ mode });\n  };\n\n  render() {\n    const { mode } = this.state;\n    return (\n      <div>\n        <Radio.Group onChange={this.handleModeChange} value={mode} style={{ marginBottom: 8 }}>\n          <Radio.Button value=\"top\">Horizontal</Radio.Button>\n          <Radio.Button value=\"left\">Vertical</Radio.Button>\n        </Radio.Group>\n        <Tabs defaultActiveKey=\"1\" tabPosition={mode} style={{ height: 220 }}>\n          {[...Array.from({ length: 30 }, (v, i) => i)].map(i => (\n            <TabPane tab={`Tab-${i}`} key={i} disabled={i === 28}>\n              Content of tab {i}\n            </TabPane>\n          ))}\n        </Tabs>\n      </div>\n    );\n  }\n}\n\nReactDOM.render(<SlidingTabsDemo />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.7.2": {
+          "Tabs": [
+            {
+              "name": "animated",
+              "type": "boolean | { inkBar: boolean, tabPane: boolean }",
+              "default": "`{ inkBar: true, tabPane: false }`",
+              "description": "Whether to change tabs with animation. Only works while `tabPosition=\"top\"",
+              "descriptionZh": "是否使用动画切换 Tabs，在 `tabPosition=\"top\""
+            }
+          ]
+        },
+        "4.7.0": {
+          "Tabs": [
+            {
+              "name": "animated",
+              "type": "\"bottom\"`",
+              "default": "boolean | {inkBar: boolean, tabPane: boolean}",
+              "description": "Whether to change tabs with animation. Only works while `tabPosition=\"top\"",
+              "since": "false",
+              "descriptionZh": "是否使用动画切换 Tabs，在 `tabPosition=\"top\""
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Tag",
@@ -15103,7 +15407,21 @@
           "descriptionZh": "展示不同级别的标题。",
           "code": "import { Typography } from 'antd';\n\nconst { Title } = Typography;\n\nReactDOM.render(\n  <>\n    <Title>h1. Ant Design</Title>\n    <Title level={2}>h2. Ant Design</Title>\n    <Title level={3}>h3. Ant Design</Title>\n    <Title level={4}>h4. Ant Design</Title>\n    <Title level={5}>h5. Ant Design</Title>\n  </>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.7.0": {
+          "Typography.Text": [
+            {
+              "name": "ellipsis",
+              "type": "boolean | [ellipsis](#ellipsis)",
+              "default": "false",
+              "description": "Display ellipsis when text overflows, can configure rows and expandable by using object",
+              "since": "[ellipsis](#ellipsis)",
+              "descriptionZh": "自动溢出省略，为对象时可设置省略行数、是否可展开、添加后缀等"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Upload",

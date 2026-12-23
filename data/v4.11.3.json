@@ -1,6 +1,11 @@
 {
   "version": "4.11.3",
   "majorVersion": "v4",
+  "apiVersions": [
+    "4.11.1",
+    "4.11.2",
+    "4.11.3"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -5402,7 +5407,20 @@
           "descriptionZh": "`Form` 具有自动收集数据并校验的功能，但如果您不需要这个功能，或者默认的行为无法满足业务需求，可以选择自行处理数据。",
           "code": "import React, { useState } from 'react';\nimport { Form, InputNumber } from 'antd';\n\ntype ValidateStatus = Parameters<typeof Form.Item>[0]['validateStatus'];\n\nfunction validatePrimeNumber(\n  number: number,\n): { validateStatus: ValidateStatus; errorMsg: string | null } {\n  if (number === 11) {\n    return {\n      validateStatus: 'success',\n      errorMsg: null,\n    };\n  }\n  return {\n    validateStatus: 'error',\n    errorMsg: 'The prime between 8 and 12 is 11!',\n  };\n}\n\nconst formItemLayout = {\n  labelCol: { span: 7 },\n  wrapperCol: { span: 12 },\n};\n\nconst RawForm = () => {\n  const [number, setNumber] = useState<{\n    value: number;\n    validateStatus?: ValidateStatus;\n    errorMsg?: string | null;\n  }>({\n    value: 11,\n  });\n\n  const tips =\n    'A prime is a natural number greater than 1 that has no positive divisors other than 1 and itself.';\n\n  const onNumberChange = (value: number) => {\n    setNumber({\n      ...validatePrimeNumber(value),\n      value,\n    });\n  };\n\n  return (\n    <Form>\n      <Form.Item\n        {...formItemLayout}\n        label=\"Prime between 8 & 12\"\n        validateStatus={number.validateStatus}\n        help={number.errorMsg || tips}\n      >\n        <InputNumber min={8} max={12} value={number.value} onChange={onNumberChange} />\n      </Form.Item>\n    </Form>\n  );\n};\n\nReactDOM.render(<RawForm />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.11.2": {
+          "Form.FormInstance": [
+            {
+              "name": "getFieldsValue",
+              "type": "(nameList?: [NamePath](#NamePath)[], filterFunc?: (meta: { touched: boolean, validating: boolean }) => boolean) => any",
+              "default": "-",
+              "description": "Get values by a set of field names. Return according to the corresponding structure",
+              "descriptionZh": "获取一组字段名对应的值，会按照对应结构返回"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Grid",
@@ -5925,7 +5943,14 @@
           "descriptionZh": "可以设置不同的预览图片。",
           "code": "import React from 'react';\nimport { Image } from 'antd';\n\nfunction ImageDemo() {\n  return (\n    <Image\n      width={200}\n      src=\"https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png?x-oss-process=image/blur,r_50,s_50/quality,q_1/resize,m_mfit,h_200,w_200\"\n      preview={{\n        src: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',\n      }}\n    />\n  );\n}\n\nReactDOM.render(<ImageDemo />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.11.2": {
+          "Image": [
+            "onError"
+          ]
+        }
+      }
     },
     {
       "name": "Input",
@@ -6538,7 +6563,15 @@
           "descriptionZh": "三种大小的数字输入框，当 size 分别为 `large` 和 `small` 时，输入框高度为 `40px` 和 `24px` ，默认高度为 `32px`。",
           "code": "import { InputNumber } from 'antd';\n\nfunction onChange(value) {\n  console.log('changed', value);\n}\n\nReactDOM.render(\n  <div className=\"site-input-number-wrapper\">\n    <InputNumber size=\"large\" min={1} max={100000} defaultValue={3} onChange={onChange} />\n    <InputNumber min={1} max={100000} defaultValue={3} onChange={onChange} />\n    <InputNumber size=\"small\" min={1} max={100000} defaultValue={3} onChange={onChange} />\n  </div>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.11.2": {
+          "InputNumber": [
+            "keyboard",
+            "bordered"
+          ]
+        }
+      }
     },
     {
       "name": "Layout",
@@ -11020,7 +11053,20 @@
           "descriptionZh": "垂直方向的 Slider。",
           "code": "import { Slider } from 'antd';\n\nconst style = {\n  display: 'inline-block',\n  height: 300,\n  marginLeft: 70,\n};\n\nconst marks = {\n  0: '0°C',\n  26: '26°C',\n  37: '37°C',\n  100: {\n    style: {\n      color: '#f50',\n    },\n    label: <strong>100°C</strong>,\n  },\n};\n\nReactDOM.render(\n  <>\n    <div style={style}>\n      <Slider vertical defaultValue={30} />\n    </div>\n    <div style={style}>\n      <Slider vertical range step={10} defaultValue={[20, 50]} />\n    </div>\n    <div style={style}>\n      <Slider vertical range marks={marks} defaultValue={[26, 37]} />\n    </div>\n  </>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.11.2": {
+          "Slider": [
+            {
+              "name": "marks",
+              "type": "object",
+              "default": "{ number: ReactNode } | { number: { style: object, label: ReactNode } }",
+              "description": "Tick mark of Slider, type of key must be `number`, and must in closed interval [min, max], each mark can declare its own style",
+              "descriptionZh": "刻度标记，key 的类型必须为 `number` 且取值在闭区间 [min, max] 内，每个标签可以单独设置样式"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Space",
@@ -12778,7 +12824,36 @@
           "descriptionZh": "通过 `react-window` 引入虚拟滚动方案，实现 100000 条数据的高性能表格。",
           "code": "import React, { useState, useEffect, useRef } from 'react';\nimport { VariableSizeGrid as Grid } from 'react-window';\nimport ResizeObserver from 'rc-resize-observer';\nimport classNames from 'classnames';\nimport { Table } from 'antd';\n\nfunction VirtualTable(props: Parameters<typeof Table>[0]) {\n  const { columns, scroll } = props;\n  const [tableWidth, setTableWidth] = useState(0);\n\n  const widthColumnCount = columns!.filter(({ width }) => !width).length;\n  const mergedColumns = columns!.map(column => {\n    if (column.width) {\n      return column;\n    }\n\n    return {\n      ...column,\n      width: Math.floor(tableWidth / widthColumnCount),\n    };\n  });\n\n  const gridRef = useRef<any>();\n  const [connectObject] = useState<any>(() => {\n    const obj = {};\n    Object.defineProperty(obj, 'scrollLeft', {\n      get: () => null,\n      set: (scrollLeft: number) => {\n        if (gridRef.current) {\n          gridRef.current.scrollTo({ scrollLeft });\n        }\n      },\n    });\n\n    return obj;\n  });\n\n  const resetVirtualGrid = () => {\n    gridRef.current.resetAfterIndices({\n      columnIndex: 0,\n      shouldForceUpdate: false,\n    });\n  };\n\n  useEffect(() => resetVirtualGrid, [tableWidth]);\n\n  const renderVirtualList = (rawData: object[], { scrollbarSize, ref, onScroll }: any) => {\n    ref.current = connectObject;\n    const totalHeight = rawData.length * 54;\n\n    return (\n      <Grid\n        ref={gridRef}\n        className=\"virtual-grid\"\n        columnCount={mergedColumns.length}\n        columnWidth={(index: number) => {\n          const { width } = mergedColumns[index];\n          return totalHeight > scroll!.y! && index === mergedColumns.length - 1\n            ? (width as number) - scrollbarSize - 1\n            : (width as number);\n        }}\n        height={scroll!.y as number}\n        rowCount={rawData.length}\n        rowHeight={() => 54}\n        width={tableWidth}\n        onScroll={({ scrollLeft }: { scrollLeft: number }) => {\n          onScroll({ scrollLeft });\n        }}\n      >\n        {({\n          columnIndex,\n          rowIndex,\n          style,\n        }: {\n          columnIndex: number;\n          rowIndex: number;\n          style: React.CSSProperties;\n        }) => (\n          <div\n            className={classNames('virtual-table-cell', {\n              'virtual-table-cell-last': columnIndex === mergedColumns.length - 1,\n            })}\n            style={style}\n          >\n            {(rawData[rowIndex] as any)[(mergedColumns as any)[columnIndex].dataIndex]}\n          </div>\n        )}\n      </Grid>\n    );\n  };\n\n  return (\n    <ResizeObserver\n      onResize={({ width }) => {\n        setTableWidth(width);\n      }}\n    >\n      <Table\n        {...props}\n        className=\"virtual-table\"\n        columns={mergedColumns}\n        pagination={false}\n        components={{\n          body: renderVirtualList,\n        }}\n      />\n    </ResizeObserver>\n  );\n}\n\n// Usage\nconst columns = [\n  { title: 'A', dataIndex: 'key', width: 150 },\n  { title: 'B', dataIndex: 'key' },\n  { title: 'C', dataIndex: 'key' },\n  { title: 'D', dataIndex: 'key' },\n  { title: 'E', dataIndex: 'key', width: 200 },\n  { title: 'F', dataIndex: 'key', width: 100 },\n];\n\nconst data = Array.from({ length: 100000 }, (_, key) => ({ key }));\n\nReactDOM.render(\n  <VirtualTable columns={columns} dataSource={data} scroll={{ y: 300, x: '100vw' }} />,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.11.2": {
+          "Table": [
+            {
+              "name": "onHeaderRow",
+              "type": "function(column, index)",
+              "default": "-",
+              "description": "Set props on per header row",
+              "descriptionZh": "设置头部行属性"
+            },
+            {
+              "name": "showSorterTooltip",
+              "type": "boolean",
+              "default": "true",
+              "description": "The header show next sorter direction tooltip",
+              "descriptionZh": "表头是否显示下一次排序的 tooltip 提示"
+            }
+          ],
+          "Table.Column": [
+            {
+              "name": "showSorterTooltip",
+              "type": "boolean",
+              "default": "true",
+              "description": "If header show next sorter direction tooltip, override `showSorterTooltip` in table",
+              "descriptionZh": "表头显示下一次排序的 tooltip 提示, 覆盖 table 中 `showSorterTooltip`"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Tabs",
@@ -15022,7 +15097,20 @@
           "descriptionZh": "使用 `treeData` 把 JSON 数据直接生成树结构。",
           "code": "import { TreeSelect } from 'antd';\n\nconst treeData = [\n  {\n    title: 'Node1',\n    value: '0-0',\n    children: [\n      {\n        title: 'Child Node1',\n        value: '0-0-1',\n      },\n      {\n        title: 'Child Node2',\n        value: '0-0-2',\n      },\n    ],\n  },\n  {\n    title: 'Node2',\n    value: '0-1',\n  },\n];\n\nclass Demo extends React.Component {\n  state = {\n    value: undefined,\n  };\n\n  onChange = value => {\n    console.log(value);\n    this.setState({ value });\n  };\n\n  render() {\n    return (\n      <TreeSelect\n        style={{ width: '100%' }}\n        value={this.state.value}\n        dropdownStyle={{ maxHeight: 400, overflow: 'auto' }}\n        treeData={treeData}\n        placeholder=\"Please select\"\n        treeDefaultExpandAll\n        onChange={this.onChange}\n      />\n    );\n  }\n}\n\nReactDOM.render(<Demo />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.11.1": {
+          "TreeSelect": [
+            {
+              "name": "showCheckedStrategy",
+              "type": "`TreeSelect.SHOW_ALL` | `TreeSelect.SHOW_PARENT` | `TreeSelect.SHOW_CHILD`",
+              "default": "`TreeSelect.SHOW_CHILD`",
+              "description": "The way show selected item in box. **Default:** just show child nodes. **`TreeSelect.SHOW_ALL`:** show all checked treeNodes (include parent treeNode). **`TreeSelect.SHOW_PARENT`:** show checked treeNodes (just show parent treeNode)",
+              "descriptionZh": "定义选中项回填的方式。`TreeSelect.SHOW_ALL`: 显示所有选中节点(包括父节点)。`TreeSelect.SHOW_PARENT`: 只显示父节点(当父节点下所有子节点都选中时)。 默认只显示子节点"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Typography",
@@ -15495,7 +15583,27 @@
           "descriptionZh": "展示不同级别的标题。",
           "code": "import { Typography } from 'antd';\n\nconst { Title } = Typography;\n\nReactDOM.render(\n  <>\n    <Title>h1. Ant Design</Title>\n    <Title level={2}>h2. Ant Design</Title>\n    <Title level={3}>h3. Ant Design</Title>\n    <Title level={4}>h4. Ant Design</Title>\n    <Title level={5}>h5. Ant Design</Title>\n  </>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.11.2": {
+          "Typography.ellipsis": [
+            {
+              "name": "symbol",
+              "type": "ReactNode",
+              "default": "`...`",
+              "description": "Custom `...` symbol of ellipsis",
+              "descriptionZh": "自定义省略符号"
+            },
+            {
+              "name": "suffix",
+              "type": "ReactNode",
+              "default": "-",
+              "description": "Suffix of ellipsis content",
+              "descriptionZh": "自定义省略内容后缀"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Upload",

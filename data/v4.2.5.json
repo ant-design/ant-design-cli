@@ -1,6 +1,14 @@
 {
   "version": "4.2.5",
   "majorVersion": "v4",
+  "apiVersions": [
+    "4.2.0",
+    "4.2.1",
+    "4.2.2",
+    "4.2.3",
+    "4.2.4",
+    "4.2.5"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -652,7 +660,14 @@
           "descriptionZh": "[查询模式: 不确定类目](https://ant.design/docs/spec/reaction#Lookup-Patterns) 示例。",
           "code": "import React, { useState } from 'react';\nimport { Input, AutoComplete } from 'antd';\nimport { SelectProps } from 'antd/es/select';\n\nfunction getRandomInt(max: number, min: number = 0) {\n  return Math.floor(Math.random() * (max - min + 1)) + min; // eslint-disable-line no-mixed-operators\n}\n\nconst searchResult = (query: string) => {\n  return new Array(getRandomInt(5))\n    .join('.')\n    .split('.')\n    .map((item, idx) => {\n      const category = `${query}${idx}`;\n      return {\n        value: category,\n        label: (\n          <div\n            style={{\n              display: 'flex',\n              justifyContent: 'space-between',\n            }}\n          >\n            <span>\n              Found {query} on{' '}\n              <a\n                href={`https://s.taobao.com/search?q=${query}`}\n                target=\"_blank\"\n                rel=\"noopener noreferrer\"\n              >\n                {category}\n              </a>\n            </span>\n            <span>{getRandomInt(200, 100)} results</span>\n          </div>\n        ),\n      };\n    });\n};\n\nconst Complete: React.FC = () => {\n  const [options, setOptions] = useState<SelectProps<object>['options']>([]);\n\n  const handleSearch = (value: string) => {\n    setOptions(value ? searchResult(value) : []);\n  };\n\n  const onSelect = (value: string) => {\n    console.log('onSelect', value);\n  };\n\n  return (\n    <AutoComplete\n      dropdownMatchSelectWidth={252}\n      style={{ width: 300 }}\n      options={options}\n      onSelect={onSelect}\n      onSearch={handleSearch}\n    >\n      <Input.Search size=\"large\" placeholder=\"input here\" enterButton />\n    </AutoComplete>\n  );\n};\n\nReactDOM.render(<Complete />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.2.0": {
+          "AutoComplete": [
+            "notFoundContent"
+          ]
+        }
+      }
     },
     {
       "name": "Avatar",
@@ -2161,7 +2176,27 @@
           "descriptionZh": "不同大小的级联选择器。",
           "code": "import { Cascader } from 'antd';\n\nconst options = [\n  {\n    value: 'zhejiang',\n    label: 'Zhejiang',\n    children: [\n      {\n        value: 'hangzhou',\n        label: 'Hangzhou',\n        children: [\n          {\n            value: 'xihu',\n            label: 'West Lake',\n          },\n        ],\n      },\n    ],\n  },\n  {\n    value: 'jiangsu',\n    label: 'Jiangsu',\n    children: [\n      {\n        value: 'nanjing',\n        label: 'Nanjing',\n        children: [\n          {\n            value: 'zhonghuamen',\n            label: 'Zhong Hua Men',\n          },\n        ],\n      },\n    ],\n  },\n];\n\nfunction onChange(value) {\n  console.log(value);\n}\n\nReactDOM.render(\n  <div>\n    <Cascader size=\"large\" options={options} onChange={onChange} />\n    <br />\n    <br />\n    <Cascader options={options} onChange={onChange} />\n    <br />\n    <br />\n    <Cascader size=\"small\" options={options} onChange={onChange} />\n    <br />\n    <br />\n  </div>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.2.4": {
+          "Cascader": [
+            {
+              "name": "value",
+              "type": "string[]",
+              "default": "-",
+              "description": "selected value",
+              "descriptionZh": "指定选中项"
+            },
+            {
+              "name": "defaultValue",
+              "type": "string[]",
+              "default": "[]",
+              "description": "initial selected value",
+              "descriptionZh": "默认的选中项"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Checkbox",
@@ -4874,7 +4909,31 @@
           "descriptionZh": "`Form` 具有自动收集数据并校验的功能，但如果您不需要这个功能，或者默认的行为无法满足业务需求，可以选择自行处理数据。",
           "code": "import React, { useState } from 'react';\nimport { Form, InputNumber } from 'antd';\n\nfunction validatePrimeNumber(number) {\n  if (number === 11) {\n    return {\n      validateStatus: 'success',\n      errorMsg: null,\n    };\n  }\n  return {\n    validateStatus: 'error',\n    errorMsg: 'The prime between 8 and 12 is 11!',\n  };\n}\n\nconst formItemLayout = {\n  labelCol: { span: 7 },\n  wrapperCol: { span: 12 },\n};\n\nconst RawForm = () => {\n  const [number, setNumber] = useState({\n    value: 11,\n  });\n\n  const tips =\n    'A prime is a natural number greater than 1 that has no positive divisors other than 1 and itself.';\n\n  const onNumberChange = value => {\n    setNumber({\n      ...validatePrimeNumber(value),\n      value,\n    });\n  };\n\n  return (\n    <Form>\n      <Form.Item\n        {...formItemLayout}\n        label=\"Prime between 8 & 12\"\n        validateStatus={number.validateStatus}\n        help={number.errorMsg || tips}\n      >\n        <InputNumber min={8} max={12} value={number.value} onChange={onNumberChange} />\n      </Form.Item>\n    </Form>\n  );\n};\n\nReactDOM.render(<RawForm />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.2.4": {
+          "Form.FormInstance": [
+            {
+              "name": "scrollToField",
+              "type": "(name: [NamePath](#NamePath), options: [[ScrollOptions](https://github.com/stipsan/scroll-into-view-if-needed/blob/ece40bd9143f48caf4b99503425ecb16b0ad8249/src/types.ts#L10)]) => void",
+              "default": "-",
+              "description": "Scroll to field position",
+              "descriptionZh": "滚动到对应字段位置"
+            }
+          ]
+        },
+        "4.2.0": {
+          "Form.FormInstance": [
+            {
+              "name": "setFields",
+              "type": "(fields: FieldData[]) => void",
+              "default": "-",
+              "description": "Set fields status",
+              "descriptionZh": "设置一组字段状态"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Grid",
@@ -7372,7 +7431,50 @@
           "descriptionZh": "使用 `centered` 或类似 `style.top` 的样式来设置对话框位置。",
           "code": "import { Modal, Button } from 'antd';\n\nclass App extends React.Component {\n  state = {\n    modal1Visible: false,\n    modal2Visible: false,\n  };\n\n  setModal1Visible(modal1Visible) {\n    this.setState({ modal1Visible });\n  }\n\n  setModal2Visible(modal2Visible) {\n    this.setState({ modal2Visible });\n  }\n\n  render() {\n    return (\n      <div>\n        <Button type=\"primary\" onClick={() => this.setModal1Visible(true)}>\n          Display a modal dialog at 20px to Top\n        </Button>\n        <Modal\n          title=\"20px to Top\"\n          style={{ top: 20 }}\n          visible={this.state.modal1Visible}\n          onOk={() => this.setModal1Visible(false)}\n          onCancel={() => this.setModal1Visible(false)}\n        >\n          <p>some contents...</p>\n          <p>some contents...</p>\n          <p>some contents...</p>\n        </Modal>\n        <br />\n        <br />\n        <Button type=\"primary\" onClick={() => this.setModal2Visible(true)}>\n          Vertically centered modal dialog\n        </Button>\n        <Modal\n          title=\"Vertically centered modal dialog\"\n          centered\n          visible={this.state.modal2Visible}\n          onOk={() => this.setModal2Visible(false)}\n          onCancel={() => this.setModal2Visible(false)}\n        >\n          <p>some contents...</p>\n          <p>some contents...</p>\n          <p>some contents...</p>\n        </Modal>\n      </div>\n    );\n  }\n}\n\nReactDOM.render(<App />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.2.4": {
+          "Modal": [
+            {
+              "name": "cancelButtonProps",
+              "type": "[ButtonProps](/components/button)",
+              "default": "-",
+              "description": "The cancel button props",
+              "descriptionZh": "cancel 按钮 props"
+            },
+            {
+              "name": "okButtonProps",
+              "type": "[ButtonProps](/components/button)",
+              "default": "-",
+              "description": "The ok button props",
+              "descriptionZh": "ok 按钮 props"
+            }
+          ],
+          "Modal.method()": [
+            {
+              "name": "cancelButtonProps",
+              "type": "[ButtonProps](/components/button)",
+              "default": "-",
+              "description": "The cancel button props",
+              "descriptionZh": "cancel 按钮 props"
+            },
+            {
+              "name": "okButtonProps",
+              "type": "[ButtonProps](/components/button)",
+              "default": "-",
+              "description": "The ok button props",
+              "descriptionZh": "ok 按钮 props"
+            },
+            {
+              "name": "icon",
+              "type": "ReactNode",
+              "default": "`<QuestionCircle />`",
+              "description": "custom icon (`Added in 3.12.0`)",
+              "descriptionZh": "自定义图标（3.12.0 新增）"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Notification",
@@ -7620,7 +7722,20 @@
           "descriptionZh": "通知提醒框左侧有图标。",
           "code": "import { Button, notification, Space } from 'antd';\n\nconst openNotificationWithIcon = type => {\n  notification[type]({\n    message: 'Notification Title',\n    description:\n      'This is the content of the notification. This is the content of the notification. This is the content of the notification.',\n  });\n};\n\nReactDOM.render(\n  <Space>\n    <Button onClick={() => openNotificationWithIcon('success')}>Success</Button>\n    <Button onClick={() => openNotificationWithIcon('info')}>Info</Button>\n    <Button onClick={() => openNotificationWithIcon('warning')}>Warning</Button>\n    <Button onClick={() => openNotificationWithIcon('error')}>Error</Button>\n  </Space>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.2.0": {
+          "Notification": [
+            {
+              "name": "onClose",
+              "type": "Function",
+              "default": "-",
+              "description": "Specify a function that will be called when the close button is clicked",
+              "descriptionZh": "点击默认关闭按钮时触发的回调函数"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "PageHeader",
@@ -8109,7 +8224,27 @@
           "descriptionZh": "位置有十二个方向。如需箭头指向目标元素中心，可以设置 `arrowPointAtCenter`。",
           "code": "import { Popconfirm, message, Button } from 'antd';\n\nconst text = 'Are you sure to delete this task?';\n\nfunction confirm() {\n  message.info('Clicked on Yes.');\n}\n\nReactDOM.render(\n  <div className=\"demo\">\n    <div style={{ marginLeft: 70, whiteSpace: 'nowrap' }}>\n      <Popconfirm placement=\"topLeft\" title={text} onConfirm={confirm} okText=\"Yes\" cancelText=\"No\">\n        <Button>TL</Button>\n      </Popconfirm>\n      <Popconfirm placement=\"top\" title={text} onConfirm={confirm} okText=\"Yes\" cancelText=\"No\">\n        <Button>Top</Button>\n      </Popconfirm>\n      <Popconfirm\n        placement=\"topRight\"\n        title={text}\n        onConfirm={confirm}\n        okText=\"Yes\"\n        cancelText=\"No\"\n      >\n        <Button>TR</Button>\n      </Popconfirm>\n    </div>\n    <div style={{ width: 70, float: 'left' }}>\n      <Popconfirm placement=\"leftTop\" title={text} onConfirm={confirm} okText=\"Yes\" cancelText=\"No\">\n        <Button>LT</Button>\n      </Popconfirm>\n      <Popconfirm placement=\"left\" title={text} onConfirm={confirm} okText=\"Yes\" cancelText=\"No\">\n        <Button>Left</Button>\n      </Popconfirm>\n      <Popconfirm\n        placement=\"leftBottom\"\n        title={text}\n        onConfirm={confirm}\n        okText=\"Yes\"\n        cancelText=\"No\"\n      >\n        <Button>LB</Button>\n      </Popconfirm>\n    </div>\n    <div style={{ width: 70, marginLeft: 304 }}>\n      <Popconfirm\n        placement=\"rightTop\"\n        title={text}\n        onConfirm={confirm}\n        okText=\"Yes\"\n        cancelText=\"No\"\n      >\n        <Button>RT</Button>\n      </Popconfirm>\n      <Popconfirm placement=\"right\" title={text} onConfirm={confirm} okText=\"Yes\" cancelText=\"No\">\n        <Button>Right</Button>\n      </Popconfirm>\n      <Popconfirm\n        placement=\"rightBottom\"\n        title={text}\n        onConfirm={confirm}\n        okText=\"Yes\"\n        cancelText=\"No\"\n      >\n        <Button>RB</Button>\n      </Popconfirm>\n    </div>\n    <div style={{ marginLeft: 70, clear: 'both', whiteSpace: 'nowrap' }}>\n      <Popconfirm\n        placement=\"bottomLeft\"\n        title={text}\n        onConfirm={confirm}\n        okText=\"Yes\"\n        cancelText=\"No\"\n      >\n        <Button>BL</Button>\n      </Popconfirm>\n      <Popconfirm placement=\"bottom\" title={text} onConfirm={confirm} okText=\"Yes\" cancelText=\"No\">\n        <Button>Bottom</Button>\n      </Popconfirm>\n      <Popconfirm\n        placement=\"bottomRight\"\n        title={text}\n        onConfirm={confirm}\n        okText=\"Yes\"\n        cancelText=\"No\"\n      >\n        <Button>BR</Button>\n      </Popconfirm>\n    </div>\n  </div>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.2.0": {
+          "Popconfirm": [
+            {
+              "name": "cancelButtonProps",
+              "type": "[ButtonProps](/components/button)",
+              "default": "-",
+              "description": "The cancel button props",
+              "descriptionZh": "cancel 按钮 props"
+            },
+            {
+              "name": "okButtonProps",
+              "type": "[ButtonProps](/components/button)",
+              "default": "-",
+              "description": "The ok button props",
+              "descriptionZh": "ok 按钮 props"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Popover",
@@ -8833,7 +8968,20 @@
           "descriptionZh": "给评分组件加上文案展示。",
           "code": "import { Rate } from 'antd';\n\nconst desc = ['terrible', 'bad', 'normal', 'good', 'wonderful'];\n\nclass Rater extends React.Component {\n  state = {\n    value: 3,\n  };\n\n  handleChange = value => {\n    this.setState({ value });\n  };\n\n  render() {\n    const { value } = this.state;\n    return (\n      <span>\n        <Rate tooltips={desc} onChange={this.handleChange} value={value} />\n        {value ? <span className=\"ant-rate-text\">{desc[value - 1]}</span> : ''}\n      </span>\n    );\n  }\n}\n\nReactDOM.render(<Rater />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.2.0": {
+          "Rate": [
+            {
+              "name": "character",
+              "type": "",
+              "default": "[<StarFilled />](https://ant.design/components/icon/)",
+              "description": "custom character of rate",
+              "descriptionZh": "自定义字符"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Result",
@@ -9522,7 +9670,32 @@
           "descriptionZh": "tags select，随意输入的内容（scroll the menu）",
           "code": "import { Select } from 'antd';\n\nconst { Option } = Select;\n\nconst children = [];\nfor (let i = 10; i < 36; i++) {\n  children.push(<Option key={i.toString(36) + i}>{i.toString(36) + i}</Option>);\n}\n\nfunction handleChange(value) {\n  console.log(`selected ${value}`);\n}\n\nReactDOM.render(\n  <Select mode=\"tags\" style={{ width: '100%' }} placeholder=\"Tags Mode\" onChange={handleChange}>\n    {children}\n  </Select>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.2.4": {
+          "Select": [
+            {
+              "name": "dropdownRender",
+              "type": "(menuNode: ReactNode, props) => ReactNode",
+              "default": "-",
+              "description": "Customize dropdown content",
+              "descriptionZh": "自定义下拉框内容"
+            },
+            "options"
+          ]
+        },
+        "4.2.0": {
+          "Select": [
+            {
+              "name": "notFoundContent",
+              "type": "string",
+              "default": "'Not Found'",
+              "description": "Specify content to show when no result matches..",
+              "descriptionZh": "当下拉列表为空时显示的内容"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Skeleton",
@@ -9949,7 +10122,41 @@
           "descriptionZh": "垂直方向的 Slider。",
           "code": "import { Slider } from 'antd';\n\nconst style = {\n  display: 'inline-block',\n  height: 300,\n  marginLeft: 70,\n};\n\nconst marks = {\n  0: '0°C',\n  26: '26°C',\n  37: '37°C',\n  100: {\n    style: {\n      color: '#f50',\n    },\n    label: <strong>100°C</strong>,\n  },\n};\n\nReactDOM.render(\n  <div>\n    <div style={style}>\n      <Slider vertical defaultValue={30} />\n    </div>\n    <div style={style}>\n      <Slider vertical range step={10} defaultValue={[20, 50]} />\n    </div>\n    <div style={style}>\n      <Slider vertical range marks={marks} defaultValue={[26, 37]} />\n    </div>\n  </div>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.2.0": {
+          "Slider": [
+            {
+              "name": "getTooltipPopupContainer",
+              "type": "Function",
+              "default": "() => document.body",
+              "description": "The DOM container of the Tooltip, the default behavior is to create a div element in body.",
+              "descriptionZh": "Tooltip 渲染父节点，默认渲染到 body 上。"
+            },
+            {
+              "name": "onChange",
+              "type": "Function(value)",
+              "default": "NOOP",
+              "description": "Callback function that is fired when the user changes the slider's value.",
+              "descriptionZh": "当 Slider 的值发生改变时，会触发 onChange 事件，并把改变后的值作为参数传入。"
+            },
+            {
+              "name": "onAfterChange",
+              "type": "Function(value)",
+              "default": "NOOP",
+              "description": "Fire when `onmouseup` is fired.",
+              "descriptionZh": "与 `onmouseup` 触发时机一致，把当前值作为参数传入。"
+            },
+            {
+              "name": "tipFormatter",
+              "type": "Function|null",
+              "default": "IDENTITY",
+              "description": "Slider will pass its value to `tipFormatter`, and display its value in Tooltip, and hide Tooltip when return value is null.",
+              "descriptionZh": "Slider 会把当前值传给 `tipFormatter`，并在 Tooltip 中显示 `tipFormatter` 的返回值，若为 null，则隐藏 Tooltip。"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Space",
@@ -11579,7 +11786,14 @@
           "descriptionZh": "通过 `react-window` 引入虚拟滚动方案，实现 100000 条数据的高性能表格。",
           "code": "import React, { useState, useEffect, useRef } from 'react';\nimport { VariableSizeGrid as Grid } from 'react-window';\nimport ResizeObserver from 'rc-resize-observer';\nimport classNames from 'classnames';\nimport { Table } from 'antd';\n\nfunction VirtualTable(props) {\n  const { columns, scroll, className } = props;\n  const [tableWidth, setTableWidth] = useState(0);\n\n  const widthColumnCount = columns.filter(({ width }) => !width).length;\n  const mergedColumns = columns.map(column => {\n    if (column.width) {\n      return column;\n    }\n\n    return {\n      ...column,\n      width: Math.floor(tableWidth / widthColumnCount),\n    };\n  });\n\n  const gridRef = useRef<any>();\n  const [connectObject] = useState<any>(() => {\n    const obj = {};\n    Object.defineProperty(obj, 'scrollLeft', {\n      get: () => null,\n      set: (scrollLeft: number) => {\n        if (gridRef.current) {\n          gridRef.current.scrollTo({ scrollLeft });\n        }\n      },\n    });\n\n    return obj;\n  });\n\n  const resetVirtualGrid = () => {\n    gridRef.current.resetAfterIndices({\n      columnIndex: 0,\n      shouldForceUpdate: false,\n    });\n  };\n\n  useEffect(() => resetVirtualGrid, []);\n  useEffect(() => resetVirtualGrid, [tableWidth]);\n\n  const renderVirtualList = (rawData: object[], { scrollbarSize, ref, onScroll }: any) => {\n    ref.current = connectObject;\n\n    return (\n      <Grid\n        ref={gridRef}\n        className=\"virtual-grid\"\n        columnCount={mergedColumns.length}\n        columnWidth={index => {\n          const { width } = mergedColumns[index];\n          return index === mergedColumns.length - 1 ? width - scrollbarSize - 1 : width;\n        }}\n        height={scroll.y}\n        rowCount={rawData.length}\n        rowHeight={() => 54}\n        width={tableWidth}\n        onScroll={({ scrollLeft }) => {\n          onScroll({ scrollLeft });\n        }}\n      >\n        {({ columnIndex, rowIndex, style }) => (\n          <div\n            className={classNames('virtual-table-cell', {\n              'virtual-table-cell-last': columnIndex === mergedColumns.length - 1,\n            })}\n            style={style}\n          >\n            {rawData[rowIndex][mergedColumns[columnIndex].dataIndex]}\n          </div>\n        )}\n      </Grid>\n    );\n  };\n\n  return (\n    <ResizeObserver\n      onResize={({ width }) => {\n        setTableWidth(width);\n      }}\n    >\n      <Table\n        {...props}\n        className={classNames(className, 'virtual-table')}\n        columns={mergedColumns}\n        pagination={false}\n        components={{\n          body: renderVirtualList,\n        }}\n      />\n    </ResizeObserver>\n  );\n}\n\n// Usage\nconst columns = [\n  { title: 'A', dataIndex: 'key', width: 150 },\n  { title: 'B', dataIndex: 'key' },\n  { title: 'C', dataIndex: 'key' },\n  { title: 'D', dataIndex: 'key' },\n  { title: 'E', dataIndex: 'key', width: 200 },\n  { title: 'F', dataIndex: 'key', width: 100 },\n];\n\nconst data = [];\n\nfor (let i = 0; i < 100000; i += 1) {\n  data.push({\n    key: i,\n  });\n}\n\nReactDOM.render(\n  <VirtualTable columns={columns} dataSource={data} scroll={{ y: 300, x: '100vw' }} />,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.2.0": {
+          "Table.Column": [
+            "responsive"
+          ]
+        }
+      }
     },
     {
       "name": "Tabs",
@@ -12573,7 +12787,20 @@
           "descriptionZh": "位置有 12 个方向。",
           "code": "import { Tooltip, Button } from 'antd';\n\nconst text = <span>prompt text</span>;\n\nconst buttonWidth = 70;\n\nReactDOM.render(\n  <div className=\"demo\">\n    <div style={{ marginLeft: buttonWidth, whiteSpace: 'nowrap' }}>\n      <Tooltip placement=\"topLeft\" title={text}>\n        <Button>TL</Button>\n      </Tooltip>\n      <Tooltip placement=\"top\" title={text}>\n        <Button>Top</Button>\n      </Tooltip>\n      <Tooltip placement=\"topRight\" title={text}>\n        <Button>TR</Button>\n      </Tooltip>\n    </div>\n    <div style={{ width: buttonWidth, float: 'left' }}>\n      <Tooltip placement=\"leftTop\" title={text}>\n        <Button>LT</Button>\n      </Tooltip>\n      <Tooltip placement=\"left\" title={text}>\n        <Button>Left</Button>\n      </Tooltip>\n      <Tooltip placement=\"leftBottom\" title={text}>\n        <Button>LB</Button>\n      </Tooltip>\n    </div>\n    <div style={{ width: buttonWidth, marginLeft: buttonWidth * 4 + 24 }}>\n      <Tooltip placement=\"rightTop\" title={text}>\n        <Button>RT</Button>\n      </Tooltip>\n      <Tooltip placement=\"right\" title={text}>\n        <Button>Right</Button>\n      </Tooltip>\n      <Tooltip placement=\"rightBottom\" title={text}>\n        <Button>RB</Button>\n      </Tooltip>\n    </div>\n    <div style={{ marginLeft: buttonWidth, clear: 'both', whiteSpace: 'nowrap' }}>\n      <Tooltip placement=\"bottomLeft\" title={text}>\n        <Button>BL</Button>\n      </Tooltip>\n      <Tooltip placement=\"bottom\" title={text}>\n        <Button>Bottom</Button>\n      </Tooltip>\n      <Tooltip placement=\"bottomRight\" title={text}>\n        <Button>BR</Button>\n      </Tooltip>\n    </div>\n  </div>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.2.0": {
+          "Tooltip": [
+            {
+              "name": "arrowPointAtCenter",
+              "type": "boolean",
+              "default": "`false`",
+              "description": "Whether the arrow is pointed at the center of target, supported after `antd@1.11+`",
+              "descriptionZh": "箭头是否指向目标元素中心，`antd@1.11+` 支持"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Transfer",
@@ -13687,7 +13914,14 @@
           "descriptionZh": "使用 `treeData` 把 JSON 数据直接生成树结构。",
           "code": "import { TreeSelect } from 'antd';\n\nconst treeData = [\n  {\n    title: 'Node1',\n    value: '0-0',\n    children: [\n      {\n        title: 'Child Node1',\n        value: '0-0-1',\n      },\n      {\n        title: 'Child Node2',\n        value: '0-0-2',\n      },\n    ],\n  },\n  {\n    title: 'Node2',\n    value: '0-1',\n  },\n];\n\nclass Demo extends React.Component {\n  state = {\n    value: undefined,\n  };\n\n  onChange = value => {\n    console.log(value);\n    this.setState({ value });\n  };\n\n  render() {\n    return (\n      <TreeSelect\n        style={{ width: '100%' }}\n        value={this.state.value}\n        dropdownStyle={{ maxHeight: 400, overflow: 'auto' }}\n        treeData={treeData}\n        placeholder=\"Please select\"\n        treeDefaultExpandAll\n        onChange={this.onChange}\n      />\n    );\n  }\n}\n\nReactDOM.render(<Demo />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.2.4": {
+          "TreeSelect": [
+            "dropdownRender"
+          ]
+        }
+      }
     },
     {
       "name": "Typography",
@@ -14314,7 +14548,27 @@
           "descriptionZh": "使用阿里云 OSS 上传示例.",
           "code": "import { Form, Upload, message, Button } from 'antd';\nimport { UploadOutlined } from '@ant-design/icons';\n\nclass AliyunOSSUpload extends React.Component {\n  state = {\n    OSSData: {},\n  };\n\n  async componentDidMount() {\n    await this.init();\n  }\n\n  init = async () => {\n    try {\n      const OSSData = await this.mockGetOSSData();\n\n      this.setState({\n        OSSData,\n      });\n    } catch (error) {\n      message.error(error);\n    }\n  };\n\n  // Mock get OSS api\n  // https://help.aliyun.com/document_detail/31988.html\n  mockGetOSSData = () => {\n    return {\n      dir: 'user-dir/',\n      expire: '1577811661',\n      host: '//www.mocky.io/v2/5cc8019d300000980a055e76',\n      accessId: 'c2hhb2RhaG9uZw==',\n      policy: 'eGl4aWhhaGFrdWt1ZGFkYQ==',\n      signature: 'ZGFob25nc2hhbw==',\n    };\n  };\n\n  onChange = ({ fileList }) => {\n    const { onChange } = this.props;\n    console.log('Aliyun OSS:', fileList);\n    if (onChange) {\n      onChange([...fileList]);\n    }\n  };\n\n  onRemove = file => {\n    const { value, onChange } = this.props;\n\n    const files = value.filter(v => v.url !== file.url);\n\n    if (onChange) {\n      onChange(files);\n    }\n  };\n\n  transformFile = file => {\n    const { OSSData } = this.state;\n\n    const suffix = file.name.slice(file.name.lastIndexOf('.'));\n    const filename = Date.now() + suffix;\n    file.url = OSSData.dir + filename;\n\n    return file;\n  };\n\n  getExtraData = file => {\n    const { OSSData } = this.state;\n\n    return {\n      key: file.url,\n      OSSAccessKeyId: OSSData.accessId,\n      policy: OSSData.policy,\n      Signature: OSSData.signature,\n    };\n  };\n\n  beforeUpload = async () => {\n    const { OSSData } = this.state;\n    const expire = OSSData.expire * 1000;\n\n    if (expire < Date.now()) {\n      await this.init();\n    }\n    return true;\n  };\n\n  render() {\n    const { value } = this.props;\n    const props = {\n      name: 'file',\n      fileList: value,\n      action: this.state.OSSData.host,\n      onChange: this.onChange,\n      onRemove: this.onRemove,\n      transformFile: this.transformFile,\n      data: this.getExtraData,\n      beforeUpload: this.beforeUpload,\n    };\n    return (\n      <Upload {...props}>\n        <Button>\n          <UploadOutlined /> Click to Upload\n        </Button>\n      </Upload>\n    );\n  }\n}\n\nconst FormPage = () => (\n  <Form labelCol={{ span: 4 }}>\n    <Form.Item label=\"Photos\" name=\"photos\">\n      <AliyunOSSUpload />\n    </Form.Item>\n  </Form>\n);\n\nReactDOM.render(<FormPage />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.2.0": {
+          "Upload": [
+            {
+              "name": "supportServerRender",
+              "type": "boolean",
+              "default": "false",
+              "description": "Need to be turned on while the server side is rendering",
+              "descriptionZh": "服务端渲染时需要打开这个"
+            },
+            {
+              "name": "isImageUrl",
+              "type": "(file: UploadFile) => boolean",
+              "default": "[inside implementation](https://github.com/ant-design/ant-design/blob/4ad5830eecfb87471cd8ac588c5d992862b70770/components/upload/utils.tsx#L47-L68)",
+              "description": "Customize if render <img /> in thumbnail",
+              "descriptionZh": "自定义缩略图是否使用 img 标签进行显示"
+            }
+          ]
+        }
+      }
     }
   ],
   "changelog": [

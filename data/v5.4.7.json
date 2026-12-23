@@ -1,6 +1,16 @@
 {
   "version": "5.4.7",
   "majorVersion": "v5",
+  "apiVersions": [
+    "5.4.0",
+    "5.4.1",
+    "5.4.2",
+    "5.4.3",
+    "5.4.4",
+    "5.4.5",
+    "5.4.6",
+    "5.4.7"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -1372,6 +1382,20 @@
             "descriptionZh": "要显示的分隔符"
           }
         ]
+      },
+      "apiHistory": {
+        "5.4.6": {
+          "Breadcrumb.RouteItemType": [
+            {
+              "name": "href",
+              "type": "string",
+              "default": "-",
+              "description": "Target of hyperlink",
+              "descriptionZh": "链接的目的地"
+            },
+            "path"
+          ]
+        }
       }
     },
     {
@@ -2148,6 +2172,13 @@
             "descriptionZh": "切换到上一面板"
           }
         ]
+      },
+      "apiHistory": {
+        "5.4.5": {
+          "Carousel": [
+            "waitForAnimate"
+          ]
+        }
       }
     },
     {
@@ -7252,6 +7283,45 @@
             "descriptionZh": ""
           }
         ]
+      },
+      "apiHistory": {
+        "5.4.6": {
+          "Input": [
+            {
+              "name": "showCount",
+              "type": "boolean | { formatter: (info: { value: string, count: number, maxLength?: number }) => ReactNode }",
+              "default": "false",
+              "description": "Whether show text count",
+              "since": "4.18.0 info.value: 4.23.0",
+              "descriptionZh": "是否展示字数"
+            },
+            {
+              "name": "maxLength",
+              "type": "number",
+              "default": "-",
+              "description": "The max length",
+              "descriptionZh": "最大长度"
+            }
+          ],
+          "Input.TextArea": [
+            {
+              "name": "showCount",
+              "type": "boolean | { formatter: (info: { value: string, count: number, maxLength?: number }) => string }",
+              "default": "false",
+              "description": "Whether show text count",
+              "since": "4.7.0 formatter: 4.10.0 info.value: 4.23.0",
+              "descriptionZh": "是否展示字数"
+            },
+            {
+              "name": "maxLength",
+              "type": "number",
+              "default": "-",
+              "description": "The max length",
+              "since": "4.7.0",
+              "descriptionZh": "内容最大长度"
+            }
+          ]
+        }
       }
     },
     {
@@ -9768,6 +9838,19 @@
             "descriptionZh": "最大显示数, 超过限制时，最早的消息会被自动关闭"
           }
         ]
+      },
+      "apiHistory": {
+        "5.4.0": {
+          "Notification": [
+            {
+              "name": "props",
+              "type": "Object",
+              "default": "An object that can contain `data-*`, `aria-*`, or `role` props, to be put on the notification `div`. This currently only allows `data-testid` instead of `data-*` in TypeScript. See https://github.com/microsoft/TypeScript/issues/28960.",
+              "description": "Props passed down",
+              "descriptionZh": ""
+            }
+          ]
+        }
       }
     },
     {
@@ -11961,6 +12044,19 @@
             "descriptionZh": "组名"
           }
         ]
+      },
+      "apiHistory": {
+        "5.4.2": {
+          "Select": [
+            {
+              "name": "showArrow",
+              "type": "boolean",
+              "default": "true(for single select), false(for multiple select)",
+              "description": "Whether to show the drop-down arrow",
+              "descriptionZh": "是否显示下拉小箭头"
+            }
+          ]
+        }
       }
     },
     {
@@ -17146,6 +17242,19 @@
             "descriptionZh": "默认根据此属性值进行筛选（其值在整个树范围内唯一）"
           }
         ]
+      },
+      "apiHistory": {
+        "5.4.2": {
+          "TreeSelect": [
+            {
+              "name": "showArrow",
+              "type": "boolean",
+              "default": "-",
+              "description": "Whether to show the `suffixIcon`，when single selection mode, default `true`",
+              "descriptionZh": "是否显示 `suffixIcon`，单选模式下默认 `true`"
+            }
+          ]
+        }
       }
     },
     {

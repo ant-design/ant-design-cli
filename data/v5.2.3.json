@@ -1,6 +1,12 @@
 {
   "version": "5.2.3",
   "majorVersion": "v5",
+  "apiVersions": [
+    "5.2.0",
+    "5.2.1",
+    "5.2.2",
+    "5.2.3"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -2583,6 +2589,13 @@
             "descriptionZh": "获取焦点"
           }
         ]
+      },
+      "apiHistory": {
+        "5.2.1": {
+          "Cascader": [
+            "maxTagTextLength"
+          ]
+        }
       }
     },
     {
@@ -4488,7 +4501,21 @@
       "nameZh": "抽屉",
       "since": "4.0.0",
       "doc": "\nA panel which slides in from the edge of the screen.\n\n## When To Use\n\nA Drawer is a panel that is typically overlaid on top of a page and slides in from the side. It contains a set of information or actions. Since the user can interact with the Drawer without leaving the current page, tasks can be achieved more efficiently within the same context.\n\n- Use a Form to create or edit a set of information.\n- Processing subtasks. When subtasks are too heavy for a Popover and we still want to keep the subtasks in the context of the main task, Drawer comes very handy.\n- When the same Form is needed in multiple places.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic-right.tsx\">Basic</code>\n<code src=\"./demo/placement.tsx\">Custom Placement</code>\n<code src=\"./demo/extra.tsx\">Extra Actions</code>\n<code src=\"./demo/render-in-current.tsx\">Render in current dom</code>\n<code src=\"./demo/form-in-drawer.tsx\">Submit form in drawer</code>\n<code src=\"./demo/user-profile.tsx\">Preview drawer</code>\n<code src=\"./demo/multi-level-drawer.tsx\">Multi-level drawer</code>\n<code src=\"./demo/size.tsx\">Preset size</code>\n<code src=\"./demo/config-provider.tsx\" debug>ConfigProvider</code>\n<code src=\"./demo/no-mask.tsx\" debug>No mask</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/scroll-debug.tsx\" debug>Scroll Debug</code>\n\n## API\n\n**🚨 Note:** v5 use `rootClassName` & `rootStyle` to config wrapper style instead of `className` & `style` in v4 to align the API with Modal.\n\n| Props | Description | Type | Default | Version |\n| --- | --- | --- | --- | --- |\n| autoFocus | Whether Drawer should get focused after open | boolean | true | 4.17.0 |\n| afterOpenChange | Callback after the animation ends when switching drawers | function(open) | - | |\n| bodyStyle | Style of the drawer content part | CSSProperties | - | |\n| className | Config Drawer Panel className. Use `rootClassName` if want to config top dom style | string | - | |\n| closable | Whether a close (x) button is visible on top left of the Drawer dialog or not | boolean | true | |\n| closeIcon | Custom close icon | ReactNode | &lt;CloseOutlined /> | |\n| contentWrapperStyle | Style of the drawer wrapper of content part | CSSProperties | - | |\n| destroyOnClose | Whether to unmount child components on closing drawer or not | boolean | false | |\n| extra | Extra actions area at corner | ReactNode | - | 4.17.0 |\n| footer | The footer for Drawer | ReactNode | - | |\n| footerStyle | Style of the drawer footer part | CSSProperties | - | |\n| forceRender | Pre-render Drawer component forcibly | boolean | false | |\n| getContainer | mounted node and display window for Drawer | HTMLElement \\| () => HTMLElement \\| Selectors \\| false | body | |\n| headerStyle | Style of the drawer header part | CSSProperties | - | |\n| height | Placement is `top` or `bottom`, height of the Drawer dialog | string \\| number | 378 | |\n| keyboard | Whether support press esc to close | boolean | true | |\n| mask | Whether to show mask or not | boolean | true | |\n| maskClosable | Clicking on the mask (area outside the Drawer) to close the Drawer or not | boolean | true | |\n| maskStyle | Style for Drawer's mask element | CSSProperties | {} | |\n| placement | The placement of the Drawer | `top` \\| `right` \\| `bottom` \\| `left` | `right` | |\n| push | Nested drawers push behavior | boolean \\| { distance: string \\| number } | { distance: 180 } | 4.5.0+ |\n| rootClassName | The class name of the container of the Drawer dialog | string | - | |\n| rootStyle | Style of wrapper element which **contains mask** compare to `style` | CSSProperties | - | |\n| style | Style of Drawer panel. Use `bodyStyle` if want to config body only | CSSProperties | - | |\n| size | preset size of drawer, default `378px` and large `736px` | 'default' \\| 'large' | 'default' | 4.17.0 |\n| title | The title for Drawer | ReactNode | - | |\n| open | Whether the Drawer dialog is visible or not | boolean | false | |\n| width | Width of the Drawer dialog | string \\| number | 378 | |\n| zIndex | The `z-index` of the Drawer | number | 1000 | |\n| onClose | Specify a callback that will be called when a user clicks mask, close button or Cancel button | function(e) | - | |\n",
-      "docZh": "\n屏幕边缘滑出的浮层面板。\n\n## 何时使用\n\n抽屉从父窗体边缘滑入，覆盖住部分父窗体内容。用户在抽屉内操作时不必离开当前任务，操作完成后，可以平滑地回到原任务。\n\n- 当需要一个附加的面板来控制父窗体内容，这个面板在需要时呼出。比如，控制界面展示样式，往界面中添加内容。\n- 当需要在当前任务流中插入临时任务，创建或预览附加内容。比如展示协议条款，创建子对象。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic-right.tsx\">基础抽屉</code>\n<code src=\"./demo/placement.tsx\">自定义位置</code>\n<code src=\"./demo/extra.tsx\">额外操作</code>\n<code src=\"./demo/render-in-current.tsx\">渲染在当前 DOM</code>\n<code src=\"./demo/form-in-drawer.tsx\">抽屉表单</code>\n<code src=\"./demo/user-profile.tsx\">信息预览抽屉</code>\n<code src=\"./demo/multi-level-drawer.tsx\">多层抽屉</code>\n<code src=\"./demo/size.tsx\">预设宽度</code>\n<code src=\"./demo/config-provider.tsx\" debug>ConfigProvider</code>\n<code src=\"./demo/no-mask.tsx\" debug>无遮罩</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/scroll-debug.tsx\" debug>滚动锁定调试</code>\n\n## API\n\n**🚨 注意：** v5 使用 `rootClassName` 与 `rootStyle` 来配置最外层元素样式。原 v4 `className` 与 `style` 改至配置 Drawer 窗体样式以和 Modal 对齐。\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| autoFocus | 抽屉展开后是否将焦点切换至其 Dom 节点 | boolean | true | 4.17.0 |\n| afterOpenChange | 切换抽屉时动画结束后的回调 | function(open) | - | |\n| bodyStyle | 可用于设置 Drawer 内容部分的样式 | CSSProperties | - | |\n| className | Drawer 容器外层 className 设置，如果需要设置最外层，请使用 rootClassName | string | - | |\n| closable | 是否显示左上角的关闭按钮 | boolean | true | |\n| closeIcon | 自定义关闭图标 | ReactNode | &lt;CloseOutlined /> | |\n| contentWrapperStyle | 可用于设置 Drawer 包裹内容部分的样式 | CSSProperties | - | |\n| destroyOnClose | 关闭时销毁 Drawer 里的子元素 | boolean | false | |\n| extra | 抽屉右上角的操作区域 | ReactNode | - | 4.17.0 |\n| footer | 抽屉的页脚 | ReactNode | - | |\n| footerStyle | 抽屉页脚部件的样式 | CSSProperties | - | |\n| forceRender | 预渲染 Drawer 内元素 | boolean | false | |\n| getContainer | 指定 Drawer 挂载的节点，**并在容器内展现**，`false` 为挂载在当前位置 | HTMLElement \\| () => HTMLElement \\| Selectors \\| false | body | |\n| headerStyle | 用于设置 Drawer 头部的样式 | CSSProperties | - | |\n| height | 高度, 在 `placement` 为 `top` 或 `bottom` 时使用 | string \\| number | 378 | |\n| keyboard | 是否支持键盘 esc 关闭 | boolean | true | |\n| mask | 是否展示遮罩 | boolean | true | |\n| maskClosable | 点击蒙层是否允许关闭 | boolean | true | |\n| maskStyle | 遮罩样式 | CSSProperties | {} | |\n| placement | 抽屉的方向 | `top` \\| `right` \\| `bottom` \\| `left` | `right` | |\n| push | 用于设置多层 Drawer 的推动行为 | boolean \\| { distance: string \\| number } | { distance: 180 } | 4.5.0+ |\n| rootClassName | 对话框外层容器的类名 | string | - | |\n| rootStyle | 可用于设置 Drawer 最外层容器的样式，和 `style` 的区别是作用节点包括 `mask` | CSSProperties | - | |\n| size | 预设抽屉宽度（或高度），default `378px` 和 large `736px` | 'default' \\| 'large' | 'default' | 4.17.0 |\n| style | 设计 Drawer 容器样式，如果你只需要设置内容部分请使用 `bodyStyle` | CSSProperties | - | |\n| title | 标题 | ReactNode | - | |\n| open | Drawer 是否可见 | boolean | - |\n| width | 宽度 | string \\| number | 378 | |\n| zIndex | 设置 Drawer 的 `z-index` | number | 1000 | |\n| onClose | 点击遮罩层或左上角叉或取消按钮的回调 | function(e) | - | |\n"
+      "docZh": "\n屏幕边缘滑出的浮层面板。\n\n## 何时使用\n\n抽屉从父窗体边缘滑入，覆盖住部分父窗体内容。用户在抽屉内操作时不必离开当前任务，操作完成后，可以平滑地回到原任务。\n\n- 当需要一个附加的面板来控制父窗体内容，这个面板在需要时呼出。比如，控制界面展示样式，往界面中添加内容。\n- 当需要在当前任务流中插入临时任务，创建或预览附加内容。比如展示协议条款，创建子对象。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic-right.tsx\">基础抽屉</code>\n<code src=\"./demo/placement.tsx\">自定义位置</code>\n<code src=\"./demo/extra.tsx\">额外操作</code>\n<code src=\"./demo/render-in-current.tsx\">渲染在当前 DOM</code>\n<code src=\"./demo/form-in-drawer.tsx\">抽屉表单</code>\n<code src=\"./demo/user-profile.tsx\">信息预览抽屉</code>\n<code src=\"./demo/multi-level-drawer.tsx\">多层抽屉</code>\n<code src=\"./demo/size.tsx\">预设宽度</code>\n<code src=\"./demo/config-provider.tsx\" debug>ConfigProvider</code>\n<code src=\"./demo/no-mask.tsx\" debug>无遮罩</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/scroll-debug.tsx\" debug>滚动锁定调试</code>\n\n## API\n\n**🚨 注意：** v5 使用 `rootClassName` 与 `rootStyle` 来配置最外层元素样式。原 v4 `className` 与 `style` 改至配置 Drawer 窗体样式以和 Modal 对齐。\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| autoFocus | 抽屉展开后是否将焦点切换至其 Dom 节点 | boolean | true | 4.17.0 |\n| afterOpenChange | 切换抽屉时动画结束后的回调 | function(open) | - | |\n| bodyStyle | 可用于设置 Drawer 内容部分的样式 | CSSProperties | - | |\n| className | Drawer 容器外层 className 设置，如果需要设置最外层，请使用 rootClassName | string | - | |\n| closable | 是否显示左上角的关闭按钮 | boolean | true | |\n| closeIcon | 自定义关闭图标 | ReactNode | &lt;CloseOutlined /> | |\n| contentWrapperStyle | 可用于设置 Drawer 包裹内容部分的样式 | CSSProperties | - | |\n| destroyOnClose | 关闭时销毁 Drawer 里的子元素 | boolean | false | |\n| extra | 抽屉右上角的操作区域 | ReactNode | - | 4.17.0 |\n| footer | 抽屉的页脚 | ReactNode | - | |\n| footerStyle | 抽屉页脚部件的样式 | CSSProperties | - | |\n| forceRender | 预渲染 Drawer 内元素 | boolean | false | |\n| getContainer | 指定 Drawer 挂载的节点，**并在容器内展现**，`false` 为挂载在当前位置 | HTMLElement \\| () => HTMLElement \\| Selectors \\| false | body | |\n| headerStyle | 用于设置 Drawer 头部的样式 | CSSProperties | - | |\n| height | 高度, 在 `placement` 为 `top` 或 `bottom` 时使用 | string \\| number | 378 | |\n| keyboard | 是否支持键盘 esc 关闭 | boolean | true | |\n| mask | 是否展示遮罩 | boolean | true | |\n| maskClosable | 点击蒙层是否允许关闭 | boolean | true | |\n| maskStyle | 遮罩样式 | CSSProperties | {} | |\n| placement | 抽屉的方向 | `top` \\| `right` \\| `bottom` \\| `left` | `right` | |\n| push | 用于设置多层 Drawer 的推动行为 | boolean \\| { distance: string \\| number } | { distance: 180 } | 4.5.0+ |\n| rootClassName | 对话框外层容器的类名 | string | - | |\n| rootStyle | 可用于设置 Drawer 最外层容器的样式，和 `style` 的区别是作用节点包括 `mask` | CSSProperties | - | |\n| size | 预设抽屉宽度（或高度），default `378px` 和 large `736px` | 'default' \\| 'large' | 'default' | 4.17.0 |\n| style | 设计 Drawer 容器样式，如果你只需要设置内容部分请使用 `bodyStyle` | CSSProperties | - | |\n| title | 标题 | ReactNode | - | |\n| open | Drawer 是否可见 | boolean | - |\n| width | 宽度 | string \\| number | 378 | |\n| zIndex | 设置 Drawer 的 `z-index` | number | 1000 | |\n| onClose | 点击遮罩层或左上角叉或取消按钮的回调 | function(e) | - | |\n",
+      "apiHistory": {
+        "5.2.2": {
+          "Drawer": [
+            {
+              "name": "size",
+              "type": "'default' | 'large'",
+              "default": "'default'",
+              "description": "presetted size of drawer, default `378px` and large `736px`",
+              "since": "4.17.0",
+              "descriptionZh": "预设抽屉宽度（或高度），default `378px` 和 large `736px`"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Dropdown",
@@ -6065,6 +6092,19 @@
             "descriptionZh": "如果字段仅包含空格则校验不通过，只在 `type: 'string'` 时生效"
           }
         ]
+      },
+      "apiHistory": {
+        "5.2.2": {
+          "Form": [
+            {
+              "name": "validateMessages",
+              "type": "[ValidateMessages](https://github.com/react-component/field-form/blob/master/src/utils/messages.ts)",
+              "default": "-",
+              "description": "Validation prompt template, description [see below](#validatemessages)",
+              "descriptionZh": "验证提示模板，说明[见下](#validatemessages)"
+            }
+          ]
+        }
       }
     },
     {
@@ -11765,6 +11805,40 @@
             "descriptionZh": "组名"
           }
         ]
+      },
+      "apiHistory": {
+        "5.2.1": {
+          "Select": [
+            {
+              "name": "onSelect",
+              "type": "function(string | number | LabeledValue, option: Option)",
+              "default": "-",
+              "description": "Called when an option is selected, the params are option's value (or key) and option instance",
+              "descriptionZh": "被选中时调用，参数为选中项的 value (或 key) 值"
+            },
+            {
+              "name": "onDeselect",
+              "type": "function(string | number | LabeledValue)",
+              "default": "-",
+              "description": "Called when an option is deselected, param is the selected option's value. Only called for `multiple` or `tags`, effective in multiple or tags mode only",
+              "descriptionZh": "取消选中时调用，参数为选中项的 value (或 key) 值，仅在 `multiple` 或 `tags` 模式下生效"
+            },
+            {
+              "name": "value",
+              "type": "string | string[]<br />number | number[]<br />LabeledValue | LabeledValue[]",
+              "default": "-",
+              "description": "Current selected option (considered as a immutable array)",
+              "descriptionZh": "指定当前选中的条目，多选时为一个数组。（value 数组引用未变化时，Select 不会更新）"
+            },
+            {
+              "name": "defaultValue",
+              "type": "string | string[]<br />number | number[]<br />LabeledValue | LabeledValue[]",
+              "default": "-",
+              "description": "Initial selected option",
+              "descriptionZh": "指定默认选中的条目"
+            }
+          ]
+        }
       }
     },
     {
@@ -14841,6 +14915,19 @@
             "descriptionZh": "自定义节点位置"
           }
         ]
+      },
+      "apiHistory": {
+        "5.2.0": {
+          "Timeline": [
+            {
+              "name": "items",
+              "type": "[Items](#Items)",
+              "default": "[]",
+              "description": "选项配置",
+              "descriptionZh": "选项配置"
+            }
+          ]
+        }
       }
     },
     {
@@ -16911,6 +16998,13 @@
             "descriptionZh": "默认根据此属性值进行筛选（其值在整个树范围内唯一）"
           }
         ]
+      },
+      "apiHistory": {
+        "5.2.1": {
+          "TreeSelect": [
+            "maxTagTextLength"
+          ]
+        }
       }
     },
     {

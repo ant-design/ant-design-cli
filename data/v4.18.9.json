@@ -1,6 +1,18 @@
 {
   "version": "4.18.9",
   "majorVersion": "v4",
+  "apiVersions": [
+    "4.18.0",
+    "4.18.1",
+    "4.18.2",
+    "4.18.3",
+    "4.18.4",
+    "4.18.5",
+    "4.18.6",
+    "4.18.7",
+    "4.18.8",
+    "4.18.9"
+  ],
   "components": [
     {
       "name": "Affix",
@@ -2470,7 +2482,45 @@
           "descriptionZh": "不同大小的级联选择器。",
           "code": "import { Cascader } from 'antd';\n\nconst options = [\n  {\n    value: 'zhejiang',\n    label: 'Zhejiang',\n    children: [\n      {\n        value: 'hangzhou',\n        label: 'Hangzhou',\n        children: [\n          {\n            value: 'xihu',\n            label: 'West Lake',\n          },\n        ],\n      },\n    ],\n  },\n  {\n    value: 'jiangsu',\n    label: 'Jiangsu',\n    children: [\n      {\n        value: 'nanjing',\n        label: 'Nanjing',\n        children: [\n          {\n            value: 'zhonghuamen',\n            label: 'Zhong Hua Men',\n          },\n        ],\n      },\n    ],\n  },\n];\n\nfunction onChange(value) {\n  console.log(value);\n}\n\nReactDOM.render(\n  <>\n    <Cascader size=\"large\" options={options} onChange={onChange} />\n    <br />\n    <br />\n    <Cascader options={options} onChange={onChange} />\n    <br />\n    <br />\n    <Cascader size=\"small\" options={options} onChange={onChange} />\n    <br />\n    <br />\n  </>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.18.7": {
+          "Cascader": [
+            {
+              "name": "displayRender",
+              "type": "(label, selectedOptions) => ReactNode",
+              "default": "label => label.join(`/`)",
+              "description": "The render function of displaying single selected options. You can use tagRender for multiple mode",
+              "descriptionZh": "单选模式下选择后展示的渲染函数，多选请使用 tagRender"
+            }
+          ]
+        },
+        "4.18.1": {
+          "Cascader": [
+            {
+              "name": "loadingIcon",
+              "type": "ReactNode",
+              "default": "-",
+              "description": "The apparence of lazy loading (now is useless)",
+              "descriptionZh": "动态加载时的加载动画 (目前这个属性设置后不生效)"
+            },
+            {
+              "name": "onSearch",
+              "type": "(search: string) => void",
+              "default": "-",
+              "description": "The callback function triggered when input changed",
+              "descriptionZh": "监听搜索，返回输入的值"
+            },
+            {
+              "name": "searchValue",
+              "type": "string",
+              "default": "-",
+              "description": "Set search value，Need work with `showSearch`",
+              "descriptionZh": "设置搜索的值，需要与 `showSearch` 配合使用"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Checkbox",
@@ -2638,7 +2688,20 @@
           "descriptionZh": "Checkbox.Group 内嵌 Checkbox 并与 Grid 组件一起使用，可以实现灵活的布局。",
           "code": "import { Checkbox, Row, Col } from 'antd';\n\nfunction onChange(checkedValues) {\n  console.log('checked = ', checkedValues);\n}\n\nReactDOM.render(\n  <Checkbox.Group style={{ width: '100%' }} onChange={onChange}>\n    <Row>\n      <Col span={8}>\n        <Checkbox value=\"A\">A</Checkbox>\n      </Col>\n      <Col span={8}>\n        <Checkbox value=\"B\">B</Checkbox>\n      </Col>\n      <Col span={8}>\n        <Checkbox value=\"C\">C</Checkbox>\n      </Col>\n      <Col span={8}>\n        <Checkbox value=\"D\">D</Checkbox>\n      </Col>\n      <Col span={8}>\n        <Checkbox value=\"E\">E</Checkbox>\n      </Col>\n    </Row>\n  </Checkbox.Group>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.18.3": {
+          "Checkbox.Group": [
+            {
+              "name": "options",
+              "type": "string[] | Option[]",
+              "default": "[]",
+              "description": "Specifies options",
+              "descriptionZh": "指定可选项"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Collapse",
@@ -6650,7 +6713,21 @@
           "descriptionZh": "结合 [Tooltip](/components/tooltip) 组件，实现一个数值输入框，方便内容超长时的全量展现。",
           "code": "import { Input, Tooltip } from 'antd';\n\nfunction formatNumber(value) {\n  value += '';\n  const list = value.split('.');\n  const prefix = list[0].charAt(0) === '-' ? '-' : '';\n  let num = prefix ? list[0].slice(1) : list[0];\n  let result = '';\n  while (num.length > 3) {\n    result = `,${num.slice(-3)}${result}`;\n    num = num.slice(0, num.length - 3);\n  }\n  if (num) {\n    result = num + result;\n  }\n  return `${prefix}${result}${list[1] ? `.${list[1]}` : ''}`;\n}\n\nclass NumericInput extends React.Component {\n  onChange = e => {\n    const { value } = e.target;\n    const reg = /^-?\\d*(\\.\\d*)?$/;\n    if ((!isNaN(value) && reg.test(value)) || value === '' || value === '-') {\n      this.props.onChange(value);\n    }\n  };\n\n  // '.' at the end or only '-' in the input box.\n  onBlur = () => {\n    const { value, onBlur, onChange } = this.props;\n    let valueTemp = value;\n    if (value.charAt(value.length - 1) === '.' || value === '-') {\n      valueTemp = value.slice(0, -1);\n    }\n    onChange(valueTemp.replace(/0*(\\d+)/, '$1'));\n    if (onBlur) {\n      onBlur();\n    }\n  };\n\n  render() {\n    const { value } = this.props;\n    const title = value ? (\n      <span className=\"numeric-input-title\">{value !== '-' ? formatNumber(value) : '-'}</span>\n    ) : (\n      'Input a number'\n    );\n    return (\n      <Tooltip\n        trigger={['focus']}\n        title={title}\n        placement=\"topLeft\"\n        overlayClassName=\"numeric-input\"\n      >\n        <Input\n          {...this.props}\n          onChange={this.onChange}\n          onBlur={this.onBlur}\n          placeholder=\"Input a number\"\n          maxLength={25}\n        />\n      </Tooltip>\n    );\n  }\n}\n\nclass NumericInputDemo extends React.Component {\n  constructor(props) {\n    super(props);\n    this.state = { value: '' };\n  }\n\n  onChange = value => {\n    this.setState({ value });\n  };\n\n  render() {\n    return (\n      <NumericInput style={{ width: 120 }} value={this.state.value} onChange={this.onChange} />\n    );\n  }\n}\n\nReactDOM.render(<NumericInputDemo />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.18.0": {
+          "Input": [
+            {
+              "name": "showCount",
+              "type": "boolean | { formatter: ({ count: number, maxLength?: number }) => ReactNode }",
+              "default": "false",
+              "description": "Whether show text count",
+              "since": "4.17.0",
+              "descriptionZh": "是否展示字数"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "InputNumber",
@@ -8027,7 +8104,20 @@
           "descriptionZh": "子菜单是弹出的形式。",
           "code": "import { Menu } from 'antd';\nimport { MailOutlined, AppstoreOutlined, SettingOutlined } from '@ant-design/icons';\n\nconst { SubMenu } = Menu;\n\nfunction handleClick(e) {\n  console.log('click', e);\n}\n\nReactDOM.render(\n  <Menu onClick={handleClick} style={{ width: 256 }} mode=\"vertical\">\n    <SubMenu key=\"sub1\" icon={<MailOutlined />} title=\"Navigation One\">\n      <Menu.ItemGroup title=\"Item 1\">\n        <Menu.Item key=\"1\">Option 1</Menu.Item>\n        <Menu.Item key=\"2\">Option 2</Menu.Item>\n      </Menu.ItemGroup>\n      <Menu.ItemGroup title=\"Item 2\">\n        <Menu.Item key=\"3\">Option 3</Menu.Item>\n        <Menu.Item key=\"4\">Option 4</Menu.Item>\n      </Menu.ItemGroup>\n    </SubMenu>\n    <SubMenu key=\"sub2\" icon={<AppstoreOutlined />} title=\"Navigation Two\">\n      <Menu.Item key=\"5\">Option 5</Menu.Item>\n      <Menu.Item key=\"6\">Option 6</Menu.Item>\n      <SubMenu key=\"sub3\" title=\"Submenu\">\n        <Menu.Item key=\"7\">Option 7</Menu.Item>\n        <Menu.Item key=\"8\">Option 8</Menu.Item>\n      </SubMenu>\n    </SubMenu>\n    <SubMenu key=\"sub4\" icon={<SettingOutlined />} title=\"Navigation Three\">\n      <Menu.Item key=\"9\">Option 9</Menu.Item>\n      <Menu.Item key=\"10\">Option 10</Menu.Item>\n      <Menu.Item key=\"11\">Option 11</Menu.Item>\n      <Menu.Item key=\"12\">Option 12</Menu.Item>\n    </SubMenu>\n  </Menu>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.18.6": {
+          "Menu": [
+            {
+              "name": "overflowedIndicator",
+              "type": "ReactNode",
+              "default": "-",
+              "description": "Customized icon when menu is collapsed",
+              "descriptionZh": "自定义 Menu 折叠时的图标"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Message",
@@ -8775,7 +8865,21 @@
           "descriptionZh": "使用 `width` 来设置模态对话框的宽度。",
           "code": "import React, { useState } from 'react';\nimport { Modal, Button } from 'antd';\n\nconst App = () => {\n  const [visible, setVisible] = useState(false);\n  return (\n    <>\n      <Button type=\"primary\" onClick={() => setVisible(true)}>\n        Open Modal of 1000px width\n      </Button>\n      <Modal\n        title=\"Modal 1000px width\"\n        centered\n        visible={visible}\n        onOk={() => setVisible(false)}\n        onCancel={() => setVisible(false)}\n        width={1000}\n      >\n        <p>some contents...</p>\n        <p>some contents...</p>\n        <p>some contents...</p>\n      </Modal>\n    </>\n  );\n};\n\nReactDOM.render(<App />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.18.0": {
+          "Modal.method()": [
+            {
+              "name": "wrapClassName",
+              "type": "string",
+              "default": "-",
+              "description": "The class name of the container of the modal dialog",
+              "since": "4.17.0",
+              "descriptionZh": "对话框外层容器的类名"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Notification",
@@ -9556,7 +9660,21 @@
           "descriptionZh": "点击确定后异步关闭 Popconfirm，例如提交表单。",
           "code": "import { Button, Popconfirm } from 'antd';\n\nconst App = () => {\n  const confirm = () =>\n    new Promise(resolve => {\n      setTimeout(() => resolve(), 3000);\n    });\n\n  return (\n    <Popconfirm\n      title=\"Title\"\n      onConfirm={confirm}\n      onVisibleChange={() => console.log('visible change')}\n    >\n      <Button type=\"primary\">Open Popconfirm with Promise</Button>\n    </Popconfirm>\n  );\n};\n\nReactDOM.render(<App />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.18.0": {
+          "Popconfirm": [
+            {
+              "name": "showCancel",
+              "type": "boolean",
+              "default": "true",
+              "description": "Show cancel button",
+              "since": "4.17.0",
+              "descriptionZh": "是否显示取消按钮"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Popover",
@@ -10094,7 +10212,20 @@
           "descriptionZh": "大中小三种组合，可以和表单输入框进行对应配合。",
           "code": "import { Radio } from 'antd';\n\nReactDOM.render(\n  <>\n    <Radio.Group defaultValue=\"a\" size=\"large\">\n      <Radio.Button value=\"a\">Hangzhou</Radio.Button>\n      <Radio.Button value=\"b\">Shanghai</Radio.Button>\n      <Radio.Button value=\"c\">Beijing</Radio.Button>\n      <Radio.Button value=\"d\">Chengdu</Radio.Button>\n    </Radio.Group>\n    <Radio.Group defaultValue=\"a\" style={{ marginTop: 16 }}>\n      <Radio.Button value=\"a\">Hangzhou</Radio.Button>\n      <Radio.Button value=\"b\">Shanghai</Radio.Button>\n      <Radio.Button value=\"c\">Beijing</Radio.Button>\n      <Radio.Button value=\"d\">Chengdu</Radio.Button>\n    </Radio.Group>\n    <Radio.Group defaultValue=\"a\" size=\"small\" style={{ marginTop: 16 }}>\n      <Radio.Button value=\"a\">Hangzhou</Radio.Button>\n      <Radio.Button value=\"b\">Shanghai</Radio.Button>\n      <Radio.Button value=\"c\">Beijing</Radio.Button>\n      <Radio.Button value=\"d\">Chengdu</Radio.Button>\n    </Radio.Group>\n  </>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.18.3": {
+          "Radio.Group": [
+            {
+              "name": "options",
+              "type": "string[] | Array<{ label: string value: string disabled?: boolean }>",
+              "default": "-",
+              "description": "Set children optional",
+              "descriptionZh": "以配置形式设置子元素"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Rate",
@@ -11038,7 +11169,21 @@
           "descriptionZh": "tags select，随意输入的内容（scroll the menu）。",
           "code": "import { Select } from 'antd';\n\nconst { Option } = Select;\n\nconst children = [];\nfor (let i = 10; i < 36; i++) {\n  children.push(<Option key={i.toString(36) + i}>{i.toString(36) + i}</Option>);\n}\n\nfunction handleChange(value) {\n  console.log(`selected ${value}`);\n}\n\nReactDOM.render(\n  <Select mode=\"tags\" style={{ width: '100%' }} placeholder=\"Tags Mode\" onChange={handleChange}>\n    {children}\n  </Select>,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.18.0": {
+          "Select": [
+            {
+              "name": "fieldNames",
+              "type": "object",
+              "default": "{ label: `label`, key: `key`, options: `options` }",
+              "description": "Customize node title, key, options field name",
+              "since": "4.17.0",
+              "descriptionZh": "自定义节点 label、key、options 的字段"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Skeleton",
@@ -13325,7 +13470,20 @@
           "descriptionZh": "通过 `react-window` 引入虚拟滚动方案，实现 100000 条数据的高性能表格。",
           "code": "import React, { useState, useEffect, useRef } from 'react';\nimport { VariableSizeGrid as Grid } from 'react-window';\nimport ResizeObserver from 'rc-resize-observer';\nimport classNames from 'classnames';\nimport { Table } from 'antd';\n\nfunction VirtualTable(props: Parameters<typeof Table>[0]) {\n  const { columns, scroll } = props;\n  const [tableWidth, setTableWidth] = useState(0);\n\n  const widthColumnCount = columns!.filter(({ width }) => !width).length;\n  const mergedColumns = columns!.map(column => {\n    if (column.width) {\n      return column;\n    }\n\n    return {\n      ...column,\n      width: Math.floor(tableWidth / widthColumnCount),\n    };\n  });\n\n  const gridRef = useRef<any>();\n  const [connectObject] = useState<any>(() => {\n    const obj = {};\n    Object.defineProperty(obj, 'scrollLeft', {\n      get: () => null,\n      set: (scrollLeft: number) => {\n        if (gridRef.current) {\n          gridRef.current.scrollTo({ scrollLeft });\n        }\n      },\n    });\n\n    return obj;\n  });\n\n  const resetVirtualGrid = () => {\n    gridRef.current.resetAfterIndices({\n      columnIndex: 0,\n      shouldForceUpdate: true,\n    });\n  };\n\n  useEffect(() => resetVirtualGrid, [tableWidth]);\n\n  const renderVirtualList = (rawData: object[], { scrollbarSize, ref, onScroll }: any) => {\n    ref.current = connectObject;\n    const totalHeight = rawData.length * 54;\n\n    return (\n      <Grid\n        ref={gridRef}\n        className=\"virtual-grid\"\n        columnCount={mergedColumns.length}\n        columnWidth={(index: number) => {\n          const { width } = mergedColumns[index];\n          return totalHeight > scroll!.y! && index === mergedColumns.length - 1\n            ? (width as number) - scrollbarSize - 1\n            : (width as number);\n        }}\n        height={scroll!.y as number}\n        rowCount={rawData.length}\n        rowHeight={() => 54}\n        width={tableWidth}\n        onScroll={({ scrollLeft }: { scrollLeft: number }) => {\n          onScroll({ scrollLeft });\n        }}\n      >\n        {({\n          columnIndex,\n          rowIndex,\n          style,\n        }: {\n          columnIndex: number;\n          rowIndex: number;\n          style: React.CSSProperties;\n        }) => (\n          <div\n            className={classNames('virtual-table-cell', {\n              'virtual-table-cell-last': columnIndex === mergedColumns.length - 1,\n            })}\n            style={style}\n          >\n            {(rawData[rowIndex] as any)[(mergedColumns as any)[columnIndex].dataIndex]}\n          </div>\n        )}\n      </Grid>\n    );\n  };\n\n  return (\n    <ResizeObserver\n      onResize={({ width }) => {\n        setTableWidth(width);\n      }}\n    >\n      <Table\n        {...props}\n        className=\"virtual-table\"\n        columns={mergedColumns}\n        pagination={false}\n        components={{\n          body: renderVirtualList,\n        }}\n      />\n    </ResizeObserver>\n  );\n}\n\n// Usage\nconst columns = [\n  { title: 'A', dataIndex: 'key', width: 150 },\n  { title: 'B', dataIndex: 'key' },\n  { title: 'C', dataIndex: 'key' },\n  { title: 'D', dataIndex: 'key' },\n  { title: 'E', dataIndex: 'key', width: 200 },\n  { title: 'F', dataIndex: 'key', width: 100 },\n];\n\nconst data = Array.from({ length: 100000 }, (_, key) => ({ key }));\n\nReactDOM.render(\n  <VirtualTable columns={columns} dataSource={data} scroll={{ y: 300, x: '100vw' }} />,\n  mountNode,\n);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.18.0": {
+          "Table.rowSelection": [
+            {
+              "name": "selections",
+              "type": "object[] | boolean",
+              "default": "-",
+              "description": "Custom selection [config](#rowSelection), only displays default selections when set to `true`",
+              "descriptionZh": "自定义选择项 [配置项](#selection), 设为 `true` 时使用默认选择项"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Tabs",
@@ -15646,7 +15804,26 @@
           "descriptionZh": "通过 `treeLine` 配置线性样式。",
           "code": "import { TreeSelect, Switch, Space } from 'antd';\n\nconst { TreeNode } = TreeSelect;\n\nconst Demo = () => {\n  const [treeLine, setTreeLine] = React.useState(true);\n  const [showLeafIcon, setShowLeafIcon] = React.useState(false);\n\n  return (\n    <Space direction=\"vertical\">\n      <Switch\n        checkedChildren=\"treeLine\"\n        unCheckedChildren=\"treeLine\"\n        checked={treeLine}\n        onChange={() => setTreeLine(!treeLine)}\n      />\n      <Switch\n        disabled={!treeLine}\n        checkedChildren=\"showLeafIcon\"\n        unCheckedChildren=\"showLeafIcon\"\n        checked={showLeafIcon}\n        onChange={() => setShowLeafIcon(!showLeafIcon)}\n      />\n      <TreeSelect treeLine={treeLine && { showLeafIcon }} style={{ width: 300 }}>\n        <TreeNode value=\"parent 1\" title=\"parent 1\">\n          <TreeNode value=\"parent 1-0\" title=\"parent 1-0\">\n            <TreeNode value=\"leaf1\" title=\"my leaf\" />\n            <TreeNode value=\"leaf2\" title=\"your leaf\" />\n          </TreeNode>\n          <TreeNode value=\"parent 1-1\" title=\"parent 1-1\">\n            <TreeNode value=\"sss\" title=\"sss\" />\n          </TreeNode>\n        </TreeNode>\n      </TreeSelect>\n    </Space>\n  );\n};\n\nReactDOM.render(<Demo />, mountNode);"
         }
-      ]
+      ],
+      "apiHistory": {
+        "4.18.2": {
+          "TreeSelect": [
+            "notFoundContent"
+          ]
+        },
+        "4.18.0": {
+          "TreeSelect": [
+            {
+              "name": "fieldNames",
+              "type": "object",
+              "default": "{ label: `label`, key: `key`, children: `children` }",
+              "description": "Customize node title, key, children field name",
+              "since": "4.17.0",
+              "descriptionZh": "自定义节点 label、key、children 的字段"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Typography",
