@@ -146,7 +146,7 @@ function heuristicPipeSplitRepair(prop: PropData): PropData {
     } else if (isSinceVersion) {
       repaired.default = '-';
     } else if (/^-?$/.test(since) || /^(true|false)$/i.test(since) || /^-?\d*\.?\d+$/.test(since)) {
-      repaired.default = prop.since;
+      repaired.default = since;
       repaired.since = '';
     } else {
       fragments.push(since.replace(/\\$/, '').trim());
@@ -223,7 +223,7 @@ function cleanSinceField(prop: PropData): boolean {
 
   // Pattern: "×" (multiplication sign used as separator or placeholder)
   if (prop.since === '×' || prop.since === '✖' || prop.since === '') {
-    delete (prop as Record<string, unknown>).since;
+    delete prop.since;
   }
 
   return prop.since !== original;
@@ -289,7 +289,7 @@ function fixComponent(component: ComponentData): {
         if (typeof val === 'string' && (val.includes('\\') || val.includes('&lt;') || val.includes('&gt;') || val.includes('&amp;'))) {
           const cleaned = cleanEscapes(val);
           if (cleaned !== val) {
-            (props[i] as Record<string, string>)[field] = cleaned;
+            props[i][field] = cleaned;
             if (!changed) escapeFixes++;
             changed = true;
           }

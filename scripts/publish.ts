@@ -9,6 +9,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { extractReleaseNotes } from './extract-changelog.js';
 import { getErrorText, isNpmPackageNotFoundError } from './utils/npm-errors.js';
 
 export { isNpmPackageNotFoundError } from './utils/npm-errors.js';
@@ -136,6 +137,10 @@ function main() {
     console.log(`package.json already has version ${cliVersion}, proceeding with publish`);
   }
 
+  const releaseNotes = plan.shouldPublish || plan.shouldRelease
+    ? extractReleaseNotes(readFileSync('CHANGELOG.md', 'utf-8'), cliVersion)
+    : '';
+
   // Build and test BEFORE any git operations
   run('npm run build', { stdio: 'inherit' });
   run('npx vitest run --update', { stdio: 'inherit' });
@@ -158,7 +163,6 @@ function main() {
       run('NODE_AUTH_TOKEN="" npm publish --provenance --access public', { stdio: 'inherit' });
       console.log(`Successfully published @ant-design/cli@${cliVersion}`);
     } else if (step === 'release') {
-      const releaseNotes = run(`npx tsx scripts/extract-changelog.ts "${cliVersion}"`);
       const releaseNotesPath = join(os.tmpdir(), `release-notes-${Date.now()}.md`);
       writeFileSync(releaseNotesPath, releaseNotes);
       run(`gh release create "v${cliVersion}" --title "v${cliVersion}" --notes-file "${releaseNotesPath}"`, { stdio: 'inherit' });
