@@ -1,0 +1,118 @@
+scripts/fix-escaped-props.ts
+  s_b45c56fc0d354d::t_fd2e0d5d079aad 149,226,292,412
+src/utils/fetch.ts
+  s_b45c56fc0d354d::t_fd2e0d5d079aad 9-14,16-22
+scripts/__tests__/extract-changelog.test.ts
+  s_b45c56fc0d354d::t_99bc65d3d88fcf 24
+  s_b45c56fc0d354d::t_2c247f9a9cec29 1-23,25-26
+src/commands/upgrade.ts
+  s_b45c56fc0d354d::t_fd2e0d5d079aad 56,59,184,217,247-261
+scripts/extract-changelog.ts
+  s_b45c56fc0d354d::t_99bc65d3d88fcf 7,9-17,20-27
+src/__tests__/commands/upgrade.test.ts
+  s_b45c56fc0d354d::t_4d640f973fb874 61,144,209,282,293-301,311,435,441,446-448,451,457,461-462,468,485
+scripts/publish.ts
+  s_b45c56fc0d354d::t_889fbfe98a046d 12,140-143
+tsconfig.json
+  s_b45c56fc0d354d::t_fd2e0d5d079aad 9,21
+src/__tests__/fetch-bug-versions.test.ts
+  s_b45c56fc0d354d::t_14e0b39cd98bd9 2,16,19-21,24-34,37-38,41-43,45-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "5e182ffe561cae5fcbbaa28bcecfe85b75578737",
+  "prompts": {},
+  "sessions": {
+    "s_b45c56fc0d354d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a111-9a9d-7ad3-a290-0230831032bc",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_028253a05fa978": 1,
+    "t_09047a36fd4ae7": 1,
+    "t_0953e2c38c14b0": 1,
+    "t_14e0b39cd98bd9": 1,
+    "t_18e211abea560a": 2,
+    "t_2112fdf12d4af7": 1,
+    "t_22cd3f7f88007c": 2,
+    "t_268ca3d253a0d5": 2,
+    "t_270eb7eaddb193": 1,
+    "t_2c247f9a9cec29": 1,
+    "t_2e5599b7c74282": 1,
+    "t_3344e0ef3f1b23": 1,
+    "t_355f868c8cbc5b": 2,
+    "t_364790f722124b": 2,
+    "t_377baac14241e0": 2,
+    "t_37820c48268063": 1,
+    "t_37f415b5b693d0": 2,
+    "t_385748d5c9f0a3": 2,
+    "t_3f2f405f15e875": 2,
+    "t_432f4116c5ced1": 1,
+    "t_4cffc6a764e368": 1,
+    "t_4d085bfc78b9d7": 1,
+    "t_4d640f973fb874": 1,
+    "t_514ba651b1234c": 1,
+    "t_51f9bcc7d06b7f": 1,
+    "t_589c029d20ba1b": 2,
+    "t_59a85514ec1b60": 2,
+    "t_59dd115751de0b": 1,
+    "t_65724465d11cc8": 1,
+    "t_66fec41879999f": 1,
+    "t_6bc4647c909f0e": 2,
+    "t_6f2ee003276263": 2,
+    "t_7186977235bc03": 1,
+    "t_72855bf3558538": 2,
+    "t_7326ec61f9d43e": 2,
+    "t_7a38331580d6cc": 1,
+    "t_7eb602047f9f9f": 1,
+    "t_7f09d5320ecb9c": 2,
+    "t_820f140f8e7409": 1,
+    "t_882c01688ee9a2": 1,
+    "t_889fbfe98a046d": 1,
+    "t_8f5c167f0c0ae0": 1,
+    "t_9188b324f93cad": 2,
+    "t_93a93a902963e4": 1,
+    "t_965ce0f541f273": 1,
+    "t_97f41b6bd26d93": 2,
+    "t_99bc65d3d88fcf": 1,
+    "t_9d429150115574": 2,
+    "t_9d8e7d67ffdd36": 2,
+    "t_9e76f24622e242": 1,
+    "t_a591b0362ae10e": 2,
+    "t_a6057fa1af7fc0": 1,
+    "t_a82e2f33497b0a": 2,
+    "t_ad35bc010f8d48": 1,
+    "t_b6218644dac087": 1,
+    "t_c1b0cf69586539": 1,
+    "t_ca5c29758a8bf5": 1,
+    "t_cc32e2f843f862": 1,
+    "t_ce4aae31c6ce84": 1,
+    "t_cf10107b4cfdc9": 2,
+    "t_cf63f9609c8f67": 1,
+    "t_d01bbe0fcbb3ef": 2,
+    "t_d170e29317fd8a": 1,
+    "t_d44fb6abc8159f": 2,
+    "t_d97b8a53a5387c": 1,
+    "t_da8e7c7b56e8ce": 2,
+    "t_dca1a85201741d": 1,
+    "t_dd8cc375f283da": 1,
+    "t_e31e488a4d4819": 2,
+    "t_e5e274ca4012af": 2,
+    "t_eccd106fe6e364": 1,
+    "t_ed48b3cb1d60ce": 2,
+    "t_edad88b673b48e": 2,
+    "t_eeca4cc79139fd": 2,
+    "t_ef350023632ed9": 1,
+    "t_f8f5a6b8c2dc6d": 1,
+    "t_f91708104e4a71": 1,
+    "t_fc00ff7ffc01b3": 2,
+    "t_fd2e0d5d079aad": 1,
+    "t_fe6a60953e72ac": 2
+  }
+}
