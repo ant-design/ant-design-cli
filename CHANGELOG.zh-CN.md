@@ -1,5 +1,19 @@
 # 更新日志
 
+## 未发布
+
+- 改进 CLI 和 MCP 的补丁版本 API 对比，区分组件与子组件属性，补充 Slider 的 `ariaDescribedByForHandle`。
+- 更新日志支持中英文切换，修正性能优化的分类，保留带作用域的完整包名。
+- 按对应版本重新提取历史 API 表格、示例和设计令牌。使用 Brotli 减小安装包，按需加载解析器和 MCP SDK。支持的 Node.js 版本为 `^20.19.0 || >=22.12.0`。
+- 统一 `usage`、`lint` 和 `migrate` 对组件别名的识别，`lint --staged` 读取暂存区文件内容。
+- `doctor` 根据已安装的 antd 声明检查 React 兼容性。更新检查增加超时限制，升级后验证实际生效的 CLI 版本。
+- 同步数据时保留手写的 CLI 更新说明，创建 GitHub Release 前确认 npm 包可用。
+
+### 此前版本补记
+
+- 6.7.0 的 `usage` 和 `lint` 开始支持 `.js` 文件中的 JSX（[#241](https://github.com/ant-design/ant-design-cli/pull/241)）。
+- 6.7.2 将内置 MCP SDK 从 1.30.0 升级到 1.32.0，并更新了 `fast-uri`、`ip-address`、`hono` 和 `@hono/node-server`（[版本对比](https://github.com/ant-design/ant-design-cli/compare/v6.7.1...v6.7.2)）。
+
 ## [6.7.4](https://github.com/ant-design/ant-design-cli/compare/v6.7.3...v6.7.4) (2026-12-14)
 
 - 同步 antd 元数据 ([v6@6.7.4](https://github.com/ant-design/ant-design-cli/compare/v6.7.3...v6.7.4#diff-ebaa5874f72b5c0a62edf9d98d6ae55fffc16dc881ade7a697e589c8614c7436))

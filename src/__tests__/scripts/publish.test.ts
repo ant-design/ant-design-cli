@@ -1,9 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   getPublishPlan,
   getPublishSteps,
   isGithubReleaseNotFoundError,
   isNpmPackageNotFoundError,
+  waitForNpmPublication,
 } from '../../../scripts/publish.js';
 
 describe('publish workflow plan', () => {
@@ -110,7 +111,7 @@ describe('publish workflow plan', () => {
       shouldSkip: false,
     });
 
-    expect(steps.indexOf('publish')).toBeLessThan(steps.indexOf('release'));
+    expect(steps.slice(-3)).toEqual(['publish', 'verify', 'release']);
   });
 
   it('keeps publish before release during recovery without a commit', () => {
@@ -122,7 +123,7 @@ describe('publish workflow plan', () => {
       shouldSkip: false,
     });
 
-    expect(steps).toEqual(['publish', 'release']);
+    expect(steps).toEqual(['publish', 'verify', 'release']);
   });
 
   it('pushes a recovered tag before creating a missing release when npm is already published', () => {
@@ -134,6 +135,62 @@ describe('publish workflow plan', () => {
       shouldSkip: false,
     });
 
-    expect(steps).toEqual(['tag', 'push', 'release']);
+    expect(steps).toEqual(['tag', 'push', 'verify', 'release']);
+  });
+});
+
+describe('npm publication visibility', () => {
+  const version = '6.7.5';
+  const tarball = 'https://registry.npmjs.org/@ant-design/cli/-/cli-6.7.5.tgz';
+  const manifest = { name: '@ant-design/cli', version, dist: { tarball } };
+  const request = vi.fn<typeof fetch>();
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.stubGlobal('fetch', request.mockReset());
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
+
+  it('waits for both the exact manifest and a readable tarball', async () => {
+    request
+      .mockResolvedValueOnce(new Response(null, { status: 404 }))
+      .mockResolvedValueOnce(Response.json(manifest))
+      .mockResolvedValueOnce(new Response(null, { status: 404 }))
+      .mockResolvedValueOnce(Response.json(manifest))
+      .mockResolvedValueOnce(new Response('x'));
+    const ready = waitForNpmPublication(version);
+    await vi.runAllTimersAsync();
+    await ready;
+    const url = 'https://registry.npmjs.org/@ant-design%2fcli/6.7.5';
+    expect(request.mock.calls.map(([input]) => input)).toEqual([url, url, tarball, url, tarball]);
+    expect(request.mock.calls[2][1]?.headers).toEqual({ Range: 'bytes=0-0' });
+  });
+
+  it('stops waiting when a version stays unavailable', async () => {
+    request.mockResolvedValue(new Response(null, { status: 404 }));
+    const started = Date.now();
+    const timeout = expect(waitForNpmPublication(version)).rejects.toThrow(/Timed out.*6\.7\.5/);
+    await vi.runAllTimersAsync();
+    await timeout;
+    expect(Date.now() - started).toBe(10 * 60_000);
+  });
+
+  it('fails immediately on a registry error or mismatched metadata', async () => {
+    request.mockResolvedValueOnce(new Response(null, { status: 403 }));
+    await expect(waitForNpmPublication(version)).rejects.toThrow(/403/);
+    request.mockResolvedValueOnce(Response.json({ ...manifest, version: '6.7.4' }));
+    await expect(waitForNpmPublication(version)).rejects.toThrow(/6\.7\.5/);
+    request.mockResolvedValueOnce(Response.json({ ...manifest, dist: { tarball: tarball.replace(version, '6.7.4') } }));
+    await expect(waitForNpmPublication(version)).rejects.toThrow(/6\.7\.5/);
+    expect(request).toHaveBeenCalledTimes(3);
+  });
+
+  it('rejects an empty tarball even after a successful response', async () => {
+    request.mockResolvedValueOnce(Response.json(manifest)).mockResolvedValueOnce(new Response(null));
+    await expect(waitForNpmPublication(version)).rejects.toThrow(/Empty npm tarball/);
   });
 });

@@ -35,6 +35,40 @@ function getNpmVersion(pkgName: string, version: string): string | null {
   }
 }
 
+async function readRegistry(url: string, headers?: Record<string, string>) {
+  const response = await fetch(url, { headers, signal: AbortSignal.timeout(15_000), redirect: 'error' });
+  if (response.ok) return response;
+  await response.body?.cancel();
+  if (response.status === 404) return null;
+  throw new Error(`npm registry returned HTTP ${response.status} for ${url}`);
+}
+
+export async function waitForNpmPublication(version: string): Promise<void> {
+  const registry = 'https://registry.npmjs.org';
+  const url = `${registry}/@ant-design/cli/-/cli-${version}.tgz`;
+  const deadline = Date.now() + 10 * 60_000;
+  let delay = 5_000;
+  for (;;) {
+    const response = await readRegistry(`${registry}/@ant-design%2fcli/${version}`);
+    if (response) {
+      const pkg = await response.json() as { name: string; version: string; dist: { tarball: string } };
+      if (pkg?.name !== '@ant-design/cli' || pkg.version !== version || pkg.dist?.tarball !== url) {
+        throw new Error(`Unexpected npm metadata for @ant-design/cli@${version}`);
+      }
+      const tarball = await readRegistry(url, { Range: 'bytes=0-0' });
+      if (tarball) {
+        if (!(await tarball.arrayBuffer()).byteLength) throw new Error(`Empty npm tarball for @ant-design/cli@${version}`);
+        return;
+      }
+    }
+
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) throw new Error(`Timed out waiting for @ant-design/cli@${version} on npm`);
+    await new Promise(resolve => setTimeout(resolve, Math.min(delay, remaining)));
+    delay = Math.min(delay * 2, 30_000);
+  }
+}
+
 interface PublishPlanInput {
   cliVersion: string;
   oldVersion: string;
@@ -58,7 +92,7 @@ export function getPublishPlan(input: PublishPlanInput) {
   };
 }
 
-type PublishStep = 'commit' | 'tag' | 'push' | 'publish' | 'release';
+type PublishStep = 'commit' | 'tag' | 'push' | 'publish' | 'verify' | 'release';
 
 export function getPublishSteps(plan: ReturnType<typeof getPublishPlan>): PublishStep[] {
   const steps: PublishStep[] = [];
@@ -66,6 +100,7 @@ export function getPublishSteps(plan: ReturnType<typeof getPublishPlan>): Publis
   if (plan.shouldTag) steps.push('tag');
   if (plan.shouldCommit || plan.shouldTag) steps.push('push');
   if (plan.shouldPublish) steps.push('publish');
+  if (plan.shouldPublish || plan.shouldRelease) steps.push('verify');
   if (plan.shouldRelease) steps.push('release');
   return steps;
 }
@@ -97,7 +132,7 @@ function githubReleaseExists(version: string): boolean {
   }
 }
 
-function main() {
+async function main() {
   // Get CLI version from v6.json (antd v6 version as CLI version)
   const v6Data = JSON.parse(readFileSync('data/v6.json', 'utf-8'));
   const cliVersion = v6Data.version;
@@ -161,7 +196,9 @@ function main() {
       }
     } else if (step === 'publish') {
       run('NODE_AUTH_TOKEN="" npm publish --provenance --access public', { stdio: 'inherit' });
-      console.log(`Successfully published @ant-design/cli@${cliVersion}`);
+    } else if (step === 'verify') {
+      console.log(`Waiting for @ant-design/cli@${cliVersion} and its tarball on npm`);
+      await waitForNpmPublication(cliVersion);
     } else if (step === 'release') {
       const releaseNotesPath = join(os.tmpdir(), `release-notes-${Date.now()}.md`);
       writeFileSync(releaseNotesPath, releaseNotes);
@@ -175,5 +212,5 @@ function main() {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
-  main();
+  await main();
 }

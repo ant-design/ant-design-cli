@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- Improve patch-level API comparisons in the CLI and MCP. Keep subcomponent props separate and include Slider's `ariaDescribedByForHandle`.
+- Show changelog entries in English or Chinese, classify performance improvements correctly and preserve scoped package names.
+- Rebuild historical API tables, demos and tokens from matching releases. Reduce package size with Brotli and load the parser and MCP SDK on demand. Supported Node.js versions are `^20.19.0 || >=22.12.0`.
+- Resolve component aliases consistently in `usage`, `lint` and `migrate`. Read staged file contents in `lint --staged`.
+- Check React compatibility against the installed antd package in `doctor`, bound update checks and verify the active CLI version after upgrades.
+- Keep hand-written CLI notes when syncing data and verify npm availability before publishing GitHub Releases.
+
+### Additions to earlier release notes
+
+- 6.7.0 added JSX support in `.js` files for `usage` and `lint` ([#241](https://github.com/ant-design/ant-design-cli/pull/241)).
+- 6.7.2 updated the bundled MCP SDK from 1.30.0 to 1.32.0 and upgraded `fast-uri`, `ip-address`, `hono` and `@hono/node-server` ([changes](https://github.com/ant-design/ant-design-cli/compare/v6.7.1...v6.7.2)).
+
 ## [6.7.4](https://github.com/ant-design/ant-design-cli/compare/v6.7.3...v6.7.4) (2026-12-14)
 
 - Update antd metadata ([v6@6.7.4](https://github.com/ant-design/ant-design-cli/compare/v6.7.3...v6.7.4#diff-ebaa5874f72b5c0a62edf9d98d6ae55fffc16dc881ade7a697e589c8614c7436))

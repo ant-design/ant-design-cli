@@ -1059,7 +1059,11 @@ The CLI version is kept in sync with antd — e.g., when antd publishes v6.3.2, 
 If sync produces data-only changes while the current CLI version has already been published, the workflow commits and pushes those data changes without attempting to republish the same npm version.
 If the package version was already committed but a previous publish attempt failed, `scripts/publish.ts` recovers missing release artifacts without requiring a new version bump. The sync gate treats a missing npm package, git tag, or GitHub Release for the synced v6 version as `needs_publish=true`; the check step passes `GH_TOKEN` so GitHub Release lookup can run in Actions.
 Npm registry lookups fail closed: only explicit package/version not-found errors are treated as unpublished; network, registry, or auth failures stop the workflow instead of triggering a false recovery.
-Before publishing to npm or creating a GitHub Release, the workflow matches the exact version in a level-two `CHANGELOG.md` heading, ignoring compare URLs. A missing or empty section stops the run before any commit, tag, push or publish. GitHub Releases use that section's body and are created only after npm publish succeeds.
+Write CLI changes under the first `## Unreleased` and `## 未发布` headings in the English and Chinese changelogs. When the version changes, sync moves those notes into the new version alongside links to the changed snapshots and leaves the pending headings empty for the next release. A missing or misplaced heading stops the update.
+
+Before publishing to npm or creating a GitHub Release, the workflow matches the exact version in a level-two `CHANGELOG.md` heading, ignoring compare URLs. A missing or empty section stops the run before any commit, tag, push or publish. GitHub Releases use that section's body.
+
+After publishing or when recovering a missing GitHub Release, the workflow verifies the exact package name and version on the public npm registry and requests a byte from its tarball before creating the release. It retries HTTP 404 responses for up to ten minutes with delays increasing from 5 to 30 seconds. Each request has a 15-second timeout. Other errors stop the run. Verification never repeats `npm publish`.
 
 ## Output Examples
 
