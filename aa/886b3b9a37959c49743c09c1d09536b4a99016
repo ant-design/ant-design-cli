@@ -1,0 +1,25 @@
+src/__tests__/version-loader.test.ts
+  s_b45c56fc0d354d::t_df10cc0e95a7d9 281-292
+src/__tests__/commands/lint.test.ts
+  s_b45c56fc0d354d::t_bdf46f2b2706b8 35-42,47,218,236,255,273,294,315,348,411
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "aa886b3b9a37959c49743c09c1d09536b4a99016",
+  "prompts": {},
+  "sessions": {
+    "s_b45c56fc0d354d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a111-9a9d-7ad3-a290-0230831032bc",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_bdf46f2b2706b8": 2,
+    "t_df10cc0e95a7d9": 2
+  }
+}
