@@ -5,6 +5,38 @@ import { describe, expect, it } from 'vitest';
 import { extractChangelog } from '../changelog.js';
 
 describe('extractChangelog', () => {
+  it('matches translations by release and pull request while preserving package names and inline code', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'antd-cli-changelog-'));
+    const pr = (n: number) => `[#${n}](https://github.com/ant-design/ant-design/pull/${n})`;
+    try {
+      writeFileSync(path.join(dir, 'CHANGELOG.en-US.md'), `## 6.7.4
+- 🌐 Localization
+  - 🇮🇳 Correct Hindi labels. ${pr(2)} [@first-last](https://github.com/first-last)
+- ⚡️ Improve \`@rc-component/form\` performance. ${pr(1)}
+- ⚡ Speed up @rc-component/drawer. ${pr(3)} [@github-actions](https://github.com/apps/github-actions)
+- 🗑 Deprecate \`legacy\`.
+  - 🗑 Replace \`legacy\` with \`modern\`. ${pr(4)}
+## 6.7.3
+- 🐞 Fix an earlier issue. ${pr(1)}
+`);
+      writeFileSync(path.join(dir, 'CHANGELOG.zh-CN.md'), `## 6.7.4
+- ⚡️ 优化 \`@rc-component/form\` 性能。${pr(1)} [@first-last](https://github.com/first-last)
+- 🇮🇳 修正印地语翻译。${pr(2)}
+`);
+      const [latest, previous] = extractChangelog(dir);
+      expect(latest.changes).toEqual([
+        { component: 'General', type: 'other', description: '🇮🇳 Correct Hindi labels.', descriptionZh: '🇮🇳 修正印地语翻译。' },
+        { component: 'General', type: 'performance', description: '⚡️ Improve `@rc-component/form` performance.', descriptionZh: '⚡️ 优化 `@rc-component/form` 性能。' },
+        { component: 'General', type: 'performance', description: '⚡ Speed up @rc-component/drawer.' },
+        { component: 'General', type: 'deprecation', description: '🗑 Deprecate `legacy`.' },
+        { component: 'General', type: 'deprecation', description: '🗑 Replace `legacy` with `modern`.' },
+      ]);
+      expect(previous.changes[0].descriptionZh).toBeUndefined();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('retains emoji bullets and limits component ownership to indented changes', () => {
     const antdDir = mkdtempSync(path.join(tmpdir(), 'antd-cli-changelog-'));
 

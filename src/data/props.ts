@@ -254,6 +254,8 @@ export function parseApiSections(content: string, lang: 'en' | 'zh', componentNa
 
     const depth = heading[1].length;
     let label = normalizeSectionLabel(heading[2]);
+    // Older docs list semantic slots in their own table under API.
+    if (/^`styles` (?:and|和) `classNames` (?:attribute|属性)$/.test(label)) continue;
     if (depth <= methodsDepth) methodsDepth = 0;
     const owner = label.match(/^(?:(.+) )?(?:Methods|方法)$/i);
     if (owner && (!owner[1] || (componentName && isMainSection(owner[1], componentName)))) {

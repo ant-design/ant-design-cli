@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { extractComponents } from './extractors/components.js';
+import { addApiHistory } from './extractors/api-history.js';
 import { extractProps } from './extractors/props.js';
 import { extractDemos } from './extractors/demos.js';
 import { extractTokens } from './extractors/tokens.js';
@@ -19,13 +20,16 @@ import { extractFaq } from './extractors/faq.js';
 import { parseFrontMatter } from './utils/frontMatter.js';
 import type { MetadataStore, ComponentData } from '../src/types.js';
 
-function parseArgs(args: string[]): { antdDir: string; output: string } {
+function parseArgs(args: string[]) {
   let antdDir = '';
   let output = '';
+  let apiVersions: string[] | undefined;
 
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--antd-dir' && args[i + 1]) {
       antdDir = args[++i];
+    } else if (args[i] === '--api-tags' && args[i + 1]) {
+      apiVersions = args[++i].split(',');
     } else if (args[i] === '--output' && args[i + 1]) {
       output = args[++i];
     }
@@ -46,7 +50,7 @@ function parseArgs(args: string[]): { antdDir: string; output: string } {
     process.exit(1);
   }
 
-  return { antdDir, output };
+  return { antdDir, output, apiVersions };
 }
 
 function getAntdVersion(antdDir: string): string {
@@ -64,7 +68,7 @@ function getMajorVersion(version: string): string {
 }
 
 function main() {
-  const { antdDir, output } = parseArgs(process.argv.slice(2));
+  const { antdDir, output, apiVersions } = parseArgs(process.argv.slice(2));
   const version = getAntdVersion(antdDir);
   const majorVersion = getMajorVersion(version);
 
@@ -115,6 +119,11 @@ function main() {
     return component;
   });
 
+  if (apiVersions) {
+    const dirs = new Map(componentMetas.map(meta => [meta.name, meta.dirName]));
+    addApiHistory(antdDir, components, dirs, apiVersions.slice(0, -1).reverse());
+  }
+
   // 4. Extract changelog
   const changelog = extractChangelog(antdDir);
 
@@ -122,6 +131,7 @@ function main() {
   const store: MetadataStore = {
     version,
     majorVersion,
+    apiVersions,
     components,
     globalTokens: globalTokens.length > 0 ? globalTokens : undefined,
     changelog: changelog.length > 0 ? changelog : undefined,

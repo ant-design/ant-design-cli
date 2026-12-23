@@ -101,17 +101,31 @@ export function loadMetadataForVersion(version: string): MetadataStore {
   return snapshot && snapshot.components.length ? snapshot : loadMetadata(key);
 }
 
-/** Only bare semver annotations indicate when the whole property became available. */
+/** Reconstruct API tables without changing the shared minor snapshot. */
 function propsForVersion(comp: ComponentData, version: string): ComponentData {
   if (!valid(version)) return { ...comp };
+  const tables: Record<string, PropData[]> = { [comp.name]: comp.props, ...comp.subComponentProps };
+  for (const [tag, changes] of Object.entries(comp.apiHistory ?? {})) {
+    if (compare(tag, version) === -1) break;
+    for (const [owner, rows] of Object.entries(changes)) {
+      const props = new Map(tables[owner]?.map(p => [p.name, p]));
+      for (const row of rows) {
+        if (typeof row === 'string') props.delete(row);
+        else props.set(row.name, row);
+      }
+      if (props.size || owner === comp.name) tables[owner] = [...props.values()];
+      else delete tables[owner];
+    }
+  }
+  const { [comp.name]: props, ...sub } = tables;
   const available = (prop: PropData) =>
     !prop.since || !valid(prop.since) || compare(prop.since, version) !== 1;
   return {
     ...comp,
-    props: comp.props.filter(available),
-    subComponentProps: comp.subComponentProps && Object.fromEntries(
-      Object.entries(comp.subComponentProps).map(([name, props]) => [name, props.filter(available)]),
-    ),
+    props: props.filter(available),
+    subComponentProps: Object.keys(sub).length
+      ? Object.fromEntries(Object.entries(sub).map(([name, rows]) => [name, rows.filter(available)]))
+      : undefined,
   };
 }
 

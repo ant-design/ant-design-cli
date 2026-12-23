@@ -2,7 +2,7 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { validateSnapshot, validateVersionsIndexReferences } from '../../../scripts/validate-data.js';
+import { findMissingAnnouncements, validateSnapshot, validateVersionsIndexReferences } from '../../../scripts/validate-data.js';
 
 describe('validate data versions index', () => {
   let workdir: string;
@@ -30,6 +30,26 @@ describe('validate data versions index', () => {
     writeFileSync(join(dataDir, 'versions.json'), JSON.stringify({ v6: { '6.1': '6.1.4' } }));
     writeFileSync(join(dataDir, 'v5.json'), '{}');
     expect(validateVersionsIndexReferences(dataDir)).toContain('versions.json has no entry for v5.json');
+  });
+
+  it('flags an announced prop absent from every API table of the component', () => {
+    const store = {
+      version: '4.1.2', majorVersion: 'v4',
+      components: [{ name: 'Widget', category: 'Test', description: '', props: [],
+        demos: [{ name: 'basic', title: 'Basic', description: '', code: '' }] }],
+      changelog: [{ version: '4.1.0', date: '', changes: [
+        { component: 'Widget', type: 'feature' as const, description: '🆕 Add Widget `focusable` prop.' },
+      ] }],
+    };
+    expect(findMissingAnnouncements(store)).toContain('Missing API for Widget.focusable announced in 4.1.0');
+  });
+
+  it('rejects an incomplete or unordered API history', () => {
+    const store = { version: '4.1.2', majorVersion: 'v4', apiVersions: ['4.1.0', '4.1.1', '4.1.2'],
+      components: [{ name: 'Widget', category: 'Test', description: '', props: [],
+        apiHistory: { '4.1.0': {}, '4.1.1': {} } }] };
+    expect(validateSnapshot(store, '4.1.2')).toContain('Invalid API history for Widget in 4.1.2');
+    expect(validateSnapshot({ ...store, apiVersions: ['4.1.0'] }, '4.1.2')).toContain('Invalid API versions for 4.1.2');
   });
 
   it('rejects the wrong tag and missing published data', () => {

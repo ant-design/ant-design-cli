@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import semver from 'semver';
+import { apiTables } from '../src/data/loader.js';
 import type { PropData, MetadataStore } from '../src/types.js';
 
 const DATA_DIR = path.join(import.meta.dirname, '..', 'data');
@@ -108,12 +109,47 @@ export function validateVersionsIndexReferences(dataDir: string): string[] {
   return issues;
 }
 
+// Limit the check to explicit announcements. A mention in prose does not establish an API.
+export function findMissingAnnouncements(store: MetadataStore): string[] {
+  const missing: string[] = [];
+  if (!store.version || !store.components) return missing;
+  const series = store.version.slice(0, store.version.lastIndexOf('.') + 1);
+  for (const entry of store.changelog ?? []) {
+    if (!entry.version.startsWith(series)) continue;
+    for (const { description } of entry.changes) {
+      const match = description.match(/\b(?:Add|Support) (\w+) `(\w+)` prop(?:erty)?\b/);
+      if (!match) continue;
+      const [, name, prop] = match;
+      const component = store.components.find(c => c.name === name);
+      if (component && !apiTables(component, entry.version).some(([, rows]) => rows.some(p => p.name === prop))) {
+        missing.push(`Missing API for ${name}.${prop} announced in ${entry.version}`);
+      }
+    }
+  }
+  return missing;
+}
+
 export function validateSnapshot(store: MetadataStore, tag: string): string[] {
   const errors: string[] = [];
   const major = `v${semver.major(tag)}`;
   if (store.version !== tag || store.majorVersion !== major) errors.push(`Expected ${major} snapshot for ${tag}`);
   if (!store.components?.some(c => c.demos?.length)) errors.push('Missing components or demos');
   if (semver.major(tag) >= 5 && !store.globalTokens?.length) errors.push('Missing global tokens');
+  const versions = store.apiVersions;
+  if (versions) {
+    const series = tag.slice(0, tag.lastIndexOf('.') + 1);
+    if (versions.at(-1) !== tag || versions.some((v, i) =>
+      !v.startsWith(series) || !semver.valid(v) || (i > 0 && !semver.gt(v, versions[i - 1])))) {
+      errors.push(`Invalid API versions for ${tag}`);
+    }
+    for (const component of store.components ?? []) {
+      const history = Object.keys(component.apiHistory ?? {});
+      const indices = history.map(v => versions.indexOf(v));
+      if (indices.some((n, i) => n < 0 || n >= (indices[i - 1] ?? versions.length - 1))) {
+        errors.push(`Invalid API history for ${component.name} in ${tag}`);
+      }
+    }
+  }
   return errors;
 }
 
@@ -135,6 +171,10 @@ function main() {
       if (!quiet) console.log(`[ERROR] [snapshot] ${file}: ${error}`);
       ruleCounts.set('snapshot', (ruleCounts.get('snapshot') ?? 0) + 1);
       errorCount++;
+    }
+    for (const gap of findMissingAnnouncements(store)) {
+      if (quiet) console.warn(`[WARN] [announced-prop] ${file}: ${gap}`);
+      issues.push({ file, component: '', prop: '', field: 'props', value: gap, rule: 'announced-prop' });
     }
     for (const component of store.components || []) {
       if (!component.props.length && !component.subComponentProps && component.doc?.includes('## API')) {

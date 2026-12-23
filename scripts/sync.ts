@@ -179,7 +179,10 @@ export function syncSnapshots(
           withTag(antdDir, tag, (source) => {
             if (rebuild) {
               fetchTokenMeta(source, tag);
-              execFileSync(process.execPath, ['--import', 'tsx', EXTRACT_SCRIPT, '--antd-dir', source, '--output', pending(name)], {
+              const patches = tags.filter(t => t.startsWith(minor + '.') && /^\d+\.\d+\.\d+$/.test(t));
+              execFileSync(process.execPath, [
+                '--import', 'tsx', EXTRACT_SCRIPT, '--antd-dir', source, '--api-tags', patches.join(','), '--output', pending(name),
+              ], {
                 cwd: PROJECT_ROOT, stdio: 'inherit',
               });
             }

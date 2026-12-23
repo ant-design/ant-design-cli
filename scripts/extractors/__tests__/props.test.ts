@@ -320,3 +320,24 @@ title: Tooltip
     expect(extractProps(antdDir, 'tooltip', 'Tooltip').props).toEqual([]);
   });
 });
+
+it('fills a verified source-only prop until the official table documents it', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'antd-source-props-'));
+  tempDirs.push(dir);
+  const slider = path.join(dir, 'components', 'slider');
+  fs.mkdirSync(slider, { recursive: true });
+  const read = () => extractProps(dir, 'slider', 'Slider').props;
+  const declaration = "  ariaDescribedByForHandle?: SliderProps['ariaDescribedByForHandle'];";
+  fs.writeFileSync(path.join(slider, 'index.tsx'), 'export interface SliderBaseProps {}');
+  expect(read()).toEqual([]);
+  fs.writeFileSync(path.join(slider, 'index.tsx'), `export interface SliderBaseProps {\n${declaration}\n}`);
+  expect(read()).toMatchObject([{ name: 'ariaDescribedByForHandle', since: '6.7.0' }]);
+  fs.writeFileSync(path.join(slider, 'index.en-US.md'),
+    '## API\n| Property | Type |\n| --- | --- |\n| ariaDescribedByForHandle | DocumentedType |');
+  expect(read()).toMatchObject([{ name: 'ariaDescribedByForHandle', type: 'DocumentedType' }]);
+});
+
+it('keeps semantic slot names out of the API diff', () => {
+  const doc = '## API\n### `styles` 和 `classNames` attribute\n| Property | Description | Version |\n| --- | --- | --- |\n| cover | Cover | 5.14.0 |';
+  expect(parseApiSections(doc, 'en', 'Card').size).toBe(0);
+});

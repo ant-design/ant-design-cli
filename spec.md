@@ -64,12 +64,13 @@ Version ordering uses semver precedence, including prerelease identifiers. For e
 ### Data Layer Notes
 
 - On load, component props are deduplicated by name within each API table (first entry wins). A link-only inheritance row does not declare a property. Both single and double Markdown strikethrough indicate deprecation.
-- The CLI caches up to 32 distinct snapshot files per process, evicting the oldest entry first. Patch requests resolving to the same file share a single store. Component queries and API comparisons filter copies of the root and subcomponent props using unambiguous `since` versions.
-- Historical component API data comes only from the selected snapshot and that snapshot's own documentation. Missing English or Chinese descriptions may fall back to the latest major snapshot, but props and sub-component props never do. Runtime documentation backfill works on a shallow copy of the stored component, so resolving one component does not mutate the cached snapshot.
+- The CLI caches up to 32 distinct snapshot files per process, evicting the oldest entry first. Patch requests resolving to the same file share a single store. The snapshot lists the stable tags covered by `apiVersions`. Components store only changed rows in `apiHistory`, keyed by earlier tag and API table, in descending patch order. A name removes a later addition and a row restores an earlier definition. Component queries, lint, CLI and MCP comparisons replay these changes on copies and apply unambiguous `since` versions.
+- Historical component API data comes from the selected minor's release tags. Sync passes their sorted stable versions to extraction via `--api-tags`. The extractor reads older API documents and TypeScript declarations with `git archive`, matching component titles across directory renames and using stable directory names across title changes. Missing English or Chinese descriptions may fall back to the latest major snapshot, but props and sub-component props never do. Runtime documentation backfill works on a shallow copy of the stored component, so resolving one component does not mutate the cached snapshot.
 - The extraction script handles `\|` (escaped pipes in markdown table cells) by replacing them with a placeholder before splitting. This ensures multi-value union types like `` `primary` \| `dashed` \| `link` `` are stored correctly as `` `primary` | `dashed` | `link` `` instead of being split across wrong columns.
 - Each version file contains both `en` and `zh` descriptions, keyed by language
 - `semantic` data extracted from `components/*/demo/_semantic.tsx` files, including dotted nested keys such as `popup.root` from quoted locale properties and bracket access (`locale['popup.root']`); escaped quotes and backslashes in localized descriptions are decoded from their source literals.
-- Changelog extraction recognizes Unicode emoji prefixes (including country flags); only indented change bullets inherit the preceding component group. A top-level bullet is assigned to a component only when its verb-adjacent candidate matches a real public component directory; internal, overview, and infrastructure folders such as `style`, `locale`, `theme`, and `version` are excluded. Prose such as “Add the…” otherwise remains under `General`.
+- Changelog extraction classifies the leading emoji, including `⚡` for performance and `🗑` for deprecation. It recognizes country flags, skips group headings and strips trailing PR and contributor links while preserving inline links, code and scoped package names. English and Chinese bullets are matched by release and referenced PRs, using source order within equal-sized groups. Missing translations fall back to English.
+- Only indented changes inherit a component group. A top-level bullet is assigned to a component only when its verb-adjacent candidate matches a real public component directory. Internal, overview, and infrastructure folders such as `style`, `locale`, `theme`, and `version` are excluded. Prose such as “Add the…” otherwise remains under `General`.
 - Data is auto-extracted from antd source via `scripts/extract.ts`
 - `data/design-v{major}.md` (the design-language document served by `antd design.md`) is **not** extracted but **copied verbatim** from antd's repo-root `DESIGN.md` during sync, since it is hand-curated prose, not derivable data. It is major-grained, so `scripts/sync.ts` checks out each major's latest tag and copies the file to `data/design-v{major}.md` (only `design-v6.md` exists today; antd has not published `DESIGN.md` for v3/v4/v5). If the source `DESIGN.md` is absent for a major, the existing bundled copy is kept rather than deleted.
 - For v5+ design tokens, `scripts/sync.ts` fetches `token-meta.json` from the matching published `antd@{version}` tarball for each extracted tag and replaces any previous checkout copy before extraction, so token data cannot be reused across versions. Release values are passed as isolated process arguments rather than shell text; on Windows, npm is invoked through Node's `npm-cli.js` instead of the non-executable `npm.cmd` shim.
@@ -146,6 +147,8 @@ JSON output (concise):
 For components without sub-components (e.g. Button), `subComponentProps` is omitted.
 
 Extraction and runtime backfill use the same API table parser. It recognizes headings through level six and keeps sections such as `Checkbox.Group`, `Statistic.Timer` and `Checkbox.Methods` separate from root props. This preserves distinct signatures for equally named props on different components.
+
+Patch comparisons describe the documented API. The extractor excludes semantic slot lists from prop tables. When an older table omits a later-documented deprecated prop, an explicit `@deprecated` declaration in the corresponding exported props interface of that tag preserves it. The `Slider.ariaDescribedByForHandle` supplement requires the public declaration introduced by antd #59110 and yields to an official table row. Validation warns about named prop additions in the release notes that are absent from all tables for the component.
 
 API extraction expands local dumi `<embed src="...">` references before parsing tables, so shared API files (for example Tooltip/Popover/Popconfirm props) are included. Embedded shared-props files are classified as common API even when the parent document uses only an HTML comment as its label. When a shared table repeats a component-specific property, non-empty component-specific fields take precedence, missing fields are filled from the shared definition, and the shared definition is not appended as another row. A `-` placeholder is treated as missing when filling the `default` field. Existing duplicate rows in component-specific tables are preserved and paired with localized rows by occurrence. Both `Default` and `Default value` table headers are recognized, while `-` version placeholders are omitted from `since` metadata.
 
@@ -311,7 +314,9 @@ antd changelog 4.24.0 5.0.0 Select      # Select-specific changes
 
 Version range uses `<from>..<to>` syntax (inclusive on both ends). Both `from` and `to` must be full semver (e.g. `5.10.0`, not `5.10`). Single version returns only that exact version's entries.
 
-API diff mode (`changelog <v1> <v2>`) compares root and subcomponent props. Added, removed and changed props use a bare name for the root and a qualified name such as `Grid.Col.xxxl` or `Typography.Title.shimmer` for a nested API. It does not infer renames solely from matching prop types. Cross-major-version diffing (e.g. v4 vs v5) is supported because the components schema is consistent across versions.
+Queries use the cumulative changelog of the selected major so earlier releases receive corrections and translations. The selected version is an inclusive upper bound, even within a minor series. CLI and MCP return one localized `description` per change. JSON uses the language-independent type `performance` for performance improvements. Text prints the original emoji once, and Markdown localizes the change category.
+
+API diff mode (`changelog <v1> <v2>`) compares root and subcomponent props. It requires both releases to be indexed, ignoring a leading `v` and build metadata. Unavailable releases return `VERSION_NOT_FOUND` so an approximate snapshot cannot produce a false empty diff. Added, removed and changed props use a bare name for the root and a qualified name such as `Grid.Col.xxxl` or `Typography.Title.shimmer` for a nested API. It does not infer renames solely from matching prop types. Cross-major-version diffing (e.g. v4 vs v5) is supported because the components schema is consistent across versions.
 
 ### Agent Integration
 
@@ -336,7 +341,7 @@ IDE configuration (`claude_desktop_config.json`):
 }
 ```
 
-For changelog queries, an explicit CLI or server `--version` selects the snapshot. Otherwise the requested version or the end of a range selects it, followed by the detected version when no filter is supplied. API diffs resolve both endpoints independently.
+For changelog queries, an explicit CLI or server `--version` selects the major and cutoff. Otherwise the requested version or the end of a range selects them, followed by the detected version when no filter is supplied. API diffs resolve both endpoints independently.
 
 **MCP Tools (8):**
 
@@ -932,7 +937,7 @@ Priority order:
 3. Declared version in project `package.json` dependencies
 4. Latest bundled release by semver in `data/versions.json`
 
-Snapshots represent minor series. The CLI excludes props introduced after the requested version when the entire `since` value is an exact semver. Deprecation alone does not imply removal. Unversioned fields, prose, examples and tokens reflect the selected snapshot. Successful `list`, `info`, `doc`, `demo`, `token` and `semantic` commands report the actual snapshot on stderr when it differs from an explicit full `--version`. JSON stdout and structured errors remain parseable.
+Snapshots represent minor series. The CLI excludes props introduced after the requested version when the entire `since` value is an exact semver. Deprecation alone does not imply removal. API rows without a version annotation also follow patch history. Prose, examples, semantic structure and tokens reflect the selected minor snapshot. Successful `list`, `info`, `doc`, `demo`, `token` and `semantic` commands report the actual snapshot on stderr when it differs from an explicit full `--version`. JSON stdout and structured errors remain parseable.
 
 ## Error Handling
 

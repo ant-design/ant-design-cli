@@ -55,6 +55,22 @@ describe('changelog', () => {
     expect(data[0].version).toBe('5.21.0');
   });
 
+  it('localizes changelog descriptions without mutating the shared data or returning duplicate fields', async () => {
+    const zh = JSON.parse(await run('changelog', '6.7.4', '--lang', 'zh', '--format', 'json'));
+    expect(zh[0].changes).toContainEqual({
+      component: 'List', type: 'performance', description: expect.stringContaining('优化 List'),
+    });
+    const en = await run('changelog', '6.7.4');
+    expect(en).toContain('Improve List pagination');
+    expect(en).not.toContain('🗑');
+    expect(await run('changelog', '6.7.4', '--format', 'markdown', '--lang', 'zh')).toContain('性能优化');
+  });
+
+  it('limits the shared changelog to the pinned version even within a minor series', async () => {
+    const { latest } = JSON.parse(await run('changelog', '--version', '6.7.1', '--format', 'json'));
+    expect(latest[0].version).toBe('6.7.1');
+  });
+
   it('should show latest changelog as JSON without version arg', async () => {
     const out = await run('changelog', '--format', 'json');
     const data = JSON.parse(out);

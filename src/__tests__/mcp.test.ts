@@ -152,6 +152,16 @@ describe('mcp tools', () => {
     expect(data.entries.some((e) => e.version === '5.20.0')).toBe(true);
   });
 
+  it('localizes distinct changes from the same pull request in MCP results', async () => {
+    const tools = createToolHandler({ version: '6.7.4', lang: 'zh' });
+    const result = await tools('antd_changelog', { version: '6.7.3' });
+    const { entries } = parseResult(result) as { entries: { changes: { description: string }[] }[] };
+    expect(entries[0].changes.map(change => change.description)).toEqual(expect.arrayContaining([
+      expect.stringContaining('Table 隐藏测量行'),
+      expect.stringContaining('Drawer 在进场动画'),
+    ]));
+  });
+
   it('antd_changelog diff mode with v1 and v2 returns from/to/diffs', async () => {
     const result = await handle('antd_changelog', { v1: '5.18.0', v2: '5.20.0' });
     const data = parseResult(result) as { from: string; to: string; diffs: unknown[] };

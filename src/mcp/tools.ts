@@ -219,6 +219,7 @@ export function createToolHandler(ctx: McpContext) {
           snapshotVersion: ctx.pinned ? ctx.version : undefined,
           defaultVersion: ctx.version,
           entryFilter: params.version as string | undefined,
+          lang: ctx.lang,
         });
         return toMcpResult(result);
       }
