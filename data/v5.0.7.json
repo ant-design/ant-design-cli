@@ -7091,7 +7091,7 @@
             "default": "false",
             "description": "Whether the password is show or hide",
             "since": "4.24.0",
-            "descriptionZh": ""
+            "descriptionZh": "用于手动控制密码显隐"
           },
           {
             "name": "onVisibleChange",
@@ -7099,24 +7099,24 @@
             "default": "-",
             "description": "Callback executed when visibility of the password is changed",
             "since": "4.24.0",
-            "descriptionZh": ""
+            "descriptionZh": "显隐密码的回调"
           }
         ],
         "Input.Methods": [
           {
             "name": "blur",
-            "type": "",
+            "type": "-",
             "default": "-",
             "description": "Remove focus",
-            "descriptionZh": ""
+            "descriptionZh": "取消焦点"
           },
           {
             "name": "focus",
-            "type": "",
+            "type": "(option?: { preventScroll?: boolean, cursor?: 'start' | 'end' | 'all' })",
             "default": "-",
             "description": "Get focus",
             "since": "option - 4.10.0",
-            "descriptionZh": ""
+            "descriptionZh": "获取焦点"
           }
         ]
       }
@@ -12216,42 +12216,6 @@
               "description": "Set Tooltip display position. Ref [Tooltip](/components/tooltip/)",
               "since": "4.23.0",
               "descriptionZh": "设置 Tooltip 展示位置。参考 [Tooltip](/components/tooltip/)"
-            }
-          ]
-        },
-        "5.0.2": {
-          "Slider.tooltip": [
-            {
-              "name": "formatter",
-              "type": "value => ReactNode | null",
-              "default": "IDENTITY",
-              "description": "",
-              "since": "4.23.0",
-              "descriptionZh": "Slider 会把当前值传给 `formatter`，并在 Tooltip 中显示 `formatter` 的返回值，若为 null，则隐藏 Tooltip"
-            },
-            {
-              "name": "getPopupContainer",
-              "type": "(triggerNode) => HTMLElement",
-              "default": "() => document.body",
-              "description": "",
-              "since": "4.23.0",
-              "descriptionZh": "Tooltip 渲染父节点，默认渲染到 body 上"
-            },
-            {
-              "name": "placement",
-              "type": "string",
-              "default": "-",
-              "description": "",
-              "since": "4.23.0",
-              "descriptionZh": "设置 Tooltip 展示位置。参考 [Tooltip](/components/tooltip/)"
-            },
-            {
-              "name": "open",
-              "type": "boolean",
-              "default": "-",
-              "description": "",
-              "since": "4.23.0",
-              "descriptionZh": "值为 true 时，Tooltip 将会始终显示；否则始终不显示，哪怕在拖拽及移入时"
             }
           ]
         },

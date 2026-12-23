@@ -151,14 +151,6 @@
           "descriptionZh": "可关闭配置"
         },
         {
-          "name": "closeIcon",
-          "type": "ReactNode",
-          "default": "-",
-          "description": "(Only supports global configuration) Custom close icon",
-          "since": "×",
-          "descriptionZh": "（仅支持全局配置）自定义关闭图标"
-        },
-        {
           "name": "description",
           "type": "ReactNode",
           "default": "-",
@@ -166,27 +158,11 @@
           "descriptionZh": "警告提示的辅助性文字介绍"
         },
         {
-          "name": "errorIcon",
-          "type": "ReactNode",
-          "default": "-",
-          "description": "(Only supports global configuration) Custom error icon in Alert icon",
-          "since": "×",
-          "descriptionZh": "（仅支持全局配置）自定义错误图标"
-        },
-        {
           "name": "icon",
           "type": "ReactNode",
           "default": "-",
           "description": "Custom icon, effective when `showIcon` is true",
           "descriptionZh": "自定义图标，`showIcon` 为 true 时有效"
-        },
-        {
-          "name": "infoIcon",
-          "type": "ReactNode",
-          "default": "-",
-          "description": "(Only supports global configuration) Custom info icon in Alert icon",
-          "since": "×",
-          "descriptionZh": "（仅支持全局配置）自定义信息图标"
         },
         {
           "name": "message",
@@ -235,14 +211,6 @@
           "descriptionZh": "自定义组件内部各语义化结构的内联样式。支持对象或函数"
         },
         {
-          "name": "successIcon",
-          "type": "ReactNode",
-          "default": "-",
-          "description": "(Only supports global configuration) Custom success icon in Alert icon",
-          "since": "×",
-          "descriptionZh": "（仅支持全局配置）自定义成功图标"
-        },
-        {
           "name": "title",
           "type": "ReactNode",
           "default": "-",
@@ -255,14 +223,6 @@
           "default": "`info`, in `banner` mode default is `warning`",
           "description": "Type of Alert styles, options: `success`, `info`, `warning`, `error`",
           "descriptionZh": "指定警告提示的样式，有四种选择 `success`、`info`、`warning`、`error`"
-        },
-        {
-          "name": "warningIcon",
-          "type": "ReactNode",
-          "default": "-",
-          "description": "(Only supports global configuration) Custom warning icon in Alert icon",
-          "since": "×",
-          "descriptionZh": "（仅支持全局配置）自定义警告图标"
         }
       ],
       "demos": [
@@ -435,6 +395,48 @@
         "Alert.ErrorBoundary"
       ],
       "subComponentProps": {
+        "Alert.Global Config": [
+          {
+            "name": "closeIcon",
+            "type": "ReactNode",
+            "default": "-",
+            "description": "(Only supports global configuration) Custom close icon",
+            "since": "5.14.0",
+            "descriptionZh": "（仅支持全局配置）自定义关闭图标"
+          },
+          {
+            "name": "errorIcon",
+            "type": "ReactNode",
+            "default": "-",
+            "description": "(Only supports global configuration) Custom error icon in Alert icon",
+            "since": "6.2.0",
+            "descriptionZh": "（仅支持全局配置）自定义错误图标"
+          },
+          {
+            "name": "infoIcon",
+            "type": "ReactNode",
+            "default": "-",
+            "description": "(Only supports global configuration) Custom info icon in Alert icon",
+            "since": "6.2.0",
+            "descriptionZh": "（仅支持全局配置）自定义信息图标"
+          },
+          {
+            "name": "successIcon",
+            "type": "ReactNode",
+            "default": "-",
+            "description": "(Only supports global configuration) Custom success icon in Alert icon",
+            "since": "6.2.0",
+            "descriptionZh": "（仅支持全局配置）自定义成功图标"
+          },
+          {
+            "name": "warningIcon",
+            "type": "ReactNode",
+            "default": "-",
+            "description": "(Only supports global configuration) Custom warning icon in Alert icon",
+            "since": "6.2.0",
+            "descriptionZh": "（仅支持全局配置）自定义警告图标"
+          }
+        ],
         "Alert.ClosableType": [
           {
             "name": "afterClose",
@@ -2419,13 +2421,6 @@
           "descriptionZh": "设置按钮载入状态"
         },
         {
-          "name": "loadingIcon",
-          "type": "ReactNode",
-          "default": "`<LoadingOutlined />`",
-          "description": "(Only supports global configuration) Set the loading icon of button",
-          "descriptionZh": "（仅支持全局配置）设置按钮的加载图标"
-        },
-        {
           "name": "onClick",
           "type": "(event: React.MouseEvent<HTMLElement, MouseEvent>) => void",
           "default": "-",
@@ -2881,7 +2876,19 @@
         }
       ],
       "doc": "\n## When To Use\n\nA button means an operation (or a series of operations). Clicking a button will trigger its corresponding business logic.\n\nIn Ant Design we provide 5 types of button.\n\n- 🔵 Primary button: used for the main action, there can be at most one primary button in a section.\n- ⚪️ Default button: used for a series of actions without priority.\n- 😶 Dashed button: commonly used for adding more actions.\n- 🔤 Text button: used for the most secondary action.\n- 🔗 Link button: used for external links.\n\nAnd 4 other properties additionally.\n\n- 🔴 `danger`: used for actions of risk, like deletion or authorization.\n- 👻 `ghost`: used in situations with complex background, home pages usually.\n- 🚫 `disabled`: used when actions are not available.\n- 🔃 `loading`: adds a loading spinner in button, avoids multiple submits too.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">Syntactic sugar</code>\n<code src=\"./demo/color-variant.tsx\" version=\"5.21.0\">Color & Variant</code>\n<code src=\"./demo/debug-color-variant\" debug>Debug Color & Variant</code>\n<code src=\"./demo/icon.tsx\">Icon</code>\n<code src=\"./demo/icon-placement.tsx\" version=\"5.17.0\">Icon Placement</code>\n<code src=\"./demo/debug-icon.tsx\" debug>Debug Icon</code>\n<code src=\"./demo/debug-block.tsx\" debug>Debug Block</code>\n<code src=\"./demo/size.tsx\">Size</code>\n<code src=\"./demo/disabled.tsx\">Disabled</code>\n<code src=\"./demo/loading.tsx\">Loading</code>\n<code src=\"./demo/multiple.tsx\">Multiple Buttons</code>\n<code src=\"./demo/ghost.tsx\">Ghost Button</code>\n<code src=\"./demo/danger.tsx\">Danger Buttons</code>\n<code src=\"./demo/block.tsx\">Block Button</code>\n<code src=\"./demo/legacy-group.tsx\" debug>Deprecated Button Group</code>\n<code src=\"./demo/chinese-chars-loading.tsx\" debug>Loading style bug</code>\n<code src=\"./demo/component-token.tsx\" debug>Component Token</code>\n<code src=\"./demo/linear-gradient.tsx\">Gradient Button</code>\n<code src=\"./demo/wave.tsx\">Custom Wave</code>\n<code src=\"./demo/custom-disabled-bg.tsx\">Custom disabled backgroundColor</code>\n<code src=\"./demo/style-class.tsx\" version=\"6.0.0\">Custom semantic dom styling</code>\n\n## API\n\nCommon props ref：[Common props](/docs/react/common-props)\n\nDifferent button styles generated by setting Button properties. The recommended order is: `type` -> `shape` -> `size` -> `loading` -> `disabled`.\n\n| Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |\n| --- | --- | --- | --- | --- | --- |\n| autoInsertSpace | We add a space between two Chinese characters by default, which removed by setting `autoInsertSpace` to `false`. | boolean | `true` | 5.17.0 | 5.17.0 |\n| block | Option to fit button width to its parent width | boolean | false |  | × |\n| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - | 6.0.0 | 6.0.0 |\n| color | Set button color | `default` \\| `primary` \\| `danger` \\| [PresetColors](#presetcolors) | `primary` when `variant=\"solid\"` | `default`, `primary` and `danger`: 5.21.0, `PresetColors`: 5.23.0, `solid` default color: 6.4.0 | 5.25.0 |\n| danger | Syntactic sugar. Set the danger status of button. will follow `color` if provided | boolean | false |  | × |\n| disabled | Disabled state of button | boolean | false |  | × |\n| ghost | Make background transparent and invert text and border colors | boolean | false |  | × |\n| href | Redirect url of link button | string | - |  | × |\n| htmlType | Set the original html `type` of `button`, see: [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#type) | `submit` \\| `reset` \\| `button` | `button` |  | × |\n| icon | Set the icon component of button | ReactNode | - |  | × |\n| iconPlacement | Set the icon position of button | `start` \\| `end` | `start` | - | × |\n| ~~iconPosition~~ | Set the icon position of button, please use `iconPlacement` instead | `start` \\| `end` | `start` | 5.17.0 | × |\n| loading | Set the loading status of button | boolean \\| { delay: number, icon: ReactNode } | false | icon: 5.23.0 | × |\n| loadingIcon | (Only supports global configuration) Set the loading icon of button | ReactNode | `<LoadingOutlined />` |  | 6.3.0 |\n| onClick | Set the handler to handle `click` event | (event: React.MouseEvent<HTMLElement, MouseEvent>) => void | - |  | × |\n| shape | Can be used to set button shape | `default` \\| `circle` \\| `round` | `default` |  | 5.27.0 |\n| size | Set the size of button | `large` \\| `medium` \\| `small` | `medium` |  | × |\n| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.0.0 | 6.0.0 |\n| target | Same as target attribute of a, works when href is specified | string | - |  | × |\n| type | Syntactic sugar. Set button type. Will follow `variant` & `color` if provided | `primary` \\| `dashed` \\| `link` \\| `text` \\| `default` | `default` |  | × |\n| variant | Set button variant | `outlined` \\| `dashed` \\| `solid` \\| `filled` \\| `text` \\| `link` | - | 5.21.0 | 5.25.0 |\n\nIt accepts all props which native buttons support.\n\n### PresetColors\n\n> type PresetColors = 'blue' | 'purple' | 'cyan' | 'green' | 'magenta' | 'pink' | 'red' | 'orange' | 'yellow' | 'volcano' | 'geekblue' | 'lime' | 'gold';\n\n## Semantic DOM\n\n<!-- prettier-ignore -->\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## Design Token\n\n<ComponentTokenTable component=\"Button\"></ComponentTokenTable>\n\n## FAQ\n\n### How to choose type and color & variant? {#faq-type-color-variant}\n\nType is essentially syntactic sugar for colors and variants. It internally provides a set of mapping relationships between colors and variants for the type. If both exist at the same time, the colors and variants will be used first.\n\n```jsx\n<Button type=\"primary\">click</Button>\n```\n\nEquivalent\n\n```jsx\n<Button color=\"primary\" variant=\"solid\">\n  click\n</Button>\n```\n\n### How to close the click wave effect? {#faq-close-wave-effect}\n\nIf you don't need this feature, you can set `disabled` of `wave` in [ConfigProvider](/components/config-provider#api) as `true`.\n\n```jsx\n<ConfigProvider wave={{ disabled: true }}>\n  <Button>click</Button>\n</ConfigProvider>\n```\n\n<style>\n.site-button-ghost-wrapper {\n  padding: 16px;\n  background: rgb(190, 200, 200);\n}\n</style>\n\n## Design Guide {#design-guide}\n\n- [Where should I put my buttons!? | Ant Design 4.0 Series](https://zhuanlan.zhihu.com/p/109644406)\n",
-      "docZh": "\n## 何时使用 {#when-to-use}\n\n标记了一个（或封装一组）操作命令，响应用户点击行为，触发相应的业务逻辑。\n\n在 Ant Design 中我们提供了五种按钮。\n\n- 🔵 主按钮：用于主行动点，一个操作区域只能有一个主按钮。\n- ⚪️ 默认按钮：用于没有主次之分的一组行动点。\n- 😶 虚线按钮：常用于添加操作。\n- 🔤 文本按钮：用于最次级的行动点。\n- 🔗 链接按钮：一般用于链接，即导航至某位置。\n\n以及四种状态属性与上面配合使用。\n\n- ⚠️ 危险：删除/移动/修改权限等危险操作，一般需要二次确认。\n- 👻 幽灵：用于背景色比较复杂的地方，常用在首页/产品页等展示场景。\n- 🚫 禁用：行动点不可用的时候，一般需要文案解释。\n- 🔃 加载中：用于异步操作等待反馈的时候，也可以避免多次提交。\n\n## 代码演示 {#examples}\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">语法糖</code>\n<code src=\"./demo/color-variant.tsx\" version=\"5.21.0\">颜色与变体</code>\n<code src=\"./demo/debug-color-variant\" debug>调试颜色与变体</code>\n<code src=\"./demo/icon.tsx\">按钮图标</code>\n<code src=\"./demo/icon-placement.tsx\" version=\"5.17.0\">按钮图标位置</code>\n<code src=\"./demo/debug-icon.tsx\" debug>调试图标按钮</code>\n<code src=\"./demo/debug-block.tsx\" debug>调试按钮block属性</code>\n<code src=\"./demo/size.tsx\">按钮尺寸</code>\n<code src=\"./demo/disabled.tsx\">不可用状态</code>\n<code src=\"./demo/loading.tsx\">加载中状态</code>\n<code src=\"./demo/multiple.tsx\">多个按钮组合</code>\n<code src=\"./demo/ghost.tsx\">幽灵按钮</code>\n<code src=\"./demo/danger.tsx\">危险按钮</code>\n<code src=\"./demo/block.tsx\">Block 按钮</code>\n<code src=\"./demo/legacy-group.tsx\" debug>废弃的 Block 组</code>\n<code src=\"./demo/chinese-chars-loading.tsx\" debug>加载中状态 bug 还原</code>\n<code src=\"./demo/component-token.tsx\" debug>组件 Token</code>\n<code src=\"./demo/linear-gradient.tsx\">渐变按钮</code>\n<code src=\"./demo/wave.tsx\">自定义按钮波纹</code>\n<code src=\"./demo/chinese-space.tsx\" version=\"5.17.0\">移除两个汉字之间的空格</code>\n<code src=\"./demo/custom-disabled-bg.tsx\">自定义禁用样式背景</code>\n<code src=\"./demo/style-class.tsx\" version=\"6.0.0\">自定义语义结构的样式和类</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n通过设置 Button 的属性来产生不同的按钮样式，推荐顺序为：`type` -> `shape` -> `size` -> `loading` -> `disabled`。\n\n按钮的属性说明如下：\n\n| 属性 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn#component-config) |\n| --- | --- | --- | --- | --- | --- |\n| autoInsertSpace | 我们默认提供两个汉字之间的空格，可以设置 `autoInsertSpace` 为 `false` 关闭 | boolean | `true` | 5.17.0 | 5.17.0 |\n| block | 将按钮宽度调整为其父宽度的选项 | boolean | false |  | × |\n| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - | 6.0.0 | 6.0.0 |\n| color | 设置按钮的颜色 | `default` \\| `primary` \\| `danger` \\| [PresetColors](#presetcolors) | `variant=\"solid\"` 时为 `primary` | `default`、`primary` 和 `danger`: 5.21.0, `PresetColors`: 5.23.0, `solid` 默认颜色: 6.4.0 | 5.25.0 |\n| danger | 语法糖，设置危险按钮。当设置 `color` 时会以后者为准 | boolean | false |  | × |\n| disabled | 设置按钮失效状态 | boolean | false |  | × |\n| ghost | 幽灵属性，使按钮背景透明 | boolean | false |  | × |\n| href | 点击跳转的地址，指定此属性 button 的行为和 a 链接一致 | string | - |  | × |\n| htmlType | 设置 `button` 原生的 `type` 值，可选值请参考 [HTML 标准](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/button#type) | `submit` \\| `reset` \\| `button` | `button` |  | × |\n| icon | 设置按钮的图标组件 | ReactNode | - |  | × |\n| iconPlacement | 设置按钮图标组件的位置 | `start` \\| `end` | `start` | - | × |\n| ~~iconPosition~~ | 设置按钮图标组件的位置,请使用 `iconPlacement` 替换 | `start` \\| `end` | `start` | 5.17.0 | × |\n| loading | 设置按钮载入状态 | boolean \\| { delay: number, icon: ReactNode } | false | icon: 5.23.0 | × |\n| loadingIcon | （仅支持全局配置）设置按钮的加载图标 | ReactNode | `<LoadingOutlined />` |  | 6.3.0 |\n| onClick | 点击按钮时的回调 | (event: React.MouseEvent<HTMLElement, MouseEvent>) => void | - |  | × |\n| shape | 设置按钮形状 | `default` \\| `circle` \\| `round` | `default` |  | 5.27.0 |\n| size | 设置按钮大小 | `large` \\| `medium` \\| `small` | `medium` |  | × |\n| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.0.0 | 6.0.0 |\n| target | 相当于 a 链接的 target 属性，href 存在时生效 | string | - |  | × |\n| type | 语法糖，设置按钮类型。当设置 `variant` 与 `color` 时以后者为准 | `primary` \\| `dashed` \\| `link` \\| `text` \\| `default` | `default` |  | × |\n| variant | 设置按钮的变体 | `outlined` \\| `dashed` \\| `solid` \\| `filled` \\| `text` \\| `link` | - | 5.21.0 | 5.25.0 |\n\n支持原生 button 的其他所有属性。\n\n### PresetColors\n\n> type PresetColors = 'blue' | 'purple' | 'cyan' | 'green' | 'magenta' | 'pink' | 'red' | 'orange' | 'yellow' | 'volcano' | 'geekblue' | 'lime' | 'gold';\n\n## Semantic DOM\n\n<!-- prettier-ignore -->\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## 主题变量（Design Token）{#design-token}\n\n<ComponentTokenTable component=\"Button\"></ComponentTokenTable>\n\n## FAQ\n\n### 类型和颜色与变体如何选择？ {#faq-type-color-variant}\n\n类型本质上是颜色与变体的语法糖，内部为其提供了一组颜色与变体的映射关系。如果两者同时存在，优先使用颜色与变体。\n\n```jsx\n<Button type=\"primary\">click</Button>\n```\n\n等同于\n\n```jsx\n<Button color=\"primary\" variant=\"solid\">\n  click\n</Button>\n```\n\n### 如何关闭点击波纹效果？ {#faq-close-wave-effect}\n\n如果你不需要这个特性，可以设置 [ConfigProvider](/components/config-provider-cn#api) 的 `wave` 的 `disabled` 为 `true`。\n\n```jsx\n<ConfigProvider wave={{ disabled: true }}>\n  <Button>click</Button>\n</ConfigProvider>\n```\n\n<style>\n.site-button-ghost-wrapper {\n  padding: 16px;\n  background: rgb(190, 200, 200);\n}\n</style>\n\n## 设计指引 {#design-guide}\n\n- [我的按钮究竟该放哪儿！？| Ant Design 4.0 系列分享](https://zhuanlan.zhihu.com/p/109644406)\n"
+      "docZh": "\n## 何时使用 {#when-to-use}\n\n标记了一个（或封装一组）操作命令，响应用户点击行为，触发相应的业务逻辑。\n\n在 Ant Design 中我们提供了五种按钮。\n\n- 🔵 主按钮：用于主行动点，一个操作区域只能有一个主按钮。\n- ⚪️ 默认按钮：用于没有主次之分的一组行动点。\n- 😶 虚线按钮：常用于添加操作。\n- 🔤 文本按钮：用于最次级的行动点。\n- 🔗 链接按钮：一般用于链接，即导航至某位置。\n\n以及四种状态属性与上面配合使用。\n\n- ⚠️ 危险：删除/移动/修改权限等危险操作，一般需要二次确认。\n- 👻 幽灵：用于背景色比较复杂的地方，常用在首页/产品页等展示场景。\n- 🚫 禁用：行动点不可用的时候，一般需要文案解释。\n- 🔃 加载中：用于异步操作等待反馈的时候，也可以避免多次提交。\n\n## 代码演示 {#examples}\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">语法糖</code>\n<code src=\"./demo/color-variant.tsx\" version=\"5.21.0\">颜色与变体</code>\n<code src=\"./demo/debug-color-variant\" debug>调试颜色与变体</code>\n<code src=\"./demo/icon.tsx\">按钮图标</code>\n<code src=\"./demo/icon-placement.tsx\" version=\"5.17.0\">按钮图标位置</code>\n<code src=\"./demo/debug-icon.tsx\" debug>调试图标按钮</code>\n<code src=\"./demo/debug-block.tsx\" debug>调试按钮block属性</code>\n<code src=\"./demo/size.tsx\">按钮尺寸</code>\n<code src=\"./demo/disabled.tsx\">不可用状态</code>\n<code src=\"./demo/loading.tsx\">加载中状态</code>\n<code src=\"./demo/multiple.tsx\">多个按钮组合</code>\n<code src=\"./demo/ghost.tsx\">幽灵按钮</code>\n<code src=\"./demo/danger.tsx\">危险按钮</code>\n<code src=\"./demo/block.tsx\">Block 按钮</code>\n<code src=\"./demo/legacy-group.tsx\" debug>废弃的 Block 组</code>\n<code src=\"./demo/chinese-chars-loading.tsx\" debug>加载中状态 bug 还原</code>\n<code src=\"./demo/component-token.tsx\" debug>组件 Token</code>\n<code src=\"./demo/linear-gradient.tsx\">渐变按钮</code>\n<code src=\"./demo/wave.tsx\">自定义按钮波纹</code>\n<code src=\"./demo/chinese-space.tsx\" version=\"5.17.0\">移除两个汉字之间的空格</code>\n<code src=\"./demo/custom-disabled-bg.tsx\">自定义禁用样式背景</code>\n<code src=\"./demo/style-class.tsx\" version=\"6.0.0\">自定义语义结构的样式和类</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n通过设置 Button 的属性来产生不同的按钮样式，推荐顺序为：`type` -> `shape` -> `size` -> `loading` -> `disabled`。\n\n按钮的属性说明如下：\n\n| 属性 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn#component-config) |\n| --- | --- | --- | --- | --- | --- |\n| autoInsertSpace | 我们默认提供两个汉字之间的空格，可以设置 `autoInsertSpace` 为 `false` 关闭 | boolean | `true` | 5.17.0 | 5.17.0 |\n| block | 将按钮宽度调整为其父宽度的选项 | boolean | false |  | × |\n| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - | 6.0.0 | 6.0.0 |\n| color | 设置按钮的颜色 | `default` \\| `primary` \\| `danger` \\| [PresetColors](#presetcolors) | `variant=\"solid\"` 时为 `primary` | `default`、`primary` 和 `danger`: 5.21.0, `PresetColors`: 5.23.0, `solid` 默认颜色: 6.4.0 | 5.25.0 |\n| danger | 语法糖，设置危险按钮。当设置 `color` 时会以后者为准 | boolean | false |  | × |\n| disabled | 设置按钮失效状态 | boolean | false |  | × |\n| ghost | 幽灵属性，使按钮背景透明 | boolean | false |  | × |\n| href | 点击跳转的地址，指定此属性 button 的行为和 a 链接一致 | string | - |  | × |\n| htmlType | 设置 `button` 原生的 `type` 值，可选值请参考 [HTML 标准](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/button#type) | `submit` \\| `reset` \\| `button` | `button` |  | × |\n| icon | 设置按钮的图标组件 | ReactNode | - |  | × |\n| iconPlacement | 设置按钮图标组件的位置 | `start` \\| `end` | `start` | - | × |\n| ~~iconPosition~~ | 设置按钮图标组件的位置,请使用 `iconPlacement` 替换 | `start` \\| `end` | `start` | 5.17.0 | × |\n| loading | 设置按钮载入状态 | boolean \\| { delay: number, icon: ReactNode } | false | icon: 5.23.0 | × |\n| loadingIcon | （仅支持全局配置）设置按钮的加载图标 | ReactNode | `<LoadingOutlined />` |  | 6.3.0 |\n| onClick | 点击按钮时的回调 | (event: React.MouseEvent<HTMLElement, MouseEvent>) => void | - |  | × |\n| shape | 设置按钮形状 | `default` \\| `circle` \\| `round` | `default` |  | 5.27.0 |\n| size | 设置按钮大小 | `large` \\| `medium` \\| `small` | `medium` |  | × |\n| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.0.0 | 6.0.0 |\n| target | 相当于 a 链接的 target 属性，href 存在时生效 | string | - |  | × |\n| type | 语法糖，设置按钮类型。当设置 `variant` 与 `color` 时以后者为准 | `primary` \\| `dashed` \\| `link` \\| `text` \\| `default` | `default` |  | × |\n| variant | 设置按钮的变体 | `outlined` \\| `dashed` \\| `solid` \\| `filled` \\| `text` \\| `link` | - | 5.21.0 | 5.25.0 |\n\n支持原生 button 的其他所有属性。\n\n### PresetColors\n\n> type PresetColors = 'blue' | 'purple' | 'cyan' | 'green' | 'magenta' | 'pink' | 'red' | 'orange' | 'yellow' | 'volcano' | 'geekblue' | 'lime' | 'gold';\n\n## Semantic DOM\n\n<!-- prettier-ignore -->\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## 主题变量（Design Token）{#design-token}\n\n<ComponentTokenTable component=\"Button\"></ComponentTokenTable>\n\n## FAQ\n\n### 类型和颜色与变体如何选择？ {#faq-type-color-variant}\n\n类型本质上是颜色与变体的语法糖，内部为其提供了一组颜色与变体的映射关系。如果两者同时存在，优先使用颜色与变体。\n\n```jsx\n<Button type=\"primary\">click</Button>\n```\n\n等同于\n\n```jsx\n<Button color=\"primary\" variant=\"solid\">\n  click\n</Button>\n```\n\n### 如何关闭点击波纹效果？ {#faq-close-wave-effect}\n\n如果你不需要这个特性，可以设置 [ConfigProvider](/components/config-provider-cn#api) 的 `wave` 的 `disabled` 为 `true`。\n\n```jsx\n<ConfigProvider wave={{ disabled: true }}>\n  <Button>click</Button>\n</ConfigProvider>\n```\n\n<style>\n.site-button-ghost-wrapper {\n  padding: 16px;\n  background: rgb(190, 200, 200);\n}\n</style>\n\n## 设计指引 {#design-guide}\n\n- [我的按钮究竟该放哪儿！？| Ant Design 4.0 系列分享](https://zhuanlan.zhihu.com/p/109644406)\n",
+      "subComponentProps": {
+        "Button.Global Config": [
+          {
+            "name": "loadingIcon",
+            "type": "ReactNode",
+            "default": "`<LoadingOutlined />`",
+            "description": "(Only supports global configuration) Set the loading icon of button",
+            "since": "6.3.0",
+            "descriptionZh": "（仅支持全局配置）设置按钮的加载图标"
+          }
+        ]
+      }
     },
     {
       "name": "Calendar",
@@ -5487,56 +5494,6 @@
           "description": "Called when clear",
           "since": "5.6.0",
           "descriptionZh": "清除的回调"
-        },
-        {
-          "name": "toCssString",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to CSS support format",
-          "since": "5.20.0",
-          "descriptionZh": "转换成 CSS 支持的格式"
-        },
-        {
-          "name": "toHex",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to `hex` format characters, the return type like: `1677ff`",
-          "descriptionZh": "转换成 `hex` 格式字符，返回格式如：`1677ff`"
-        },
-        {
-          "name": "toHexString",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to `hex` format color string, the return type like: `#1677ff`",
-          "descriptionZh": "转换成 `hex` 格式颜色字符串，返回格式如：`#1677ff`"
-        },
-        {
-          "name": "toHsb",
-          "type": "`() => ({ h: number, s: number, b: number, a: number })`",
-          "default": "-",
-          "description": "Convert to `hsb` object",
-          "descriptionZh": "转换成 `hsb` 对象"
-        },
-        {
-          "name": "toHsbString",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to `hsb` format color string, the return type like: `hsb(215, 91%, 100%)`",
-          "descriptionZh": "转换成 `hsb` 格式颜色字符串，返回格式如：`hsb(215, 91%, 100%)`"
-        },
-        {
-          "name": "toRgb",
-          "type": "`() => ({ r: number, g: number, b: number, a: number })`",
-          "default": "-",
-          "description": "Convert to `rgb` object",
-          "descriptionZh": "转换成 `rgb` 对象"
-        },
-        {
-          "name": "toRgbString",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to `rgb` format color string, the return type like: `rgb(22, 119, 255)`",
-          "descriptionZh": "转换成 `rgb` 格式颜色字符串，返回格式如：`rgb(22, 119, 255)`"
         }
       ],
       "demos": [
@@ -5687,7 +5644,61 @@
         }
       ],
       "doc": "\n## When To Use\n\nUsed when the user needs to make a customized color selection.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/base.tsx\">Basic Usage</code>\n<code src=\"./demo/size.tsx\">Trigger size</code>\n<code src=\"./demo/controlled.tsx\">controlled mode</code>\n<code src=\"./demo/line-gradient.tsx\" version=\"5.20.0\">Line Gradient</code>\n<code src=\"./demo/text-render.tsx\">Rendering Trigger Text</code>\n<code src=\"./demo/disabled.tsx\">Disable</code>\n<code src=\"./demo/disabled-alpha.tsx\">Disabled Alpha</code>\n<code src=\"./demo/allowClear.tsx\">Clear Color</code>\n<code src=\"./demo/trigger.tsx\">Custom Trigger</code>\n<code src=\"./demo/trigger-event.tsx\">Custom Trigger Event</code>\n<code src=\"./demo/format.tsx\">Color Format</code>\n<code src=\"./demo/presets.tsx\">Preset Colors</code>\n<code src=\"./demo/presets-line-gradient.tsx\" debug>Preset Line Gradient</code>\n<code src=\"./demo/panel-render.tsx\">Custom Render Panel</code>\n<code src=\"./demo/style-class.tsx\" version=\"6.0.0\">Custom semantic dom styling</code>\n<code src=\"./demo/pure-panel.tsx\" debug>Pure Render</code>\n\n## API\n\nCommon props ref：[Common props](/docs/react/common-props)\n\n> This component is available since `antd@5.5.0`.\n\n<!-- prettier-ignore -->\n| Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |\n| :-- | :-- | :-- | :-- | :-- | --- |\n| allowClear | \tAllow clearing color selected | boolean | false |  | × |\n| arrow | Configuration for popup arrow | `boolean \\| { pointAtCenter: boolean }` | true |  | 6.3.0 |\n| children | Trigger of ColorPicker | React.ReactNode | - |  | × |\n| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.0 |\n| defaultValue | Default value of color | [ColorType](#colortype) | - |  | × |\n| defaultFormat | Default format of color | `rgb` \\| `hex` \\| `hsb` | `hex` | 5.9.0 | × |\n| disabled | Disable ColorPicker | boolean | - |  | × |\n| disabledAlpha | Disable Alpha | boolean | - | 5.8.0 | × |\n| disabledFormat | Disable format of color | boolean | - | 5.22.0 | × |\n| ~~destroyTooltipOnHide~~ | Whether destroy dom when close | `boolean` | false | 5.7.0 | × |\n| destroyOnHidden | Whether destroy dom when close | `boolean` | false | 5.25.0 | × |\n| format | Format of color | `rgb` \\| `hex` \\| `hsb` | - |  | × |\n| mode | Configure single or gradient color | `'single' \\| 'gradient' \\| ('single' \\| 'gradient')[]` | `single` | 5.20.0 | × |\n| open | Whether to show popup | boolean | - |  | × |\n| presets | Preset colors | [PresetColorType](#presetcolortype) | - |  | × |\n| placement | Placement of popup | The design of the [placement](/components/tooltip/#api) parameter is the same as the `Tooltips` component. | `bottomLeft` |  | × |\n| panelRender | Custom Render Panel | `(panel: React.ReactNode, extra: { components: { Picker: FC; Presets: FC } }) => React.ReactNode` | - | 5.7.0 | × |\n| showText | Show color text | boolean \\| `(color: Color) => React.ReactNode` | - | 5.7.0 | × |\n| size | Setting the trigger size | `large` \\| `medium` \\| `small` | `medium` | 5.7.0 | × |\n| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |\n| trigger | ColorPicker trigger mode | `hover` \\| `click` | `click` |  | × |\n| value | Value of color | [ColorType](#colortype) | - |  | × |\n| onChange | Callback when `value` is changed | `(value: Color, css: string) => void` | - |  | × |\n| onChangeComplete | Called when color pick ends. Will not change the display color when `value` controlled by `onChangeComplete` | `(value: Color) => void` | - | 5.7.0 | × |\n| onFormatChange | Callback when `format` is changed | `(format: 'hex' \\| 'rgb' \\| 'hsb') => void` | - |  | × |\n| onOpenChange | Callback when `open` is changed | `(open: boolean) => void` | - |  | × |\n| onClear | Called when clear | `() => void` | - | 5.6.0 | × |\n\n#### ColorType\n\n```typescript\ntype ColorType =\n  | string\n  | Color\n  | {\n      color: string;\n      percent: number;\n    }[];\n```\n\n#### PresetColorType\n\n```typescript\ntype PresetColorType = {\n  label: React.ReactNode;\n  defaultOpen?: boolean;\n  key?: React.Key;\n  colors: ColorType[];\n};\n```\n\n### Color\n\n<!-- prettier-ignore -->\n| Property | Description | Type | Version |\n| :-- | :-- | :-- | :-- |\n| toCssString | Convert to CSS support format | `() => string` | 5.20.0 |\n| toHex | Convert to `hex` format characters, the return type like: `1677ff` | `() => string` | - |\n| toHexString | Convert to `hex` format color string, the return type like: `#1677ff` | `() => string` | - |\n| toHsb | Convert to `hsb` object  | `() => ({ h: number, s: number, b: number, a: number })` | - |\n| toHsbString | Convert to `hsb` format color string, the return type like: `hsb(215, 91%, 100%)` | `() => string` | - |\n| toRgb | Convert to `rgb` object  | `() => ({ r: number, g: number, b: number, a: number })` | - |\n| toRgbString | Convert to `rgb` format color string, the return type like: `rgb(22, 119, 255)` | `() => string` | - |\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## FAQ\n\n### Questions about color assignment {#faq-color-assignment}\n\nThe value of the color selector supports both string color values and selector-generated `Color` objects. However, since there is a precision error when converting color strings of different formats to each other, it is recommended to use selector-generated `Color` objects for assignment operations in controlled scenarios, so that the precision problem can be avoided and the values are guaranteed to be accurate and the selector can work as expected.\n",
-      "docZh": "\n## 何时使用 {#when-to-use}\n\n当用户需要自定义颜色选择的时候使用。\n\n## 代码演示 {#examples}\n\n<!-- prettier-ignore -->\n<code src=\"./demo/base.tsx\">基本使用</code>\n<code src=\"./demo/size.tsx\">触发器尺寸大小</code>\n<code src=\"./demo/controlled.tsx\">受控模式</code>\n<code src=\"./demo/line-gradient.tsx\" version=\"5.20.0\">渐变色</code>\n<code src=\"./demo/text-render.tsx\">渲染触发器文本</code>\n<code src=\"./demo/disabled.tsx\">禁用</code>\n<code src=\"./demo/disabled-alpha.tsx\">禁用透明度</code>\n<code src=\"./demo/allowClear.tsx\">清除颜色</code>\n<code src=\"./demo/trigger.tsx\">自定义触发器</code>\n<code src=\"./demo/trigger-event.tsx\">自定义触发事件</code>\n<code src=\"./demo/format.tsx\">颜色编码</code>\n<code src=\"./demo/presets.tsx\">预设颜色</code>\n<code src=\"./demo/presets-line-gradient.tsx\" debug>预设渐变色</code>\n<code src=\"./demo/panel-render.tsx\">自定义面板</code>\n<code src=\"./demo/style-class.tsx\" version=\"6.0.0\">自定义语义结构的样式和类</code>\n<code src=\"./demo/pure-panel.tsx\" debug>Pure Render</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n> 自 `antd@5.5.0` 版本开始提供该组件。\n\n<!-- prettier-ignore -->\n| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn#component-config) |\n| :-- | :-- | :-- | :-- | :-- | --- |\n| allowClear | 允许清除选择的颜色 | boolean | false |  | × |\n| arrow | 配置弹出的箭头 | `boolean \\| { pointAtCenter: boolean }` | true |  | 6.3.0 |\n| children | 颜色选择器的触发器 | React.ReactNode | - |  | × |\n| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.0 |\n| defaultValue | 颜色默认的值 | [ColorType](#colortype) | - |  | × |\n| defaultFormat | 颜色格式默认的值 | `rgb` \\| `hex` \\| `hsb` | `hex` | 5.9.0 | × |\n| disabled | 禁用颜色选择器 | boolean | - |  | × |\n| disabledAlpha | 禁用透明度 | boolean | - | 5.8.0 | × |\n| disabledFormat | 禁用选择颜色格式 | boolean | - | 5.22.0 | × |\n| ~~destroyTooltipOnHide~~ | 关闭后是否销毁弹窗 | `boolean` | false | 5.7.0 | × |\n| destroyOnHidden | 关闭后是否销毁弹窗 | `boolean` | false | 5.25.0 | × |\n| format | 颜色格式 | `rgb` \\| `hex` \\| `hsb` | - |  | × |\n| mode | 选择器模式，用于配置单色与渐变 | `'single' \\| 'gradient' \\| ('single' \\| 'gradient')[]` | `single` | 5.20.0 | × |\n| open | 是否显示弹出窗口 | boolean | - |  | × |\n| presets | 预设的颜色 | [PresetColorType](#presetcolortype) | - |  | × |\n| placement | 弹出窗口的位置 | 同 `Tooltips` 组件的 [placement](/components/tooltip-cn/#api) 参数设计 | `bottomLeft` |  | × |\n| panelRender | 自定义渲染面板 | `(panel: React.ReactNode, extra: { components: { Picker: FC; Presets: FC } }) => React.ReactNode` | - | 5.7.0 | × |\n| showText | 显示颜色文本 | boolean \\| `(color: Color) => React.ReactNode` | - | 5.7.0 | × |\n| size | 设置触发器大小 | `large` \\| `medium` \\| `small` | `medium` | 5.7.0 | × |\n| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |\n| trigger | 颜色选择器的触发模式 | `hover` \\| `click` | `click` |  | × |\n| value | 颜色的值 | [ColorType](#colortype) | - |  | × |\n| onChange | 颜色变化的回调 | `(value: Color, css: string) => void` | - |  | × |\n| onChangeComplete | 颜色选择完成的回调，通过 `onChangeComplete` 对 `value` 受控时拖拽不会改变展示颜色 | `(value: Color) => void` | - | 5.7.0 | × |\n| onFormatChange | 颜色格式变化的回调 | `(format: 'hex' \\| 'rgb' \\| 'hsb') => void` | - |  | × |\n| onOpenChange | 当 `open` 被改变时的回调 | `(open: boolean) => void` | - |  | × |\n| onClear | 清除的回调 | `() => void` | - | 5.6.0 | × |\n\n#### ColorType\n\n```typescript\ntype ColorType =\n  | string\n  | Color\n  | {\n      color: string;\n      percent: number;\n    }[];\n```\n\n#### PresetColorType\n\n```typescript\ntype PresetColorType = {\n  label: React.ReactNode;\n  defaultOpen?: boolean;\n  key?: React.Key;\n  colors: ColorType[];\n};\n```\n\n### Color\n\n<!-- prettier-ignore -->\n| 参数 | 说明 | 类型 | 版本 |\n| :-- | :-- | :-- | :-- |\n| toCssString | 转换成 CSS 支持的格式 | `() => string` | 5.20.0 |\n| toHex | 转换成 `hex` 格式字符，返回格式如：`1677ff` | `() => string` | - |\n| toHexString | 转换成 `hex` 格式颜色字符串，返回格式如：`#1677ff` | `() => string` | - |\n| toHsb | 转换成 `hsb` 对象  | `() => ({ h: number, s: number, b: number, a: number })` | - |\n| toHsbString | 转换成 `hsb` 格式颜色字符串，返回格式如：`hsb(215, 91%, 100%)` | `() => string` | - |\n| toRgb | 转换成 `rgb` 对象  | `() => ({ r: number, g: number, b: number, a: number })` | - |\n| toRgbString | 转换成 `rgb` 格式颜色字符串，返回格式如：`rgb(22, 119, 255)` | `() => string` | - |\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## FAQ\n\n### 关于颜色赋值的问题 {#faq-color-assignment}\n\n颜色选择器的值同时支持字符串色值和选择器生成的 `Color` 对象，但由于不同格式的颜色字符串互相转换会有精度误差问题，所以受控场景推荐使用选择器生成的 `Color` 对象来进行赋值操作，这样可以避免精度问题，保证取值是精准的，选择器也可以按照预期工作。\n"
+      "docZh": "\n## 何时使用 {#when-to-use}\n\n当用户需要自定义颜色选择的时候使用。\n\n## 代码演示 {#examples}\n\n<!-- prettier-ignore -->\n<code src=\"./demo/base.tsx\">基本使用</code>\n<code src=\"./demo/size.tsx\">触发器尺寸大小</code>\n<code src=\"./demo/controlled.tsx\">受控模式</code>\n<code src=\"./demo/line-gradient.tsx\" version=\"5.20.0\">渐变色</code>\n<code src=\"./demo/text-render.tsx\">渲染触发器文本</code>\n<code src=\"./demo/disabled.tsx\">禁用</code>\n<code src=\"./demo/disabled-alpha.tsx\">禁用透明度</code>\n<code src=\"./demo/allowClear.tsx\">清除颜色</code>\n<code src=\"./demo/trigger.tsx\">自定义触发器</code>\n<code src=\"./demo/trigger-event.tsx\">自定义触发事件</code>\n<code src=\"./demo/format.tsx\">颜色编码</code>\n<code src=\"./demo/presets.tsx\">预设颜色</code>\n<code src=\"./demo/presets-line-gradient.tsx\" debug>预设渐变色</code>\n<code src=\"./demo/panel-render.tsx\">自定义面板</code>\n<code src=\"./demo/style-class.tsx\" version=\"6.0.0\">自定义语义结构的样式和类</code>\n<code src=\"./demo/pure-panel.tsx\" debug>Pure Render</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n> 自 `antd@5.5.0` 版本开始提供该组件。\n\n<!-- prettier-ignore -->\n| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn#component-config) |\n| :-- | :-- | :-- | :-- | :-- | --- |\n| allowClear | 允许清除选择的颜色 | boolean | false |  | × |\n| arrow | 配置弹出的箭头 | `boolean \\| { pointAtCenter: boolean }` | true |  | 6.3.0 |\n| children | 颜色选择器的触发器 | React.ReactNode | - |  | × |\n| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.0 |\n| defaultValue | 颜色默认的值 | [ColorType](#colortype) | - |  | × |\n| defaultFormat | 颜色格式默认的值 | `rgb` \\| `hex` \\| `hsb` | `hex` | 5.9.0 | × |\n| disabled | 禁用颜色选择器 | boolean | - |  | × |\n| disabledAlpha | 禁用透明度 | boolean | - | 5.8.0 | × |\n| disabledFormat | 禁用选择颜色格式 | boolean | - | 5.22.0 | × |\n| ~~destroyTooltipOnHide~~ | 关闭后是否销毁弹窗 | `boolean` | false | 5.7.0 | × |\n| destroyOnHidden | 关闭后是否销毁弹窗 | `boolean` | false | 5.25.0 | × |\n| format | 颜色格式 | `rgb` \\| `hex` \\| `hsb` | - |  | × |\n| mode | 选择器模式，用于配置单色与渐变 | `'single' \\| 'gradient' \\| ('single' \\| 'gradient')[]` | `single` | 5.20.0 | × |\n| open | 是否显示弹出窗口 | boolean | - |  | × |\n| presets | 预设的颜色 | [PresetColorType](#presetcolortype) | - |  | × |\n| placement | 弹出窗口的位置 | 同 `Tooltips` 组件的 [placement](/components/tooltip-cn/#api) 参数设计 | `bottomLeft` |  | × |\n| panelRender | 自定义渲染面板 | `(panel: React.ReactNode, extra: { components: { Picker: FC; Presets: FC } }) => React.ReactNode` | - | 5.7.0 | × |\n| showText | 显示颜色文本 | boolean \\| `(color: Color) => React.ReactNode` | - | 5.7.0 | × |\n| size | 设置触发器大小 | `large` \\| `medium` \\| `small` | `medium` | 5.7.0 | × |\n| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |\n| trigger | 颜色选择器的触发模式 | `hover` \\| `click` | `click` |  | × |\n| value | 颜色的值 | [ColorType](#colortype) | - |  | × |\n| onChange | 颜色变化的回调 | `(value: Color, css: string) => void` | - |  | × |\n| onChangeComplete | 颜色选择完成的回调，通过 `onChangeComplete` 对 `value` 受控时拖拽不会改变展示颜色 | `(value: Color) => void` | - | 5.7.0 | × |\n| onFormatChange | 颜色格式变化的回调 | `(format: 'hex' \\| 'rgb' \\| 'hsb') => void` | - |  | × |\n| onOpenChange | 当 `open` 被改变时的回调 | `(open: boolean) => void` | - |  | × |\n| onClear | 清除的回调 | `() => void` | - | 5.6.0 | × |\n\n#### ColorType\n\n```typescript\ntype ColorType =\n  | string\n  | Color\n  | {\n      color: string;\n      percent: number;\n    }[];\n```\n\n#### PresetColorType\n\n```typescript\ntype PresetColorType = {\n  label: React.ReactNode;\n  defaultOpen?: boolean;\n  key?: React.Key;\n  colors: ColorType[];\n};\n```\n\n### Color\n\n<!-- prettier-ignore -->\n| 参数 | 说明 | 类型 | 版本 |\n| :-- | :-- | :-- | :-- |\n| toCssString | 转换成 CSS 支持的格式 | `() => string` | 5.20.0 |\n| toHex | 转换成 `hex` 格式字符，返回格式如：`1677ff` | `() => string` | - |\n| toHexString | 转换成 `hex` 格式颜色字符串，返回格式如：`#1677ff` | `() => string` | - |\n| toHsb | 转换成 `hsb` 对象  | `() => ({ h: number, s: number, b: number, a: number })` | - |\n| toHsbString | 转换成 `hsb` 格式颜色字符串，返回格式如：`hsb(215, 91%, 100%)` | `() => string` | - |\n| toRgb | 转换成 `rgb` 对象  | `() => ({ r: number, g: number, b: number, a: number })` | - |\n| toRgbString | 转换成 `rgb` 格式颜色字符串，返回格式如：`rgb(22, 119, 255)` | `() => string` | - |\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## FAQ\n\n### 关于颜色赋值的问题 {#faq-color-assignment}\n\n颜色选择器的值同时支持字符串色值和选择器生成的 `Color` 对象，但由于不同格式的颜色字符串互相转换会有精度误差问题，所以受控场景推荐使用选择器生成的 `Color` 对象来进行赋值操作，这样可以避免精度问题，保证取值是精准的，选择器也可以按照预期工作。\n",
+      "subComponentProps": {
+        "ColorPicker.Color": [
+          {
+            "name": "toCssString",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to CSS support format",
+            "since": "5.20.0",
+            "descriptionZh": "转换成 CSS 支持的格式"
+          },
+          {
+            "name": "toHex",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to `hex` format characters, the return type like: `1677ff`",
+            "descriptionZh": "转换成 `hex` 格式字符，返回格式如：`1677ff`"
+          },
+          {
+            "name": "toHexString",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to `hex` format color string, the return type like: `#1677ff`",
+            "descriptionZh": "转换成 `hex` 格式颜色字符串，返回格式如：`#1677ff`"
+          },
+          {
+            "name": "toHsb",
+            "type": "`() => ({ h: number, s: number, b: number, a: number })`",
+            "default": "-",
+            "description": "Convert to `hsb` object",
+            "descriptionZh": "转换成 `hsb` 对象"
+          },
+          {
+            "name": "toHsbString",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to `hsb` format color string, the return type like: `hsb(215, 91%, 100%)`",
+            "descriptionZh": "转换成 `hsb` 格式颜色字符串，返回格式如：`hsb(215, 91%, 100%)`"
+          },
+          {
+            "name": "toRgb",
+            "type": "`() => ({ r: number, g: number, b: number, a: number })`",
+            "default": "-",
+            "description": "Convert to `rgb` object",
+            "descriptionZh": "转换成 `rgb` 对象"
+          },
+          {
+            "name": "toRgbString",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to `rgb` format color string, the return type like: `rgb(22, 119, 255)`",
+            "descriptionZh": "转换成 `rgb` 格式颜色字符串，返回格式如：`rgb(22, 119, 255)`"
+          }
+        ]
+      }
     },
     {
       "name": "ConfigProvider",
@@ -6389,14 +6400,6 @@
           "descriptionZh": "自定义 `<<` 切换图标"
         },
         {
-          "name": "clearIcon",
-          "type": "ReactNode",
-          "default": "-",
-          "description": "(Only supports global configuration) Custom clear icon",
-          "since": "×",
-          "descriptionZh": "（仅支持全局配置）自定义清除图标"
-        },
-        {
           "name": "variant",
           "type": "`outlined` | `borderless` | `filled` | `underlined`",
           "default": "`outlined`",
@@ -7000,6 +7003,16 @@
         }
       ],
       "subComponentProps": {
+        "DatePicker.Global Config": [
+          {
+            "name": "clearIcon",
+            "type": "ReactNode",
+            "default": "-",
+            "description": "(Only supports global configuration) Custom clear icon",
+            "since": "6.4.0",
+            "descriptionZh": "（仅支持全局配置）自定义清除图标"
+          }
+        ],
         "DatePicker.Common Methods": [
           {
             "name": "blur()",
@@ -10954,35 +10967,35 @@
             "type": "string",
             "default": "-",
             "description": "The className of Icon",
-            "descriptionZh": ""
+            "descriptionZh": "设置图标的样式名"
           },
           {
             "name": "rotate",
             "type": "number",
             "default": "-",
             "description": "Rotate by n degrees (not working in IE9)",
-            "descriptionZh": ""
+            "descriptionZh": "图标旋转角度（IE9 无效）"
           },
           {
             "name": "spin",
             "type": "boolean",
             "default": "false",
             "description": "Rotate icon with animation",
-            "descriptionZh": ""
+            "descriptionZh": "是否有旋转动画"
           },
           {
             "name": "style",
             "type": "CSSProperties",
             "default": "-",
             "description": "The style properties of icon, like `fontSize` and `color`",
-            "descriptionZh": ""
+            "descriptionZh": "设置图标的样式，例如 `fontSize` 和 `color`"
           },
           {
             "name": "twoToneColor",
             "type": "string | [string, string]",
             "default": "-",
             "description": "Only supports the two-tone icon. Specify the primary color, or primary and secondary colors",
-            "descriptionZh": ""
+            "descriptionZh": "仅适用双色图标。设置双色图标的主要颜色，或主要颜色和次要颜色"
           }
         ],
         "Icon.Custom Icon": [
@@ -10991,28 +11004,28 @@
             "type": "ComponentType<CustomIconComponentProps>",
             "default": "-",
             "description": "The component used for the root node",
-            "descriptionZh": ""
+            "descriptionZh": "控制如何渲染图标，通常是一个渲染根标签为 `<svg>` 的 React 组件"
           },
           {
             "name": "rotate",
             "type": "number",
             "default": "-",
             "description": "Rotate degrees (not working in IE9)",
-            "descriptionZh": ""
+            "descriptionZh": "图标旋转角度（IE9 无效）"
           },
           {
             "name": "spin",
             "type": "boolean",
             "default": "false",
             "description": "Rotate icon with animation",
-            "descriptionZh": ""
+            "descriptionZh": "是否有旋转动画"
           },
           {
             "name": "style",
             "type": "CSSProperties",
             "default": "-",
             "description": "The style properties of icon, like `fontSize` and `color`",
-            "descriptionZh": ""
+            "descriptionZh": "设置图标的样式，例如 `fontSize` 和 `color`"
           }
         ],
         "Icon.Custom Font Icon": [
@@ -11021,14 +11034,14 @@
             "type": "{ [key: string]: any }",
             "default": "{}",
             "description": "Define extra properties to the component",
-            "descriptionZh": ""
+            "descriptionZh": "给所有的 `svg` 图标 `<Icon />` 组件设置额外的属性"
           },
           {
             "name": "scriptUrl",
             "type": "string | string[]",
             "default": "-",
             "description": "The URL generated by [iconfont.cn](https://iconfont.cn/) project. Support `string[]` after `@ant-design/icons@4.1.0`",
-            "descriptionZh": ""
+            "descriptionZh": "[iconfont.cn](https://iconfont.cn/) 项目在线生成的 js 地址，`@ant-design/icons@4.1.0` 之后支持 `string[]` 类型"
           }
         ],
         "Icon.Custom SVG Icon": [
@@ -11037,35 +11050,35 @@
             "type": "string",
             "default": "-",
             "description": "The computed class name of the `svg` element",
-            "descriptionZh": ""
+            "descriptionZh": "计算后的 `svg` 类名"
           },
           {
             "name": "fill",
             "type": "string",
             "default": "-",
             "description": "Define the color used to paint the `svg` element",
-            "descriptionZh": ""
+            "descriptionZh": "`svg` 元素填充的颜色"
           },
           {
             "name": "height",
             "type": "string | number",
             "default": "-",
             "description": "The height of the `svg` element",
-            "descriptionZh": ""
+            "descriptionZh": "`svg` 元素高度"
           },
           {
             "name": "style",
             "type": "CSSProperties",
             "default": "-",
             "description": "The computed style of the `svg` element",
-            "descriptionZh": ""
+            "descriptionZh": "计算后的 `svg` 元素样式"
           },
           {
             "name": "width",
             "type": "string | number",
             "default": "-",
             "description": "The width of the `svg` element",
-            "descriptionZh": ""
+            "descriptionZh": "`svg` 元素宽度"
           }
         ]
       },
@@ -12458,18 +12471,18 @@
         "Input.Methods": [
           {
             "name": "blur",
-            "type": "",
+            "type": "-",
             "default": "-",
             "description": "Remove focus",
-            "descriptionZh": ""
+            "descriptionZh": "取消焦点"
           },
           {
             "name": "focus",
-            "type": "",
+            "type": "(option?: { preventScroll?: boolean, cursor?: 'start' | 'end' | 'all' })",
             "default": "-",
             "description": "Get focus",
             "since": "option - 4.10.0",
-            "descriptionZh": ""
+            "descriptionZh": "获取焦点"
           }
         ]
       },
@@ -13071,7 +13084,7 @@
             "type": "-",
             "default": "-",
             "description": "Remove focus",
-            "descriptionZh": ""
+            "descriptionZh": "移除焦点"
           },
           {
             "name": "focus()",
@@ -13079,7 +13092,7 @@
             "default": "-",
             "description": "Get focus",
             "since": "cursor - 5.22.0",
-            "descriptionZh": ""
+            "descriptionZh": "获取焦点"
           },
           {
             "name": "nativeElement",
@@ -13087,7 +13100,7 @@
             "default": "-",
             "description": "The native DOM element",
             "since": "5.17.3",
-            "descriptionZh": ""
+            "descriptionZh": "获取原生 DOM 元素"
           }
         ]
       },

@@ -865,42 +865,7 @@
           "descriptionZh": "支持三种类型：图片、Icon 以及字符，其中 Icon 和字符型可以自定义图标颜色及背景色。",
           "code": "import { Avatar, Image } from 'antd';\nimport { UserOutlined } from '@ant-design/icons';\n\nReactDOM.render(\n  <>\n    <Avatar icon={<UserOutlined />} />\n    <Avatar>U</Avatar>\n    <Avatar size={40}>USER</Avatar>\n    <Avatar src=\"https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png\" />\n    <Avatar\n      src={<Image src=\"https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png\" />}\n    />\n    <Avatar style={{ color: '#f56a00', backgroundColor: '#fde3cf' }}>U</Avatar>\n    <Avatar style={{ backgroundColor: '#87d068' }} icon={<UserOutlined />} />\n  </>,\n  mountNode,\n);"
         }
-      ],
-      "apiHistory": {
-        "4.16.6": {
-          "Avatar.Group (4.5.0+)": [
-            {
-              "name": "size",
-              "type": "number | `large` | `small` | `default` | { xs: number, sm: number, ...}",
-              "default": "`default`",
-              "description": "",
-              "since": "4.8.0",
-              "descriptionZh": "设置头像的大小"
-            },
-            {
-              "name": "maxStyle",
-              "type": "CSSProperties",
-              "default": "-",
-              "description": "",
-              "descriptionZh": "多余头像样式"
-            },
-            {
-              "name": "maxPopoverPlacement",
-              "type": "`top` | `bottom`",
-              "default": "`top`",
-              "description": "",
-              "descriptionZh": "多余头像气泡弹出位置"
-            },
-            {
-              "name": "maxCount",
-              "type": "number",
-              "default": "-",
-              "description": "",
-              "descriptionZh": "显示的最大头像个数"
-            }
-          ]
-        }
-      }
+      ]
     },
     {
       "name": "BackTop",
@@ -6406,18 +6371,18 @@
         "Input.Methods": [
           {
             "name": "blur",
-            "type": "",
+            "type": "-",
             "default": "-",
             "description": "Remove focus",
-            "descriptionZh": ""
+            "descriptionZh": "取消焦点"
           },
           {
             "name": "focus",
-            "type": "",
+            "type": "(option?: { preventScroll?: boolean, cursor?: 'start' | 'end' | 'all' })",
             "default": "-",
             "description": "Get focus",
             "since": "option - 4.10.0",
-            "descriptionZh": ""
+            "descriptionZh": "获取焦点"
           }
         ]
       },

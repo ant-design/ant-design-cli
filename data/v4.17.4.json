@@ -6477,18 +6477,18 @@
         "Input.Methods": [
           {
             "name": "blur",
-            "type": "",
+            "type": "-",
             "default": "-",
             "description": "Remove focus",
-            "descriptionZh": ""
+            "descriptionZh": "取消焦点"
           },
           {
             "name": "focus",
-            "type": "",
+            "type": "(option?: { preventScroll?: boolean, cursor?: 'start' | 'end' | 'all' })",
             "default": "-",
             "description": "Get focus",
             "since": "option - 4.10.0",
-            "descriptionZh": ""
+            "descriptionZh": "获取焦点"
           }
         ]
       },

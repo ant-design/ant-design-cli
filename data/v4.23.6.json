@@ -6790,18 +6790,18 @@
         "Input.Methods": [
           {
             "name": "blur",
-            "type": "",
+            "type": "-",
             "default": "-",
             "description": "Remove focus",
-            "descriptionZh": ""
+            "descriptionZh": "取消焦点"
           },
           {
             "name": "focus",
-            "type": "",
+            "type": "(option?: { preventScroll?: boolean, cursor?: 'start' | 'end' | 'all' })",
             "default": "-",
             "description": "Get focus",
             "since": "option - 4.10.0",
-            "descriptionZh": ""
+            "descriptionZh": "获取焦点"
           }
         ]
       },
@@ -11962,7 +11962,7 @@
             "name": "open",
             "type": "boolean",
             "default": "-",
-            "description": "",
+            "description": "If true, Tooltip will show always, or it will not show anyway, even if dragging or hovering",
             "since": "4.23.0",
             "descriptionZh": "值为 true 时，Tooltip 将会始终显示；否则始终不显示，哪怕在拖拽及移入时"
           },
@@ -11970,7 +11970,7 @@
             "name": "placement",
             "type": "string",
             "default": "-",
-            "description": "",
+            "description": "Set Tooltip display position. Ref [Tooltip](/components/tooltip/)",
             "since": "4.23.0",
             "descriptionZh": "设置 Tooltip 展示位置。参考 [Tooltip](/components/tooltip/)"
           },
@@ -11978,7 +11978,7 @@
             "name": "getPopupContainer",
             "type": "(triggerNode) => HTMLElement",
             "default": "() => document.body",
-            "description": "",
+            "description": "The DOM container of the Tooltip, the default behavior is to create a div element in body",
             "since": "4.23.0",
             "descriptionZh": "Tooltip 渲染父节点，默认渲染到 body 上"
           },
@@ -11986,7 +11986,7 @@
             "name": "formatter",
             "type": "value => ReactNode | null",
             "default": "IDENTITY",
-            "description": "",
+            "description": "Slider will pass its value to `formatter`, and display its value in Tooltip, and hide Tooltip when return value is null",
             "since": "4.23.0",
             "descriptionZh": "Slider 会把当前值传给 `formatter`，并在 Tooltip 中显示 `formatter` 的返回值，若为 null，则隐藏 Tooltip"
           }

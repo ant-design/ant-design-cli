@@ -1155,14 +1155,14 @@
             "type": "boolean | function(inputValue, option)",
             "default": "true",
             "description": "If true, filter options by input, if function, filter options against it. The function will receive two arguments, `inputValue` and `option`, if the function returns true, the option will be included in the filtered set; Otherwise, it will be excluded",
-            "descriptionZh": ""
+            "descriptionZh": "是否根据输入项进行筛选。当其为一个函数时，会接收 `inputValue` `option` 两个参数，当 `option` 符合筛选条件时，应返回 true，反之则返回 false"
           },
           {
             "name": "onSearch",
             "type": "function(value)",
             "default": "-",
             "description": "Called when searching items",
-            "descriptionZh": ""
+            "descriptionZh": "搜索补全项的时候调用"
           }
         ],
         "AutoComplete.Methods": [
@@ -5160,56 +5160,6 @@
           "description": "Called when clear",
           "since": "5.6.0",
           "descriptionZh": "清除的回调"
-        },
-        {
-          "name": "toCssString",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to CSS support format",
-          "since": "5.20.0",
-          "descriptionZh": "转换成 CSS 支持的格式"
-        },
-        {
-          "name": "toHex",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to `hex` format characters, the return type like: `1677ff`",
-          "descriptionZh": "转换成 `hex` 格式字符，返回格式如：`1677ff`"
-        },
-        {
-          "name": "toHexString",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to `hex` format color string, the return type like: `#1677ff`",
-          "descriptionZh": "转换成 `hex` 格式颜色字符串，返回格式如：`#1677ff`"
-        },
-        {
-          "name": "toHsb",
-          "type": "`() => ({ h: number, s: number, b: number, a number })`",
-          "default": "-",
-          "description": "Convert to `hsb` object",
-          "descriptionZh": "转换成 `hsb` 对象"
-        },
-        {
-          "name": "toHsbString",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to `hsb` format color string, the return type like: `hsb(215, 91%, 100%)`",
-          "descriptionZh": "转换成 `hsb` 格式颜色字符串，返回格式如：`hsb(215, 91%, 100%)`"
-        },
-        {
-          "name": "toRgb",
-          "type": "`() => ({ r: number, g: number, b: number, a number })`",
-          "default": "-",
-          "description": "Convert to `rgb` object",
-          "descriptionZh": "转换成 `rgb` 对象"
-        },
-        {
-          "name": "toRgbString",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to `rgb` format color string, the return type like: `rgb(22, 119, 255)`",
-          "descriptionZh": "转换成 `rgb` 格式颜色字符串，返回格式如：`rgb(22, 119, 255)`"
         }
       ],
       "demos": [
@@ -5342,7 +5292,61 @@
       "nameZh": "颜色选择器",
       "since": "5.5.0",
       "doc": "\n## When To Use\n\nUsed when the user needs to make a customized color selection.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/base.tsx\">Basic Usage</code>\n<code src=\"./demo/size.tsx\">Trigger size</code>\n<code src=\"./demo/controlled.tsx\">controlled mode</code>\n<code src=\"./demo/line-gradient.tsx\" version=\"5.20.0\">Line Gradient</code>\n<code src=\"./demo/text-render.tsx\">Rendering Trigger Text</code>\n<code src=\"./demo/disabled.tsx\">Disable</code>\n<code src=\"./demo/disabled-alpha.tsx\">Disabled Alpha</code>\n<code src=\"./demo/allowClear.tsx\">Clear Color</code>\n<code src=\"./demo/trigger.tsx\">Custom Trigger</code>\n<code src=\"./demo/trigger-event.tsx\">Custom Trigger Event</code>\n<code src=\"./demo/format.tsx\">Color Format</code>\n<code src=\"./demo/presets.tsx\">Preset Colors</code>\n<code src=\"./demo/presets-line-gradient.tsx\" debug>Preset Line Gradient</code>\n<code src=\"./demo/panel-render.tsx\">Custom Render Panel</code>\n<code src=\"./demo/style-class.tsx\" version=\"6.0.0\">Custom semantic dom styling</code>\n<code src=\"./demo/pure-panel.tsx\" debug>Pure Render</code>\n\n## API\n\nCommon props ref：[Common props](/docs/react/common-props)\n\n> This component is available since `antd@5.5.0`.\n\n<!-- prettier-ignore -->\n| Property | Description | Type | Default | Version |\n| :-- | :-- | :-- | :-- | :-- |\n| allowClear | \tAllow clearing color selected | boolean | false | |\n| arrow | Configuration for popup arrow | `boolean \\| { pointAtCenter: boolean }` | true | |\n| children | Trigger of ColorPicker | React.ReactNode | - | |\n| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - | |\n| defaultValue | Default value of color | [ColorType](#colortype) | - | |\n| defaultFormat | Default format of color | `rgb` \\| `hex` \\| `hsb` | `hex` | 5.9.0 |\n| disabled | Disable ColorPicker | boolean | - | |\n| disabledAlpha | Disable Alpha | boolean | - | 5.8.0 |\n| disabledFormat | Disable format of color | boolean | - | 5.22.0 |\n| ~~destroyTooltipOnHide~~ | Whether destroy dom when close | `boolean` | false | 5.7.0 |\n| destroyOnHidden | Whether destroy dom when close | `boolean` | false | 5.25.0 |\n| format | Format of color | `rgb` \\| `hex` \\| `hsb` | - | |\n| mode | Configure single or gradient color | `'single' \\| 'gradient' \\| ('single' \\| 'gradient')[]` | `single` | 5.20.0 |\n| open | Whether to show popup | boolean | - | |\n| presets | Preset colors | [PresetColorType](#presetcolortype) | - | |\n| placement | Placement of popup | The design of the [placement](/components/tooltip/#api) parameter is the same as the `Tooltips` component. | `bottomLeft` | |\n| panelRender | Custom Render Panel | `(panel: React.ReactNode, extra: { components: { Picker: FC; Presets: FC } }) => React.ReactNode` | - | 5.7.0 |\n| showText | Show color text | boolean \\| `(color: Color) => React.ReactNode` | - | 5.7.0 |\n| size | Setting the trigger size | `large` \\| `middle` \\| `small` | `middle` | 5.7.0 |\n| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | |\n| trigger | ColorPicker trigger mode | `hover` \\| `click` | `click` | |\n| value | Value of color | [ColorType](#colortype) | - | |\n| onChange | Callback when `value` is changed | `(value: Color, css: string) => void` | - | |\n| onChangeComplete | Called when color pick ends. Will not change the display color when `value` controlled by `onChangeComplete` | `(value: Color) => void` | - | 5.7.0 |\n| onFormatChange | Callback when `format` is changed | `(format: 'hex' \\| 'rgb' \\| 'hsb') => void` | - | |\n| onOpenChange | Callback when `open` is changed | `(open: boolean) => void` | - | |\n| onClear | Called when clear | `() => void` | - | 5.6.0 |\n\n#### ColorType\n\n```typescript\ntype ColorType =\n | string\n | Color\n | {\n color: string;\n percent: number;\n }[];\n```\n\n#### PresetColorType\n\n```typescript\ntype PresetColorType = {\n label: React.ReactNode;\n defaultOpen?: boolean;\n key?: React.Key;\n colors: ColorType[];\n};\n```\n\n### Color\n\n<!-- prettier-ignore -->\n| Property | Description | Type | Version |\n| :-- | :-- | :-- | :-- |\n| toCssString | Convert to CSS support format | `() => string` | 5.20.0 |\n| toHex | Convert to `hex` format characters, the return type like: `1677ff` | `() => string` | - |\n| toHexString | Convert to `hex` format color string, the return type like: `#1677ff` | `() => string` | - |\n| toHsb | Convert to `hsb` object | `() => ({ h: number, s: number, b: number, a number })` | - |\n| toHsbString | Convert to `hsb` format color string, the return type like: `hsb(215, 91%, 100%)` | `() => string` | - |\n| toRgb | Convert to `rgb` object | `() => ({ r: number, g: number, b: number, a number })` | - |\n| toRgbString | Convert to `rgb` format color string, the return type like: `rgb(22, 119, 255)` | `() => string` | - |\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## FAQ\n\n### Questions about color assignment {#faq-color-assignment}\n\nThe value of the color selector supports both string color values and selector-generated `Color` objects. However, since there is a precision error when converting color strings of different formats to each other, it is recommended to use selector-generated `Color` objects for assignment operations in controlled scenarios, so that the precision problem can be avoided and the values are guaranteed to be accurate and the selector can work as expected.\n",
-      "docZh": "\n## 何时使用 {#when-to-use}\n\n当用户需要自定义颜色选择的时候使用。\n\n## 代码演示 {#examples}\n\n<!-- prettier-ignore -->\n<code src=\"./demo/base.tsx\">基本使用</code>\n<code src=\"./demo/size.tsx\">触发器尺寸大小</code>\n<code src=\"./demo/controlled.tsx\">受控模式</code>\n<code src=\"./demo/line-gradient.tsx\" version=\"5.20.0\">渐变色</code>\n<code src=\"./demo/text-render.tsx\">渲染触发器文本</code>\n<code src=\"./demo/disabled.tsx\">禁用</code>\n<code src=\"./demo/disabled-alpha.tsx\">禁用透明度</code>\n<code src=\"./demo/allowClear.tsx\">清除颜色</code>\n<code src=\"./demo/trigger.tsx\">自定义触发器</code>\n<code src=\"./demo/trigger-event.tsx\">自定义触发事件</code>\n<code src=\"./demo/format.tsx\">颜色编码</code>\n<code src=\"./demo/presets.tsx\">预设颜色</code>\n<code src=\"./demo/presets-line-gradient.tsx\" debug>预设渐变色</code>\n<code src=\"./demo/panel-render.tsx\">自定义面板</code>\n<code src=\"./demo/style-class.tsx\" version=\"6.0.0\">自定义语义结构的样式和类</code>\n<code src=\"./demo/pure-panel.tsx\" debug>Pure Render</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n> 自 `antd@5.5.0` 版本开始提供该组件。\n\n<!-- prettier-ignore -->\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| :-- | :-- | :-- | :-- | :-- |\n| allowClear | 允许清除选择的颜色 | boolean | false | |\n| arrow | 配置弹出的箭头 | `boolean \\| { pointAtCenter: boolean }` | true | |\n| children | 颜色选择器的触发器 | React.ReactNode | - | |\n| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - | |\n| defaultValue | 颜色默认的值 | [ColorType](#colortype) | - | |\n| defaultFormat | 颜色格式默认的值 | `rgb` \\| `hex` \\| `hsb` | `hex` | 5.9.0 |\n| disabled | 禁用颜色选择器 | boolean | - | |\n| disabledAlpha | 禁用透明度 | boolean | - | 5.8.0 |\n| disabledFormat | 禁用选择颜色格式 | boolean | - | 5.22.0 |\n| ~~destroyTooltipOnHide~~ | 关闭后是否销毁弹窗 | `boolean` | false | 5.7.0 |\n| destroyOnHidden | 关闭后是否销毁弹窗 | `boolean` | false | 5.25.0 |\n| format | 颜色格式 | `rgb` \\| `hex` \\| `hsb` | - | |\n| mode | 选择器模式，用于配置单色与渐变 | `'single' \\| 'gradient' \\| ('single' \\| 'gradient')[]` | `single` | 5.20.0 |\n| open | 是否显示弹出窗口 | boolean | - | |\n| presets | 预设的颜色 | [PresetColorType](#presetcolortype) | - | |\n| placement | 弹出窗口的位置 | 同 `Tooltips` 组件的 [placement](/components/tooltip-cn/#api) 参数设计 | `bottomLeft` | |\n| panelRender | 自定义渲染面板 | `(panel: React.ReactNode, extra: { components: { Picker: FC; Presets: FC } }) => React.ReactNode` | - | 5.7.0 |\n| showText | 显示颜色文本 | boolean \\| `(color: Color) => React.ReactNode` | - | 5.7.0 |\n| size | 设置触发器大小 | `large` \\| `middle` \\| `small` | `middle` | 5.7.0 |\n| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | |\n| trigger | 颜色选择器的触发模式 | `hover` \\| `click` | `click` | |\n| value | 颜色的值 | [ColorType](#colortype) | - | |\n| onChange | 颜色变化的回调 | `(value: Color, css: string) => void` | - | |\n| onChangeComplete | 颜色选择完成的回调，通过 `onChangeComplete` 对 `value` 受控时拖拽不会改变展示颜色 | `(value: Color) => void` | - | 5.7.0 |\n| onFormatChange | 颜色格式变化的回调 | `(format: 'hex' \\| 'rgb' \\| 'hsb') => void` | - | |\n| onOpenChange | 当 `open` 被改变时的回调 | `(open: boolean) => void` | - | |\n| onClear | 清除的回调 | `() => void` | - | 5.6.0 |\n\n#### ColorType\n\n```typescript\ntype ColorType =\n | string\n | Color\n | {\n color: string;\n percent: number;\n }[];\n```\n\n#### PresetColorType\n\n```typescript\ntype PresetColorType = {\n label: React.ReactNode;\n defaultOpen?: boolean;\n key?: React.Key;\n colors: ColorType[];\n};\n```\n\n### Color\n\n<!-- prettier-ignore -->\n| 参数 | 说明 | 类型 | 版本 |\n| :-- | :-- | :-- | :-- |\n| toCssString | 转换成 CSS 支持的格式 | `() => string` | 5.20.0 |\n| toHex | 转换成 `hex` 格式字符，返回格式如：`1677ff` | `() => string` | - |\n| toHexString | 转换成 `hex` 格式颜色字符串，返回格式如：`#1677ff` | `() => string` | - |\n| toHsb | 转换成 `hsb` 对象 | `() => ({ h: number, s: number, b: number, a number })` | - |\n| toHsbString | 转换成 `hsb` 格式颜色字符串，返回格式如：`hsb(215, 91%, 100%)` | `() => string` | - |\n| toRgb | 转换成 `rgb` 对象 | `() => ({ r: number, g: number, b: number, a number })` | - |\n| toRgbString | 转换成 `rgb` 格式颜色字符串，返回格式如：`rgb(22, 119, 255)` | `() => string` | - |\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## FAQ\n\n### 关于颜色赋值的问题 {#faq-color-assignment}\n\n颜色选择器的值同时支持字符串色值和选择器生成的 `Color` 对象，但由于不同格式的颜色字符串互相转换会有精度误差问题，所以受控场景推荐使用选择器生成的 `Color` 对象来进行赋值操作，这样可以避免精度问题，保证取值是精准的，选择器也可以按照预期工作。\n"
+      "docZh": "\n## 何时使用 {#when-to-use}\n\n当用户需要自定义颜色选择的时候使用。\n\n## 代码演示 {#examples}\n\n<!-- prettier-ignore -->\n<code src=\"./demo/base.tsx\">基本使用</code>\n<code src=\"./demo/size.tsx\">触发器尺寸大小</code>\n<code src=\"./demo/controlled.tsx\">受控模式</code>\n<code src=\"./demo/line-gradient.tsx\" version=\"5.20.0\">渐变色</code>\n<code src=\"./demo/text-render.tsx\">渲染触发器文本</code>\n<code src=\"./demo/disabled.tsx\">禁用</code>\n<code src=\"./demo/disabled-alpha.tsx\">禁用透明度</code>\n<code src=\"./demo/allowClear.tsx\">清除颜色</code>\n<code src=\"./demo/trigger.tsx\">自定义触发器</code>\n<code src=\"./demo/trigger-event.tsx\">自定义触发事件</code>\n<code src=\"./demo/format.tsx\">颜色编码</code>\n<code src=\"./demo/presets.tsx\">预设颜色</code>\n<code src=\"./demo/presets-line-gradient.tsx\" debug>预设渐变色</code>\n<code src=\"./demo/panel-render.tsx\">自定义面板</code>\n<code src=\"./demo/style-class.tsx\" version=\"6.0.0\">自定义语义结构的样式和类</code>\n<code src=\"./demo/pure-panel.tsx\" debug>Pure Render</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n> 自 `antd@5.5.0` 版本开始提供该组件。\n\n<!-- prettier-ignore -->\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| :-- | :-- | :-- | :-- | :-- |\n| allowClear | 允许清除选择的颜色 | boolean | false | |\n| arrow | 配置弹出的箭头 | `boolean \\| { pointAtCenter: boolean }` | true | |\n| children | 颜色选择器的触发器 | React.ReactNode | - | |\n| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - | |\n| defaultValue | 颜色默认的值 | [ColorType](#colortype) | - | |\n| defaultFormat | 颜色格式默认的值 | `rgb` \\| `hex` \\| `hsb` | `hex` | 5.9.0 |\n| disabled | 禁用颜色选择器 | boolean | - | |\n| disabledAlpha | 禁用透明度 | boolean | - | 5.8.0 |\n| disabledFormat | 禁用选择颜色格式 | boolean | - | 5.22.0 |\n| ~~destroyTooltipOnHide~~ | 关闭后是否销毁弹窗 | `boolean` | false | 5.7.0 |\n| destroyOnHidden | 关闭后是否销毁弹窗 | `boolean` | false | 5.25.0 |\n| format | 颜色格式 | `rgb` \\| `hex` \\| `hsb` | - | |\n| mode | 选择器模式，用于配置单色与渐变 | `'single' \\| 'gradient' \\| ('single' \\| 'gradient')[]` | `single` | 5.20.0 |\n| open | 是否显示弹出窗口 | boolean | - | |\n| presets | 预设的颜色 | [PresetColorType](#presetcolortype) | - | |\n| placement | 弹出窗口的位置 | 同 `Tooltips` 组件的 [placement](/components/tooltip-cn/#api) 参数设计 | `bottomLeft` | |\n| panelRender | 自定义渲染面板 | `(panel: React.ReactNode, extra: { components: { Picker: FC; Presets: FC } }) => React.ReactNode` | - | 5.7.0 |\n| showText | 显示颜色文本 | boolean \\| `(color: Color) => React.ReactNode` | - | 5.7.0 |\n| size | 设置触发器大小 | `large` \\| `middle` \\| `small` | `middle` | 5.7.0 |\n| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | |\n| trigger | 颜色选择器的触发模式 | `hover` \\| `click` | `click` | |\n| value | 颜色的值 | [ColorType](#colortype) | - | |\n| onChange | 颜色变化的回调 | `(value: Color, css: string) => void` | - | |\n| onChangeComplete | 颜色选择完成的回调，通过 `onChangeComplete` 对 `value` 受控时拖拽不会改变展示颜色 | `(value: Color) => void` | - | 5.7.0 |\n| onFormatChange | 颜色格式变化的回调 | `(format: 'hex' \\| 'rgb' \\| 'hsb') => void` | - | |\n| onOpenChange | 当 `open` 被改变时的回调 | `(open: boolean) => void` | - | |\n| onClear | 清除的回调 | `() => void` | - | 5.6.0 |\n\n#### ColorType\n\n```typescript\ntype ColorType =\n | string\n | Color\n | {\n color: string;\n percent: number;\n }[];\n```\n\n#### PresetColorType\n\n```typescript\ntype PresetColorType = {\n label: React.ReactNode;\n defaultOpen?: boolean;\n key?: React.Key;\n colors: ColorType[];\n};\n```\n\n### Color\n\n<!-- prettier-ignore -->\n| 参数 | 说明 | 类型 | 版本 |\n| :-- | :-- | :-- | :-- |\n| toCssString | 转换成 CSS 支持的格式 | `() => string` | 5.20.0 |\n| toHex | 转换成 `hex` 格式字符，返回格式如：`1677ff` | `() => string` | - |\n| toHexString | 转换成 `hex` 格式颜色字符串，返回格式如：`#1677ff` | `() => string` | - |\n| toHsb | 转换成 `hsb` 对象 | `() => ({ h: number, s: number, b: number, a number })` | - |\n| toHsbString | 转换成 `hsb` 格式颜色字符串，返回格式如：`hsb(215, 91%, 100%)` | `() => string` | - |\n| toRgb | 转换成 `rgb` 对象 | `() => ({ r: number, g: number, b: number, a number })` | - |\n| toRgbString | 转换成 `rgb` 格式颜色字符串，返回格式如：`rgb(22, 119, 255)` | `() => string` | - |\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## FAQ\n\n### 关于颜色赋值的问题 {#faq-color-assignment}\n\n颜色选择器的值同时支持字符串色值和选择器生成的 `Color` 对象，但由于不同格式的颜色字符串互相转换会有精度误差问题，所以受控场景推荐使用选择器生成的 `Color` 对象来进行赋值操作，这样可以避免精度问题，保证取值是精准的，选择器也可以按照预期工作。\n",
+      "subComponentProps": {
+        "ColorPicker.Color": [
+          {
+            "name": "toCssString",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to CSS support format",
+            "since": "5.20.0",
+            "descriptionZh": "转换成 CSS 支持的格式"
+          },
+          {
+            "name": "toHex",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to `hex` format characters, the return type like: `1677ff`",
+            "descriptionZh": "转换成 `hex` 格式字符，返回格式如：`1677ff`"
+          },
+          {
+            "name": "toHexString",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to `hex` format color string, the return type like: `#1677ff`",
+            "descriptionZh": "转换成 `hex` 格式颜色字符串，返回格式如：`#1677ff`"
+          },
+          {
+            "name": "toHsb",
+            "type": "`() => ({ h: number, s: number, b: number, a number })`",
+            "default": "-",
+            "description": "Convert to `hsb` object",
+            "descriptionZh": "转换成 `hsb` 对象"
+          },
+          {
+            "name": "toHsbString",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to `hsb` format color string, the return type like: `hsb(215, 91%, 100%)`",
+            "descriptionZh": "转换成 `hsb` 格式颜色字符串，返回格式如：`hsb(215, 91%, 100%)`"
+          },
+          {
+            "name": "toRgb",
+            "type": "`() => ({ r: number, g: number, b: number, a number })`",
+            "default": "-",
+            "description": "Convert to `rgb` object",
+            "descriptionZh": "转换成 `rgb` 对象"
+          },
+          {
+            "name": "toRgbString",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to `rgb` format color string, the return type like: `rgb(22, 119, 255)`",
+            "descriptionZh": "转换成 `rgb` 格式颜色字符串，返回格式如：`rgb(22, 119, 255)`"
+          }
+        ]
+      }
     },
     {
       "name": "ConfigProvider",
@@ -5583,7 +5587,7 @@
             "default": "-",
             "description": "Set Affix common props",
             "since": "6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Affix 组件的通用属性"
           },
           {
             "name": "alert",
@@ -5591,7 +5595,7 @@
             "default": "-",
             "description": "Set Alert common props",
             "since": "5.7.0, `closeIcon`: 5.14.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Alert 组件的通用属性"
           },
           {
             "name": "anchor",
@@ -5599,7 +5603,7 @@
             "default": "-",
             "description": "Set Anchor common props",
             "since": "5.7.0 , `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Anchor 组件的通用属性"
           },
           {
             "name": "avatar",
@@ -5607,7 +5611,7 @@
             "default": "-",
             "description": "Set Avatar common props",
             "since": "5.7.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Avatar 组件的通用属性"
           },
           {
             "name": "badge",
@@ -5615,7 +5619,7 @@
             "default": "-",
             "description": "Set Badge common props",
             "since": "5.7.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Badge 组件的通用属性"
           },
           {
             "name": "breadcrumb",
@@ -5623,7 +5627,7 @@
             "default": "-",
             "description": "Set Breadcrumb common props",
             "since": "5.7.0, `classNames`, `separator` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Breadcrumb 组件的通用属性"
           },
           {
             "name": "button",
@@ -5631,7 +5635,7 @@
             "default": "-",
             "description": "Set Button common props",
             "since": "5.6.0, `autoInsertSpace`: 5.17.0, `variant` and `color`: 5.25.0, `shape`: 5.27.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Button 组件的通用属性"
           },
           {
             "name": "card",
@@ -5639,7 +5643,7 @@
             "default": "-",
             "description": "Set Card common props",
             "since": "5.7.0, `classNames` and `styles`: 5.14.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Card 组件的通用属性"
           },
           {
             "name": "cardMeta",
@@ -5647,7 +5651,7 @@
             "default": "-",
             "description": "Set Card.Meta common props",
             "since": "6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Card.Meta 组件的通用属性"
           },
           {
             "name": "calendar",
@@ -5655,7 +5659,7 @@
             "default": "-",
             "description": "Set Calendar common props",
             "since": "5.7.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Calendar 组件的通用属性"
           },
           {
             "name": "carousel",
@@ -5663,7 +5667,7 @@
             "default": "-",
             "description": "Set Carousel common props",
             "since": "5.7.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Carousel 组件的通用属性"
           },
           {
             "name": "cascader",
@@ -5671,7 +5675,7 @@
             "default": "-",
             "description": "Set Cascader common props",
             "since": "5.7.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Cascader 组件的通用属性"
           },
           {
             "name": "checkbox",
@@ -5679,7 +5683,7 @@
             "default": "-",
             "description": "Set Checkbox common props",
             "since": "5.7.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Checkbox 组件的通用属性"
           },
           {
             "name": "collapse",
@@ -5687,7 +5691,7 @@
             "default": "-",
             "description": "Set Collapse common props",
             "since": "5.7.0, `expandIcon`: 5.15.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Collapse 组件的通用属性"
           },
           {
             "name": "colorPicker",
@@ -5695,7 +5699,7 @@
             "default": "-",
             "description": "Set ColorPicker common props",
             "since": "5.7.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 ColorPicker 组件的通用属性"
           },
           {
             "name": "datePicker",
@@ -5703,7 +5707,7 @@
             "default": "-",
             "description": "Set datePicker common props",
             "since": "5.7.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 DatePicker 组件的通用属性"
           },
           {
             "name": "rangePicker",
@@ -5711,7 +5715,7 @@
             "default": "-",
             "description": "Set rangePicker common props",
             "since": "5.11.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 RangePicker 组件的通用属性"
           },
           {
             "name": "descriptions",
@@ -5719,14 +5723,14 @@
             "default": "-",
             "description": "Set Descriptions common props",
             "since": "5.7.0, `classNames` and `styles`: 5.23.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Descriptions 组件的通用属性"
           },
           {
             "name": "divider",
             "type": "{ className?: string, style?: React.CSSProperties, classNames?: [DividerProps[\"classNames\"]](/components/divider#semantic-dom), styles?: [DividerProps[\"styles\"]](/components/divider#semantic-dom) }",
             "default": "-",
             "description": "Set Divider common props",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Divider 组件的通用属性"
           },
           {
             "name": "drawer",
@@ -5734,14 +5738,14 @@
             "default": "-",
             "description": "Set Drawer common props",
             "since": "5.7.0, `classNames` and `styles`: 5.10.0, `closeIcon`: 5.14.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Drawer 组件的通用属性"
           },
           {
             "name": "dropdown",
             "type": "{ className?: string, style?: React.CSSProperties, classNames?: [DropdownConfig[\"classNames\"]](/components/dropdown#semantic-dom), styles?: [DropdownConfig[\"styles\"]](/components/dropdown#semantic-dom) }",
             "default": "-",
             "description": "Set Dropdown common props",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Dropdown 组件的通用属性"
           },
           {
             "name": "empty",
@@ -5749,7 +5753,7 @@
             "default": "-",
             "description": "Set Empty common props",
             "since": "5.7.0, `classNames` and `styles`: 5.23.0, `image`: 5.27.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Empty 组件的通用属性"
           },
           {
             "name": "flex",
@@ -5757,21 +5761,21 @@
             "default": "-",
             "description": "Set Flex common props",
             "since": "5.10.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Flex 组件的通用属性"
           },
           {
             "name": "floatButton",
             "type": "{ className?: string, style?: React.CSSProperties, classNames?: [FloatButtonProps[\"classNames\"]](/components/float-button#semantic-dom), styles?: [FloatButtonProps[\"styles\"]](/components/float-button#semantic-dom), backTopIcon?: React.ReactNode }",
             "default": "-",
             "description": "Set FloatButton common props",
-            "descriptionZh": ""
+            "descriptionZh": "设置 FloatButton 组件的通用属性"
           },
           {
             "name": "floatButtonGroup",
             "type": "{ closeIcon?: React.ReactNode, className?: string, style?: React.CSSProperties, classNames?: [FloatButtonProps[\"classNames\"]](/components/float-button#semantic-dom), styles?: [FloatButtonProps[\"styles\"]](/components/float-button#semantic-dom) }",
             "default": "-",
             "description": "Set FloatButton.Group common props",
-            "descriptionZh": ""
+            "descriptionZh": "设置 FloatButton.Group 组件的通用属性"
           },
           {
             "name": "form",
@@ -5779,7 +5783,7 @@
             "default": "-",
             "description": "Set Form common props",
             "since": "`requiredMark`: 4.8.0; `colon`: 4.18.0; `scrollToFirstError`: 5.2.0; `className` and `style`: 5.7.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Form 组件的通用属性"
           },
           {
             "name": "image",
@@ -5787,7 +5791,7 @@
             "default": "-",
             "description": "Set Image common props",
             "since": "5.7.0, `closeIcon`: 5.14.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Image 组件的通用属性"
           },
           {
             "name": "input",
@@ -5795,28 +5799,28 @@
             "default": "-",
             "description": "Set Input common props",
             "since": "4.2.0, `allowClear`: 5.15.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Input 组件的通用属性"
           },
           {
             "name": "inputNumber",
             "type": "{ className?: string, style?: React.CSSProperties, classNames?: [InputNumberConfig[\"classNames\"]](/components/input-number#semantic-dom), styles?: [InputNumberConfig[\"styles\"]](/components/input-number#semantic-dom) }",
             "default": "-",
             "description": "Set InputNumber common props",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Input 组件的通用属性"
           },
           {
             "name": "otp",
             "type": "{ className?: string, style?: React.CSSProperties, classNames?: [OTPConfig[\"classNames\"]](/components/input#semantic-otp), styles?: [OTPConfig[\"styles\"]](/components/input#semantic-otp) }",
             "default": "-",
             "description": "Set OTP common props",
-            "descriptionZh": ""
+            "descriptionZh": "设置 OTP 组件的通用属性"
           },
           {
             "name": "inputSearch",
             "type": "{ className?: string, style?: React.CSSProperties, classNames?: [InputSearchConfig[\"classNames\"]](/components/input#semantic-search), styles?: [InputSearchConfig[\"styles\"]](/components/input#semantic-search) }",
             "default": "-",
             "description": "Set Search common props",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Search 组件的通用属性"
           },
           {
             "name": "textArea",
@@ -5824,7 +5828,7 @@
             "default": "-",
             "description": "Set TextArea common props",
             "since": "5.15.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 TextArea 组件的通用属性"
           },
           {
             "name": "layout",
@@ -5832,7 +5836,7 @@
             "default": "-",
             "description": "Set Layout common props",
             "since": "5.7.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Layout 组件的通用属性"
           },
           {
             "name": "list",
@@ -5840,14 +5844,14 @@
             "default": "-",
             "description": "Set List common props",
             "since": "5.7.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 List 组件的通用属性"
           },
           {
             "name": "masonry",
             "type": "{ className?: string, style?: React.CSSProperties, classNames?: [MasonryProps[\"classNames\"]](/components/masonry#semantic-dom), styles?: [MasonryProps[\"styles\"]](/components/masonry#semantic-dom) }",
             "default": "-",
             "description": "Set Masonry common props",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Masonry 组件的通用属性"
           },
           {
             "name": "menu",
@@ -5855,7 +5859,7 @@
             "default": "-",
             "description": "Set Menu common props",
             "since": "5.7.0, `expandIcon`: 5.15.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Menu 组件的通用属性"
           },
           {
             "name": "mentions",
@@ -5863,7 +5867,7 @@
             "default": "-",
             "description": "Set Mentions common props",
             "since": "5.7.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Mentions 组件的通用属性"
           },
           {
             "name": "message",
@@ -5871,7 +5875,7 @@
             "default": "-",
             "description": "Set Message common props",
             "since": "5.7.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Message 组件的通用属性"
           },
           {
             "name": "modal",
@@ -5879,7 +5883,7 @@
             "default": "-",
             "description": "Set Modal common props",
             "since": "5.7.0, `classNames` and `styles`: 5.10.0, `closeIcon`: 5.14.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Modal 组件的通用属性"
           },
           {
             "name": "notification",
@@ -5887,7 +5891,7 @@
             "default": "-",
             "description": "Set Notification common props",
             "since": "5.7.0, `closeIcon`: 5.14.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Notification 组件的通用属性"
           },
           {
             "name": "pagination",
@@ -5895,14 +5899,14 @@
             "default": "-",
             "description": "Set Pagination common props",
             "since": "5.7.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Pagination 组件的通用属性"
           },
           {
             "name": "progress",
             "type": "{ className?: string, style?: React.CSSProperties, classNames?: [ProgressConfig[\"classNames\"]](/components/progress#semantic-dom), styles?: [ProgressConfig[\"styles\"]](/components/progress#semantic-dom) }",
             "default": "-",
             "description": "Set Progress common props",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Progress 组件的通用属性"
           },
           {
             "name": "radio",
@@ -5910,7 +5914,7 @@
             "default": "-",
             "description": "Set Radio common props",
             "since": "5.7.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Radio 组件的通用属性"
           },
           {
             "name": "rate",
@@ -5918,7 +5922,7 @@
             "default": "-",
             "description": "Set Rate common props",
             "since": "5.7.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Rate 组件的通用属性"
           },
           {
             "name": "result",
@@ -5926,7 +5930,7 @@
             "default": "-",
             "description": "Set Result common props",
             "since": "5.7.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Result 组件的通用属性"
           },
           {
             "name": "ribbon",
@@ -5934,7 +5938,7 @@
             "default": "-",
             "description": "Set Ribbon common props",
             "since": "6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Ribbon 组件的通用属性"
           },
           {
             "name": "skeleton",
@@ -5942,7 +5946,7 @@
             "default": "-",
             "description": "Set Skeleton common props",
             "since": "5.7.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Skeleton 组件的通用属性"
           },
           {
             "name": "segmented",
@@ -5950,7 +5954,7 @@
             "default": "-",
             "description": "Set Segmented common props",
             "since": "5.7.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Segmented 组件的通用属性"
           },
           {
             "name": "select",
@@ -5958,7 +5962,7 @@
             "default": "-",
             "description": "Set Select common props",
             "since": "5.7.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Select 组件的通用属性"
           },
           {
             "name": "slider",
@@ -5966,7 +5970,7 @@
             "default": "-",
             "description": "Set Slider common props",
             "since": "5.7.0, `classNames` and `styles`: 5.23.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Slider 组件的通用属性"
           },
           {
             "name": "switch",
@@ -5974,7 +5978,7 @@
             "default": "-",
             "description": "Set Switch common props",
             "since": "5.7.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Switch 组件的通用属性"
           },
           {
             "name": "space",
@@ -5982,7 +5986,7 @@
             "default": "-",
             "description": "Set Space common props, ref [Space](/components/space)",
             "since": "5.6.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Space 的通用属性，参考 [Space](/components/space-cn)"
           },
           {
             "name": "splitter",
@@ -5990,7 +5994,7 @@
             "default": "-",
             "description": "Set Splitter common props",
             "since": "5.21.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Splitter 组件的通用属性"
           },
           {
             "name": "spin",
@@ -5998,7 +6002,7 @@
             "default": "-",
             "description": "Set Spin common props",
             "since": "5.7.0, `indicator`: 5.20.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Spin 组件的通用属性"
           },
           {
             "name": "statistic",
@@ -6006,21 +6010,21 @@
             "default": "-",
             "description": "Set Statistic common props",
             "since": "5.7.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Statistic 组件的通用属性"
           },
           {
             "name": "steps",
             "type": "{ className?: string, style?: React.CSSProperties, classNames?:[StepsConfig[\"classNames\"]](/components/steps#semantic-dom), styles?: [StepsConfig[\"styles\"]](/components/steps#semantic-dom) }",
             "default": "-",
             "description": "Set Steps common props",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Steps 组件的通用属性"
           },
           {
             "name": "table",
             "type": "{ className?: string, style?: React.CSSProperties, expandable?: { expandIcon?: props => React.ReactNode }, classNames?: [TableProps[\"classNames\"]](/components/table#semantic-dom), styles?: [TableProps[\"styles\"]](/components/table#semantic-dom) }",
             "default": "-",
             "description": "Set Table common props",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Table 组件的通用属性"
           },
           {
             "name": "tabs",
@@ -6028,7 +6032,7 @@
             "default": "-",
             "description": "Set Tabs common props",
             "since": "5.7.0, `moreIcon` and `addIcon`: 5.14.0, `removeIcon`: 5.15.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Tabs 组件的通用属性"
           },
           {
             "name": "tag",
@@ -6036,7 +6040,7 @@
             "default": "-",
             "description": "Set Tag common props",
             "since": "5.7.0, `closeIcon`: 5.14.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Tag 组件的通用属性"
           },
           {
             "name": "timeline",
@@ -6044,7 +6048,7 @@
             "default": "-",
             "description": "Set Timeline common props",
             "since": "5.7.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Timeline 组件的通用属性"
           },
           {
             "name": "timePicker",
@@ -6052,7 +6056,7 @@
             "default": "-",
             "description": "Set TimePicker common props",
             "since": "5.7.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 TimePicker 组件的通用属性"
           },
           {
             "name": "tour",
@@ -6060,14 +6064,14 @@
             "default": "-",
             "description": "Set Tour common props",
             "since": "5.14.0, `classNames`、`styles`、`className`、`style`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Tour 组件的通用属性"
           },
           {
             "name": "tooltip",
             "type": "{ className?: string, style?: React.CSSProperties, classNames?:[Tooltip[\"classNames\"]](/components/tooltip#semantic-dom), styles?: [Tooltip[\"styles\"]](/components/tooltip#semantic-dom), arrow: boolean | { pointAtCenter: boolean }, unique?: boolean, trigger?: [Tooltip[\"trigger\"]](/components/tooltip#api) }",
             "default": "-",
             "description": "Set Tooltip common props",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Tooltip 组件的通用属性"
           },
           {
             "name": "popover",
@@ -6075,7 +6079,7 @@
             "default": "-",
             "description": "Set Popover common props",
             "since": "5.23.0, `arrow`: 6.0.0, `trigger`: 6.1.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Popover 组件的通用属性"
           },
           {
             "name": "popconfirm",
@@ -6083,21 +6087,21 @@
             "default": "-",
             "description": "Set Popconfirm common props",
             "since": "5.23.0, `arrow`: 6.0.0, `trigger`: 6.1.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Popconfirm 组件的通用属性"
           },
           {
             "name": "qrcode",
             "type": "{ className?: string, style?: React.CSSProperties, classNames?:[QRCode[\"classNames\"]](/components/qr-code#semantic-dom), styles?: [QRCode[\"styles\"]](/components/qr-code#semantic-dom) }",
             "default": "-",
             "description": "Set QRCode common props",
-            "descriptionZh": ""
+            "descriptionZh": "设置 QRCode 组件的通用属性"
           },
           {
             "name": "transfer",
             "type": "{ className?: string, style?: React.CSSProperties, classNames?: [TransferConfig[\"classNames\"]](/components/transfer#semantic-dom), styles?: [TransferConfig[\"styles\"]](/components/transfer#semantic-dom), selectionsIcon?: React.ReactNode }",
             "default": "-",
             "description": "Set Transfer common props",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Transfer 组件的通用属性"
           },
           {
             "name": "tree",
@@ -6105,14 +6109,14 @@
             "default": "-",
             "description": "Set Tree common props",
             "since": "5.7.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Tree 组件的通用属性"
           },
           {
             "name": "treeSelect",
             "type": "{ className?: string, style?: React.CSSProperties, classNames?: [TreeSelectConfig[\"classNames\"]](/components/tree-select#semantic-dom), styles?: [TreeSelectConfig[\"styles\"]](/components/tree-select#semantic-dom), switcherIcon?: [TreeSelect[\"switcherIcon\"]](/components/tree-select#api)}",
             "default": "-",
             "description": "Set TreeSelect common props",
-            "descriptionZh": ""
+            "descriptionZh": "设置 TreeSelect 组件的通用属性"
           },
           {
             "name": "typography",
@@ -6120,7 +6124,7 @@
             "default": "-",
             "description": "Set Typography common props",
             "since": "5.7.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Typography 组件的通用属性"
           },
           {
             "name": "upload",
@@ -6128,7 +6132,7 @@
             "default": "-",
             "description": "Set Upload common props",
             "since": "5.7.0, `customRequest`: 5.27.0, `classNames` and `styles`: 6.0.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置 Upload 组件的通用属性"
           },
           {
             "name": "wave",
@@ -6136,7 +6140,7 @@
             "default": "-",
             "description": "Config wave effect",
             "since": "5.8.0",
-            "descriptionZh": ""
+            "descriptionZh": "设置水波纹特效"
           }
         ]
       },
@@ -6149,7 +6153,7 @@
               "default": "-",
               "description": "Set Drawer common props",
               "since": "5.7.0, `classNames` and `styles`: 5.10.0, `closeIcon`: 5.14.0",
-              "descriptionZh": ""
+              "descriptionZh": "设置 Drawer 组件的通用属性"
             }
           ]
         }
@@ -10904,35 +10908,35 @@
             "type": "string",
             "default": "-",
             "description": "The className of Icon",
-            "descriptionZh": ""
+            "descriptionZh": "设置图标的样式名"
           },
           {
             "name": "rotate",
             "type": "number",
             "default": "-",
             "description": "Rotate by n degrees (not working in IE9)",
-            "descriptionZh": ""
+            "descriptionZh": "图标旋转角度（IE9 无效）"
           },
           {
             "name": "spin",
             "type": "boolean",
             "default": "false",
             "description": "Rotate icon with animation",
-            "descriptionZh": ""
+            "descriptionZh": "是否有旋转动画"
           },
           {
             "name": "style",
             "type": "CSSProperties",
             "default": "-",
             "description": "The style properties of icon, like `fontSize` and `color`",
-            "descriptionZh": ""
+            "descriptionZh": "设置图标的样式，例如 `fontSize` 和 `color`"
           },
           {
             "name": "twoToneColor",
             "type": "string (hex color)",
             "default": "-",
             "description": "Only supports the two-tone icon. Specify the primary color",
-            "descriptionZh": ""
+            "descriptionZh": "仅适用双色图标。设置双色图标的主要颜色，支持设置十六进制颜色字符串"
           }
         ],
         "Icon.Custom Icon": [
@@ -10941,28 +10945,28 @@
             "type": "ComponentType<CustomIconComponentProps>",
             "default": "-",
             "description": "The component used for the root node",
-            "descriptionZh": ""
+            "descriptionZh": "控制如何渲染图标，通常是一个渲染根标签为 `<svg>` 的 React 组件"
           },
           {
             "name": "rotate",
             "type": "number",
             "default": "-",
             "description": "Rotate degrees (not working in IE9)",
-            "descriptionZh": ""
+            "descriptionZh": "图标旋转角度（IE9 无效）"
           },
           {
             "name": "spin",
             "type": "boolean",
             "default": "false",
             "description": "Rotate icon with animation",
-            "descriptionZh": ""
+            "descriptionZh": "是否有旋转动画"
           },
           {
             "name": "style",
             "type": "CSSProperties",
             "default": "-",
             "description": "The style properties of icon, like `fontSize` and `color`",
-            "descriptionZh": ""
+            "descriptionZh": "设置图标的样式，例如 `fontSize` 和 `color`"
           }
         ],
         "Icon.Custom Font Icon": [
@@ -10971,14 +10975,14 @@
             "type": "{ [key: string]: any }",
             "default": "{}",
             "description": "Define extra properties to the component",
-            "descriptionZh": ""
+            "descriptionZh": "给所有的 `svg` 图标 `<Icon />` 组件设置额外的属性"
           },
           {
             "name": "scriptUrl",
             "type": "string | string[]",
             "default": "-",
             "description": "The URL generated by [iconfont.cn](http://iconfont.cn/) project. Support `string[]` after `@ant-design/icons@4.1.0`",
-            "descriptionZh": ""
+            "descriptionZh": "[iconfont.cn](http://iconfont.cn/) 项目在线生成的 js 地址，`@ant-design/icons@4.1.0` 之后支持 `string[]` 类型"
           }
         ],
         "Icon.Custom SVG Icon": [
@@ -10987,35 +10991,35 @@
             "type": "string",
             "default": "-",
             "description": "The computed class name of the `svg` element",
-            "descriptionZh": ""
+            "descriptionZh": "计算后的 `svg` 类名"
           },
           {
             "name": "fill",
             "type": "string",
             "default": "-",
             "description": "Define the color used to paint the `svg` element",
-            "descriptionZh": ""
+            "descriptionZh": "`svg` 元素填充的颜色"
           },
           {
             "name": "height",
             "type": "string | number",
             "default": "-",
             "description": "The height of the `svg` element",
-            "descriptionZh": ""
+            "descriptionZh": "`svg` 元素高度"
           },
           {
             "name": "style",
             "type": "CSSProperties",
             "default": "-",
             "description": "The computed style of the `svg` element",
-            "descriptionZh": ""
+            "descriptionZh": "计算后的 `svg` 元素样式"
           },
           {
             "name": "width",
             "type": "string | number",
             "default": "-",
             "description": "The width of the `svg` element",
-            "descriptionZh": ""
+            "descriptionZh": "`svg` 元素宽度"
           }
         ]
       }
@@ -12320,18 +12324,18 @@
         "Input.Methods": [
           {
             "name": "blur",
-            "type": "",
+            "type": "-",
             "default": "-",
             "description": "Remove focus",
-            "descriptionZh": ""
+            "descriptionZh": "取消焦点"
           },
           {
             "name": "focus",
-            "type": "",
+            "type": "(option?: { preventScroll?: boolean, cursor?: 'start' | 'end' | 'all' })",
             "default": "-",
             "description": "Get focus",
             "since": "option - 4.10.0",
-            "descriptionZh": ""
+            "descriptionZh": "获取焦点"
           }
         ]
       }
@@ -12921,7 +12925,7 @@
             "type": "-",
             "default": "-",
             "description": "Remove focus",
-            "descriptionZh": ""
+            "descriptionZh": "移除焦点"
           },
           {
             "name": "focus()",
@@ -12929,7 +12933,7 @@
             "default": "-",
             "description": "Get focus",
             "since": "cursor - 5.22.0",
-            "descriptionZh": ""
+            "descriptionZh": "获取焦点"
           },
           {
             "name": "nativeElement",
@@ -12937,7 +12941,7 @@
             "default": "-",
             "description": "The native DOM element",
             "since": "5.17.3",
-            "descriptionZh": ""
+            "descriptionZh": "获取原生 DOM 元素"
           }
         ]
       },
@@ -20633,14 +20637,14 @@
             "type": "boolean",
             "default": "true",
             "description": "Whether the current search will be cleared on selecting an item. Only applies when `mode` is set to `multiple` or `tags`",
-            "descriptionZh": ""
+            "descriptionZh": "是否在选中项后清空搜索框，只在 `mode` 为 `multiple` 或 `tags` 时有效"
           },
           {
             "name": "filterOption",
             "type": "boolean | function(inputValue, option)",
             "default": "true",
             "description": "If true, filter options by input, if function, filter options against it. The function will receive two arguments, `inputValue` and `option`, if the function returns `true`, the option will be included in the filtered set; Otherwise, it will be excluded",
-            "descriptionZh": ""
+            "descriptionZh": "是否根据输入项进行筛选。当其为一个函数时，会接收 `inputValue` `option` 两个参数，当 `option` 符合筛选条件时，应返回 true，反之则返回 false。[示例](#select-demo-search)"
           },
           {
             "name": "filterSort",
@@ -20648,7 +20652,7 @@
             "default": "-",
             "description": "Sort function for search options sorting, see [Array.sort](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)'s compareFunction",
             "since": "`searchValue`: 5.19.0",
-            "descriptionZh": ""
+            "descriptionZh": "搜索时对筛选结果项的排序函数, 类似[Array.sort](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)里的 compareFunction"
           },
           {
             "name": "optionFilterProp",
@@ -20656,21 +20660,21 @@
             "default": "`value`",
             "description": "Which prop value of option will be used for filter if filterOption is true. <br/> If `options` is set, it should be set to `label`. <br/> When a string[] is provided, multiple fields are searched using OR matching.",
             "since": "`string[]`: 6.1.0",
-            "descriptionZh": ""
+            "descriptionZh": "搜索时过滤对应的 `option` 属性，如设置为 `children` 表示对内嵌内容进行搜索。<br/> 若通过 `options` 属性配置选项内容，建议设置 `optionFilterProp=\"label\"` 来对内容进行搜索。<br/> 当传入 `string[]` 时多个字段进行 OR 匹配搜索"
           },
           {
             "name": "searchValue",
             "type": "string",
             "default": "-",
             "description": "The current input \"search\" text",
-            "descriptionZh": ""
+            "descriptionZh": "控制搜索文本"
           },
           {
             "name": "onSearch",
             "type": "function(value: string)",
             "default": "-",
             "description": "Callback function that is fired when input changed",
-            "descriptionZh": ""
+            "descriptionZh": "文本框值变化时回调"
           }
         ],
         "Select.Methods": [
@@ -28836,35 +28840,35 @@
             "type": "boolean",
             "default": "true",
             "description": "If auto clear search input value when multiple select is selected/deselected",
-            "descriptionZh": ""
+            "descriptionZh": "当多选模式下值被选择，自动清空搜索框"
           },
           {
             "name": "filterTreeNode",
             "type": "boolean | function(inputValue: string, treeNode: TreeNode) (should return boolean)",
             "default": "function",
             "description": "Whether to filter treeNodes by input value. The value of `treeNodeFilterProp` is used for filtering by default",
-            "descriptionZh": ""
+            "descriptionZh": "是否根据输入项进行筛选，默认用 treeNodeFilterProp 的值作为要筛选的 TreeNode 的属性值"
           },
           {
             "name": "searchValue",
             "type": "string",
             "default": "-",
             "description": "Work with `onSearch` to make search value controlled",
-            "descriptionZh": ""
+            "descriptionZh": "搜索框的值，可以通过 `onSearch` 获取用户输入"
           },
           {
             "name": "treeNodeFilterProp",
             "type": "string",
             "default": "`value`",
             "description": "Will be used for filtering if `filterTreeNode` returns true",
-            "descriptionZh": ""
+            "descriptionZh": "输入项过滤对应的 treeNode 属性"
           },
           {
             "name": "onSearch",
             "type": "function(value: string)",
             "default": "-",
             "description": "A callback function, can be executed when the search input changes",
-            "descriptionZh": ""
+            "descriptionZh": "文本框值变化时的回调"
           }
         ],
         "TreeSelect.Methods": [

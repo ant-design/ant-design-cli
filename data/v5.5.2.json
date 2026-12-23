@@ -3165,48 +3165,6 @@
           "default": "`true`",
           "description": "Configuration for popup arrow",
           "descriptionZh": "配置弹出的箭头"
-        },
-        {
-          "name": "toHex",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to `hex` format characters",
-          "descriptionZh": "转换成 `hex` 格式字符"
-        },
-        {
-          "name": "toHexString",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to `hex` format color string",
-          "descriptionZh": "转换成 `hex` 格式颜色字符串"
-        },
-        {
-          "name": "toHsb",
-          "type": "`() => ({ h: number, s: number, b: number, a number })`",
-          "default": "-",
-          "description": "Convert to `hsb` object",
-          "descriptionZh": "转换成 `hsb` 对象"
-        },
-        {
-          "name": "toHsbString",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to `hsb` format color string",
-          "descriptionZh": "转换成 `hsb` 格式颜色字符串"
-        },
-        {
-          "name": "toRgb",
-          "type": "`() => ({ r: number, g: number, b: number, a number })`",
-          "default": "-",
-          "description": "Convert to `rgb` object",
-          "descriptionZh": "转换成 `rgb` 对象"
-        },
-        {
-          "name": "toRgbString",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to `rgb` format color string",
-          "descriptionZh": "转换成 `rgb` 格式颜色字符串"
         }
       ],
       "demos": [
@@ -3289,6 +3247,52 @@
             }
           ]
         }
+      },
+      "subComponentProps": {
+        "ColorPicker.Color": [
+          {
+            "name": "toHex",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to `hex` format characters",
+            "descriptionZh": "转换成 `hex` 格式字符"
+          },
+          {
+            "name": "toHexString",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to `hex` format color string",
+            "descriptionZh": "转换成 `hex` 格式颜色字符串"
+          },
+          {
+            "name": "toHsb",
+            "type": "`() => ({ h: number, s: number, b: number, a number })`",
+            "default": "-",
+            "description": "Convert to `hsb` object",
+            "descriptionZh": "转换成 `hsb` 对象"
+          },
+          {
+            "name": "toHsbString",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to `hsb` format color string",
+            "descriptionZh": "转换成 `hsb` 格式颜色字符串"
+          },
+          {
+            "name": "toRgb",
+            "type": "`() => ({ r: number, g: number, b: number, a number })`",
+            "default": "-",
+            "description": "Convert to `rgb` object",
+            "descriptionZh": "转换成 `rgb` 对象"
+          },
+          {
+            "name": "toRgbString",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to `rgb` format color string",
+            "descriptionZh": "转换成 `rgb` 格式颜色字符串"
+          }
+        ]
       }
     },
     {
@@ -3489,7 +3493,7 @@
             "name": "componentDisabled",
             "type": "boolean",
             "default": "-",
-            "description": "",
+            "description": "antd component disabled state",
             "since": "5.3.0",
             "descriptionZh": "antd 组件禁用状态"
           },
@@ -3497,7 +3501,7 @@
             "name": "componentSize",
             "type": "`small` | `middle` | `large`",
             "default": "-",
-            "description": "",
+            "description": "antd component size state",
             "since": "5.3.0",
             "descriptionZh": "antd 组件大小状态"
           }
@@ -7512,7 +7516,7 @@
             "default": "false",
             "description": "Whether the password is show or hide",
             "since": "4.24.0",
-            "descriptionZh": ""
+            "descriptionZh": "用于手动控制密码显隐"
           },
           {
             "name": "onVisibleChange",
@@ -7520,24 +7524,24 @@
             "default": "-",
             "description": "Callback executed when visibility of the password is changed",
             "since": "4.24.0",
-            "descriptionZh": ""
+            "descriptionZh": "显隐密码的回调"
           }
         ],
         "Input.Methods": [
           {
             "name": "blur",
-            "type": "",
+            "type": "-",
             "default": "-",
             "description": "Remove focus",
-            "descriptionZh": ""
+            "descriptionZh": "取消焦点"
           },
           {
             "name": "focus",
-            "type": "",
+            "type": "(option?: { preventScroll?: boolean, cursor?: 'start' | 'end' | 'all' })",
             "default": "-",
             "description": "Get focus",
             "since": "option - 4.10.0",
-            "descriptionZh": ""
+            "descriptionZh": "获取焦点"
           }
         ]
       }

@@ -756,28 +756,28 @@
             "name": "maxCount",
             "type": "number",
             "default": "-",
-            "description": "",
+            "description": "Max avatars to show",
             "descriptionZh": "显示的最大头像个数"
           },
           {
             "name": "maxPopoverPlacement",
             "type": "`top` | `bottom`",
             "default": "`top`",
-            "description": "",
+            "description": "The placement of excess avatar Popover",
             "descriptionZh": "多余头像气泡弹出位置"
           },
           {
             "name": "maxStyle",
             "type": "CSSProperties",
             "default": "-",
-            "description": "",
+            "description": "The style of excess avatar style",
             "descriptionZh": "多余头像样式"
           },
           {
             "name": "size",
             "type": "number | `large` | `small` | `default` | { xs: number, sm: number, ...}",
             "default": "`default`",
-            "description": "",
+            "description": "The size of the avatar",
             "since": "4.8.0",
             "descriptionZh": "设置头像的大小"
           }
@@ -988,21 +988,21 @@
             "name": "color",
             "type": "string",
             "default": "-",
-            "description": "",
+            "description": "Customize Ribbon color",
             "descriptionZh": "自定义缎带的颜色"
           },
           {
             "name": "placement",
             "type": "`start` | `end`",
             "default": "`end`",
-            "description": "",
+            "description": "The placement of the Ribbon, `start` and `end` follow text direction (RTL or LTR)",
             "descriptionZh": "缎带的位置，`start` 和 `end` 随文字方向（RTL 或 LTR）变动"
           },
           {
             "name": "text",
             "type": "ReactNode",
             "default": "-",
-            "description": "",
+            "description": "Content inside the Ribbon",
             "descriptionZh": "缎带中填入的内容"
           }
         ]

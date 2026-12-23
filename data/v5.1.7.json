@@ -7375,7 +7375,7 @@
             "default": "false",
             "description": "Whether the password is show or hide",
             "since": "4.24.0",
-            "descriptionZh": ""
+            "descriptionZh": "用于手动控制密码显隐"
           },
           {
             "name": "onVisibleChange",
@@ -7383,24 +7383,24 @@
             "default": "-",
             "description": "Callback executed when visibility of the password is changed",
             "since": "4.24.0",
-            "descriptionZh": ""
+            "descriptionZh": "显隐密码的回调"
           }
         ],
         "Input.Methods": [
           {
             "name": "blur",
-            "type": "",
+            "type": "-",
             "default": "-",
             "description": "Remove focus",
-            "descriptionZh": ""
+            "descriptionZh": "取消焦点"
           },
           {
             "name": "focus",
-            "type": "",
+            "type": "(option?: { preventScroll?: boolean, cursor?: 'start' | 'end' | 'all' })",
             "default": "-",
             "description": "Get focus",
             "since": "option - 4.10.0",
-            "descriptionZh": ""
+            "descriptionZh": "获取焦点"
           }
         ]
       },

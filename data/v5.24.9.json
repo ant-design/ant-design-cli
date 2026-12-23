@@ -4588,56 +4588,6 @@
           "description": "Called when clear",
           "since": "5.6.0",
           "descriptionZh": "清除的回调"
-        },
-        {
-          "name": "toCssString",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to CSS support format",
-          "since": "5.20.0",
-          "descriptionZh": "转换成 CSS 支持的格式"
-        },
-        {
-          "name": "toHex",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to `hex` format characters, the return type like: `1677ff`",
-          "descriptionZh": "转换成 `hex` 格式字符，返回格式如：`1677ff`"
-        },
-        {
-          "name": "toHexString",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to `hex` format color string, the return type like: `#1677ff`",
-          "descriptionZh": "转换成 `hex` 格式颜色字符串，返回格式如：`#1677ff`"
-        },
-        {
-          "name": "toHsb",
-          "type": "`() => ({ h: number, s: number, b: number, a number })`",
-          "default": "-",
-          "description": "Convert to `hsb` object",
-          "descriptionZh": "转换成 `hsb` 对象"
-        },
-        {
-          "name": "toHsbString",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to `hsb` format color string, the return type like: `hsb(215, 91%, 100%)`",
-          "descriptionZh": "转换成 `hsb` 格式颜色字符串，返回格式如：`hsb(215, 91%, 100%)`"
-        },
-        {
-          "name": "toRgb",
-          "type": "`() => ({ r: number, g: number, b: number, a number })`",
-          "default": "-",
-          "description": "Convert to `rgb` object",
-          "descriptionZh": "转换成 `rgb` 对象"
-        },
-        {
-          "name": "toRgbString",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to `rgb` format color string, the return type like: `rgb(22, 119, 255)`",
-          "descriptionZh": "转换成 `rgb` 格式颜色字符串，返回格式如：`rgb(22, 119, 255)`"
         }
       ],
       "demos": [
@@ -4776,6 +4726,60 @@
             }
           ]
         }
+      },
+      "subComponentProps": {
+        "ColorPicker.Color": [
+          {
+            "name": "toCssString",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to CSS support format",
+            "since": "5.20.0",
+            "descriptionZh": "转换成 CSS 支持的格式"
+          },
+          {
+            "name": "toHex",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to `hex` format characters, the return type like: `1677ff`",
+            "descriptionZh": "转换成 `hex` 格式字符，返回格式如：`1677ff`"
+          },
+          {
+            "name": "toHexString",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to `hex` format color string, the return type like: `#1677ff`",
+            "descriptionZh": "转换成 `hex` 格式颜色字符串，返回格式如：`#1677ff`"
+          },
+          {
+            "name": "toHsb",
+            "type": "`() => ({ h: number, s: number, b: number, a number })`",
+            "default": "-",
+            "description": "Convert to `hsb` object",
+            "descriptionZh": "转换成 `hsb` 对象"
+          },
+          {
+            "name": "toHsbString",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to `hsb` format color string, the return type like: `hsb(215, 91%, 100%)`",
+            "descriptionZh": "转换成 `hsb` 格式颜色字符串，返回格式如：`hsb(215, 91%, 100%)`"
+          },
+          {
+            "name": "toRgb",
+            "type": "`() => ({ r: number, g: number, b: number, a number })`",
+            "default": "-",
+            "description": "Convert to `rgb` object",
+            "descriptionZh": "转换成 `rgb` 对象"
+          },
+          {
+            "name": "toRgbString",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to `rgb` format color string, the return type like: `rgb(22, 119, 255)`",
+            "descriptionZh": "转换成 `rgb` 格式颜色字符串，返回格式如：`rgb(22, 119, 255)`"
+          }
+        ]
       }
     },
     {
@@ -9998,35 +10002,35 @@
             "type": "string",
             "default": "-",
             "description": "The className of Icon",
-            "descriptionZh": ""
+            "descriptionZh": "设置图标的样式名"
           },
           {
             "name": "rotate",
             "type": "number",
             "default": "-",
             "description": "Rotate by n degrees (not working in IE9)",
-            "descriptionZh": ""
+            "descriptionZh": "图标旋转角度（IE9 无效）"
           },
           {
             "name": "spin",
             "type": "boolean",
             "default": "false",
             "description": "Rotate icon with animation",
-            "descriptionZh": ""
+            "descriptionZh": "是否有旋转动画"
           },
           {
             "name": "style",
             "type": "CSSProperties",
             "default": "-",
             "description": "The style properties of icon, like `fontSize` and `color`",
-            "descriptionZh": ""
+            "descriptionZh": "设置图标的样式，例如 `fontSize` 和 `color`"
           },
           {
             "name": "twoToneColor",
             "type": "string (hex color)",
             "default": "-",
             "description": "Only supports the two-tone icon. Specify the primary color",
-            "descriptionZh": ""
+            "descriptionZh": "仅适用双色图标。设置双色图标的主要颜色，支持设置十六进制颜色字符串"
           }
         ],
         "Icon.Custom Icon": [
@@ -10035,28 +10039,28 @@
             "type": "ComponentType<CustomIconComponentProps>",
             "default": "-",
             "description": "The component used for the root node",
-            "descriptionZh": ""
+            "descriptionZh": "控制如何渲染图标，通常是一个渲染根标签为 `<svg>` 的 React 组件"
           },
           {
             "name": "rotate",
             "type": "number",
             "default": "-",
             "description": "Rotate degrees (not working in IE9)",
-            "descriptionZh": ""
+            "descriptionZh": "图标旋转角度（IE9 无效）"
           },
           {
             "name": "spin",
             "type": "boolean",
             "default": "false",
             "description": "Rotate icon with animation",
-            "descriptionZh": ""
+            "descriptionZh": "是否有旋转动画"
           },
           {
             "name": "style",
             "type": "CSSProperties",
             "default": "-",
             "description": "The style properties of icon, like `fontSize` and `color`",
-            "descriptionZh": ""
+            "descriptionZh": "设置图标的样式，例如 `fontSize` 和 `color`"
           }
         ],
         "Icon.Custom Font Icon": [
@@ -10065,14 +10069,14 @@
             "type": "{ [key: string]: any }",
             "default": "{}",
             "description": "Define extra properties to the component",
-            "descriptionZh": ""
+            "descriptionZh": "给所有的 `svg` 图标 `<Icon />` 组件设置额外的属性"
           },
           {
             "name": "scriptUrl",
             "type": "string | string[]",
             "default": "-",
             "description": "The URL generated by [iconfont.cn](http://iconfont.cn/) project. Support `string[]` after `@ant-design/icons@4.1.0`",
-            "descriptionZh": ""
+            "descriptionZh": "[iconfont.cn](http://iconfont.cn/) 项目在线生成的 js 地址，`@ant-design/icons@4.1.0` 之后支持 `string[]` 类型"
           }
         ],
         "Icon.Custom SVG Icon": [
@@ -10081,37 +10085,161 @@
             "type": "string",
             "default": "-",
             "description": "The computed class name of the `svg` element",
-            "descriptionZh": ""
+            "descriptionZh": "计算后的 `svg` 类名"
           },
           {
             "name": "fill",
             "type": "string",
             "default": "-",
             "description": "Define the color used to paint the `svg` element",
-            "descriptionZh": ""
+            "descriptionZh": "`svg` 元素填充的颜色"
           },
           {
             "name": "height",
             "type": "string | number",
             "default": "-",
             "description": "The height of the `svg` element",
-            "descriptionZh": ""
+            "descriptionZh": "`svg` 元素高度"
           },
           {
             "name": "style",
             "type": "CSSProperties",
             "default": "-",
             "description": "The computed style of the `svg` element",
-            "descriptionZh": ""
+            "descriptionZh": "计算后的 `svg` 元素样式"
           },
           {
             "name": "width",
             "type": "string | number",
             "default": "-",
             "description": "The width of the `svg` element",
-            "descriptionZh": ""
+            "descriptionZh": "`svg` 元素宽度"
           }
         ]
+      },
+      "apiHistory": {
+        "5.24.8": {
+          "Icon.Common Icon": [
+            {
+              "name": "twoToneColor",
+              "type": "string (hex color)",
+              "default": "-",
+              "description": "Only supports the two-tone icon. Specify the primary color",
+              "descriptionZh": ""
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties",
+              "default": "-",
+              "description": "The style properties of icon, like `fontSize` and `color`",
+              "descriptionZh": ""
+            },
+            {
+              "name": "spin",
+              "type": "boolean",
+              "default": "false",
+              "description": "Rotate icon with animation",
+              "descriptionZh": ""
+            },
+            {
+              "name": "rotate",
+              "type": "number",
+              "default": "-",
+              "description": "Rotate by n degrees (not working in IE9)",
+              "descriptionZh": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "default": "-",
+              "description": "The className of Icon",
+              "descriptionZh": ""
+            }
+          ],
+          "Icon.Custom Icon": [
+            {
+              "name": "style",
+              "type": "CSSProperties",
+              "default": "-",
+              "description": "The style properties of icon, like `fontSize` and `color`",
+              "descriptionZh": ""
+            },
+            {
+              "name": "spin",
+              "type": "boolean",
+              "default": "false",
+              "description": "Rotate icon with animation",
+              "descriptionZh": ""
+            },
+            {
+              "name": "rotate",
+              "type": "number",
+              "default": "-",
+              "description": "Rotate degrees (not working in IE9)",
+              "descriptionZh": ""
+            },
+            {
+              "name": "component",
+              "type": "ComponentType<CustomIconComponentProps>",
+              "default": "-",
+              "description": "The component used for the root node",
+              "descriptionZh": ""
+            }
+          ],
+          "Icon.Custom Font Icon": [
+            {
+              "name": "scriptUrl",
+              "type": "string | string[]",
+              "default": "-",
+              "description": "The URL generated by [iconfont.cn](http://iconfont.cn/) project. Support `string[]` after `@ant-design/icons@4.1.0`",
+              "descriptionZh": ""
+            },
+            {
+              "name": "extraCommonProps",
+              "type": "{ [key: string]: any }",
+              "default": "{}",
+              "description": "Define extra properties to the component",
+              "descriptionZh": ""
+            }
+          ],
+          "Icon.Custom SVG Icon": [
+            {
+              "name": "width",
+              "type": "string | number",
+              "default": "-",
+              "description": "The width of the `svg` element",
+              "descriptionZh": ""
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties",
+              "default": "-",
+              "description": "The computed style of the `svg` element",
+              "descriptionZh": ""
+            },
+            {
+              "name": "height",
+              "type": "string | number",
+              "default": "-",
+              "description": "The height of the `svg` element",
+              "descriptionZh": ""
+            },
+            {
+              "name": "fill",
+              "type": "string",
+              "default": "-",
+              "description": "Define the color used to paint the `svg` element",
+              "descriptionZh": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "default": "-",
+              "description": "The computed class name of the `svg` element",
+              "descriptionZh": ""
+            }
+          ]
+        }
       }
     },
     {
@@ -11265,7 +11393,7 @@
             "default": "false",
             "description": "Whether the password is show or hide",
             "since": "4.24.0",
-            "descriptionZh": ""
+            "descriptionZh": "用于手动控制密码显隐"
           },
           {
             "name": "onVisibleChange",
@@ -11273,24 +11401,24 @@
             "default": "-",
             "description": "Callback executed when visibility of the password is changed",
             "since": "4.24.0",
-            "descriptionZh": ""
+            "descriptionZh": "显隐密码的回调"
           }
         ],
         "Input.Methods": [
           {
             "name": "blur",
-            "type": "",
+            "type": "-",
             "default": "-",
             "description": "Remove focus",
-            "descriptionZh": ""
+            "descriptionZh": "取消焦点"
           },
           {
             "name": "focus",
-            "type": "",
+            "type": "(option?: { preventScroll?: boolean, cursor?: 'start' | 'end' | 'all' })",
             "default": "-",
             "description": "Get focus",
             "since": "option - 4.10.0",
-            "descriptionZh": ""
+            "descriptionZh": "获取焦点"
           }
         ]
       },
@@ -11856,7 +11984,7 @@
             "type": "-",
             "default": "-",
             "description": "Remove focus",
-            "descriptionZh": ""
+            "descriptionZh": "移除焦点"
           },
           {
             "name": "focus()",
@@ -11864,7 +11992,7 @@
             "default": "-",
             "description": "Get focus",
             "since": "cursor - 5.22.0",
-            "descriptionZh": ""
+            "descriptionZh": "获取焦点"
           },
           {
             "name": "nativeElement",
@@ -11872,7 +12000,7 @@
             "default": "-",
             "description": "The native DOM element",
             "since": "5.17.3",
-            "descriptionZh": ""
+            "descriptionZh": "获取原生 DOM 元素"
           }
         ]
       }
@@ -17075,76 +17203,6 @@
             "descriptionZh": "获取焦点"
           }
         ]
-      },
-      "apiHistory": {
-        "5.24.1": {
-          "Radio.CheckboxOptionType": [
-            {
-              "name": "required",
-              "type": "`boolean`",
-              "default": "`false`",
-              "description": "Specifies whether the Radio option is required",
-              "since": "4.4.0",
-              "descriptionZh": ""
-            },
-            {
-              "name": "onChange",
-              "type": "`(e: CheckboxChangeEvent) => void;`",
-              "default": "-",
-              "description": "Triggered when the value of the Radio Group changes",
-              "since": "4.4.0",
-              "descriptionZh": ""
-            },
-            {
-              "name": "id",
-              "type": "`string`",
-              "default": "-",
-              "description": "Adds the Radio Id attribute value",
-              "since": "4.4.0",
-              "descriptionZh": ""
-            },
-            {
-              "name": "title",
-              "type": "`string`",
-              "default": "-",
-              "description": "Adds the Title attribute value",
-              "since": "4.4.0",
-              "descriptionZh": ""
-            },
-            {
-              "name": "disabled",
-              "type": "`boolean`",
-              "default": "`false`",
-              "description": "Specifies whether the Radio option is disabled",
-              "since": "4.4.0",
-              "descriptionZh": ""
-            },
-            {
-              "name": "style",
-              "type": "`React.CSSProperties`",
-              "default": "-",
-              "description": "The style to apply to the Radio option",
-              "since": "4.4.0",
-              "descriptionZh": ""
-            },
-            {
-              "name": "value",
-              "type": "`string` | `number` | `boolean`",
-              "default": "-",
-              "description": "The value associated with the Radio option",
-              "since": "4.4.0",
-              "descriptionZh": ""
-            },
-            {
-              "name": "label",
-              "type": "`string`",
-              "default": "-",
-              "description": "The text used to display as the Radio option",
-              "since": "4.4.0",
-              "descriptionZh": ""
-            }
-          ]
-        }
       }
     },
     {

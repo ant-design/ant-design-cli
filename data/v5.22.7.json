@@ -4444,56 +4444,6 @@
           "description": "Called when clear",
           "since": "5.6.0",
           "descriptionZh": "清除的回调"
-        },
-        {
-          "name": "toCssString",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to CSS support format",
-          "since": "5.20.0",
-          "descriptionZh": "转换成 CSS 支持的格式"
-        },
-        {
-          "name": "toHex",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to `hex` format characters, the return type like: `1677ff`",
-          "descriptionZh": "转换成 `hex` 格式字符，返回格式如：`1677ff`"
-        },
-        {
-          "name": "toHexString",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to `hex` format color string, the return type like: `#1677ff`",
-          "descriptionZh": "转换成 `hex` 格式颜色字符串，返回格式如：`#1677ff`"
-        },
-        {
-          "name": "toHsb",
-          "type": "`() => ({ h: number, s: number, b: number, a number })`",
-          "default": "-",
-          "description": "Convert to `hsb` object",
-          "descriptionZh": "转换成 `hsb` 对象"
-        },
-        {
-          "name": "toHsbString",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to `hsb` format color string, the return type like: `hsb(215, 91%, 100%)`",
-          "descriptionZh": "转换成 `hsb` 格式颜色字符串，返回格式如：`hsb(215, 91%, 100%)`"
-        },
-        {
-          "name": "toRgb",
-          "type": "`() => ({ r: number, g: number, b: number, a number })`",
-          "default": "-",
-          "description": "Convert to `rgb` object",
-          "descriptionZh": "转换成 `rgb` 对象"
-        },
-        {
-          "name": "toRgbString",
-          "type": "`() => string`",
-          "default": "-",
-          "description": "Convert to `rgb` format color string, the return type like: `rgb(22, 119, 255)`",
-          "descriptionZh": "转换成 `rgb` 格式颜色字符串，返回格式如：`rgb(22, 119, 255)`"
         }
       ],
       "demos": [
@@ -4625,6 +4575,60 @@
             }
           ]
         }
+      },
+      "subComponentProps": {
+        "ColorPicker.Color": [
+          {
+            "name": "toCssString",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to CSS support format",
+            "since": "5.20.0",
+            "descriptionZh": "转换成 CSS 支持的格式"
+          },
+          {
+            "name": "toHex",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to `hex` format characters, the return type like: `1677ff`",
+            "descriptionZh": "转换成 `hex` 格式字符，返回格式如：`1677ff`"
+          },
+          {
+            "name": "toHexString",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to `hex` format color string, the return type like: `#1677ff`",
+            "descriptionZh": "转换成 `hex` 格式颜色字符串，返回格式如：`#1677ff`"
+          },
+          {
+            "name": "toHsb",
+            "type": "`() => ({ h: number, s: number, b: number, a number })`",
+            "default": "-",
+            "description": "Convert to `hsb` object",
+            "descriptionZh": "转换成 `hsb` 对象"
+          },
+          {
+            "name": "toHsbString",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to `hsb` format color string, the return type like: `hsb(215, 91%, 100%)`",
+            "descriptionZh": "转换成 `hsb` 格式颜色字符串，返回格式如：`hsb(215, 91%, 100%)`"
+          },
+          {
+            "name": "toRgb",
+            "type": "`() => ({ r: number, g: number, b: number, a number })`",
+            "default": "-",
+            "description": "Convert to `rgb` object",
+            "descriptionZh": "转换成 `rgb` 对象"
+          },
+          {
+            "name": "toRgbString",
+            "type": "`() => string`",
+            "default": "-",
+            "description": "Convert to `rgb` format color string, the return type like: `rgb(22, 119, 255)`",
+            "descriptionZh": "转换成 `rgb` 格式颜色字符串，返回格式如：`rgb(22, 119, 255)`"
+          }
+        ]
       }
     },
     {
@@ -10831,7 +10835,7 @@
             "default": "false",
             "description": "Whether the password is show or hide",
             "since": "4.24.0",
-            "descriptionZh": ""
+            "descriptionZh": "用于手动控制密码显隐"
           },
           {
             "name": "onVisibleChange",
@@ -10839,24 +10843,24 @@
             "default": "-",
             "description": "Callback executed when visibility of the password is changed",
             "since": "4.24.0",
-            "descriptionZh": ""
+            "descriptionZh": "显隐密码的回调"
           }
         ],
         "Input.Methods": [
           {
             "name": "blur",
-            "type": "",
+            "type": "-",
             "default": "-",
             "description": "Remove focus",
-            "descriptionZh": ""
+            "descriptionZh": "取消焦点"
           },
           {
             "name": "focus",
-            "type": "",
+            "type": "(option?: { preventScroll?: boolean, cursor?: 'start' | 'end' | 'all' })",
             "default": "-",
             "description": "Get focus",
             "since": "option - 4.10.0",
-            "descriptionZh": ""
+            "descriptionZh": "获取焦点"
           }
         ]
       }
@@ -11397,7 +11401,7 @@
             "type": "-",
             "default": "-",
             "description": "Remove focus",
-            "descriptionZh": ""
+            "descriptionZh": "移除焦点"
           },
           {
             "name": "focus()",
@@ -11405,7 +11409,7 @@
             "default": "-",
             "description": "Get focus",
             "since": "cursor - 5.22.0",
-            "descriptionZh": ""
+            "descriptionZh": "获取焦点"
           },
           {
             "name": "nativeElement",
@@ -11413,7 +11417,7 @@
             "default": "-",
             "description": "The native DOM element",
             "since": "5.17.3",
-            "descriptionZh": ""
+            "descriptionZh": "获取原生 DOM 元素"
           }
         ]
       }
@@ -16464,7 +16468,7 @@
             "default": "-",
             "description": "The text used to display as the Radio option",
             "since": "4.4.0",
-            "descriptionZh": ""
+            "descriptionZh": "用于作为 Radio 选项展示的文本"
           },
           {
             "name": "value",
@@ -16472,7 +16476,7 @@
             "default": "-",
             "description": "The value associated with the Radio option",
             "since": "4.4.0",
-            "descriptionZh": ""
+            "descriptionZh": "关联 Radio 选项的值"
           },
           {
             "name": "style",
@@ -16480,7 +16484,7 @@
             "default": "-",
             "description": "The style to apply to the Radio option",
             "since": "4.4.0",
-            "descriptionZh": ""
+            "descriptionZh": "应用到 Radio 选项的 style"
           },
           {
             "name": "disabled",
@@ -16488,7 +16492,7 @@
             "default": "`false`",
             "description": "Specifies whether the Radio option is disabled",
             "since": "4.4.0",
-            "descriptionZh": ""
+            "descriptionZh": "指定 Radio 选项是否要禁用"
           },
           {
             "name": "title",
@@ -16496,7 +16500,7 @@
             "default": "-",
             "description": "Adds the Title attribute value",
             "since": "4.4.0",
-            "descriptionZh": ""
+            "descriptionZh": "添加 Title 属性值"
           },
           {
             "name": "id",
@@ -16504,7 +16508,7 @@
             "default": "-",
             "description": "Adds the Radio Id attribute value",
             "since": "4.4.0",
-            "descriptionZh": ""
+            "descriptionZh": "添加 Radio Id 属性值"
           },
           {
             "name": "onChange",
@@ -16512,7 +16516,7 @@
             "default": "-",
             "description": "Triggered when the value of the Radio Group changes",
             "since": "4.4.0",
-            "descriptionZh": ""
+            "descriptionZh": "当 Radio Group 的值发送改变时触发"
           },
           {
             "name": "required",
@@ -16520,7 +16524,7 @@
             "default": "`false`",
             "description": "Specifies whether the Radio option is required",
             "since": "4.4.0",
-            "descriptionZh": ""
+            "descriptionZh": "指定 Radio 选项是否必填"
           }
         ],
         "Radio.Methods": [

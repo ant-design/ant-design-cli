@@ -6556,6 +6556,91 @@
           "default": "false",
           "description": "Allows selection of multiple items",
           "descriptionZh": "是否允许多选"
+        },
+        {
+          "name": "openKeys",
+          "type": "string[]",
+          "default": "-",
+          "description": "Array with the keys of currently opened sub-menus",
+          "descriptionZh": "当前展开的 SubMenu 菜单项 key 数组"
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "default": "true",
+          "description": "Allows selecting menu items",
+          "descriptionZh": "是否允许选中"
+        },
+        {
+          "name": "selectedKeys",
+          "type": "string[]",
+          "default": "-",
+          "description": "Array with the keys of currently selected menu items",
+          "descriptionZh": "当前选中的菜单项 key 数组"
+        },
+        {
+          "name": "style",
+          "type": "object",
+          "default": "-",
+          "description": "Style of the root node",
+          "descriptionZh": "根节点样式"
+        },
+        {
+          "name": "subMenuCloseDelay",
+          "type": "number",
+          "default": "0.1",
+          "description": "Delay time to hide submenu when mouse leaves (in seconds)",
+          "descriptionZh": "用户鼠标离开子菜单后关闭延时，单位：秒"
+        },
+        {
+          "name": "subMenuOpenDelay",
+          "type": "number",
+          "default": "0",
+          "description": "Delay time to show submenu when mouse enters, (in seconds)",
+          "descriptionZh": "用户鼠标进入子菜单后开启延时，单位：秒"
+        },
+        {
+          "name": "theme",
+          "type": "string: `light` | `dark`",
+          "default": "`light`",
+          "description": "Color theme of the menu",
+          "descriptionZh": "主题颜色"
+        },
+        {
+          "name": "onClick",
+          "type": "function({ item, key, keyPath, domEvent })",
+          "default": "-",
+          "description": "Called when a menu item is clicked",
+          "descriptionZh": "点击 MenuItem 调用此函数"
+        },
+        {
+          "name": "onDeselect",
+          "type": "function({ item, key, keyPath, selectedKeys, domEvent })",
+          "default": "-",
+          "description": "Called when a menu item is deselected (multiple mode only)",
+          "descriptionZh": "取消选中时调用，仅在 multiple 生效"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "function(openKeys: string[])",
+          "default": "noop",
+          "description": "Called when sub-menus are opened or closed",
+          "descriptionZh": "SubMenu 展开/关闭的回调"
+        },
+        {
+          "name": "onSelect",
+          "type": "function({ item, key, keyPath, selectedKeys, domEvent })",
+          "default": "none",
+          "description": "Called when a menu item is selected",
+          "descriptionZh": "被选中时调用"
+        },
+        {
+          "name": "overflowedIndicator",
+          "type": "ReactNode",
+          "default": "-",
+          "description": "Customized icon when menu is collapsed",
+          "since": "3.16.0",
+          "descriptionZh": "自定义 Menu 折叠时的图标"
         }
       ],
       "demos": [
