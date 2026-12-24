@@ -1,0 +1,95 @@
+scripts/extractors/changelog.ts
+  s_15a66ce156eab5::t_5bcd49864b7e46 122-141
+scripts/extractors/__tests__/api-history.test.ts
+  s_15a66ce156eab5::t_1e7cc0c96ab94c 47-49,56-59
+src/__tests__/scripts/publish.test.ts
+  s_15a66ce156eab5::t_28eb5f9ecf111e 1,8,12-13,161,171-173,175-192,194-198
+  s_15a66ce156eab5::t_2eefe13078ce3a 174,193,199
+CHANGELOG.zh-CN.md
+  s_15a66ce156eab5::t_ea0e02b35e5bc9 5-6
+.github/workflows/ci.yml
+  s_15a66ce156eab5::t_2f6af81e127d84 31,37-40
+scripts/extractors/__tests__/api-doc.test.ts
+  s_15a66ce156eab5::t_528215cb8f06d1 98-129
+  s_15a66ce156eab5::t_4a28e3c4eea783 56-88
+scripts/extractors/__tests__/changelog.test.ts
+  s_15a66ce156eab5::t_8e9655a2f50643 8-18,22-30,34-40,43-48
+  s_15a66ce156eab5::t_d77615b23048eb 19,31
+  s_15a66ce156eab5::t_13a3d5dbefadbf 20-21,32-33,41-42
+scripts/extractors/__tests__/props.test.ts
+  s_15a66ce156eab5::t_21fdbab5b555d7 54-72
+scripts/extractors/api-doc.ts
+  s_15a66ce156eab5::t_4965ad11508240 8,25-41,61,67
+  s_15a66ce156eab5::t_fa189dd606b19b 1,11,205-213
+  s_15a66ce156eab5::t_01bc5e9b8bf88c 153
+src/__tests__/patch-api.test.ts
+  s_15a66ce156eab5::t_9f1035f9cff0a2 14
+  s_15a66ce156eab5::t_f5247b0c817156 12-13,19-35
+  s_6fa78f282fbb01::t_b06c76342fdd57 36
+scripts/publish.ts
+  s_15a66ce156eab5::t_bf2da418c55ac2 8-9,11-12,136-151,153-157,225
+spec.md
+  s_15a66ce156eab5::t_ea0e02b35e5bc9 38,69-70,73,81,155,1075-1077
+scripts/extractors/api-history.ts
+  s_15a66ce156eab5::t_c5ed89fb4f81a5 69
+  s_15a66ce156eab5::t_159d3e6170ac5e 6,46,56-57,61-68,70-71
+  s_15a66ce156eab5::t_9f1035f9cff0a2 52-54,58-59
+scripts/extractors/props.ts
+  s_15a66ce156eab5::t_01bc5e9b8bf88c 5,82,85,89-98,143-159
+  s_15a66ce156eab5::t_9f1035f9cff0a2 99-104
+  s_15a66ce156eab5::t_c5ed89fb4f81a5 105-116
+scripts/sync.ts
+  s_15a66ce156eab5::t_118a01e48554e8 171,232,235-269,279
+CHANGELOG.md
+  s_15a66ce156eab5::t_ea0e02b35e5bc9 5-6
+scripts/check-sync-needed.ts
+  s_15a66ce156eab5::t_b2f75e3a677627 125-132
+src/__tests__/scripts/check-sync-needed.test.ts
+  s_15a66ce156eab5::t_c7809ede9fd9af 43,48-50
+src/__tests__/scripts/sync-versions-json.test.ts
+  s_15a66ce156eab5::t_175a104c4459b2 138-172
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "41ffebefeee1bb6d16dc1e0960d286c3c0868929",
+  "prompts": {},
+  "sessions": {
+    "s_15a66ce156eab5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a20b-4b40-7bd2-bd9f-04bd831cd8be",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    },
+    "s_6fa78f282fbb01": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a894-92e7-74e0-831c-666e2b0b6b94",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_01bc5e9b8bf88c": 9,
+    "t_13a3d5dbefadbf": 3,
+    "t_159d3e6170ac5e": 9,
+    "t_1e7cc0c96ab94c": 9,
+    "t_21fdbab5b555d7": 9,
+    "t_28eb5f9ecf111e": 9,
+    "t_2f6af81e127d84": 9,
+    "t_4965ad11508240": 3,
+    "t_528215cb8f06d1": 3,
+    "t_5284daddd61ba9": 9,
+    "t_5bcd49864b7e46": 3,
+    "t_9f1035f9cff0a2": 9,
+    "t_bf2da418c55ac2": 9,
+    "t_c5ed89fb4f81a5": 9,
+    "t_d77615b23048eb": 3,
+    "t_ea0e02b35e5bc9": 9,
+    "t_f5247b0c817156": 9,
+    "t_fa189dd606b19b": 3
+  }
+}
