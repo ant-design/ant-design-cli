@@ -589,6 +589,8 @@ Check antd usage against best practices. Uses AST-based analysis (powered by `ox
 
 Pass any combination of files and directories, or omit targets to scan the current directory. Overlapping disk targets scan each real file once and report the first path encountered. A missing target fails the entire command with `INVALID_ARGUMENT` on stderr.
 
+For `--diff` and `--staged`, directory symlinks resolve to the physical repository path. Git treats filenames such as `[id].tsx` literally and preserves the final filename when the file is a symlink.
+
 ```bash
 antd lint ./src
 antd lint ./src ./scripts

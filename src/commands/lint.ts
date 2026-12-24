@@ -3,7 +3,7 @@ import type { GlobalOptions } from '../types.js';
 import { localize } from '../types.js';
 import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { execFileSync, type ExecFileSyncOptionsWithStringEncoding } from 'node:child_process';
-import { dirname, extname, join, relative, resolve, sep } from 'node:path';
+import { basename, dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { Visitor } from 'oxc-parser';
 import { loadMetadataForVersion } from '../data/loader.js';
 import { detectVersion } from '../data/version.js';
@@ -461,18 +461,21 @@ function execGit(cwd: string, args: string[]): string {
   }
 }
 
-function getGitRoot(targetPath: string, staged?: boolean): string {
+function getGitTarget(targetPath: string, staged?: boolean): { repoRoot: string; pathspec: string } {
   const absoluteTarget = resolve(targetPath);
   const stat = statSync(absoluteTarget, { throwIfNoEntry: false });
   if (!stat && !staged) {
     throw new Error(`Lint target not found: ${targetPath}`);
   }
-  const cwd = stat?.isDirectory() ? absoluteTarget : dirname(absoluteTarget);
-  const root = execGit(cwd, ['rev-parse', '--show-toplevel']).trim();
+  // Git reports a physical root. Resolve directory aliases but preserve the file's index name.
+  const isDirectory = stat?.isDirectory();
+  const cwd = realpathSync(isDirectory ? absoluteTarget : dirname(absoluteTarget));
+  const repoRoot = execGit(cwd, ['rev-parse', '--show-toplevel']).trim();
+  const pathspec = getPathspec(repoRoot, isDirectory ? cwd : join(cwd, basename(absoluteTarget)));
   if (!stat) {
-    execGit(root, ['--literal-pathspecs', 'ls-files', '--error-unmatch', '--', getPathspec(root, absoluteTarget)]);
+    execGit(repoRoot, ['--literal-pathspecs', 'ls-files', '--error-unmatch', '--', pathspec]);
   }
-  return root;
+  return { repoRoot, pathspec };
 }
 
 function getPathspec(repoRoot: string, targetPath: string): string {
@@ -511,8 +514,7 @@ function resolveDiffBase(repoRoot: string, diff: boolean | string | undefined): 
   }
 }
 
-function collectGitFiles(repoRoot: string, targetPath: string, opts: LintCommandOptions): string[] {
-  const pathspec = getPathspec(repoRoot, targetPath);
+function collectGitFiles(repoRoot: string, pathspec: string, opts: LintCommandOptions): string[] {
   const base = opts.staged ? '--cached' : resolveDiffBase(repoRoot, opts.diff);
   const args = ['--literal-pathspecs', 'diff', '--name-only', '-z', '--diff-filter=ACMR', base, '--', pathspec];
 
@@ -920,12 +922,12 @@ export function registerLintCommand(program: Command): void {
         }
         const seen = new Map<string, LintTarget>();
         for (const targetPath of targets.length ? targets : ['.']) {
-          const repoRoot = cmdOpts.staged || cmdOpts.diff ? getGitRoot(targetPath, cmdOpts.staged) : undefined;
-          if (!repoRoot && !existsSync(resolve(targetPath))) {
+          const git = cmdOpts.staged || cmdOpts.diff ? getGitTarget(targetPath, cmdOpts.staged) : undefined;
+          if (!git && !existsSync(resolve(targetPath))) {
             throw new Error(`Lint target not found: ${targetPath}`);
           }
-          const next = repoRoot ? collectGitFiles(repoRoot, targetPath, cmdOpts) : collectFiles(targetPath);
-          const stagedRoot = cmdOpts.staged ? repoRoot : undefined;
+          const next = git ? collectGitFiles(git.repoRoot, git.pathspec, cmdOpts) : collectFiles(targetPath);
+          const stagedRoot = cmdOpts.staged ? git?.repoRoot : undefined;
           for (const filePath of next) {
             const parseFilePath = stagedRoot ? filePath : realpathOrResolve(filePath);
             if (!seen.has(parseFilePath)) seen.set(parseFilePath, { filePath, parseFilePath, stagedRoot });
