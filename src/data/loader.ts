@@ -16,8 +16,10 @@ export function enableVersionFallbackWarning(enabled: boolean): void {
   pendingWarnings.clear();
 }
 
-export function flushVersionFallbackWarnings(): void {
-  for (const message of pendingWarnings) process.stderr.write(colorizeStderrWarning(message));
+export function flushVersionFallbackWarnings(success = true): void {
+  if (success) {
+    for (const message of pendingWarnings) process.stderr.write(colorizeStderrWarning(message));
+  }
   pendingWarnings.clear();
 }
 

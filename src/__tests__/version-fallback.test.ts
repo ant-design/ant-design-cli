@@ -1,6 +1,7 @@
 import { basename } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { enableVersionFallbackWarning, flushVersionFallbackWarnings, loadMetadataForVersion as load } from '../data/loader.js';
+import { createToolHandler } from '../mcp/tools.js';
 import { runCLI } from './helper.js';
 
 vi.mock('../utils/store.js', () => ({ configStore: {}, cacheStore: {} }));
@@ -127,6 +128,17 @@ describe('version fallback warning', () => {
     const result = await runCLI('info', 'Missing', '--version', '5.3.4', '--format', 'json');
     expect(result.exitCode).toBe(1);
     expect(JSON.parse(result.stderr).code).toBe('COMPONENT_NOT_FOUND');
+  });
+
+  it('emits fallback notices for successful MCP calls without carrying over errors', async () => {
+    const spy = capture();
+    const call = createToolHandler({ version: '5.3.4', lang: 'en' });
+    await call('antd_info', { component: 'Missing' });
+    flushVersionFallbackWarnings();
+    expect(spy).not.toHaveBeenCalled();
+    const result = await call('antd_list', {});
+    expect(JSON.parse(result.content[0].text)[0].name).toBe('Button');
+    expect(spy).toHaveBeenCalledWith(expect.stringContaining('using bundled snapshot 5.3.3'));
   });
 
   it('should warn again on each CLI invocation with the same fallback version', async () => {

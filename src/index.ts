@@ -100,7 +100,7 @@ export function createProgram(): Command {
       return;
     }
     // A failed command owns stderr, which may contain a single JSON error.
-    if (!process.exitCode) flushVersionFallbackWarnings();
+    flushVersionFallbackWarnings(!process.exitCode);
     await checkForUpdate();
   });
 
