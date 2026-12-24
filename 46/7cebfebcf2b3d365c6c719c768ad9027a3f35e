@@ -1,0 +1,22 @@
+src/__tests__/commands/semantic.test.ts
+  s_15a66ce156eab5::t_65e02bdc8d6826 19-20,22-23,77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "467cebfebcf2b3d365c6c719c768ad9027a3f35e",
+  "prompts": {},
+  "sessions": {
+    "s_15a66ce156eab5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a20b-4b40-7bd2-bd9f-04bd831cd8be",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_65e02bdc8d6826": 7
+  }
+}
