@@ -1,6 +1,6 @@
 import { basename } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { enableVersionFallbackWarning, loadMetadataForVersion as load } from '../data/loader.js';
+import { enableVersionFallbackWarning, flushVersionFallbackWarnings, loadMetadataForVersion as load } from '../data/loader.js';
 import { runCLI } from './helper.js';
 
 vi.mock('../utils/store.js', () => ({ configStore: {}, cacheStore: {} }));
@@ -38,6 +38,7 @@ describe('version fallback warning', () => {
   it('reports the requested and bundled versions on stderr', () => {
     const spy = capture();
     expect(load('5.3.4').version).toBe('5.3.3');
+    flushVersionFallbackWarnings();
     expect(spy).toHaveBeenCalledWith(
       expect.stringContaining('Version 5.3.4 is not available; using bundled snapshot 5.3.3 instead.'),
     );
@@ -52,6 +53,7 @@ describe('version fallback warning', () => {
     try {
       Object.defineProperty(process.stderr, 'isTTY', { configurable: true, value: true });
       load('5.3.4');
+      flushVersionFallbackWarnings();
       expect(spy).toHaveBeenCalledWith(expect.stringContaining('\x1b[33m'));
     } finally {
       if (original) Object.defineProperty(process.stderr, 'isTTY', original);
@@ -62,12 +64,14 @@ describe('version fallback warning', () => {
   it('does not warn by default', () => {
     const spy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
     load('5.3.4');
+    flushVersionFallbackWarnings();
     expect(spy).not.toHaveBeenCalled();
   });
 
   it('warns when requested major has no bundled snapshot', () => {
     const spy = capture();
     load('99.0.0');
+    flushVersionFallbackWarnings();
     expect(spy).toHaveBeenCalledWith(
       expect.stringContaining('[antd-cli] Warning: Version 99.0.0 is not available; no bundled snapshot found.'),
     );
@@ -76,6 +80,7 @@ describe('version fallback warning', () => {
   it('does not warn on an exact match', () => {
     const spy = capture();
     load('5.3.3');
+    flushVersionFallbackWarnings();
     expect(spy).not.toHaveBeenCalled();
   });
 
@@ -83,9 +88,11 @@ describe('version fallback warning', () => {
     const spy = capture();
     load('5.3.4');
     load('5.3.4');
+    flushVersionFallbackWarnings();
     expect(spy).toHaveBeenCalledTimes(1);
     enableVersionFallbackWarning(true);
     load('5.3.4');
+    flushVersionFallbackWarnings();
     expect(spy).toHaveBeenCalledTimes(2);
   });
 
@@ -94,6 +101,7 @@ describe('version fallback warning', () => {
     vi.stubEnv('FORCE_COLOR', '1');
     vi.stubEnv('NO_COLOR', '1');
     load('5.3.4');
+    flushVersionFallbackWarnings();
     expect(spy).toHaveBeenCalledWith(expect.stringContaining('using bundled snapshot 5.3.3'));
     expect(spy.mock.calls[0][0]).not.toContain('\x1b[');
   });
@@ -113,6 +121,12 @@ describe('version fallback warning', () => {
     const result = await runCLI('demo', 'Button', 'basic', '--format', 'json');
     expect(result.exitCode).toBe(0);
     expect(result.stderr).toBe('');
+  });
+
+  it('keeps JSON errors parseable when a fallback was needed', async () => {
+    const result = await runCLI('info', 'Missing', '--version', '5.3.4', '--format', 'json');
+    expect(result.exitCode).toBe(1);
+    expect(JSON.parse(result.stderr).code).toBe('COMPONENT_NOT_FOUND');
   });
 
   it('should warn again on each CLI invocation with the same fallback version', async () => {

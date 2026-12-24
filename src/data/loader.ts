@@ -7,17 +7,18 @@ import { createError, fuzzyMatch, ErrorCodes } from '../output/error.js';
 import { readJson } from '../utils/json.js';
 import { compare } from './version.js';
 
-const warnedVersionFallbacks = new Set<string>();
+const pendingWarnings = new Set<string>();
 let versionFallbackWarningEnabled = false;
 
 /** Toggle stderr warnings when a requested version resolves to a different bundled snapshot. */
 export function enableVersionFallbackWarning(enabled: boolean): void {
   versionFallbackWarningEnabled = enabled;
-  warnedVersionFallbacks.clear();
+  pendingWarnings.clear();
 }
 
-function versionsEquivalent(a: string, b: string): boolean {
-  return compare(a, b) === 0;
+export function flushVersionFallbackWarnings(): void {
+  for (const message of pendingWarnings) process.stderr.write(colorizeStderrWarning(message));
+  pendingWarnings.clear();
 }
 
 function colorizeStderrWarning(message: string): string {
@@ -30,20 +31,15 @@ function colorizeStderrWarning(message: string): string {
   return `\x1b[1m\x1b[33m${text}\x1b[0m${message.endsWith('\n') ? '\n' : ''}`;
 }
 
-function warnVersionFallback(requested: string, store: MetadataStore): void {
+function queueVersionFallback(requested: string, store: MetadataStore): void {
   if (!versionFallbackWarningEnabled) return;
 
   const noBundledSnapshot = store.components.length === 0;
-  if (!noBundledSnapshot && versionsEquivalent(requested, store.version)) return;
-
-  const key = `${requested}|${store.version}|${store.components.length}`;
-  if (warnedVersionFallbacks.has(key)) return;
-  warnedVersionFallbacks.add(key);
-
-  const message = store.components.length === 0
+  if (!noBundledSnapshot && compare(requested, store.version) === 0) return;
+  const message = noBundledSnapshot
     ? `[antd-cli] Warning: Version ${requested} is not available; no bundled snapshot found.\n`
     : `[antd-cli] Warning: Version ${requested} is not available; using bundled snapshot ${store.version} instead.\n`;
-  process.stderr.write(colorizeStderrWarning(message));
+  pendingWarnings.add(message);
 }
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -140,7 +136,7 @@ const metadataCache = new Map<string, MetadataStore>();
 export function loadMetadataForVersion(version: string): MetadataStore {
   const cached = metadataCache.get(version);
   if (cached) {
-    warnVersionFallback(version, cached);
+    queueVersionFallback(version, cached);
     return cached;
   }
 
@@ -151,7 +147,7 @@ export function loadMetadataForVersion(version: string): MetadataStore {
     if (oldestKey === undefined) break;
     metadataCache.delete(oldestKey);
   }
-  warnVersionFallback(version, result);
+  queueVersionFallback(version, result);
   return result;
 }
 
