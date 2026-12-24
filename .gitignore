@@ -5,6 +5,7 @@ coverage/
 .DS_Store
 data/*.json.gz
 data/*.json.br
+data/.sync-stage/
 settings.local.json
 .worktrees/
 .claude/

@@ -40,14 +40,26 @@ describe('check-sync-needed', () => {
     expect(status.needsPublish).toBe(true);
   });
 
-  it('short-circuits release artifact checks when data sync is already needed', () => {
+  it('recovers a published version before syncing a newer version', () => {
+    const options = {
+      majors: [6],
+      getLatestNpmVersion: () => '6.4.5',
+      getLocalVersion: () => '6.4.4',
+      isCliVersionPublished: (v: string) => v === '6.4.4',
+      gitTagExists: (v: string) => v === '6.4.4',
+      githubReleaseExists: () => false,
+    };
+    expect(resolveSyncStatus(options)).toMatchObject({ needsSync: false, needsPublish: true });
+    options.githubReleaseExists = () => true;
+    expect(resolveSyncStatus(options)).toMatchObject({ needsSync: true, needsPublish: true });
+  });
+
+  it('allows sync when there is no published version to recover', () => {
     const status = resolveSyncStatus({
       majors: [6],
       getLatestNpmVersion: () => '6.4.5',
       getLocalVersion: () => '6.4.4',
-      isCliVersionPublished: () => {
-        throw new Error('should not check npm package when sync is needed');
-      },
+      isCliVersionPublished: () => false,
       gitTagExists: () => {
         throw new Error('should not check git tag when sync is needed');
       },

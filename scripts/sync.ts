@@ -156,14 +156,21 @@ export function syncSnapshots(
   tagsByMajor: Map<number, string[]>,
   { force = false, assets = false } = {},
 ) {
-  const index = readVersionsIndex(dataDir);
   fs.mkdirSync(dataDir, { recursive: true });
-  const stage = fs.mkdtempSync(path.join(dataDir, '.sync-'));
+  // Sync and bootstrap must share one writer from index read through stale file cleanup.
+  const stage = path.join(dataDir, '.sync-stage');
+  try {
+    fs.mkdirSync(stage);
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code !== 'EEXIST') throw err;
+    throw new Error(`Snapshot sync already in progress. Retry after ${stage} is removed.`);
+  }
   const pending = (name: string) => path.join(stage, name);
   const existing = (name: string) => path.join(dataDir, name);
   const stagedOrExisting = (name: string) => fs.existsSync(pending(name)) ? pending(name) : existing(name);
 
   try {
+    const index = readVersionsIndex(dataDir);
     for (const [major, tags] of tagsByMajor) {
       const minorMap = buildMinorMap(major, tags);
       const indexed = (index[`v${major}`] ??= {});

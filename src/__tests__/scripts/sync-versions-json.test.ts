@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import fs, { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
@@ -48,6 +48,41 @@ describe('snapshot sync', () => {
     expect(() => syncSnapshots(repo, dataDir, new Map([[6, ['6.4.4']]]))).toThrow(/data\/v5\.27\.6\.json/);
     expect(readFileSync(index, 'utf8')).toBe(original);
     expect(existsSync(join(dataDir, 'v6.json'))).toBe(false);
+  });
+
+  it('leaves an active writer’s stage intact without reading its index', () => {
+    const stage = join(dataDir, '.sync-stage');
+    mkdirSync(stage);
+    writeFileSync(index, '{broken');
+    expect(() => syncSnapshots(repo, dataDir, new Map())).toThrow(/sync.*in progress/i);
+    expect(existsSync(stage)).toBe(true);
+  });
+
+  it('keeps a competing bootstrap from publishing between index replacement and cleanup', () => {
+    expect.assertions(3);
+    writeFileSync(join(dataDir, 'v4.1.1.json'), snapshot('4.1.1'));
+    vi.mocked(execFileSync).mockImplementation((cmd, args = []) => {
+      if (cmd === process.execPath) writeFileSync(args.at(-1)!, snapshot('4.2.0'));
+      return '';
+    });
+    const bootstrap = () => syncSnapshots(repo, dataDir, new Map([[4, ['4.1.1', '4.2.0']]]));
+    const rename = fs.renameSync;
+    const hook = vi.spyOn(fs, 'renameSync').mockImplementation((from, to) => {
+      rename(from, to);
+      if (to === index) {
+        hook.mockRestore();
+        expect(bootstrap).toThrow(/sync.*in progress/i);
+      }
+    });
+    try {
+      syncSnapshots(repo, dataDir, new Map([[4, ['4.1.1']]]));
+    } finally {
+      hook.mockRestore();
+    }
+
+    bootstrap();
+    expect(JSON.parse(readFileSync(index, 'utf8')).v4['4.2']).toBe('4.2.0');
+    expect(readFileSync(join(dataDir, 'v4.2.0.json'), 'utf8')).toBe(snapshot('4.2.0'));
   });
 
   it.each(['5.28.1', '5.29.2'])('refuses to downgrade indexed 5.29.3 with local tags ending at %s', (tag) => {

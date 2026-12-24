@@ -1,4 +1,5 @@
-# Exclude raw JSON data files from npm package (use .gz instead)
+# Exclude pending syncs and raw data files from the package.
+.sync-stage/
 # versions.json is kept as it's small and needed for version resolution
 *.json
 *.json.gz

@@ -137,6 +137,14 @@ describe('publish workflow plan', () => {
 
     expect(steps).toEqual(['tag', 'push', 'verify', 'release']);
   });
+
+  it('rechecks npm before completing a release without republishing the tagged package', () => {
+    const plan = getPublishPlan({
+      cliVersion: '6.4.4', oldVersion: '6.4.4', existingVersion: '6.4.4',
+      existingGitTag: true, existingGithubRelease: false, changedFiles: new Set(),
+    });
+    expect(getPublishSteps(plan)).toEqual(['verify', 'release']);
+  });
 });
 
 describe('npm publication visibility', () => {

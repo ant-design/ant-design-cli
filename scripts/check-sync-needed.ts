@@ -122,14 +122,13 @@ export function resolveSyncStatus(options: SyncStatusOptions) {
   }
 
   const v6Local = options.getLocalVersion(6);
-  const needsPublish =
-    needsSync ||
-    !v6Local ||
-    !options.isCliVersionPublished(v6Local) ||
-    !options.gitTagExists(v6Local) ||
-    !options.githubReleaseExists(v6Local);
-
-  return { needsSync, needsPublish, statusLines };
+  const published = v6Local && options.isCliVersionPublished(v6Local);
+  if (published && (!options.gitTagExists(v6Local) || !options.githubReleaseExists(v6Local))) {
+    // publish.ts reads v6.json, so replacing it now would skip the unfinished release.
+    statusLines.push(`  Recovering release artifacts for @ant-design/cli@${v6Local} before syncing`);
+    return { needsSync: false, needsPublish: true, statusLines };
+  }
+  return { needsSync, needsPublish: needsSync || !published, statusLines };
 }
 
 function main() {
