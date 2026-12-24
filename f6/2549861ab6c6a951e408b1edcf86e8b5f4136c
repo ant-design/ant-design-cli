@@ -1,0 +1,28 @@
+src/__tests__/snapshots/migrate.test.ts
+  s_15a66ce156eab5::t_05bacf884dd740 1-4,31-40,47
+src/__tests__/commands/migrate.test.ts
+  s_15a66ce156eab5::t_e0ae18102e73c7 1,9,26
+  s_15a66ce156eab5::t_05bacf884dd740 2-3,7,10,53,55,61,65
+src/__tests__/snapshots/__snapshots__/migrate.test.ts.snap
+  s_15a66ce156eab5::t_355d472b8ed560 8,12,76,78,82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "f62549861ab6c6a951e408b1edcf86e8b5f4136c",
+  "prompts": {},
+  "sessions": {
+    "s_15a66ce156eab5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a20b-4b40-7bd2-bd9f-04bd831cd8be",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_05bacf884dd740": 3,
+    "t_e0ae18102e73c7": 3
+  }
+}
