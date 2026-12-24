@@ -48,8 +48,12 @@ describe('setup command', () => {
     });
   });
 
-  it('does not report a dry run write when setup is already current', async () => {
+  it('previews a write only when setup would change the config', async () => {
     await withTempProject(async (dir) => {
+      const preview = await runCLI('setup', '--client', 'claude', '--project', dir, '--dry-run');
+      expect(preview.stdout).toContain(`Would write: ${join(dir, '.mcp.json')}`);
+      expect(existsSync(join(dir, '.mcp.json'))).toBe(false);
+
       await runCLI('setup', '--client', 'claude', '--project', dir);
 
       const result = await runCLI('setup', '--client', 'claude', '--project', dir, '--dry-run');
