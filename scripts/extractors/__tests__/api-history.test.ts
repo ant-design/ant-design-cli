@@ -44,13 +44,19 @@ category: Test
         { name: 'value', type: 'number', default: '-' },
         { name: 'legacy', type: 'number', default: '-', deprecated: true },
         { name: 'other', type: 'number', default: '-', deprecated: true },
+        { name: 'documentedLater', type: 'string', default: '-', since: '6.0.0' },
+        { name: 'new', type: 'string', default: '-', since: '6.0.1' },
+        { name: 'removedEarlier', type: 'string', default: '-', since: '5.0.0' },
       ],
       subComponentProps: { 'Widget.New': [{ name: 'value', type: 'string', default: '-' }] },
     };
     addApiHistory('.', [component], new Map([['Widget', 'new-name']]), ['6.0.0']);
     expect(existsSync(dir)).toBe(false);
     const old = Object.fromEntries(apiTables(component, '6.0.0'));
-    expect(old.Widget).toMatchObject([{ name: 'value', type: 'boolean' }, { name: 'legacy', deprecated: true }, { name: 'removed' }]);
+    expect(old.Widget).toMatchObject([
+      { name: 'value', type: 'boolean' }, { name: 'legacy', deprecated: true },
+      { name: 'documentedLater', type: 'string' }, { name: 'removed' },
+    ]);
     expect(old['Widget.Old']).toMatchObject([{ name: 'value', type: 'number' }]);
     expect(old['Widget.New']).toBeUndefined();
     expect(Object.fromEntries(apiTables(component, '6.0.1'))['Widget.New'][0].type).toBe('string');

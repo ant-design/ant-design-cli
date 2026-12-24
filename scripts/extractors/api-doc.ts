@@ -1,13 +1,14 @@
-import type { Delete, Heading, Link, Table, TableCell } from 'mdast';
+import type { Delete, Heading, Link, Paragraph, Table, TableCell, TableRow } from 'mdast';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
 import { unified } from 'unified';
 import type { ComponentData, PropData } from '../../src/types.js';
 
 const markdown = unified().use(remarkParse).use(remarkGfm);
+const plainMarkdown = unified().use(remarkParse);
 
 // Keep inline Markdown (links, code, etc.) exactly as the author wrote it.
-function sourceOf(node: Heading | TableCell | Delete | Link, source: string): string {
+function sourceOf(node: Heading | Paragraph | TableCell | Delete | Link, source: string): string {
   const { children } = node;
   if (!children.length) return '';
   return source.slice(children[0].position!.start.offset, children.at(-1)!.position!.end.offset).trim();
@@ -19,6 +20,23 @@ function cellText(cell: TableCell, source: string): string {
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&amp;/g, '&');
+}
+
+// GFM splits even unescaped pipes inside code. Recheck only overlong rows without GFM.
+function restoreCodeCells(row: TableRow, source: string): void {
+  const start = row.position!.start.offset!;
+  const [line] = plainMarkdown.parse(source.slice(start, row.position!.end.offset)).children;
+  if (line?.type !== 'paragraph') return;
+  const spans = line.children.filter(node => node.type === 'inlineCode');
+  const cells = row.children;
+  for (let i = cells.length - 1; i > 0; i--) {
+    const pipe = cells[i].position!.start.offset! - start;
+    if (spans.some(span => span.position!.start.offset! < pipe && pipe < span.position!.end.offset!)) {
+      // sourceOf reads the original text between the first and last children.
+      cells[i - 1].children.push(...cells[i].children);
+      cells.splice(i, 1);
+    }
+  }
 }
 
 function readTable(
@@ -40,12 +58,13 @@ function readTable(
     ['Property', 'Name', 'Option', 'Param', 'Props', 'Argument', '属性', '名称', '参数', '字段'].includes(h),
   ));
   const descIdx = columns.findIndex(h => ['Description', '说明', '描述'].includes(h));
-  const typeIdx = columns.findIndex(h => ['Type', '类型', 'Parameters'].includes(h));
+  const typeIdx = columns.findIndex(h => ['Type', 'type', '类型', 'Parameters'].includes(h));
   const defaultIdx = columns.findIndex(h => ['Default', 'Default value', '默认值'].includes(h));
   const versionIdx = columns.findIndex(h => h === 'Version' || h === '版本');
   const globalIdx = columns.findIndex(h => h === 'Global Config' || h === '全局配置');
 
   for (const row of rows) {
+    if (row.children.length > columns.length) restoreCodeCells(row, source);
     const nameCell = row.children[nameIdx];
     if (!nameCell?.children.length) continue;
     const single = nameCell.children.length === 1 ? nameCell.children[0] : undefined;
@@ -131,7 +150,7 @@ function fillMissingPropFields(primary: PropData, fallback: PropData): PropData 
 }
 
 /** Add shared props without collapsing duplicate component-specific definitions. */
-function mergeSharedProps(componentProps: PropData[], sharedProps: PropData[]): PropData[] {
+export function mergeSharedProps(componentProps: PropData[], sharedProps: PropData[]): PropData[] {
   const result = [...componentProps];
   const indexes = new Map<string, number[]>();
 
@@ -183,8 +202,15 @@ export function parseApiSections(
   let label = '';
   let methodsDepth = 0;
   let semanticDepth = 0;
-  for (const node of children) {
-    if (node.type === 'table' && label) readTable(node, source, lang, label, sections);
+  for (const [index, node] of children.entries()) {
+    if (node.type === 'table' && label) {
+      // Older Cascader docs introduce showSearch options with a paragraph instead of a heading.
+      const previous = children[index - 1];
+      const intro = componentName === 'Cascader' && label === '__main__' && previous?.type === 'paragraph'
+        ? sourceOf(previous, source) : '';
+      const nested = intro === 'Fields in `showSearch`:' || intro === '`showSearch` 为对象时，其中的字段：';
+      readTable(node, source, lang, nested ? 'showSearch' : label, sections);
+    }
     if (node.type !== 'heading') continue;
 
     const raw = sourceOf(node, source);

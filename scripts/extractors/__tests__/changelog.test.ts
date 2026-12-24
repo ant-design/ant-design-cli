@@ -5,6 +5,47 @@ import { describe, expect, it } from 'vitest';
 import { extractChangelog } from '../changelog.js';
 
 describe('extractChangelog', () => {
+  it('matches reordered fixes when inline code formatting differs or only the interaction distinguishes them', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'antd-cli-changelog-'));
+    try {
+      writeFileSync(path.join(dir, 'CHANGELOG.en-US.md'), `## 6.7.0
+- Tree
+  - 🐞 Fix Tree unexpectedly scrolling when a focusable element inside a node title receives focus. [#59274](url)
+  - 🐞 Fix Tree drop targets before nested first-child nodes, overwritten custom drag text, and delayed hover expansion after unmount. [#59274](url)
+## 4.0.0-rc.6
+- Descriptions
+  - 🐞 Fix Non-bordered titles under \`vertical\` are also a problem for \`td\`. [#21542](url)
+  - 🐞 Fix \`vertical\` and \`bordered\` layout issues. [#21542](url)
+## 3.20.0
+- 🐞 Drawer fixes \`maskCloseble\` to false, keyboard ESC closes invalid. [#17316](url)
+- 🌟 Drawer adds \`keyboard\` to allow opening and closing of responses to keyboard events. [#17316](url)
+`);
+      writeFileSync(path.join(dir, 'CHANGELOG.zh-CN.md'), `## 6.7.0
+- Tree
+  - 🐞 修复 Tree 拖拽到嵌套首个子节点前方时目标错误、自定义拖拽文本被覆盖，以及卸载后仍触发悬停展开的问题。 [#59274](url)
+  - 🐞 修复 Tree 标题内子元素获得焦点时列表意外滚动的问题。 [#59274](url)
+## 4.0.0-rc.6
+- Descriptions
+  - 🐞 修复 \`vertical\` 且 \`bordered\` 布局混乱的问题。[#21542](url)
+  - 🐞 修复 \`vertical\` 下且非 \`bordered\` 标题也是 \`td\` 的问题。[#21542](url)
+## 3.20.0
+- 🌟 Drawer 新增 \`keyboard\`，允许打开关闭对键盘事件的响应。[#17316](url)
+- 🐞 Drawer 修复 \`maskCloseble\` 为 false，键盘 ESC 关闭无效的问题。[#17316](url)
+`);
+      const changes = extractChangelog(dir).flatMap(entry => entry.changes);
+      expect(changes.map(change => change.descriptionZh)).toEqual([
+        expect.stringContaining('获得焦点'),
+        expect.stringContaining('拖拽到'),
+        expect.stringContaining('`td`'),
+        expect.stringContaining('布局混乱'),
+        expect.stringContaining('`maskCloseble`'),
+        expect.stringContaining('`keyboard`'),
+      ]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('matches repeated PRs by component or inline code and skips ambiguous or conflicting entries', () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'antd-cli-changelog-'));
     try {

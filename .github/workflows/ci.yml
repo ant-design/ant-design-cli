@@ -28,15 +28,15 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
       - name: Pack the CLI and bundled data
-        run: |
-          npm pack --silent
-          tar -xzf ant-design-cli-*.tgz
+        run: npm pack --silent
       - uses: actions/setup-node@v6
         with:
           node-version: 20.19.0
       - name: Check the packaged CLI on the minimum supported Node.js
         run: |
-          node package/dist/index.js info Button --format json
-          node package/dist/index.js lint src/index.ts --format json
+          npm install --prefix "$RUNNER_TEMP/cli-smoke" --ignore-scripts --no-audit --no-fund ./ant-design-cli-*.tgz
+          cli="$RUNNER_TEMP/cli-smoke/node_modules/.bin/antd"
+          "$cli" info Button --format json
+          "$cli" lint src/index.ts --format json
         env:
           NO_UPDATE_CHECK: '1'

@@ -1,11 +1,15 @@
+import { execFileSync, execSync } from 'node:child_process';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   getPublishPlan,
   getPublishSteps,
   isGithubReleaseNotFoundError,
   isNpmPackageNotFoundError,
+  recoverRelease,
   waitForNpmPublication,
 } from '../../../scripts/publish.js';
+
+vi.mock('node:child_process', () => ({ execFileSync: vi.fn(), execSync: vi.fn() }));
 
 describe('publish workflow plan', () => {
   it('commits synced data changes even when the CLI version is already published', () => {
@@ -154,6 +158,7 @@ describe('npm publication visibility', () => {
   const request = vi.fn<typeof fetch>();
 
   beforeEach(() => {
+    vi.resetAllMocks();
     vi.useFakeTimers();
     vi.stubGlobal('fetch', request.mockReset());
   });
@@ -161,6 +166,35 @@ describe('npm publication visibility', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.useRealTimers();
+  });
+
+  it('recovers only the specified GitHub release after checking npm, without changing latest', async () => {
+    vi.mocked(execFileSync)
+      .mockImplementationOnce(() => { throw new Error('release not found'); })
+      .mockReturnValueOnce('abc refs/tags/v6.7.5');
+    request.mockResolvedValueOnce(Response.json(manifest)).mockResolvedValueOnce(new Response('x'));
+    await recoverRelease(version, '## 6.7.6\nNewer notes\n## 6.7.5\nOriginal notes');
+    expect(request).toHaveBeenLastCalledWith(tarball, expect.anything());
+    expect(vi.mocked(execFileSync).mock.calls.map(([cmd, args]) => [cmd, args])).toEqual([
+      ['gh', ['release', 'view', 'v6.7.5']],
+      ['git', ['ls-remote', '--tags', 'origin', 'refs/tags/v6.7.5']],
+      ['gh', ['release', 'create', 'v6.7.5', '--title', 'v6.7.5', '--verify-tag', '--notes-file', '-', '--latest=false']],
+    ]);
+    expect(vi.mocked(execFileSync).mock.calls.at(-1)?.[2]).toMatchObject({ input: 'Original notes' });
+    expect(execSync).not.toHaveBeenCalled();
+  });
+
+  it('does not publish or create a tag for an invalid, completed or untagged recovery', async () => {
+    await expect(recoverRelease('latest', '')).rejects.toThrow(/Invalid/);
+    await recoverRelease(version, '');
+    expect(execFileSync).toHaveBeenCalledTimes(1);
+    vi.mocked(execFileSync)
+      .mockImplementationOnce(() => { throw new Error('release not found'); })
+      .mockReturnValueOnce('');
+    await expect(recoverRelease(version, '')).rejects.toThrow(/tag/);
+    expect(request).not.toHaveBeenCalled();
+    expect(execFileSync).toHaveBeenCalledTimes(3);
+    expect(execSync).not.toHaveBeenCalled();
   });
 
   it('waits for both the exact manifest and a readable tarball', async () => {

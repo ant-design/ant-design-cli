@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
+import semver from 'semver';
 import type { ComponentData, PropData } from '../../src/types.js';
 import { extractComponents } from './components.js';
 import { extractComponentApis, publicProps } from './props.js';
@@ -42,17 +43,32 @@ function readPatch(repo: string, tag: string, dirs: Map<string, string>, newer: 
     const byTitle = new Map(extractComponents(dir).map(meta => [meta.name, meta.dirName]));
     const sources = new Map(Array.from(dirs, ([name, folder]) => [name, byTitle.get(name) ?? folder]));
     const apis = extractComponentApis(dir, sources);
+    const series = tag.slice(0, tag.lastIndexOf('.') + 1);
     return new Map(Array.from(sources, ([name, source]) => {
       const { props, subComponentProps } = apis.get(name)!;
       const tables: Tables = { [name]: props, ...subComponentProps };
-      // Restore later-documented deprecations only when this tag already declares them.
       let declarations: ReturnType<typeof publicProps> | undefined;
       for (const [owner, rows] of Object.entries(newer.get(name)!)) {
+        // 4.7.0 had merge markers in both Form.Item tables. TabItem was Chinese-only until 4.23.5.
+        const incompleteTable = (tag === '4.7.0' && owner === 'Form.Item')
+          || (series === '4.23.' && owner === 'Tabs.TabItem' && !tables[owner]);
         for (const row of rows) {
-          if (!row.deprecated || tables[owner]?.some(p => p.name === row.name)) continue;
-          declarations ??= publicProps(join(dir, 'components', source), '@deprecated');
-          if (declarations.get(`${owner.replaceAll('.', '')}Props.${row.name}`)?.deprecated) {
+          const current = tables[owner]?.find(p => p.name === row.name);
+          // A later patch can document an earlier addition in the same minor.
+          const documentedLater = row.since?.startsWith(series) && semver.valid(row.since) && semver.lte(row.since, tag);
+          if (!current && (documentedLater || incompleteTable)) {
             (tables[owner] ??= []).push(row);
+            continue;
+          }
+          if (!row.deprecated || current?.deprecated || (current && owner !== 'Drawer')) continue;
+          declarations ??= publicProps(join(dir, 'components', source), 'deprecated');
+          const key = `${owner.replaceAll('.', '')}Props.${row.name}`;
+          // Drawer inherits panel styles. TimePicker warned about addon before its JSDoc did.
+          if (declarations.get(key)?.deprecated
+            || (owner === 'Drawer' && declarations.get(`DrawerPanelProps.${row.name}`)?.deprecated)
+            || (key === 'TimePickerProps.addon' && series === '6.3.' && declarations.get(key)?.type === '() => React.ReactNode')) {
+            if (current) current.deprecated = true;
+            else (tables[owner] ??= []).push(row);
           }
         }
       }

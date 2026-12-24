@@ -119,13 +119,26 @@ function pairTranslations(changes: Change[], translations: Change[], componentNa
   }
   if (changes.length === 1) return assign(changes[0], translations[0]);
 
-  // Only compare markers that occur in both languages, regardless of their order.
-  const markers = (change: Change) => new Set([
-    ...words(change)
-      .filter(word => /[A-Z0-9]/.test(word) || word === change.component)
-      .map(word => word.toLowerCase()),
-    ...(change.description.match(/`[^`]+`/g) ?? []),
-  ]);
+  // One locale may omit backticks (Non-bordered vs 非 `bordered`). Only extend
+  // code markers when the same number of lines mention the identifier on both sides.
+  const inline = (change: Change) => change.description.match(/`[^`]+`/g) ?? [];
+  const count = (rows: Change[], name: string) => rows.filter(row => words(row).includes(name)).length;
+  const identifiers = [...new Set([...changes, ...translations].flatMap(inline))]
+    .map(code => code.slice(1, -1))
+    .filter(name => count(changes, name) === count(translations, name));
+  const markers = (change: Change) => {
+    const tokens = words(change);
+    const keys = new Set(inline(change));
+    for (const word of tokens) {
+      if (/[A-Z0-9]/.test(word) || word === change.component) keys.add(word.toLowerCase());
+      if (identifiers.includes(word)) keys.add(`\`${word}\``);
+    }
+    // Tree fixes in #59274 share a component and have no inline identifiers.
+    for (const [en, zh] of [['focus', '焦点'], ['drag', '拖拽']]) {
+      if (tokens.includes(en) || change.description.includes(zh)) keys.add(en);
+    }
+    return keys;
+  };
   const signatures = (rows: Set<string>[], other: Set<string>[]) =>
     rows.map(row => [...row].filter(word => other.some(keys => keys.has(word))).sort().join(' '));
   const en = changes.map(markers);

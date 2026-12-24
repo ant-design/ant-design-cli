@@ -53,6 +53,39 @@ it('reads GFM tables outside examples and preserves inline Markdown', () => {
   }]);
 });
 
+it('recognizes the lowercase type header used by Rate and Flex', () => {
+  const result = parsePropsFromDoc({
+    name: 'Rate',
+    doc: `## API
+| Property | Description | type | Default | Version |
+| --- | --- | --- | --- | --- |
+| allowClear | Whether to allow clear | boolean | true | |`,
+  });
+  expect(result?.props).toMatchObject([{ name: 'allowClear', type: 'boolean', default: 'true' }]);
+});
+
+it('keeps legacy inline code pipes inside their cells without changing escaped pipes', () => {
+  const result = parsePropsFromDoc({
+    name: 'Input',
+    doc: [
+      '## API',
+      '| Property | Description | Type | Default | Version |',
+      '| --- | --- | --- | --- | --- |',
+      '| autoSize | Use `true|false` or an object | boolean\\|object | false | |',
+      "| onStep | Step callback | `(value: number, info: { type: 'up' | 'down' }) => void` | - | 4.7.0 |",
+      '| animated | Only for `tabPosition="top" | "bottom"` | boolean \\| object | false | |',
+      '| mode | `a\\|b` | `time|date|month` | `time` | |',
+    ].join('\n'),
+  });
+  expect(result?.props).toMatchObject([
+    { name: 'autoSize', description: 'Use `true|false` or an object', type: 'boolean|object', default: 'false' },
+    { name: 'onStep', type: "`(value: number, info: { type: 'up' | 'down' }) => void`", default: '-', since: '4.7.0' },
+    { name: 'animated', description: 'Only for `tabPosition="top" | "bottom"`', type: 'boolean | object', default: 'false' },
+    { name: 'mode', description: '`a|b`', type: '`time|date|month`', default: '`time`' },
+  ]);
+  expect(result?.props[2]).not.toHaveProperty('since');
+});
+
 it('keeps the Color API separate from ColorPicker props', () => {
   const result = parsePropsFromDoc({
     name: 'ColorPicker',
@@ -60,6 +93,38 @@ it('keeps the Color API separate from ColorPicker props', () => {
   });
   expect(result?.props).toEqual([]);
   expect(result?.subComponentProps['ColorPicker.Color']).toMatchObject([{ name: 'toHex' }]);
+});
+
+it('assigns the old Cascader showSearch table to its introductory paragraph', () => {
+  const result = parsePropsFromDoc({
+    name: 'Cascader',
+    doc: `## API
+| Property | Type |
+| --- | --- |
+| showSearch | boolean or object |
+
+Fields in \`showSearch\`:
+
+| Property | Description | Type |
+| --- | --- | --- |
+| limit | Set the count of filtered items | number |
+
+### Option
+| Property | Type |
+| --- | --- |
+| value | string |`,
+    docZh: `## API
+\`showSearch\` 为对象时，其中的字段：
+
+| 参数 | 说明 | 类型 |
+| --- | --- | --- |
+| limit | 搜索结果展示数量 | number |`,
+  });
+  expect(result?.props).toMatchObject([{ name: 'showSearch' }]);
+  expect(result?.subComponentProps['Cascader.showSearch']).toMatchObject([
+    { name: 'limit', type: 'number', descriptionZh: '搜索结果展示数量' },
+  ]);
+  expect(result?.subComponentProps['Cascader.Option']).toMatchObject([{ name: 'value' }]);
 });
 
 it('keeps scrollTo argument shapes out of the Listy ref members', () => {

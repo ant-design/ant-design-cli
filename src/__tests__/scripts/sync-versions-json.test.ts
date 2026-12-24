@@ -135,6 +135,41 @@ describe('snapshot sync', () => {
     expect(readdirSync(dataDir).sort()).toEqual(['v4.1.1.json', 'v4.2.1.json', 'versions.json']);
   });
 
+  it.each([false, true])('recovers after an index rename fails (primary rollback blocked: %s)', (blocked) => {
+    const original = JSON.stringify({ v4: { '4.1': '4.1.1' } });
+    const primary = join(dataDir, 'v4.json');
+    const previous = join(dataDir, 'v4.1.1.json');
+    const stage = join(dataDir, '.sync-stage');
+    const backup = join(stage, 'backup', 'v4.json');
+    writeFileSync(index, original);
+    writeFileSync(primary, snapshot('4.1.1'));
+    writeFileSync(previous, snapshot('4.1.1'));
+    vi.mocked(execFileSync).mockImplementation((cmd, args = []) => {
+      if (cmd === process.execPath) {
+        const file = args.at(-1)!;
+        writeFileSync(file, snapshot(basename(file, '.json').slice(1)) + '\n');
+      }
+      return '';
+    });
+    const rename = fs.renameSync;
+    const hook = vi.spyOn(fs, 'renameSync').mockImplementation((from, to) => {
+      if (to === index) throw new Error('index replacement failed');
+      if (blocked && from === backup) throw new Error('restore blocked');
+      rename(from, to);
+    });
+    try {
+      const sync = () => syncSnapshots(repo, dataDir, new Map([[4, ['4.1.1', '4.2.0']]]), { force: true });
+      expect(sync).toThrow(blocked ? /rollback failed.*backup/i : /index replacement failed/);
+    } finally {
+      hook.mockRestore();
+    }
+    expect(readFileSync(index, 'utf8')).toBe(original);
+    expect(readFileSync(previous, 'utf8')).toBe(snapshot('4.1.1'));
+    expect(existsSync(join(dataDir, 'v4.2.0.json'))).toBe(false);
+    expect(readFileSync(blocked ? backup : primary, 'utf8')).toBe(snapshot('4.1.1'));
+    expect(existsSync(stage)).toBe(blocked);
+  });
+
   it('refreshes assets and repairs a stale primary without extracting a cached tag again', () => {
     writeFileSync(index, JSON.stringify({ v3: { '3.26': '3.26.20' } }));
     writeFileSync(join(dataDir, 'v3.26.20.json'), snapshot('3.26.20'));

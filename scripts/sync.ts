@@ -168,6 +168,7 @@ export function syncSnapshots(
   const pending = (name: string) => path.join(stage, name);
   const existing = (name: string) => path.join(dataDir, name);
   const stagedOrExisting = (name: string) => fs.existsSync(pending(name)) ? pending(name) : existing(name);
+  let keepStage = false;
 
   try {
     const index = readVersionsIndex(dataDir);
@@ -228,10 +229,44 @@ export function syncSnapshots(
       }
     }
 
-    // Keep the old index and all its files readable until every snapshot is ready.
+    // Back up every replacement before publishing anything. The index is committed last.
     const files = fs.readdirSync(stage);
     fs.writeFileSync(pending('versions.json'), JSON.stringify(index, null, 2) + '\n');
-    for (const name of [...files, 'versions.json']) fs.renameSync(pending(name), existing(name));
+    const backupDir = pending('backup');
+    fs.mkdirSync(backupDir);
+    const backups = new Map<string, string>();
+    for (const name of files) {
+      if (!fs.existsSync(existing(name))) continue;
+      const backup = path.join(backupDir, name);
+      fs.copyFileSync(existing(name), backup, fs.constants.COPYFILE_FICLONE);
+      backups.set(name, backup);
+    }
+
+    const published: string[] = [];
+    try {
+      for (const name of files) {
+        fs.renameSync(pending(name), existing(name));
+        published.push(name);
+      }
+      fs.renameSync(pending('versions.json'), existing('versions.json'));
+    } catch (error) {
+      const failures: unknown[] = [];
+      for (const name of published.reverse()) {
+        try {
+          const backup = backups.get(name);
+          if (backup) fs.renameSync(backup, existing(name));
+          else fs.unlinkSync(existing(name));
+        } catch (restoreError) {
+          failures.push(restoreError);
+        }
+      }
+      if (failures.length) {
+        keepStage = true;
+        throw new AggregateError([error, ...failures],
+          `Snapshot rollback failed. Recover from ${backupDir} before removing ${stage}.`);
+      }
+      throw error;
+    }
 
     for (const name of fs.readdirSync(dataDir)) {
       const match = name.match(/^v(\d+)\.\d+\.\d+\.json$/);
@@ -241,7 +276,7 @@ export function syncSnapshots(
       }
     }
   } finally {
-    fs.rmSync(stage, { recursive: true, force: true });
+    if (!keepStage) fs.rmSync(stage, { recursive: true, force: true });
   }
 }
 

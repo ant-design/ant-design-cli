@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
 import { parseFrontMatter } from '../utils/frontMatter.js';
-import { parsePropsFromDoc, type PropsExtractResult } from './api-doc.js';
+import { mergeProps, mergeSharedProps, parseApiSections, parsePropsFromDoc, type PropsExtractResult } from './api-doc.js';
 
 function isSharedPropsEmbed(src: string): boolean {
   return /^sharedProps(?:\.[^.]+)*\.md$/i.test(path.basename(src));
@@ -79,11 +79,40 @@ export function extractProps(antdDir: string, dirName: string, componentName: st
   const enPath = path.join(antdDir, 'components', dirName, 'index.en-US.md');
   const zhPath = path.join(antdDir, 'components', dirName, 'index.zh-CN.md');
 
+  const doc = readMarkdownWithEmbeds(enPath, antdDir);
   const api = parsePropsFromDoc({
     name: componentName,
-    doc: readMarkdownWithEmbeds(enPath, antdDir),
+    doc,
     docZh: readMarkdownWithEmbeds(zhPath, antdDir),
   }) ?? { props: [], subComponentProps: {} };
+
+  // Before dumi embeds, these docs linked to Tooltip's Common API table.
+  if (['Popover', 'Popconfirm'].includes(componentName) && /\/components\/tooltip\/#api\)/i.test(doc)) {
+    const shared = (lang: 'en' | 'zh') => {
+      const file = lang === 'en' ? 'index.en-US.md' : 'index.zh-CN.md';
+      const source = readMarkdownWithEmbeds(path.join(antdDir, 'components', 'tooltip', file), antdDir);
+      return parseApiSections(source, lang, 'Tooltip').get('Common API') ?? [];
+    };
+    api.props = mergeSharedProps(api.props, mergeProps(shared('en'), shared('zh')));
+  }
+
+  // Popconfirm overrides the trigger default in Tooltip's shared table.
+  if (componentName === 'Popconfirm') {
+    const trigger = api.props.find(p => p.name === 'trigger');
+    if (trigger?.default === '`hover`') trigger.default = '`click`';
+  }
+
+  // In 5.5.0 both languages put the object half of the union in the default column.
+  if (componentName === 'ColorPicker') {
+    const arrow = api.props.find(p => p.name === 'arrow' && p.default === '`{ pointAtCenter: boolean }`');
+    if (arrow) {
+      const declaration = publicProps(path.dirname(enPath), 'arrow?').get('ColorPickerProps.arrow');
+      if (declaration?.type === 'boolean | { pointAtCenter: boolean }') {
+        arrow.type = '`' + declaration.type + '`';
+        arrow.default = '`true`';
+      }
+    }
+  }
 
   // antd#59110. Prefer the official API table as soon as it includes this public prop.
   if (componentName === 'Slider' && !api.props.some(p => p.name === 'ariaDescribedByForHandle')) {
@@ -111,6 +140,23 @@ const legacyGlobalIcons = [
 
 export function extractComponentApis(antdDir: string, dirs: Map<string, string>) {
   const apis = new Map(Array.from(dirs, ([name, dir]) => [name, extractProps(antdDir, dir, name)]));
+  // Shared props shipped in 5.23.0 but only appeared in the common table in 5.28.1.
+  const tooltip = apis.get('Tooltip');
+  if (tooltip && !tooltip.props.some(p => p.name === 'classNames')) {
+    const declarations = publicProps(path.join(antdDir, 'components', dirs.get('Tooltip')!), 'classNames?');
+    for (const [name, type, field] of [['classNames', 'string', 'class'], ['styles', 'CSSProperties', 'style']]) {
+      if (!declarations.has(`AbstractTooltipProps.${name}`)) continue;
+      for (const component of ['Tooltip', 'Popover', 'Popconfirm']) {
+        const api = apis.get(component);
+        if (api && !api.props.some(p => p.name === name)) {
+          api.props.push({
+            name, type: `[Record<SemanticDOM, ${type}>](#semantic-dom)`, since: '5.23.0', default: '-',
+            description: `Semantic DOM ${field}`, descriptionZh: `语义化结构 ${field}`,
+          });
+        }
+      }
+    }
+  }
   const config = apis.get('ConfigProvider')?.subComponentProps['ConfigProvider.Component Config'];
   if (!config) return apis;
 

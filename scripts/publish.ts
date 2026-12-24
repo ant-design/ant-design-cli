@@ -5,10 +5,11 @@
  */
 
 import { execFileSync, execSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
-import os from 'node:os';
-import { join, resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+import semver from 'semver';
 import { extractReleaseNotes } from './extract-changelog.js';
 import { getErrorText, isNpmPackageNotFoundError } from './utils/npm-errors.js';
 
@@ -132,7 +133,28 @@ function githubReleaseExists(version: string): boolean {
   }
 }
 
+function createRelease(version: string, notes: string, recovery = false) {
+  const tag = `v${version}`;
+  const args = ['release', 'create', tag, '--title', tag, '--verify-tag', '--notes-file', '-'];
+  if (recovery) args.push('--latest=false');
+  execFileSync('gh', args, { input: notes, stdio: ['pipe', 'inherit', 'inherit'] });
+}
+
+export async function recoverRelease(version: string, changelog: string) {
+  if (semver.valid(version) !== version) throw new Error(`Invalid release version: ${version}`);
+  if (githubReleaseExists(version)) return;
+  if (!gitTagExists(version)) throw new Error(`Missing remote tag v${version}`);
+  const notes = extractReleaseNotes(changelog, version);
+  await waitForNpmPublication(version);
+  createRelease(version, notes, true);
+}
+
 async function main() {
+  const { values } = parseArgs({ options: { 'recover-release': { type: 'string' } } });
+  if (values['recover-release'] !== undefined) {
+    return recoverRelease(values['recover-release'], readFileSync('CHANGELOG.md', 'utf-8'));
+  }
+
   // Get CLI version from v6.json (antd v6 version as CLI version)
   const v6Data = JSON.parse(readFileSync('data/v6.json', 'utf-8'));
   const cliVersion = v6Data.version;
@@ -200,9 +222,7 @@ async function main() {
       console.log(`Waiting for @ant-design/cli@${cliVersion} and its tarball on npm`);
       await waitForNpmPublication(cliVersion);
     } else if (step === 'release') {
-      const releaseNotesPath = join(os.tmpdir(), `release-notes-${Date.now()}.md`);
-      writeFileSync(releaseNotesPath, releaseNotes);
-      run(`gh release create "v${cliVersion}" --title "v${cliVersion}" --notes-file "${releaseNotesPath}"`, { stdio: 'inherit' });
+      createRelease(cliVersion, releaseNotes);
     }
   }
 

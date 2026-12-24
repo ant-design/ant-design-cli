@@ -51,6 +51,25 @@ describe('API table cells', () => {
 });
 
 describe('extractProps', () => {
+  it('follows legacy Tooltip API links without inheriting Tooltip-only rows', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'antd-cli-common-'));
+    tempDirs.push(root);
+    const dirs = new Map([['Tooltip', 'tooltip'], ['Popover', 'popover'], ['Popconfirm', 'popconfirm']]);
+    const table = (name: string) => `| Property | Type |\n| --- | --- |\n| ${name} | boolean |`;
+    for (const [name, folder] of dirs) {
+      const dir = path.join(root, 'components', folder);
+      fs.mkdirSync(dir, { recursive: true });
+      const body = name === 'Tooltip'
+        ? `${table('title')}\n\n### Common API\n\n${table('open')}`
+        : `${table('content')}\n\nConsult [Tooltip](/components/tooltip/#API).`;
+      fs.writeFileSync(path.join(dir, 'index.en-US.md'), `## API\n\n${body}`);
+    }
+    const apis = extractComponentApis(root, dirs);
+    for (const name of ['Popover', 'Popconfirm']) {
+      expect(apis.get(name)!.props.map(p => p.name)).toEqual(['content', 'open']);
+    }
+  });
+
   it('expands common props, fills missing fields, and preserves specific duplicates', () => {
     const antdDir = fs.mkdtempSync(path.join(os.tmpdir(), 'antd-cli-props-'));
     tempDirs.push(antdDir);

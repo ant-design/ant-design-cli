@@ -9,9 +9,29 @@ describe('patch-level API history', () => {
     ['Badge', '5.8.4', '5.8.5'],
     ['ConfigProvider', '5.25.1', '5.25.2'],
     ['Input', '5.14.0', '5.14.1'],
-  ])('ignores documentation-only changes to %s headings and semantic slots', async (name, from, to) => {
+    ['Rate', '6.3.5', '6.3.6'],
+    ['Flex', '6.3.5', '6.3.6'],
+  ])('ignores documentation-only changes to %s between %s and %s', async (name, from, to) => {
     const diff = JSON.parse(await run('changelog', from, to, name, '--format', 'json'));
     expect(diff.diffs).toEqual([]);
+  });
+
+  it('preserves historical types and defaults across unescaped pipes in inline code', async () => {
+    const info = JSON.parse(await run('info', 'InputNumber', '--version', '4.7.2', '--format', 'json'));
+    expect(info.props).toContainEqual(expect.objectContaining({
+      name: 'onStep', type: expect.stringContaining("'up' | 'down'"), default: '-',
+    }));
+  });
+
+  it('includes the TabItem fields when items first shipped', async () => {
+    const info = JSON.parse(await run('info', 'Tabs', '--version', '4.23.0', '--format', 'json'));
+    expect(info.props).toContainEqual(expect.objectContaining({ name: 'items', since: '4.23.0' }));
+    expect(info.subComponentProps['Tabs.TabItem']).toContainEqual(expect.objectContaining({ name: 'label' }));
+  });
+
+  it('resolves linked Tooltip props with the Popconfirm trigger default', async () => {
+    const info = JSON.parse(await run('info', 'Popconfirm', '--version', '5.20.0', '--format', 'json'));
+    expect(info.props).toContainEqual(expect.objectContaining({ name: 'trigger', default: '`click`' }));
   });
 
   it('reports global settings when first supported, even before they had dedicated columns', async () => {
