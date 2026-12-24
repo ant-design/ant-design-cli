@@ -1,0 +1,19 @@
+package-lock.json
+  s_15a66ce156eab5::t_83d1b15bc2b361 1762-1764,1769,1783-1784,1793-1795,1801-1802,1811-1813,1817,1838-1840,1851-1853,1857,1865-1867,1871-1872,1881-1883,1891-1893,1897,2031-2033,2038,2041,2043,2056-2058,3105-3107,6096-6098,6102-6108,6136-6141,6287-6289
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "fe3e3daf15b112e4c4f0536108cf2d463cd9cd23",
+  "prompts": {},
+  "sessions": {
+    "s_15a66ce156eab5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a20b-4b40-7bd2-bd9f-04bd831cd8be",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  }
+}
