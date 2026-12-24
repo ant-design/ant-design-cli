@@ -21,8 +21,9 @@ function versionsEquivalent(a: string, b: string): boolean {
 }
 
 function colorizeStderrWarning(message: string): string {
+  if (process.env.NO_COLOR) return message;
   const useColor = (process.env.FORCE_COLOR && process.env.FORCE_COLOR !== '0')
-    || (!process.env.NO_COLOR && process.stderr.isTTY && process.env.TERM !== 'dumb');
+    || (process.stderr.isTTY && process.env.TERM !== 'dumb');
   if (!useColor) return message;
 
   const text = message.endsWith('\n') ? message.slice(0, -1) : message;
