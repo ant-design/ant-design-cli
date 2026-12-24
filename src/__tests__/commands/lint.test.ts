@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { chmodSync, writeFileSync, mkdirSync, rmSync, symlinkSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { getDeprecatedComponents, realpathOrResolve, type LintIssue } from '../../commands/lint.js';
 import { run, runCLI } from '../helper.js';
@@ -156,15 +156,18 @@ const App = () => (
     const tmpDir = join(__dirname, '__tmp_lint_multiple_paths__');
     try {
       mkdirSync(tmpDir, { recursive: true });
-      const fileA = join(tmpDir, 'a.tsx');
+      const fileA = relative(process.cwd(), join(tmpDir, 'a.tsx'));
       const fileB = join(tmpDir, 'b.tsx');
       writeFileSync(fileA, `import { Image } from 'antd';\nconst App = () => <Image src="a.png" />;\n`);
       writeFileSync(fileB, `import { Button } from 'antd';\nconst App = () => <Button ghost type="link" />;\n`);
 
-      const result = await runCLI('lint', fileA, fileB, '--format', 'json');
+      const single = JSON.parse(await run('lint', fileA, '--format', 'json'));
+      expect(single.issues[0].file).toBe(fileA);
+      const result = await runCLI('lint', fileA, fileB, resolve(fileA), '--format', 'json');
       expect(result.exitCode).toBe(0);
       const data = JSON.parse(result.stdout);
 
+      expect(data.issues).toHaveLength(2);
       expect(data.issues.some((i: LintIssue) => i.file === fileA && i.rule === 'a11y')).toBe(true);
       expect(data.issues.some((i: LintIssue) => i.file === fileB && i.rule === 'usage')).toBe(true);
     } finally {
@@ -181,6 +184,13 @@ const App = () => (
     expect(result.exitCode).toBe(1);
     expect(result.stderr).toContain('Lint target not found');
     expect(result.stderr).not.toContain('at ');
+
+    const json = await runCLI('lint', __filename, missing, '--format', 'json');
+    expect(json.exitCode).toBe(1);
+    expect(json.stdout).toBe('');
+    expect(JSON.parse(json.stderr)).toMatchObject({
+      error: true, code: 'INVALID_ARGUMENT', message: expect.stringContaining(missing),
+    });
   });
 
   it.skipIf(process.platform === 'win32')('should dedupe symlink and real path targets via realpath', async () => {
@@ -314,6 +324,30 @@ const App = () => (
     );
     const data = JSON.parse(out);
     expect(data.issues.some((i: LintIssue) => i.rule === 'usage')).toBe(true);
+  });
+
+  it('limits Git scans to overlapping targets without losing Unicode paths', async () => {
+    const dir = gitFixture('multiple-paths');
+    try {
+      const src = join(dir, 'src');
+      mkdirSync(src);
+      const files = [join(src, '组件.tsx'), join(dir, '[id].tsx'), join(dir, 'i.tsx')];
+      for (const file of files) writeFileSync(file, '');
+      execFileSync('git', ['add', '.'], { cwd: dir });
+      execFileSync('git', ['commit', '-qm', 'initial'], { cwd: dir });
+      for (const file of files) writeFileSync(file, `import { Button } from 'antd';\nconst App = () => <Button ghost type="link" />;\n`);
+      execFileSync('git', ['add', '.'], { cwd: dir });
+
+      for (const mode of [['--diff', 'HEAD'], ['--staged']]) {
+        const data = JSON.parse(await run('lint', src, files[0], files[1], ...mode, '--format', 'json'));
+        expect(data.issues.map((issue: LintIssue) => issue.file)).toEqual(files.slice(0, 2));
+      }
+      rmSync(files[1]);
+      const staged = JSON.parse(await run('lint', src, files[1], '--staged', '--format', 'json'));
+      expect(staged.issues.map((issue: LintIssue) => issue.file)).toEqual(files.slice(0, 2));
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('should lint only files changed from the diff base with --diff', async () => {
@@ -469,6 +503,24 @@ const App = () => (
 
       expect(data.summary.total).toBe(1);
       expect(data.issues[0].file).toBe(join(dir, 'staged.tsx'));
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it.skipIf(process.platform === 'win32')('keeps distinct staged files when worktree targets become aliases', async () => {
+    const dir = gitFixture('staged-alias');
+    try {
+      const a = join(dir, 'a.tsx');
+      const b = join(dir, 'b.tsx');
+      writeFileSync(a, `import { Image } from 'antd'; const App = () => <Image src="a.png" />;`);
+      writeFileSync(b, `import { Button } from 'antd'; const App = () => <Button ghost type="link" />;`);
+      execFileSync('git', ['add', '.'], { cwd: dir });
+      rmSync(b);
+      symlinkSync(a, b);
+
+      const data = JSON.parse(await run('lint', a, b, dir, '--staged', '--format', 'json'));
+      expect(data.issues).toMatchObject([{ file: a, rule: 'a11y' }, { file: b, rule: 'usage' }]);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
