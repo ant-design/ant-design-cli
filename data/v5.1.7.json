@@ -10350,6 +10350,129 @@
           "default": "-",
           "description": "A callback of confirmation",
           "descriptionZh": "点击确认的回调"
+        },
+        {
+          "name": "align",
+          "type": "object",
+          "default": "-",
+          "description": "This value will be merged into placement's config, please refer to the settings [rc-tooltip](https://github.com/react-component/tooltip)",
+          "descriptionZh": "该值将合并到 placement 的配置中，设置参考 [rc-tooltip](https://github.com/react-component/tooltip)"
+        },
+        {
+          "name": "arrowPointAtCenter",
+          "type": "boolean",
+          "default": "false",
+          "description": "Whether the arrow is pointed at the center of target",
+          "descriptionZh": "箭头是否指向目标元素中心"
+        },
+        {
+          "name": "autoAdjustOverflow",
+          "type": "boolean",
+          "default": "true",
+          "description": "Whether to adjust popup placement automatically when popup is off screen",
+          "descriptionZh": "气泡被遮挡时自动调整位置"
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "-",
+          "description": "The background color",
+          "since": "4.3.0",
+          "descriptionZh": "背景颜色"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "default": "false",
+          "description": "Whether the floating tooltip card is open by default",
+          "since": "4.23.0",
+          "descriptionZh": "默认是否显隐"
+        },
+        {
+          "name": "destroyTooltipOnHide",
+          "type": "boolean | { keepParent?: boolean }",
+          "default": "false",
+          "description": "Whether destroy tooltip when hidden, parent container of tooltip will be destroyed when `keepParent` is false",
+          "descriptionZh": "关闭后是否销毁 Tooltip，当 `keepParent` 为 `false` 时销毁父容器"
+        },
+        {
+          "name": "getPopupContainer",
+          "type": "(triggerNode: HTMLElement) => HTMLElement",
+          "default": "() => document.body",
+          "description": "The DOM container of the tip, the default behavior is to create a `div` element in `body`",
+          "descriptionZh": "浮层渲染父节点，默认渲染到 body 上"
+        },
+        {
+          "name": "mouseEnterDelay",
+          "type": "number",
+          "default": "0.1",
+          "description": "Delay in seconds, before tooltip is shown on mouse enter",
+          "descriptionZh": "鼠标移入后延时多少才显示 Tooltip，单位：秒"
+        },
+        {
+          "name": "mouseLeaveDelay",
+          "type": "number",
+          "default": "0.1",
+          "description": "Delay in seconds, before tooltip is hidden on mouse leave",
+          "descriptionZh": "鼠标移出后延时多少才隐藏 Tooltip，单位：秒"
+        },
+        {
+          "name": "overlayClassName",
+          "type": "string",
+          "default": "-",
+          "description": "Class name of the tooltip card",
+          "descriptionZh": "卡片类名"
+        },
+        {
+          "name": "overlayStyle",
+          "type": "object",
+          "default": "-",
+          "description": "Style of the tooltip card",
+          "descriptionZh": "卡片样式"
+        },
+        {
+          "name": "overlayInnerStyle",
+          "type": "object",
+          "default": "-",
+          "description": "Style of the tooltip inner content",
+          "descriptionZh": "卡片内容区域的样式对象"
+        },
+        {
+          "name": "placement",
+          "type": "string",
+          "default": "`top`",
+          "description": "The position of the tooltip relative to the target, which can be one of `top` `left` `right` `bottom` `topLeft` `topRight` `bottomLeft` `bottomRight` `leftTop` `leftBottom` `rightTop` `rightBottom`",
+          "descriptionZh": "气泡框位置，可选 `top` `left` `right` `bottom` `topLeft` `topRight` `bottomLeft` `bottomRight` `leftTop` `leftBottom` `rightTop` `rightBottom`"
+        },
+        {
+          "name": "trigger",
+          "type": "`hover` | `focus` | `click` | `contextMenu` | Array<string>",
+          "default": "`click`",
+          "description": "Tooltip trigger mode. Could be multiple by passing an array",
+          "descriptionZh": "触发行为，可选 `hover` | `focus` | `click` | `contextMenu`，可使用数组设置多个触发行为"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "description": "Whether the floating tooltip card is open or not. Use `visible` under 4.23.0 ([why?](/docs/react/faq#why-open))",
+          "since": "4.23.0",
+          "descriptionZh": "用于手动控制浮层显隐，小于 4.23.0 使用 `visible`（[为什么?](/docs/react/faq#弹层类组件为什么要统一至-open-属性)）"
+        },
+        {
+          "name": "zIndex",
+          "type": "number",
+          "default": "-",
+          "description": "Config `z-index` of Tooltip",
+          "descriptionZh": "设置 Tooltip 的 `z-index`"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "default": "-",
+          "description": "Callback executed when visibility of the tooltip card is changed",
+          "since": "4.23.0",
+          "descriptionZh": "显示隐藏的回调"
         }
       ],
       "demos": [
@@ -10416,6 +10539,18 @@
       "doc": "\nA simple and compact confirmation dialog of an action.\n\n## When To Use\n\nA simple and compact dialog used for asking for user confirmation.\n\nThe difference with the `confirm` modal dialog is that it's more lightweight than the static popped full-screen confirm modal.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">Basic</code>\n<code src=\"./demo/locale.tsx\">Locale text</code>\n<code src=\"./demo/placement.tsx\">Placement</code>\n<code src=\"./demo/dynamic-trigger.tsx\">Conditional trigger</code>\n<code src=\"./demo/icon.tsx\">Customize icon</code>\n<code src=\"./demo/async.tsx\">Asynchronously close</code>\n<code src=\"./demo/promise.tsx\">Asynchronously close on Promise</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/wireframe.tsx\" debug>Wireframe</code>\n\n## API\n\n| Param | Description | Type | Default value | Version |\n| --- | --- | --- | --- | --- |\n| cancelButtonProps | The cancel button props | [ButtonProps](/components/button/#api) | - | |\n| cancelText | The text of the Cancel button | string | `Cancel` | |\n| disabled | Whether show popconfirm when click its childrenNode | boolean | false | |\n| icon | Customize icon of confirmation | ReactNode | &lt;ExclamationCircle /> | |\n| okButtonProps | The ok button props | [ButtonProps](/components/button/#api) | - | |\n| okText | The text of the Confirm button | string | `OK` | |\n| okType | Button `type` of the Confirm button | string | `primary` | |\n| showCancel | Show cancel button | boolean | true | 4.18.0 |\n| title | The title of the confirmation box | ReactNode \\| () => ReactNode | - | |\n| description | The description of the confirmation box title | ReactNode \\| () => ReactNode | - | 5.1.0 |\n| onCancel | A callback of cancel | function(e) | - | |\n| onConfirm | A callback of confirmation | function(e) | - | |\n\nConsult [Tooltip's documentation](/components/tooltip/#api) to find more APIs.\n\n## Note\n\nPlease ensure that the child node of `Popconfirm` accepts `onMouseEnter`, `onMouseLeave`, `onFocus`, `onClick` events.\n",
       "docZh": "\n点击元素，弹出气泡式的确认框。\n\n## 何时使用\n\n目标元素的操作需要用户进一步的确认时，在目标元素附近弹出浮层提示，询问用户。\n\n和 `confirm` 弹出的全屏居中模态对话框相比，交互形式更轻量。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本</code>\n<code src=\"./demo/locale.tsx\">国际化</code>\n<code src=\"./demo/placement.tsx\">位置</code>\n<code src=\"./demo/dynamic-trigger.tsx\">条件触发</code>\n<code src=\"./demo/icon.tsx\">自定义 Icon 图标</code>\n<code src=\"./demo/async.tsx\">异步关闭</code>\n<code src=\"./demo/promise.tsx\">基于 Promise 的异步关闭</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/wireframe.tsx\" debug>线框风格</code>\n\n## API\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| cancelButtonProps | cancel 按钮 props | [ButtonProps](/components/button-cn#api) | - | |\n| cancelText | 取消按钮文字 | string | `取消` | |\n| disabled | 阻止点击 Popconfirm 子元素时弹出确认框 | boolean | false | |\n| icon | 自定义弹出气泡 Icon 图标 | ReactNode | &lt;ExclamationCircle /> | |\n| okButtonProps | ok 按钮 props | [ButtonProps](/components/button-cn#api) | - | |\n| okText | 确认按钮文字 | string | `确定` | |\n| okType | 确认按钮类型 | string | `primary` | |\n| showCancel | 是否显示取消按钮 | boolean | true | 4.18.0 |\n| title | 确认框标题 | ReactNode \\| () => ReactNode | - | |\n| description | 确认内容的详细描述 | ReactNode \\| () => ReactNode | - | 5.1.0 |\n| onCancel | 点击取消的回调 | function(e) | - | |\n| onConfirm | 点击确认的回调 | function(e) | - | |\n\n更多属性请参考 [Tooltip](/components/tooltip-cn/#api)。\n\n## 注意\n\n请确保 `Popconfirm` 的子元素能接受 `onMouseEnter`、`onMouseLeave`、`onFocus`、`onClick` 事件。\n",
       "apiHistory": {
+        "5.1.2": {
+          "Popconfirm": [
+            {
+              "name": "open",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the floating tooltip card is open or not. Use `visible` under 4.23.0 ([why?](/docs/react/faq#why-open))",
+              "since": "4.23.0",
+              "descriptionZh": "用于手动控制浮层显隐，小于 4.23.0 使用 `visible`（[为什么?](/docs/react/faq#why-open)）"
+            }
+          ]
+        },
         "5.1.0": {
           "Popconfirm": [
             {
@@ -10456,6 +10591,129 @@
           "default": "-",
           "description": "Title of the card",
           "descriptionZh": "卡片标题"
+        },
+        {
+          "name": "align",
+          "type": "object",
+          "default": "-",
+          "description": "This value will be merged into placement's config, please refer to the settings [rc-tooltip](https://github.com/react-component/tooltip)",
+          "descriptionZh": "该值将合并到 placement 的配置中，设置参考 [rc-tooltip](https://github.com/react-component/tooltip)"
+        },
+        {
+          "name": "arrowPointAtCenter",
+          "type": "boolean",
+          "default": "false",
+          "description": "Whether the arrow is pointed at the center of target",
+          "descriptionZh": "箭头是否指向目标元素中心"
+        },
+        {
+          "name": "autoAdjustOverflow",
+          "type": "boolean",
+          "default": "true",
+          "description": "Whether to adjust popup placement automatically when popup is off screen",
+          "descriptionZh": "气泡被遮挡时自动调整位置"
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "-",
+          "description": "The background color",
+          "since": "4.3.0",
+          "descriptionZh": "背景颜色"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "default": "false",
+          "description": "Whether the floating tooltip card is open by default",
+          "since": "4.23.0",
+          "descriptionZh": "默认是否显隐"
+        },
+        {
+          "name": "destroyTooltipOnHide",
+          "type": "boolean | { keepParent?: boolean }",
+          "default": "false",
+          "description": "Whether destroy tooltip when hidden, parent container of tooltip will be destroyed when `keepParent` is false",
+          "descriptionZh": "关闭后是否销毁 Tooltip，当 `keepParent` 为 `false` 时销毁父容器"
+        },
+        {
+          "name": "getPopupContainer",
+          "type": "(triggerNode: HTMLElement) => HTMLElement",
+          "default": "() => document.body",
+          "description": "The DOM container of the tip, the default behavior is to create a `div` element in `body`",
+          "descriptionZh": "浮层渲染父节点，默认渲染到 body 上"
+        },
+        {
+          "name": "mouseEnterDelay",
+          "type": "number",
+          "default": "0.1",
+          "description": "Delay in seconds, before tooltip is shown on mouse enter",
+          "descriptionZh": "鼠标移入后延时多少才显示 Tooltip，单位：秒"
+        },
+        {
+          "name": "mouseLeaveDelay",
+          "type": "number",
+          "default": "0.1",
+          "description": "Delay in seconds, before tooltip is hidden on mouse leave",
+          "descriptionZh": "鼠标移出后延时多少才隐藏 Tooltip，单位：秒"
+        },
+        {
+          "name": "overlayClassName",
+          "type": "string",
+          "default": "-",
+          "description": "Class name of the tooltip card",
+          "descriptionZh": "卡片类名"
+        },
+        {
+          "name": "overlayStyle",
+          "type": "object",
+          "default": "-",
+          "description": "Style of the tooltip card",
+          "descriptionZh": "卡片样式"
+        },
+        {
+          "name": "overlayInnerStyle",
+          "type": "object",
+          "default": "-",
+          "description": "Style of the tooltip inner content",
+          "descriptionZh": "卡片内容区域的样式对象"
+        },
+        {
+          "name": "placement",
+          "type": "string",
+          "default": "`top`",
+          "description": "The position of the tooltip relative to the target, which can be one of `top` `left` `right` `bottom` `topLeft` `topRight` `bottomLeft` `bottomRight` `leftTop` `leftBottom` `rightTop` `rightBottom`",
+          "descriptionZh": "气泡框位置，可选 `top` `left` `right` `bottom` `topLeft` `topRight` `bottomLeft` `bottomRight` `leftTop` `leftBottom` `rightTop` `rightBottom`"
+        },
+        {
+          "name": "trigger",
+          "type": "`hover` | `focus` | `click` | `contextMenu` | Array<string>",
+          "default": "`hover`",
+          "description": "Tooltip trigger mode. Could be multiple by passing an array",
+          "descriptionZh": "触发行为，可选 `hover` | `focus` | `click` | `contextMenu`，可使用数组设置多个触发行为"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "description": "Whether the floating tooltip card is open or not. Use `visible` under 4.23.0 ([why?](/docs/react/faq#why-open))",
+          "since": "4.23.0",
+          "descriptionZh": "用于手动控制浮层显隐，小于 4.23.0 使用 `visible`（[为什么?](/docs/react/faq#弹层类组件为什么要统一至-open-属性)）"
+        },
+        {
+          "name": "zIndex",
+          "type": "number",
+          "default": "-",
+          "description": "Config `z-index` of Tooltip",
+          "descriptionZh": "设置 Tooltip 的 `z-index`"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "default": "-",
+          "description": "Callback executed when visibility of the tooltip card is changed",
+          "since": "4.23.0",
+          "descriptionZh": "显示隐藏的回调"
         }
       ],
       "demos": [
@@ -10512,7 +10770,21 @@
       "nameZh": "气泡卡片",
       "since": "4.0.0",
       "doc": "\nThe floating card popped by clicking or hovering.\n\n## When To Use\n\nA simple popup menu to provide extra information or operations.\n\nComparing with `Tooltip`, besides information `Popover` card can also provide action elements like links and buttons.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">Basic</code>\n<code src=\"./demo/triggerType.tsx\">Three ways to trigger</code>\n<code src=\"./demo/placement.tsx\">Placement</code>\n<code src=\"./demo/control.tsx\">Controlling the close of the dialog</code>\n<code src=\"./demo/arrow-point-at-center.tsx\">Arrow pointing</code>\n<code src=\"./demo/hover-with-click.tsx\">Hover with click popover</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/wireframe.tsx\" debug>Wireframe</code>\n\n## API\n\n| Param | Description | Type | Default value | Version |\n| ------- | ------------------- | ---------------------------- | ------------- | ------- |\n| content | Content of the card | ReactNode \\| () => ReactNode | - | |\n| title | Title of the card | ReactNode \\| () => ReactNode | - | |\n\nConsult [Tooltip's documentation](/components/tooltip/#api) to find more APIs.\n\n## Note\n\nPlease ensure that the child node of `Popover` accepts `onMouseEnter`, `onMouseLeave`, `onFocus`, `onClick` events.\n",
-      "docZh": "\n点击/鼠标移入元素，弹出气泡式的卡片浮层。\n\n## 何时使用\n\n当目标元素有进一步的描述和相关操作时，可以收纳到卡片中，根据用户的操作行为进行展现。\n\n和 `Tooltip` 的区别是，用户可以对浮层上的元素进行操作，因此它可以承载更复杂的内容，比如链接或按钮等。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本</code>\n<code src=\"./demo/triggerType.tsx\">三种触发方式</code>\n<code src=\"./demo/placement.tsx\">位置</code>\n<code src=\"./demo/control.tsx\">从浮层内关闭</code>\n<code src=\"./demo/arrow-point-at-center.tsx\">箭头指向</code>\n<code src=\"./demo/hover-with-click.tsx\">悬停点击弹出窗口</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/wireframe.tsx\" debug>线框风格</code>\n\n## API\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| ------- | -------- | ---------------------------- | ------ | ---- |\n| content | 卡片内容 | ReactNode \\| () => ReactNode | - | |\n| title | 卡片标题 | ReactNode \\| () => ReactNode | - | |\n\n更多属性请参考 [Tooltip](/components/tooltip-cn/#api)。\n\n## 注意\n\n请确保 `Popover` 的子元素能接受 `onMouseEnter`、`onMouseLeave`、`onFocus`、`onClick` 事件。\n"
+      "docZh": "\n点击/鼠标移入元素，弹出气泡式的卡片浮层。\n\n## 何时使用\n\n当目标元素有进一步的描述和相关操作时，可以收纳到卡片中，根据用户的操作行为进行展现。\n\n和 `Tooltip` 的区别是，用户可以对浮层上的元素进行操作，因此它可以承载更复杂的内容，比如链接或按钮等。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本</code>\n<code src=\"./demo/triggerType.tsx\">三种触发方式</code>\n<code src=\"./demo/placement.tsx\">位置</code>\n<code src=\"./demo/control.tsx\">从浮层内关闭</code>\n<code src=\"./demo/arrow-point-at-center.tsx\">箭头指向</code>\n<code src=\"./demo/hover-with-click.tsx\">悬停点击弹出窗口</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/wireframe.tsx\" debug>线框风格</code>\n\n## API\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| ------- | -------- | ---------------------------- | ------ | ---- |\n| content | 卡片内容 | ReactNode \\| () => ReactNode | - | |\n| title | 卡片标题 | ReactNode \\| () => ReactNode | - | |\n\n更多属性请参考 [Tooltip](/components/tooltip-cn/#api)。\n\n## 注意\n\n请确保 `Popover` 的子元素能接受 `onMouseEnter`、`onMouseLeave`、`onFocus`、`onClick` 事件。\n",
+      "apiHistory": {
+        "5.1.2": {
+          "Popover": [
+            {
+              "name": "open",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the floating tooltip card is open or not. Use `visible` under 4.23.0 ([why?](/docs/react/faq#why-open))",
+              "since": "4.23.0",
+              "descriptionZh": "用于手动控制浮层显隐，小于 4.23.0 使用 `visible`（[为什么?](/docs/react/faq#why-open)）"
+            }
+          ]
+        }
+      }
     },
     {
       "name": "Progress",
@@ -11152,28 +11424,28 @@
       "props": [
         {
           "name": "allowClear",
-          "type": "",
+          "type": "boolean",
           "default": "true",
           "description": "Whether to allow clear when click again",
           "descriptionZh": "是否允许再次点击后清除"
         },
         {
           "name": "allowHalf",
-          "type": "",
+          "type": "boolean",
           "default": "false",
           "description": "Whether to allow semi selection",
           "descriptionZh": "是否允许半选"
         },
         {
           "name": "autoFocus",
-          "type": "",
+          "type": "boolean",
           "default": "false",
           "description": "If get focus when component mounted",
           "descriptionZh": "自动获取焦点"
         },
         {
           "name": "character",
-          "type": "",
+          "type": "ReactNode | (RateProps) => ReactNode",
           "default": "<StarFilled />",
           "description": "The custom character of rate",
           "since": "function(): 4.4.0",
@@ -11181,84 +11453,84 @@
         },
         {
           "name": "className",
-          "type": "",
+          "type": "string",
           "default": "-",
           "description": "The custom class name of rate",
           "descriptionZh": "自定义样式类名"
         },
         {
           "name": "count",
-          "type": "",
+          "type": "number",
           "default": "5",
           "description": "Star count",
           "descriptionZh": "star 总数"
         },
         {
           "name": "defaultValue",
-          "type": "",
+          "type": "number",
           "default": "0",
           "description": "The default value",
           "descriptionZh": "默认值"
         },
         {
           "name": "disabled",
-          "type": "",
+          "type": "boolean",
           "default": "false",
           "description": "If read only, unable to interact",
           "descriptionZh": "只读，无法进行交互"
         },
         {
           "name": "style",
-          "type": "",
+          "type": "CSSProperties",
           "default": "-",
           "description": "The custom style object of rate",
           "descriptionZh": "自定义样式对象"
         },
         {
           "name": "tooltips",
-          "type": "",
+          "type": "string[]",
           "default": "-",
           "description": "Customize tooltip by each character",
           "descriptionZh": "自定义每项的提示信息"
         },
         {
           "name": "value",
-          "type": "",
+          "type": "number",
           "default": "-",
           "description": "The current value",
           "descriptionZh": "当前数，受控值"
         },
         {
           "name": "onBlur",
-          "type": "",
+          "type": "function()",
           "default": "-",
           "description": "Callback when component lose focus",
           "descriptionZh": "失去焦点时的回调"
         },
         {
           "name": "onChange",
-          "type": "",
+          "type": "function(value: number)",
           "default": "-",
           "description": "Callback when select value",
           "descriptionZh": "选择时的回调"
         },
         {
           "name": "onFocus",
-          "type": "",
+          "type": "function()",
           "default": "-",
           "description": "Callback when component get focus",
           "descriptionZh": "获取焦点时的回调"
         },
         {
           "name": "onHoverChange",
-          "type": "",
+          "type": "function(value: number)",
           "default": "-",
           "description": "Callback when hover item",
           "descriptionZh": "鼠标经过时数值变化的回调"
         },
         {
           "name": "onKeyDown",
-          "type": "",
+          "type": "function(event)",
           "default": "-",
           "description": "Callback when keydown on component",
           "descriptionZh": "按键回调"

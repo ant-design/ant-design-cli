@@ -2209,41 +2209,6 @@
           "default": "-",
           "description": "Callback when popup shown or hidden",
           "descriptionZh": "显示/隐藏浮层的回调"
-        },
-        {
-          "name": "filter",
-          "type": "function(inputValue, path): boolean",
-          "default": "-",
-          "description": "The function will receive two arguments, inputValue and option, if the function returns true, the option will be included in the filtered set; Otherwise, it will be excluded",
-          "descriptionZh": "接收 `inputValue` `path` 两个参数，当 `path` 符合筛选条件时，应返回 true，反之则返回 false"
-        },
-        {
-          "name": "limit",
-          "type": "number | false",
-          "default": "50",
-          "description": "Set the count of filtered items",
-          "descriptionZh": "搜索结果展示数量"
-        },
-        {
-          "name": "matchInputWidth",
-          "type": "boolean",
-          "default": "true",
-          "description": "Whether the width of list matches input, ([how it looks](https://github.com/ant-design/ant-design/issues/25779))",
-          "descriptionZh": "搜索结果列表是否与输入框同宽（[效果](https://github.com/ant-design/ant-design/issues/25779)）"
-        },
-        {
-          "name": "render",
-          "type": "function(inputValue, path): ReactNode",
-          "default": "-",
-          "description": "Used to render filtered options",
-          "descriptionZh": "用于渲染 filter 后的选项"
-        },
-        {
-          "name": "sort",
-          "type": "function(a, b, inputValue)",
-          "default": "-",
-          "description": "Used to sort filtered options",
-          "descriptionZh": "用于排序 filter 后的选项"
         }
       ],
       "categoryZh": "数据录入",
@@ -2252,6 +2217,43 @@
       "doc": "\nCascade selection box.\n\n## When To Use\n\n- When you need to select from a set of associated data set. Such as province/city/district, company level, things classification.\n- When selecting from a large data set, with multi-stage classification separated for easy selection.\n- Chooses cascade items in one float layer for better user experience.\n\n## API\n\n```jsx\n<Cascader options={options} onChange={onChange} />\n```\n\n| Property | Description | Type | Default | Version |\n| --- | --- | --- | --- | --- |\n| allowClear | Whether allow clear | boolean | true | |\n| autoFocus | If get focus when component mounted | boolean | false | |\n| bordered | Whether has border style | boolean | true | |\n| changeOnSelect | Change value on each selection if set to true, see above demo for details | boolean | false | |\n| className | The additional css class | string | - | |\n| defaultValue | Initial selected value | string\\[] \\| number\\[] | \\[] | |\n| disabled | Whether disabled select | boolean | false | |\n| displayRender | The render function of displaying selected options | (label, selectedOptions) => ReactNode | label => label.join(`/`) | |\n| expandTrigger | expand current item when click or hover, one of `click` `hover` | string | `click` | |\n| expandIcon | Customize the current item expand icon | ReactNode | - | 4.4.0 |\n| fieldNames | Custom field name for label and value and children | object | { label: `label`, value: `value`, children: `children` } | |\n| getPopupContainer | Parent Node which the selector should be rendered to. Default to `body`. When position issues happen, try to modify it into scrollable content and position it relative. [example](https://codepen.io/afc163/pen/zEjNOy?editors=0010) | function(triggerNode) | () => document.body | |\n| loadData | To load option lazily, and it cannot work with `showSearch` | (selectedOptions) => void | - | |\n| notFoundContent | Specify content to show when no result matches | string | `Not Found` | |\n| options | The data options of cascade | [Option](#Option)[] | - | |\n| placeholder | The input placeholder | string | `Please select` | |\n| popupClassName | The additional className of popup overlay | string | - | |\n| popupPlacement | Use preset popup align config from builtinPlacements：`bottomLeft` `bottomRight` `topLeft` `topRight` | string | `bottomLeft` | |\n| popupVisible | Set visible of cascader popup | boolean | - | |\n| showSearch | Whether show search input in single mode | boolean \\| object | false | |\n| size | The input size | `large` \\| `middle` \\| `small` | - | |\n| style | The additional style | CSSProperties | - | |\n| suffixIcon | The custom suffix icon | ReactNode | - | |\n| value | The selected value | string\\[] \\| number\\[] | - | |\n| dropdownRender | Customize dropdown content | (menus: ReactNode) => ReactNode | - | 4.4.0 |\n| onChange | Callback when finishing cascader select | (value, selectedOptions) => void | - | |\n| onPopupVisibleChange | Callback when popup shown or hidden | (value) => void | - | |\n\nFields in `showSearch`:\n\n| Property | Description | Type | Default | Version |\n| --- | --- | --- | --- | --- |\n| filter | The function will receive two arguments, inputValue and option, if the function returns true, the option will be included in the filtered set; Otherwise, it will be excluded | function(inputValue, path): boolean | - | |\n| limit | Set the count of filtered items | number \\| false | 50 | |\n| matchInputWidth | Whether the width of list matches input, ([how it looks](https://github.com/ant-design/ant-design/issues/25779)) | boolean | true | |\n| render | Used to render filtered options | function(inputValue, path): ReactNode | - | |\n| sort | Used to sort filtered options | function(a, b, inputValue) | - | |\n\n### Option\n\n```typescript\ninterface Option {\n value: string | number;\n label?: React.ReactNode;\n disabled?: boolean;\n children?: Option[];\n}\n```\n\n## Methods\n\n| Name | Description | Version |\n| ------- | ------------ | ------- |\n| blur() | Remove focus | |\n| focus() | Get focus | |\n",
       "docZh": "\n级联选择框。\n\n## 何时使用\n\n- 需要从一组相关联的数据集合进行选择，例如省市区，公司层级，事物分类等。\n- 从一个较大的数据集合中进行选择时，用多级分类进行分隔，方便选择。\n- 比起 Select 组件，可以在同一个浮层中完成选择，有较好的体验。\n\n## API\n\n```jsx\n<Cascader options={options} onChange={onChange} />\n```\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| allowClear | 是否支持清除 | boolean | true | |\n| autoFocus | 自动获取焦点 | boolean | false | |\n| bordered | 是否有边框 | boolean | true | |\n| changeOnSelect | 当此项为 true 时，点选每级菜单选项值都会发生变化，具体见上面的演示 | boolean | false | |\n| className | 自定义类名 | string | - | |\n| defaultValue | 默认的选中项 | string\\[] \\| number\\[] | \\[] | |\n| disabled | 禁用 | boolean | false | |\n| displayRender | 选择后展示的渲染函数 | (label, selectedOptions) => ReactNode | label => label.join(`/`) | |\n| expandTrigger | 次级菜单的展开方式，可选 'click' 和 'hover' | string | `click` | |\n| expandIcon | 自定义次级菜单展开图标 | ReactNode | - | 4.4.0 |\n| fieldNames | 自定义 options 中 label name children 的字段 | object | { label: `label`, value: `value`, children: `children` } | |\n| getPopupContainer | 菜单渲染父节点。默认渲染到 body 上，如果你遇到菜单滚动定位问题，试试修改为滚动的区域，并相对其定位。[示例](https://codepen.io/afc163/pen/zEjNOy?editors=0010) | function(triggerNode) | () => document.body | |\n| loadData | 用于动态加载选项，无法与 `showSearch` 一起使用 | (selectedOptions) => void | - | |\n| notFoundContent | 当下拉列表为空时显示的内容 | string | `Not Found` | |\n| options | 可选项数据源 | [Option](#Option)[] | - | |\n| placeholder | 输入框占位文本 | string | `请选择` | |\n| popupClassName | 自定义浮层类名 | string | - | |\n| popupPlacement | 浮层预设位置：`bottomLeft` `bottomRight` `topLeft` `topRight` | string | `bottomLeft` | |\n| popupVisible | 控制浮层显隐 | boolean | - | |\n| showSearch | 在选择框中显示搜索框 | boolean | false | |\n| size | 输入框大小 | `large` \\| `middle` \\| `small` | - | |\n| style | 自定义样式 | CSSProperties | - | |\n| suffixIcon | 自定义的选择框后缀图标 | ReactNode | - | |\n| value | 指定选中项 | string\\[] \\| number\\[] | - | |\n| dropdownRender | 自定义下拉框内容 | (menus: ReactNode) => ReactNode | - | 4.4.0 |\n| onChange | 选择完成后的回调 | (value, selectedOptions) => void | - | |\n| onPopupVisibleChange | 显示/隐藏浮层的回调 | (value) => void | - | |\n\n`showSearch` 为对象时，其中的字段：\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| filter | 接收 `inputValue` `path` 两个参数，当 `path` 符合筛选条件时，应返回 true，反之则返回 false | function(inputValue, path): boolean | - | |\n| limit | 搜索结果展示数量 | number \\| false | 50 | |\n| matchInputWidth | 搜索结果列表是否与输入框同宽（[效果](https://github.com/ant-design/ant-design/issues/25779)） | boolean | true | |\n| render | 用于渲染 filter 后的选项 | function(inputValue, path): ReactNode | - | |\n| sort | 用于排序 filter 后的选项 | function(a, b, inputValue) | - | |\n\n### Option\n\n```typescript\ninterface Option {\n value: string | number;\n label?: React.ReactNode;\n disabled?: boolean;\n children?: Option[];\n}\n```\n\n## 方法\n\n| 名称 | 描述 | 版本 |\n| ------- | -------- | ---- |\n| blur() | 移除焦点 | |\n| focus() | 获取焦点 | |\n\n> 注意，如果需要获得中国省市区数据，可以参考 [china-division](https://gist.github.com/afc163/7582f35654fd03d5be7009444345ea17)。\n",
       "subComponentProps": {
+        "Cascader.showSearch": [
+          {
+            "name": "filter",
+            "type": "function(inputValue, path): boolean",
+            "default": "-",
+            "description": "The function will receive two arguments, inputValue and option, if the function returns true, the option will be included in the filtered set; Otherwise, it will be excluded",
+            "descriptionZh": "接收 `inputValue` `path` 两个参数，当 `path` 符合筛选条件时，应返回 true，反之则返回 false"
+          },
+          {
+            "name": "limit",
+            "type": "number | false",
+            "default": "50",
+            "description": "Set the count of filtered items",
+            "descriptionZh": "搜索结果展示数量"
+          },
+          {
+            "name": "matchInputWidth",
+            "type": "boolean",
+            "default": "true",
+            "description": "Whether the width of list matches input, ([how it looks](https://github.com/ant-design/ant-design/issues/25779))",
+            "descriptionZh": "搜索结果列表是否与输入框同宽（[效果](https://github.com/ant-design/ant-design/issues/25779)）"
+          },
+          {
+            "name": "render",
+            "type": "function(inputValue, path): ReactNode",
+            "default": "-",
+            "description": "Used to render filtered options",
+            "descriptionZh": "用于渲染 filter 后的选项"
+          },
+          {
+            "name": "sort",
+            "type": "function(a, b, inputValue)",
+            "default": "-",
+            "description": "Used to sort filtered options",
+            "descriptionZh": "用于排序 filter 后的选项"
+          }
+        ],
         "Cascader.Methods": [
           {
             "name": "blur()",
@@ -8821,6 +8823,112 @@
           "default": "false",
           "description": "Whether show popconfirm when click its childrenNode",
           "descriptionZh": "点击 Popconfirm 子元素是否弹出气泡确认框"
+        },
+        {
+          "name": "arrowPointAtCenter",
+          "type": "boolean",
+          "default": "false",
+          "description": "Whether the arrow is pointed at the center of target",
+          "descriptionZh": "箭头是否指向目标元素中心"
+        },
+        {
+          "name": "autoAdjustOverflow",
+          "type": "boolean",
+          "default": "true",
+          "description": "Whether to adjust popup placement automatically when popup is off screen",
+          "descriptionZh": "气泡被遮挡时自动调整位置"
+        },
+        {
+          "name": "defaultVisible",
+          "type": "boolean",
+          "default": "false",
+          "description": "Whether the floating tooltip card is visible by default",
+          "descriptionZh": "默认是否显隐"
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "-",
+          "description": "The background color",
+          "since": "4.3.0",
+          "descriptionZh": "背景颜色"
+        },
+        {
+          "name": "getPopupContainer",
+          "type": "function(triggerNode)",
+          "default": "() => document.body",
+          "description": "The DOM container of the tip, the default behavior is to create a `div` element in `body`",
+          "descriptionZh": "浮层渲染父节点，默认渲染到 body 上"
+        },
+        {
+          "name": "mouseEnterDelay",
+          "type": "number",
+          "default": "0.1",
+          "description": "Delay in seconds, before tooltip is shown on mouse enter",
+          "descriptionZh": "鼠标移入后延时多少才显示 Tooltip，单位：秒"
+        },
+        {
+          "name": "mouseLeaveDelay",
+          "type": "number",
+          "default": "0.1",
+          "description": "Delay in seconds, before tooltip is hidden on mouse leave",
+          "descriptionZh": "鼠标移出后延时多少才隐藏 Tooltip，单位：秒"
+        },
+        {
+          "name": "overlayClassName",
+          "type": "string",
+          "default": "-",
+          "description": "Class name of the tooltip card",
+          "descriptionZh": "卡片类名"
+        },
+        {
+          "name": "overlayStyle",
+          "type": "object",
+          "default": "-",
+          "description": "Style of the tooltip card",
+          "descriptionZh": "卡片样式"
+        },
+        {
+          "name": "placement",
+          "type": "string",
+          "default": "`top`",
+          "description": "The position of the tooltip relative to the target, which can be one of `top` `left` `right` `bottom` `topLeft` `topRight` `bottomLeft` `bottomRight` `leftTop` `leftBottom` `rightTop` `rightBottom`",
+          "descriptionZh": "气泡框位置，可选 `top` `left` `right` `bottom` `topLeft` `topRight` `bottomLeft` `bottomRight` `leftTop` `leftBottom` `rightTop` `rightBottom`"
+        },
+        {
+          "name": "trigger",
+          "type": "`hover` | `focus` | `click` | `contextMenu` | Array<string>",
+          "default": "`click`",
+          "description": "Tooltip trigger mode. Could be multiple by passing an array",
+          "descriptionZh": "触发行为，可选 `hover` | `focus` | `click` | `contextMenu`，可使用数组设置多个触发行为"
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "default": "false",
+          "description": "Whether the floating tooltip card is visible or not",
+          "descriptionZh": "用于手动控制浮层显隐"
+        },
+        {
+          "name": "onVisibleChange",
+          "type": "(visible) => void",
+          "default": "-",
+          "description": "Callback executed when visibility of the tooltip card is changed",
+          "descriptionZh": "显示隐藏的回调"
+        },
+        {
+          "name": "align",
+          "type": "object",
+          "default": "-",
+          "description": "This value will be merged into placement's config, please refer to the settings [rc-tooltip](https://github.com/react-component/tooltip)",
+          "descriptionZh": "该值将合并到 placement 的配置中，设置参考 [rc-tooltip](https://github.com/react-component/tooltip)"
+        },
+        {
+          "name": "destroyTooltipOnHide",
+          "type": "boolean | { keepParent?: boolean }",
+          "default": "false",
+          "description": "Whether destroy tooltip when hidden, parent container of tooltip will be destroyed when `keepParent` is false",
+          "descriptionZh": "关闭后是否销毁 Tooltip，当 `keepParent` 为 `false` 时销毁父容器"
         }
       ],
       "categoryZh": "反馈",
@@ -8891,6 +8999,112 @@
           "default": "-",
           "description": "Title of the card",
           "descriptionZh": "卡片标题"
+        },
+        {
+          "name": "arrowPointAtCenter",
+          "type": "boolean",
+          "default": "false",
+          "description": "Whether the arrow is pointed at the center of target",
+          "descriptionZh": "箭头是否指向目标元素中心"
+        },
+        {
+          "name": "autoAdjustOverflow",
+          "type": "boolean",
+          "default": "true",
+          "description": "Whether to adjust popup placement automatically when popup is off screen",
+          "descriptionZh": "气泡被遮挡时自动调整位置"
+        },
+        {
+          "name": "defaultVisible",
+          "type": "boolean",
+          "default": "false",
+          "description": "Whether the floating tooltip card is visible by default",
+          "descriptionZh": "默认是否显隐"
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "-",
+          "description": "The background color",
+          "since": "4.3.0",
+          "descriptionZh": "背景颜色"
+        },
+        {
+          "name": "getPopupContainer",
+          "type": "function(triggerNode)",
+          "default": "() => document.body",
+          "description": "The DOM container of the tip, the default behavior is to create a `div` element in `body`",
+          "descriptionZh": "浮层渲染父节点，默认渲染到 body 上"
+        },
+        {
+          "name": "mouseEnterDelay",
+          "type": "number",
+          "default": "0.1",
+          "description": "Delay in seconds, before tooltip is shown on mouse enter",
+          "descriptionZh": "鼠标移入后延时多少才显示 Tooltip，单位：秒"
+        },
+        {
+          "name": "mouseLeaveDelay",
+          "type": "number",
+          "default": "0.1",
+          "description": "Delay in seconds, before tooltip is hidden on mouse leave",
+          "descriptionZh": "鼠标移出后延时多少才隐藏 Tooltip，单位：秒"
+        },
+        {
+          "name": "overlayClassName",
+          "type": "string",
+          "default": "-",
+          "description": "Class name of the tooltip card",
+          "descriptionZh": "卡片类名"
+        },
+        {
+          "name": "overlayStyle",
+          "type": "object",
+          "default": "-",
+          "description": "Style of the tooltip card",
+          "descriptionZh": "卡片样式"
+        },
+        {
+          "name": "placement",
+          "type": "string",
+          "default": "`top`",
+          "description": "The position of the tooltip relative to the target, which can be one of `top` `left` `right` `bottom` `topLeft` `topRight` `bottomLeft` `bottomRight` `leftTop` `leftBottom` `rightTop` `rightBottom`",
+          "descriptionZh": "气泡框位置，可选 `top` `left` `right` `bottom` `topLeft` `topRight` `bottomLeft` `bottomRight` `leftTop` `leftBottom` `rightTop` `rightBottom`"
+        },
+        {
+          "name": "trigger",
+          "type": "`hover` | `focus` | `click` | `contextMenu` | Array<string>",
+          "default": "`hover`",
+          "description": "Tooltip trigger mode. Could be multiple by passing an array",
+          "descriptionZh": "触发行为，可选 `hover` | `focus` | `click` | `contextMenu`，可使用数组设置多个触发行为"
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "default": "false",
+          "description": "Whether the floating tooltip card is visible or not",
+          "descriptionZh": "用于手动控制浮层显隐"
+        },
+        {
+          "name": "onVisibleChange",
+          "type": "(visible) => void",
+          "default": "-",
+          "description": "Callback executed when visibility of the tooltip card is changed",
+          "descriptionZh": "显示隐藏的回调"
+        },
+        {
+          "name": "align",
+          "type": "object",
+          "default": "-",
+          "description": "This value will be merged into placement's config, please refer to the settings [rc-tooltip](https://github.com/react-component/tooltip)",
+          "descriptionZh": "该值将合并到 placement 的配置中，设置参考 [rc-tooltip](https://github.com/react-component/tooltip)"
+        },
+        {
+          "name": "destroyTooltipOnHide",
+          "type": "boolean | { keepParent?: boolean }",
+          "default": "false",
+          "description": "Whether destroy tooltip when hidden, parent container of tooltip will be destroyed when `keepParent` is false",
+          "descriptionZh": "关闭后是否销毁 Tooltip，当 `keepParent` 为 `false` 时销毁父容器"
         }
       ],
       "categoryZh": "数据展示",
@@ -9418,28 +9632,28 @@
       "props": [
         {
           "name": "allowClear",
-          "type": "",
+          "type": "boolean",
           "default": "true",
           "description": "Whether to allow clear when click again",
           "descriptionZh": "是否允许再次点击后清除"
         },
         {
           "name": "allowHalf",
-          "type": "",
+          "type": "boolean",
           "default": "false",
           "description": "Whether to allow semi selection",
           "descriptionZh": "是否允许半选"
         },
         {
           "name": "autoFocus",
-          "type": "",
+          "type": "boolean",
           "default": "false",
           "description": "If get focus when component mounted",
           "descriptionZh": "自动获取焦点"
         },
         {
           "name": "character",
-          "type": "",
+          "type": "ReactNode | (RateProps) => ReactNode",
           "default": "<StarFilled />",
           "description": "The custom character of rate",
           "since": "function(): 4.4.0",
@@ -9447,84 +9661,84 @@
         },
         {
           "name": "className",
-          "type": "",
+          "type": "string",
           "default": "-",
           "description": "The custom class name of rate",
           "descriptionZh": "自定义样式类名"
         },
         {
           "name": "count",
-          "type": "",
+          "type": "number",
           "default": "5",
           "description": "Star count",
           "descriptionZh": "star 总数"
         },
         {
           "name": "defaultValue",
-          "type": "",
+          "type": "number",
           "default": "0",
           "description": "The default value",
           "descriptionZh": "默认值"
         },
         {
           "name": "disabled",
-          "type": "",
+          "type": "boolean",
           "default": "false",
           "description": "If read only, unable to interact",
           "descriptionZh": "只读，无法进行交互"
         },
         {
           "name": "style",
-          "type": "",
+          "type": "CSSProperties",
           "default": "-",
           "description": "The custom style object of rate",
           "descriptionZh": "自定义样式对象"
         },
         {
           "name": "tooltips",
-          "type": "",
+          "type": "string[]",
           "default": "-",
           "description": "Customize tooltip by each character",
           "descriptionZh": "自定义每项的提示信息"
         },
         {
           "name": "value",
-          "type": "",
+          "type": "number",
           "default": "-",
           "description": "The current value",
           "descriptionZh": "当前数，受控值"
         },
         {
           "name": "onBlur",
-          "type": "",
+          "type": "function()",
           "default": "-",
           "description": "Callback when component lose focus",
           "descriptionZh": "失去焦点时的回调"
         },
         {
           "name": "onChange",
-          "type": "",
+          "type": "function(value: number)",
           "default": "-",
           "description": "Callback when select value",
           "descriptionZh": "选择时的回调"
         },
         {
           "name": "onFocus",
-          "type": "",
+          "type": "function()",
           "default": "-",
           "description": "Callback when component get focus",
           "descriptionZh": "获取焦点时的回调"
         },
         {
           "name": "onHoverChange",
-          "type": "",
+          "type": "function(value: number)",
           "default": "-",
           "description": "Callback when hover item",
           "descriptionZh": "鼠标经过时数值变化的回调"
         },
         {
           "name": "onKeyDown",
-          "type": "",
+          "type": "function(event)",
           "default": "-",
           "description": "Callback when keydown on component",
           "descriptionZh": "按键回调"
@@ -12507,11 +12721,10 @@
         },
         {
           "name": "animated",
-          "type": "\"bottom\"`",
-          "default": "boolean | {inkBar: boolean, tabPane: boolean}",
-          "description": "Whether to change tabs with animation. Only works while `tabPosition=\"top\"",
-          "since": "false",
-          "descriptionZh": "是否使用动画切换 Tabs，在 `tabPosition=\"top\""
+          "type": "boolean | {inkBar: boolean, tabPane: boolean}",
+          "default": "false",
+          "description": "Whether to change tabs with animation. Only works while `tabPosition=\"top\" | \"bottom\"`",
+          "descriptionZh": "是否使用动画切换 Tabs，在 `tabPosition=\"top\" | \"bottom\"` 时有效"
         },
         {
           "name": "renderTabBar",

@@ -8950,12 +8950,7 @@
       "apiHistory": {
         "6.3.5": {
           "Drawer": [
-            "maskStyle",
-            "footerStyle",
-            "drawerStyle",
-            "destroyInactivePanel",
-            "contentWrapperStyle",
-            "bodyStyle"
+            "destroyInactivePanel"
           ]
         }
       }
@@ -9529,64 +9524,14 @@
       "doc": "\n## When To Use\n\n- Good for setting spacing between elements.\n- Suitable for setting various horizontal and vertical alignments.\n\n### Difference with Space component\n\n- Space is used to set the spacing between inline elements. It will add a wrapper element for each child element for inline alignment. Suitable for equidistant arrangement of multiple child elements in rows and columns.\n- Flex is used to set the layout of block-level elements. It does not add a wrapper element. Suitable for layout of child elements in vertical or horizontal direction, and provides more flexibility and control.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">Basic</code>\n<code src=\"./demo/align.tsx\">align</code>\n<code src=\"./demo/gap.tsx\">gap</code>\n<code src=\"./demo/wrap.tsx\">Wrap</code>\n<code src=\"./demo/combination.tsx\">combination</code>\n<code src=\"./demo/debug.tsx\" debug>debug</code>\n\n## API\n\n> This component is available since `antd@5.10.0`. The default behavior of Flex in horizontal mode is to align upward, In vertical mode, aligns the stretch, You can adjust this via properties.\n\nCommon props ref：[Common props](/docs/react/common-props)\n\n| Property | Description | Type | Default | Version |\n| --- | --- | --- | --- | --- |\n| vertical | Is direction of the flex vertical, use `flex-direction: column` | boolean | `false` |  |\n| wrap | Set whether the element is displayed in a single line or in multiple lines | [flex-wrap](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-wrap) \\| boolean | nowrap | boolean: 5.17.0 |\n| justify | Sets the alignment of elements in the direction of the main axis | [justify-content](https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content) | normal |  |\n| align | Sets the alignment of elements in the direction of the cross axis | [align-items](https://developer.mozilla.org/en-US/docs/Web/CSS/align-items) | normal |  |\n| flex | flex CSS shorthand properties | [flex](https://developer.mozilla.org/en-US/docs/Web/CSS/flex) | normal |  |\n| gap | Sets the gap between grids | `small` \\| `medium` \\| `large` \\| string \\| number | - |  |\n| component | custom element type | React.ComponentType | `div` |  |\n| orientation | direction of the flex | `horizontal` \\| `vertical` | `horizontal` | - |\n\n## Design Token\n\n<ComponentTokenTable component=\"Flex\"></ComponentTokenTable>\n",
       "docZh": "\n## 何时使用 {#when-to-use}\n\n- 适合设置元素之间的间距。\n- 适合设置各种水平、垂直对齐方式。\n\n### 与 Space 组件的区别 {#difference-with-space-component}\n\n- Space 为内联元素提供间距，其本身会为每一个子元素添加包裹元素用于内联对齐。适用于行、列中多个子元素的等距排列。\n- Flex 为块级元素提供间距，其本身不会添加包裹元素。适用于垂直或水平方向上的子元素布局，并提供了更多的灵活性和控制能力。\n\n## 代码演示 {#examples}\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本布局</code>\n<code src=\"./demo/align.tsx\">对齐方式</code>\n<code src=\"./demo/gap.tsx\">设置间隙</code>\n<code src=\"./demo/wrap.tsx\">自动换行</code>\n<code src=\"./demo/combination.tsx\">组合使用</code>\n<code src=\"./demo/debug.tsx\" debug>调试专用</code>\n\n## API\n\n> 自 `antd@5.10.0` 版本开始提供该组件。Flex 组件默认行为在水平模式下，为向上对齐，在垂直模式下，为拉伸对齐，你可以通过属性进行调整。\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n| 属性 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| vertical | flex 主轴的方向是否垂直，使用 `flex-direction: column` | boolean | `false` |\n| wrap | 设置元素单行显示还是多行显示 | [flex-wrap](https://developer.mozilla.org/zh-CN/docs/Web/CSS/flex-wrap) \\| boolean | nowrap | boolean: 5.17.0 |\n| justify | 设置元素在主轴方向上的对齐方式 | [justify-content](https://developer.mozilla.org/zh-CN/docs/Web/CSS/justify-content) | normal |  |\n| align | 设置元素在交叉轴方向上的对齐方式 | [align-items](https://developer.mozilla.org/zh-CN/docs/Web/CSS/align-items) | normal |  |\n| flex | flex CSS 简写属性 | [flex](https://developer.mozilla.org/zh-CN/docs/Web/CSS/flex) | normal |  |\n| gap | 设置网格之间的间隙 | `small` \\| `medium` \\| `large` \\| string \\| number | - |  |\n| component | 自定义元素类型 | React.ComponentType | `div` |  |\n| orientation | 主轴的方向类型 | `horizontal` \\| `vertical` | `horizontal` | - |\n\n## Design Token\n\n<ComponentTokenTable component=\"Flex\"></ComponentTokenTable>\n",
       "apiHistory": {
-        "6.3.5": {
+        "6.3.1": {
           "Flex": [
             {
-              "name": "orientation",
-              "type": "",
-              "default": "`horizontal`",
-              "description": "direction of the flex",
-              "descriptionZh": "主轴的方向类型"
-            },
-            {
-              "name": "component",
-              "type": "",
-              "default": "`div`",
-              "description": "custom element type",
-              "descriptionZh": "自定义元素类型"
-            },
-            {
               "name": "gap",
-              "type": "",
+              "type": "`small` | `middle` | `large` | string | number",
               "default": "-",
               "description": "Sets the gap between grids",
               "descriptionZh": "设置网格之间的间隙"
-            },
-            {
-              "name": "flex",
-              "type": "",
-              "default": "normal",
-              "description": "flex CSS shorthand properties",
-              "descriptionZh": "flex CSS 简写属性"
-            },
-            {
-              "name": "align",
-              "type": "",
-              "default": "normal",
-              "description": "Sets the alignment of elements in the direction of the cross axis",
-              "descriptionZh": "设置元素在交叉轴方向上的对齐方式"
-            },
-            {
-              "name": "justify",
-              "type": "",
-              "default": "normal",
-              "description": "Sets the alignment of elements in the direction of the main axis",
-              "descriptionZh": "设置元素在主轴方向上的对齐方式"
-            },
-            {
-              "name": "wrap",
-              "type": "",
-              "default": "nowrap",
-              "description": "Set whether the element is displayed in a single line or in multiple lines",
-              "since": "boolean: 5.17.0",
-              "descriptionZh": "设置元素单行显示还是多行显示"
-            },
-            {
-              "name": "vertical",
-              "type": "",
-              "default": "`false`",
-              "description": "Is direction of the flex vertical, use `flex-direction: column`",
-              "descriptionZh": "flex 主轴的方向是否垂直，使用 `flex-direction: column`"
             }
           ]
         }
@@ -18078,7 +18023,7 @@
         {
           "name": "trigger",
           "type": "`hover` | `focus` | `click` | `contextMenu` | Array<string>",
-          "default": "`hover`",
+          "default": "`click`",
           "description": "Tooltip trigger mode. Could be multiple by passing an array",
           "descriptionZh": "触发行为，可选 `hover` | `focus` | `click` | `contextMenu`，可使用数组设置多个触发行为"
         },
@@ -19928,136 +19873,11 @@
         }
       ],
       "apiHistory": {
-        "6.3.5": {
-          "Rate": [
-            {
-              "name": "onKeyDown",
-              "type": "",
-              "default": "-",
-              "description": "Callback when keydown on component",
-              "descriptionZh": "按键回调"
-            },
-            {
-              "name": "onHoverChange",
-              "type": "",
-              "default": "-",
-              "description": "Callback when hover item",
-              "descriptionZh": "鼠标经过时数值变化的回调"
-            },
-            {
-              "name": "onFocus",
-              "type": "",
-              "default": "-",
-              "description": "Callback when component get focus",
-              "descriptionZh": "获取焦点时的回调"
-            },
-            {
-              "name": "onChange",
-              "type": "",
-              "default": "-",
-              "description": "Callback when select value",
-              "descriptionZh": "选择时的回调"
-            },
-            {
-              "name": "onBlur",
-              "type": "",
-              "default": "-",
-              "description": "Callback when component lose focus",
-              "descriptionZh": "失去焦点时的回调"
-            },
-            {
-              "name": "value",
-              "type": "",
-              "default": "-",
-              "description": "The current value",
-              "descriptionZh": "当前数，受控值"
-            },
-            {
-              "name": "tooltips",
-              "type": "",
-              "default": "-",
-              "description": "Customize tooltip by each character",
-              "descriptionZh": "自定义每项的提示信息"
-            },
-            {
-              "name": "style",
-              "type": "",
-              "default": "-",
-              "description": "The custom style object of rate",
-              "descriptionZh": "自定义样式对象"
-            },
-            {
-              "name": "size",
-              "type": "",
-              "default": "'medium'",
-              "description": "Star size",
-              "descriptionZh": "星星尺寸"
-            },
-            {
-              "name": "keyboard",
-              "type": "",
-              "default": "true",
-              "description": "Support keyboard operation",
-              "since": "5.18.0",
-              "descriptionZh": "支持使用键盘操作"
-            },
-            {
-              "name": "disabled",
-              "type": "",
-              "default": "false",
-              "description": "If read only, unable to interact",
-              "descriptionZh": "只读，无法进行交互"
-            },
-            {
-              "name": "defaultValue",
-              "type": "",
-              "default": "0",
-              "description": "The default value",
-              "descriptionZh": "默认值"
-            },
-            {
-              "name": "count",
-              "type": "",
-              "default": "5",
-              "description": "Star count",
-              "descriptionZh": "star 总数"
-            },
-            {
-              "name": "className",
-              "type": "",
-              "default": "-",
-              "description": "The custom class name of rate",
-              "descriptionZh": "自定义样式类名"
-            },
-            {
-              "name": "character",
-              "type": "",
-              "default": "<StarFilled />",
-              "description": "The custom character of rate",
-              "since": "function(): 4.4.0",
-              "descriptionZh": "自定义字符"
-            },
-            {
-              "name": "allowHalf",
-              "type": "",
-              "default": "false",
-              "description": "Whether to allow semi selection",
-              "descriptionZh": "是否允许半选"
-            },
-            {
-              "name": "allowClear",
-              "type": "",
-              "default": "true",
-              "description": "Whether to allow clear when click again",
-              "descriptionZh": "是否允许再次点击后清除"
-            }
-          ]
-        },
         "6.3.1": {
           "Rate": [
             {
               "name": "size",
-              "type": "",
+              "type": "'small' | 'middle' | 'large'",
               "default": "'middle'",
               "description": "Star size",
               "descriptionZh": "星星尺寸"
@@ -27633,11 +27453,6 @@
       "doc": "\n## When To Use\n\nBy clicking the input box, you can select a time from a popup panel.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">Basic</code>\n<code src=\"./demo/value.tsx\">Under Control</code>\n<code src=\"./demo/size.tsx\">Three Sizes</code>\n<code src=\"./demo/need-confirm.tsx\" version=\"5.14.0\">Need Confirm</code>\n<code src=\"./demo/disabled.tsx\">disabled</code>\n<code src=\"./demo/hide-column.tsx\">Hour and minute</code>\n<code src=\"./demo/interval-options.tsx\">interval option</code>\n<code src=\"./demo/addon.tsx\">Addon</code>\n<code src=\"./demo/12hours.tsx\">12 hours</code>\n<code src=\"./demo/change-on-scroll.tsx\" version=\"5.14.0\">Change on scroll</code>\n<code src=\"./demo/colored-popup.tsx\" debug>Colored Popup</code>\n<code src=\"./demo/range-picker.tsx\">Time Range Picker</code>\n<code src=\"./demo/variant.tsx\" version=\"5.13.0\">Variants</code>\n<code src=\"./demo/status.tsx\">Status</code>\n<code src=\"./demo/suffix.tsx\">Prefix and Suffix</code>\n<code src=\"./demo/style-class.tsx\" version=\"6.0.0\">Custom semantic dom styling</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n\n## API\n\n---\n\nCommon props ref：[Common props](/docs/react/common-props)\n\n```jsx\nimport dayjs from 'dayjs';\nimport customParseFormat from 'dayjs/plugin/customParseFormat'\n\ndayjs.extend(customParseFormat)\n\n<TimePicker defaultValue={dayjs('13:30:56', 'HH:mm:ss')} />;\n```\n\n| Property | Description | Type | Default | Version |\n| --- | --- | --- | --- | --- |\n| allowClear | Customize clear icon | boolean \\| { clearIcon?: ReactNode } | true | 5.8.0: Support object type |\n| ~~addon~~ | Called from time picker panel to render an addon to its bottom, please use `renderExtraFooter` instead | () => ReactNode | - | - |\n| cellRender | Custom rendering function for picker cells | (current: number, info: { originNode: React.ReactElement, today: dayjs, range?: 'start' \\| 'end', subType: 'hour' \\| 'minute' \\| 'second' \\| 'meridiem' }) => React.ReactNode | - | 5.4.0 |\n| changeOnScroll | Trigger selection when scroll the column | boolean | false | 5.14.0 |\n| className | The className of picker | string | - |  |\n| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  |\n| defaultValue | To set default time | [dayjs](https://day.js.org/) | - |  |\n| disabled | Determine whether the TimePicker is disabled | boolean | false |  |\n| disabledTime | To specify the time that cannot be selected | [DisabledTime](#disabledtime) | - | 4.19.0 |\n| format | To set the time format | string | `HH:mm:ss` |  |\n| getPopupContainer | To set the container of the floating layer, while the default is to create a div element in body | function(trigger) | - |  |\n| hideDisabledOptions | Whether hide the options that can not be selected | boolean | false |  |\n| hourStep | Interval between hours in picker | number | 1 |  |\n| inputReadOnly | Set the `readonly` attribute of the input tag (avoids virtual keyboard on touch devices) | boolean | false |  |\n| minuteStep | Interval between minutes in picker | number | 1 |  |\n| needConfirm | Need click confirm button to trigger value change | boolean | - | 5.14.0 |\n| open | Whether to popup panel | boolean | false |  |\n| placeholder | Display when there's no value | string \\| \\[string, string] | `Select a time` |  |\n| placement | The position where the selection box pops up | `bottomLeft` `bottomRight` `topLeft` `topRight` | bottomLeft |  |\n| ~~popupClassName~~ | The className of panel, please use `classNames.popup` instead | string | - |  |\n| ~~popupStyle~~ | The style of panel, please use `styles.popup` instead | CSSProperties | - |  |\n| prefix | The custom prefix | ReactNode | - | 5.22.0 |\n| previewValue | When the user selects the time hover option, the value of the input field undergoes a temporary change | false \\| hover | hover | 6.0.0 |\n| renderExtraFooter | Called from time picker panel to render some addon to its bottom | () => ReactNode | - |  |\n| secondStep | Interval between seconds in picker | number | 1 |  |\n| showNow | Whether to show `Now` button on panel | boolean | - | 4.4.0 |\n| size | To determine the size of the input box, the height of `large` and `small`, are 40px and 24px respectively, while default size is 32px | `large` \\| `medium` \\| `small` | - |  |\n| status | Set validation status | 'error' \\| 'warning' \\| 'success' \\| 'validating' | - | 4.19.0 |\n| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  |\n| suffixIcon | The custom suffix icon | ReactNode | - |  |\n| use12Hours | Display as 12 hours format, with default format `h:mm:ss a` | boolean | false |  |\n| value | To set time | [dayjs](https://day.js.org/) | - |  |\n| variant | Variants of picker | `outlined` \\| `borderless` \\| `filled` \\| `underlined` | `outlined` | 5.13.0 \\| `underlined`: 5.24.0 |\n| onCalendarChange | Callback function, can be executed when the start time or the end time of the range is changing. `info` argument is added in 4.4.0 | function(dates: \\[dayjs, dayjs], dateStrings: \\[string, string], info: { range:`start`\\|`end` }) | - |  |\n| onChange | A callback function, can be executed when the selected time is changing | function(time: dayjs, timeString: string): void | - |  |\n| onOpenChange | A callback function which will be called while panel opening/closing | (open: boolean) => void | - |  |\n\n#### DisabledTime\n\n```typescript\ntype DisabledTime = (now: Dayjs) => {\n  disabledHours?: () => number[];\n  disabledMinutes?: (selectedHour: number) => number[];\n  disabledSeconds?: (selectedHour: number, selectedMinute: number) => number[];\n  disabledMilliseconds?: (\n    selectedHour: number,\n    selectedMinute: number,\n    selectedSecond: number,\n  ) => number[];\n};\n```\n\nNote: `disabledMilliseconds` is added in `5.14.0`.\n\n## Methods\n\n| Name    | Description  | Version |\n| ------- | ------------ | ------- |\n| blur()  | Remove focus |         |\n| focus() | Get focus    |         |\n\n### RangePicker\n\nSame props from [RangePicker](/components/date-picker/#rangepicker) of DatePicker. And includes additional props:\n\n| Property | Description | Type | Default | Version |\n| --- | --- | --- | --- | --- |\n| disabledTime | To specify the time that cannot be selected | [RangeDisabledTime](#rangedisabledtime) | - | 4.19.0 |\n| order | Order start and end time | boolean | true | 4.1.0 |\n\n### RangeDisabledTime\n\n```typescript\ntype RangeDisabledTime = (\n  now: Dayjs,\n  type = 'start' | 'end',\n) => {\n  disabledHours?: () => number[];\n  disabledMinutes?: (selectedHour: number) => number[];\n  disabledSeconds?: (selectedHour: number, selectedMinute: number) => number[];\n};\n```\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## Design Token\n\n<ComponentTokenTable component=\"DatePicker\"></ComponentTokenTable>\n\n## FAQ\n\n- [How to use TimePicker with customize date library like dayjs](/docs/react/use-custom-date-library#timepicker)\n",
       "docZh": "\n## 何时使用 {#when-to-use}\n\n当用户需要输入一个时间，可以点击标准输入框，弹出时间面板进行选择。\n\n## 代码演示 {#examples}\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本</code>\n<code src=\"./demo/value.tsx\">受控组件</code>\n<code src=\"./demo/size.tsx\">三种大小</code>\n<code src=\"./demo/need-confirm.tsx\" version=\"5.14.0\">选择确认</code>\n<code src=\"./demo/disabled.tsx\">禁用</code>\n<code src=\"./demo/hide-column.tsx\">选择时分</code>\n<code src=\"./demo/interval-options.tsx\">步长选项</code>\n<code src=\"./demo/addon.tsx\">附加内容</code>\n<code src=\"./demo/12hours.tsx\">12 小时制</code>\n<code src=\"./demo/change-on-scroll.tsx\" version=\"5.14.0\">滚动即改变</code>\n<code src=\"./demo/colored-popup.tsx\" debug>色付きポップアップ</code>\n<code src=\"./demo/range-picker.tsx\">范围选择器</code>\n<code src=\"./demo/variant.tsx\" version=\"5.13.0\">形态变体</code>\n<code src=\"./demo/status.tsx\">自定义状态</code>\n<code src=\"./demo/suffix.tsx\">前后缀</code>\n<code src=\"./demo/style-class.tsx\" version=\"6.0.0\">自定义语义结构的样式和类</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n\n## API\n\n---\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n```jsx\nimport dayjs from 'dayjs';\nimport customParseFormat from 'dayjs/plugin/customParseFormat'\n\ndayjs.extend(customParseFormat)\n<TimePicker defaultValue={dayjs('13:30:56', 'HH:mm:ss')} />;\n```\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| allowClear | 自定义清除按钮 | boolean \\| { clearIcon?: ReactNode } | true | 5.8.0: 支持对象类型 |\n| ~~addon~~ | TimePicker 面板底部的附加内容渲染函数，请使用 `renderExtraFooter` 替代 | () => ReactNode | - | - |\n| cellRender | 自定义单元格的内容 | (current: number, info: { originNode: React.ReactNode, today: dayjs, range?: 'start' \\| 'end', subType: 'hour' \\| 'minute' \\| 'second' \\| 'meridiem' }) => React.ReactNode | - | 5.4.0 |\n| changeOnScroll | 在滚动时改变选择值 | boolean | false | 5.14.0 |\n| className | 选择器类名 | string | - |  |\n| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  |\n| defaultValue | 默认时间 | [dayjs](http://day.js.org/) | - |  |\n| disabled | 禁用全部操作 | boolean | false |  |\n| disabledTime | 不可选择的时间 | [DisabledTime](#disabledtime) | - | 4.19.0 |\n| format | 展示的时间格式 | string | `HH:mm:ss` |  |\n| getPopupContainer | 定义浮层的容器，默认为 body 上新建 div | function(trigger) | - |  |\n| hideDisabledOptions | 隐藏禁止选择的选项 | boolean | false |  |\n| hourStep | 小时选项间隔 | number | 1 |  |\n| inputReadOnly | 设置输入框为只读（避免在移动设备上打开虚拟键盘） | boolean | false |  |\n| minuteStep | 分钟选项间隔 | number | 1 |  |\n| needConfirm | 是否需要确认按钮，为 `false` 时失去焦点即代表选择 | boolean | - | 5.14.0 |\n| open | 面板是否打开 | boolean | false |  |\n| placeholder | 没有值的时候显示的内容 | string \\| \\[string, string] | `请选择时间` |  |\n| placement | 选择框弹出的位置 | `bottomLeft` `bottomRight` `topLeft` `topRight` | bottomLeft |  |\n| ~~popupClassName~~ | 弹出层类名，请使用 `classNames.popup` 替换 | string | - |  |\n| ~~popupStyle~~ | 弹出层样式对象, 请使用 `styles.popup` 替换 | object | - |  |\n| prefix | 自定义前缀 | ReactNode | - | 5.22.0 |\n| previewValue | 当用户选择时间悬停选项时，输入字段的值会发生临时更改 | false \\| hover | hover | 6.0.0 |\n| renderExtraFooter | 选择框底部显示自定义的内容 | () => ReactNode | - |  |\n| secondStep | 秒选项间隔 | number | 1 |  |\n| showNow | 面板是否显示“此刻”按钮 | boolean | - | 4.4.0 |\n| size | 输入框大小，`large` 高度为 40px，`small` 为 24px，默认是 32px | `large` \\| `medium` \\| `small` | - |  |\n| status | 设置校验状态 | 'error' \\| 'warning' | - | 4.19.0 |\n| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  |\n| suffixIcon | 自定义的选择框后缀图标 | ReactNode | - |  |\n| use12Hours | 使用 12 小时制，为 true 时 `format` 默认为 `h:mm:ss a` | boolean | false |  |\n| value | 当前时间 | [dayjs](http://day.js.org/) | - |  |\n| variant | 形态变体 | `outlined` \\| `borderless` \\| `filled` \\| `underlined` | `outlined` | 5.13.0 \\| `underlined`: 5.24.0 |\n| onCalendarChange | 待选日期发生变化的回调。`info` 参数自 4.4.0 添加 | function(dates: \\[dayjs, dayjs], dateStrings: \\[string, string], info: { range:`start`\\|`end` }) | - |  |\n| onChange | 时间发生变化的回调 | function(time: dayjs, timeString: string): void | - |  |\n| onOpenChange | 面板打开/关闭时的回调 | (open: boolean) => void | - |  |\n\n#### DisabledTime\n\n```typescript\ntype DisabledTime = (now: Dayjs) => {\n  disabledHours?: () => number[];\n  disabledMinutes?: (selectedHour: number) => number[];\n  disabledSeconds?: (selectedHour: number, selectedMinute: number) => number[];\n  disabledMilliseconds?: (\n    selectedHour: number,\n    selectedMinute: number,\n    selectedSecond: number,\n  ) => number[];\n};\n```\n\n注意：`disabledMilliseconds` 为 `5.14.0` 新增。\n\n## 方法\n\n| 名称    | 描述     | 版本 |\n| ------- | -------- | ---- |\n| blur()  | 移除焦点 |      |\n| focus() | 获取焦点 |      |\n\n## RangePicker\n\n属性与 DatePicker 的 [RangePicker](/components/date-picker-cn#rangepicker) 相同。还包含以下属性：\n\n| 参数         | 说明                 | 类型                                    | 默认值 | 版本   |\n| ------------ | -------------------- | --------------------------------------- | ------ | ------ |\n| disabledTime | 不可选择的时间       | [RangeDisabledTime](#rangedisabledtime) | -      | 4.19.0 |\n| order        | 始末时间是否自动排序 | boolean                                 | true   | 4.1.0  |\n\n### RangeDisabledTime\n\n```typescript\ntype RangeDisabledTime = (\n  now: Dayjs,\n  type = 'start' | 'end',\n) => {\n  disabledHours?: () => number[];\n  disabledMinutes?: (selectedHour: number) => number[];\n  disabledSeconds?: (selectedHour: number, selectedMinute: number) => number[];\n};\n```\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## 主题变量（Design Token）{#design-token}\n\n<ComponentTokenTable component=\"DatePicker\"></ComponentTokenTable>\n\n## FAQ\n\n- [如何在 TimePicker 中使用自定义日期库（如 Moment.js ）](/docs/react/use-custom-date-library#timepicker)\n",
       "apiHistory": {
-        "6.3.5": {
-          "TimePicker": [
-            "addon"
-          ]
-        },
         "6.3.1": {
           "TimePicker": [
             {

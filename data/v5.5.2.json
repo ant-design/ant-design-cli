@@ -3235,19 +3235,6 @@
       "since": "5.5.0",
       "doc": "\nComponents providing color selection, Available since `5.5.0`.\n\n## When To Use\n\nUsed when the user needs to customize the color selection.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/base.tsx\">Basic Usage</code>\n<code src=\"./demo/controlled.tsx\">controlled mode</code>\n<code src=\"./demo/disabled.tsx\" debug>Disable</code>\n<code src=\"./demo/allowClear.tsx\">Clear Color</code>\n<code src=\"./demo/trigger.tsx\">Custom Trigger</code>\n<code src=\"./demo/trigger-event.tsx\">Custom Trigger Event</code>\n<code src=\"./demo/format.tsx\">Color Format</code>\n<code src=\"./demo/presets.tsx\">Preset Colors</code>\n<code src=\"./demo/pure-panel.tsx\" debug>Pure Render</code>\n\n## API\n\n> This component is available since `antd@5.5.0`.\n\n<!-- prettier-ignore -->\n| Property | Description | Type | Default |\n| :-- | :-- | :-- | :-- |\n| format | Format of color | `rgb` \\| `hex` \\| `hsb` | `hex` |\n| onFormatChange | Callback when `format` is changed | `(format: 'hex' \\| 'rgb' \\| 'hsb') => void` | - |\n| value | Value of color | string \\| `Color` | - |\n| defaultValue | Default value of color | string \\| `Color` | - |\n| onChange | Callback when `value` is changed | `(value: Color, hex: string) => void` | - |\n| allowClear | \tAllow clearing color selected | boolean | false |\n| presets | \tPreset colors | `{ label: ReactNode, colors: Array<string \\| Color> }[]` | - |\n| children | Trigger of ColorPicker | React.ReactNode | - |\n| trigger | ColorPicker trigger mode | `hover` \\| `click` | `click` |\n| open | Whether to show popup | boolean | - |\n| onOpenChange | Callback when `open` is changed | `(open: boolean) => void` | - |\n| disabled | Disable ColorPicker | boolean | - |\n| placement | Placement of popup | `top` \\| `topLeft` \\| `topRight` \\| `bottom` \\| `bottomLeft` \\| `bottomRight` | `bottomLeft` |\n| arrow | Configuration for popup arrow | `boolean \\| { pointAtCenter: boolean }` | `true` | - |\n\n### Color\n\n<!-- prettier-ignore -->\n| Property | Description | Type | Default |\n| :-- | :-- | :-- | :-- |\n| toHex | Convert to `hex` format characters | `() => string` | - |\n| toHexString | Convert to `hex` format color string | `() => string` | - |\n| toHsb | Convert to `hsb` object | `() => ({ h: number, s: number, b: number, a number })` | - |\n| toHsbString | Convert to `hsb` format color string | `() => string` | - |\n| toRgb | Convert to `rgb` object | `() => ({ r: number, g: number, b: number, a number })` | - |\n| toRgbString | Convert to `rgb` format color string | `() => string` | - |\n\n## FAQ\n\n### Questions about color assignment\n\nThe value of the color selector supports both string color values and selector-generated `Color` objects. However, since there is a precision error when converting color strings of different formats to each other, it is recommended to use selector-generated `Color` objects for assignment operations in controlled scenarios, so that the precision problem can be avoided and the values are guaranteed to be accurate and the selector can work as expected.\n",
       "docZh": "\n提供颜色选取的组件，自 `5.5.0` 版本开始提供该组件。\n\n## 何时使用\n\n当用户需要自定义颜色选择的时候使用。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/base.tsx\">基本使用</code>\n<code src=\"./demo/controlled.tsx\">受控模式</code>\n<code src=\"./demo/disabled.tsx\" debug>禁用</code>\n<code src=\"./demo/allowClear.tsx\">清除颜色</code>\n<code src=\"./demo/trigger.tsx\">自定义触发器</code>\n<code src=\"./demo/trigger-event.tsx\">自定义触发事件</code>\n<code src=\"./demo/format.tsx\">颜色编码</code>\n<code src=\"./demo/presets.tsx\">预设颜色</code>\n<code src=\"./demo/pure-panel.tsx\" debug>Pure Render</code>\n\n## API\n\n> 自 `antd@5.5.0` 版本开始提供该组件。\n\n<!-- prettier-ignore -->\n| 参数 | 说明 | 类型 | 默认值 |\n| :-- | :-- | :-- | :-- |\n| format | 颜色格式 | `rgb` \\| `hex` \\| `hsb` | `hex` |\n| onFormatChange | 颜色格式变化的回调 | `(format: 'hex' \\| 'rgb' \\| 'hsb') => void` | - |\n| value | 颜色的值 | string \\| `Color` | - |\n| defaultValue | 颜色默认的值 | string \\| `Color` | - |\n| onChange | 颜色变化的回调 | `(value: Color, hex: string) => void` | - |\n| allowClear | 允许清除选择的颜色 | boolean | false |\n| presets | 预设的颜色 | `{ label: ReactNode, colors: Array<string \\| Color> }[]` | - |\n| children | 颜色选择器的触发器 | React.ReactNode | - |\n| trigger | 颜色选择器的触发模式 | `hover` \\| `click` | `click` |\n| open | 是否显示弹出窗口 | boolean | - |\n| onOpenChange | 当 `open` 被改变时的回调 | `(open: boolean) => void` | - |\n| disabled | 禁用颜色选择器 | boolean | - |\n| placement | 弹出窗口的位置 | `top` \\| `topLeft` \\| `topRight` \\| `bottom` \\| `bottomLeft` \\| `bottomRight` | `bottomLeft` |\n| arrow | 配置弹出的箭头 | `boolean \\| { pointAtCenter: boolean }` | `true` | - |\n\n### Color\n\n<!-- prettier-ignore -->\n| 参数 | 说明 | 类型 | 默认值 |\n| :-- | :-- | :-- | :-- |\n| toHex | 转换成 `hex` 格式字符 | `() => string` | - |\n| toHexString | 转换成 `hex` 格式颜色字符串 | `() => string` | - |\n| toHsb | 转换成 `hsb` 对象 | `() => ({ h: number, s: number, b: number, a number })` | - |\n| toHsbString | 转换成 `hsb` 格式颜色字符串 | `() => string` | - |\n| toRgb | 转换成 `rgb` 对象 | `() => ({ r: number, g: number, b: number, a number })` | - |\n| toRgbString | 转换成 `rgb` 格式颜色字符串 | `() => string` | - |\n\n## FAQ\n\n### 关于颜色赋值的问题\n\n颜色选择器的值同时支持字符串色值和选择器生成的 `Color` 对象，但由于不同格式的颜色字符串互相转换会有精度误差问题，所以受控场景推荐使用选择器生成的 `Color` 对象来进行赋值操作，这样可以避免精度问题，保证取值是精准的，选择器也可以按照预期工作。\n",
-      "apiHistory": {
-        "5.5.0": {
-          "ColorPicker": [
-            {
-              "name": "arrow",
-              "type": "boolean",
-              "default": "`{ pointAtCenter: boolean }`",
-              "description": "Configuration for popup arrow",
-              "descriptionZh": "配置弹出的箭头"
-            }
-          ]
-        }
-      },
       "subComponentProps": {
         "ColorPicker.Color": [
           {
@@ -10368,6 +10355,130 @@
           "description": "A callback of popup click",
           "since": "5.5.0",
           "descriptionZh": "弹出气泡点击事件"
+        },
+        {
+          "name": "align",
+          "type": "object",
+          "default": "-",
+          "description": "This value will be merged into placement's config, please refer to the settings [rc-tooltip](https://github.com/react-component/tooltip)",
+          "descriptionZh": "该值将合并到 placement 的配置中，设置参考 [rc-tooltip](https://github.com/react-component/tooltip)"
+        },
+        {
+          "name": "arrow",
+          "type": "boolean | { pointAtCenter: boolean }",
+          "default": "true",
+          "description": "Change arrow's visible state and change whether the arrow is pointed at the center of target.",
+          "since": "5.2.0",
+          "descriptionZh": "修改箭头的显示状态以及修改箭头是否指向目标元素中心"
+        },
+        {
+          "name": "autoAdjustOverflow",
+          "type": "boolean",
+          "default": "true",
+          "description": "Whether to adjust popup placement automatically when popup is off screen",
+          "descriptionZh": "气泡被遮挡时自动调整位置"
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "-",
+          "description": "The background color",
+          "since": "4.3.0",
+          "descriptionZh": "背景颜色"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "default": "false",
+          "description": "Whether the floating tooltip card is open by default",
+          "since": "4.23.0",
+          "descriptionZh": "默认是否显隐"
+        },
+        {
+          "name": "destroyTooltipOnHide",
+          "type": "boolean",
+          "default": "false",
+          "description": "Whether destroy tooltip when hidden",
+          "descriptionZh": "关闭后是否销毁 Tooltip"
+        },
+        {
+          "name": "getPopupContainer",
+          "type": "(triggerNode: HTMLElement) => HTMLElement",
+          "default": "() => document.body",
+          "description": "The DOM container of the tip, the default behavior is to create a `div` element in `body`",
+          "descriptionZh": "浮层渲染父节点，默认渲染到 body 上"
+        },
+        {
+          "name": "mouseEnterDelay",
+          "type": "number",
+          "default": "0.1",
+          "description": "Delay in seconds, before tooltip is shown on mouse enter",
+          "descriptionZh": "鼠标移入后延时多少才显示 Tooltip，单位：秒"
+        },
+        {
+          "name": "mouseLeaveDelay",
+          "type": "number",
+          "default": "0.1",
+          "description": "Delay in seconds, before tooltip is hidden on mouse leave",
+          "descriptionZh": "鼠标移出后延时多少才隐藏 Tooltip，单位：秒"
+        },
+        {
+          "name": "overlayClassName",
+          "type": "string",
+          "default": "-",
+          "description": "Class name of the tooltip card",
+          "descriptionZh": "卡片类名"
+        },
+        {
+          "name": "overlayStyle",
+          "type": "object",
+          "default": "-",
+          "description": "Style of the tooltip card",
+          "descriptionZh": "卡片样式"
+        },
+        {
+          "name": "overlayInnerStyle",
+          "type": "object",
+          "default": "-",
+          "description": "Style of the tooltip inner content",
+          "descriptionZh": "卡片内容区域的样式对象"
+        },
+        {
+          "name": "placement",
+          "type": "string",
+          "default": "`top`",
+          "description": "The position of the tooltip relative to the target, which can be one of `top` `left` `right` `bottom` `topLeft` `topRight` `bottomLeft` `bottomRight` `leftTop` `leftBottom` `rightTop` `rightBottom`",
+          "descriptionZh": "气泡框位置，可选 `top` `left` `right` `bottom` `topLeft` `topRight` `bottomLeft` `bottomRight` `leftTop` `leftBottom` `rightTop` `rightBottom`"
+        },
+        {
+          "name": "trigger",
+          "type": "`hover` | `focus` | `click` | `contextMenu` | Array<string>",
+          "default": "`click`",
+          "description": "Tooltip trigger mode. Could be multiple by passing an array",
+          "descriptionZh": "触发行为，可选 `hover` | `focus` | `click` | `contextMenu`，可使用数组设置多个触发行为"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "description": "Whether the floating tooltip card is open or not. Use `visible` under 4.23.0 ([why?](/docs/react/faq#why-open))",
+          "since": "4.23.0",
+          "descriptionZh": "用于手动控制浮层显隐，小于 4.23.0 使用 `visible`（[为什么?](/docs/react/faq#弹层类组件为什么要统一至-open-属性)）"
+        },
+        {
+          "name": "zIndex",
+          "type": "number",
+          "default": "-",
+          "description": "Config `z-index` of Tooltip",
+          "descriptionZh": "设置 Tooltip 的 `z-index`"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "default": "-",
+          "description": "Callback executed when visibility of the tooltip card is changed",
+          "since": "4.23.0",
+          "descriptionZh": "显示隐藏的回调"
         }
       ],
       "demos": [
@@ -10454,6 +10565,130 @@
           "default": "-",
           "description": "Title of the card",
           "descriptionZh": "卡片标题"
+        },
+        {
+          "name": "align",
+          "type": "object",
+          "default": "-",
+          "description": "This value will be merged into placement's config, please refer to the settings [rc-tooltip](https://github.com/react-component/tooltip)",
+          "descriptionZh": "该值将合并到 placement 的配置中，设置参考 [rc-tooltip](https://github.com/react-component/tooltip)"
+        },
+        {
+          "name": "arrow",
+          "type": "boolean | { pointAtCenter: boolean }",
+          "default": "true",
+          "description": "Change arrow's visible state and change whether the arrow is pointed at the center of target.",
+          "since": "5.2.0",
+          "descriptionZh": "修改箭头的显示状态以及修改箭头是否指向目标元素中心"
+        },
+        {
+          "name": "autoAdjustOverflow",
+          "type": "boolean",
+          "default": "true",
+          "description": "Whether to adjust popup placement automatically when popup is off screen",
+          "descriptionZh": "气泡被遮挡时自动调整位置"
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "-",
+          "description": "The background color",
+          "since": "4.3.0",
+          "descriptionZh": "背景颜色"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "default": "false",
+          "description": "Whether the floating tooltip card is open by default",
+          "since": "4.23.0",
+          "descriptionZh": "默认是否显隐"
+        },
+        {
+          "name": "destroyTooltipOnHide",
+          "type": "boolean",
+          "default": "false",
+          "description": "Whether destroy tooltip when hidden",
+          "descriptionZh": "关闭后是否销毁 Tooltip"
+        },
+        {
+          "name": "getPopupContainer",
+          "type": "(triggerNode: HTMLElement) => HTMLElement",
+          "default": "() => document.body",
+          "description": "The DOM container of the tip, the default behavior is to create a `div` element in `body`",
+          "descriptionZh": "浮层渲染父节点，默认渲染到 body 上"
+        },
+        {
+          "name": "mouseEnterDelay",
+          "type": "number",
+          "default": "0.1",
+          "description": "Delay in seconds, before tooltip is shown on mouse enter",
+          "descriptionZh": "鼠标移入后延时多少才显示 Tooltip，单位：秒"
+        },
+        {
+          "name": "mouseLeaveDelay",
+          "type": "number",
+          "default": "0.1",
+          "description": "Delay in seconds, before tooltip is hidden on mouse leave",
+          "descriptionZh": "鼠标移出后延时多少才隐藏 Tooltip，单位：秒"
+        },
+        {
+          "name": "overlayClassName",
+          "type": "string",
+          "default": "-",
+          "description": "Class name of the tooltip card",
+          "descriptionZh": "卡片类名"
+        },
+        {
+          "name": "overlayStyle",
+          "type": "object",
+          "default": "-",
+          "description": "Style of the tooltip card",
+          "descriptionZh": "卡片样式"
+        },
+        {
+          "name": "overlayInnerStyle",
+          "type": "object",
+          "default": "-",
+          "description": "Style of the tooltip inner content",
+          "descriptionZh": "卡片内容区域的样式对象"
+        },
+        {
+          "name": "placement",
+          "type": "string",
+          "default": "`top`",
+          "description": "The position of the tooltip relative to the target, which can be one of `top` `left` `right` `bottom` `topLeft` `topRight` `bottomLeft` `bottomRight` `leftTop` `leftBottom` `rightTop` `rightBottom`",
+          "descriptionZh": "气泡框位置，可选 `top` `left` `right` `bottom` `topLeft` `topRight` `bottomLeft` `bottomRight` `leftTop` `leftBottom` `rightTop` `rightBottom`"
+        },
+        {
+          "name": "trigger",
+          "type": "`hover` | `focus` | `click` | `contextMenu` | Array<string>",
+          "default": "`hover`",
+          "description": "Tooltip trigger mode. Could be multiple by passing an array",
+          "descriptionZh": "触发行为，可选 `hover` | `focus` | `click` | `contextMenu`，可使用数组设置多个触发行为"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "description": "Whether the floating tooltip card is open or not. Use `visible` under 4.23.0 ([why?](/docs/react/faq#why-open))",
+          "since": "4.23.0",
+          "descriptionZh": "用于手动控制浮层显隐，小于 4.23.0 使用 `visible`（[为什么?](/docs/react/faq#弹层类组件为什么要统一至-open-属性)）"
+        },
+        {
+          "name": "zIndex",
+          "type": "number",
+          "default": "-",
+          "description": "Config `z-index` of Tooltip",
+          "descriptionZh": "设置 Tooltip 的 `z-index`"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "default": "-",
+          "description": "Callback executed when visibility of the tooltip card is changed",
+          "since": "4.23.0",
+          "descriptionZh": "显示隐藏的回调"
         }
       ],
       "demos": [
@@ -11140,28 +11375,28 @@
       "props": [
         {
           "name": "allowClear",
-          "type": "",
+          "type": "boolean",
           "default": "true",
           "description": "Whether to allow clear when click again",
           "descriptionZh": "是否允许再次点击后清除"
         },
         {
           "name": "allowHalf",
-          "type": "",
+          "type": "boolean",
           "default": "false",
           "description": "Whether to allow semi selection",
           "descriptionZh": "是否允许半选"
         },
         {
           "name": "autoFocus",
-          "type": "",
+          "type": "boolean",
           "default": "false",
           "description": "If get focus when component mounted",
           "descriptionZh": "自动获取焦点"
         },
         {
           "name": "character",
-          "type": "",
+          "type": "ReactNode | (RateProps) => ReactNode",
           "default": "<StarFilled />",
           "description": "The custom character of rate",
           "since": "function(): 4.4.0",
@@ -11169,84 +11404,84 @@
         },
         {
           "name": "className",
-          "type": "",
+          "type": "string",
           "default": "-",
           "description": "The custom class name of rate",
           "descriptionZh": "自定义样式类名"
         },
         {
           "name": "count",
-          "type": "",
+          "type": "number",
           "default": "5",
           "description": "Star count",
           "descriptionZh": "star 总数"
         },
         {
           "name": "defaultValue",
-          "type": "",
+          "type": "number",
           "default": "0",
           "description": "The default value",
           "descriptionZh": "默认值"
         },
         {
           "name": "disabled",
-          "type": "",
+          "type": "boolean",
           "default": "false",
           "description": "If read only, unable to interact",
           "descriptionZh": "只读，无法进行交互"
         },
         {
           "name": "style",
-          "type": "",
+          "type": "CSSProperties",
           "default": "-",
           "description": "The custom style object of rate",
           "descriptionZh": "自定义样式对象"
         },
         {
           "name": "tooltips",
-          "type": "",
+          "type": "string[]",
           "default": "-",
           "description": "Customize tooltip by each character",
           "descriptionZh": "自定义每项的提示信息"
         },
         {
           "name": "value",
-          "type": "",
+          "type": "number",
           "default": "-",
           "description": "The current value",
           "descriptionZh": "当前数，受控值"
         },
         {
           "name": "onBlur",
-          "type": "",
+          "type": "function()",
           "default": "-",
           "description": "Callback when component lose focus",
           "descriptionZh": "失去焦点时的回调"
         },
         {
           "name": "onChange",
-          "type": "",
+          "type": "function(value: number)",
           "default": "-",
           "description": "Callback when select value",
           "descriptionZh": "选择时的回调"
         },
         {
           "name": "onFocus",
-          "type": "",
+          "type": "function()",
           "default": "-",
           "description": "Callback when component get focus",
           "descriptionZh": "获取焦点时的回调"
         },
         {
           "name": "onHoverChange",
-          "type": "",
+          "type": "function(value: number)",
           "default": "-",
           "description": "Callback when hover item",
           "descriptionZh": "鼠标经过时数值变化的回调"
         },
         {
           "name": "onKeyDown",
-          "type": "",
+          "type": "function(event)",
           "default": "-",
           "description": "Callback when keydown on component",
           "descriptionZh": "按键回调"

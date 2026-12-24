@@ -18903,7 +18903,7 @@
         {
           "name": "trigger",
           "type": "`hover` | `focus` | `click` | `contextMenu` | Array<string>",
-          "default": "`hover`",
+          "default": "`click`",
           "description": "Tooltip trigger mode. Could be multiple by passing an array",
           "descriptionZh": "触发行为，可选 `hover` | `focus` | `click` | `contextMenu`，可使用数组设置多个触发行为"
         },
@@ -35751,12 +35751,14 @@
         {
           "component": "Tree",
           "type": "fix",
-          "description": "🐞 Fix Tree unexpectedly scrolling when a focusable element inside a node title receives focus."
+          "description": "🐞 Fix Tree unexpectedly scrolling when a focusable element inside a node title receives focus.",
+          "descriptionZh": "🐞 修复 Tree 标题内子元素获得焦点时列表意外滚动的问题。"
         },
         {
           "component": "Tree",
           "type": "fix",
-          "description": "🐞 Fix Tree drop targets before nested first-child nodes, overwritten custom drag text, and delayed hover expansion after unmount."
+          "description": "🐞 Fix Tree drop targets before nested first-child nodes, overwritten custom drag text, and delayed hover expansion after unmount.",
+          "descriptionZh": "🐞 修复 Tree 拖拽到嵌套首个子节点前方时目标错误、自定义拖拽文本被覆盖，以及卸载后仍触发悬停展开的问题。"
         },
         {
           "component": "Listy",

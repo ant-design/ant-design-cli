@@ -6586,7 +6586,6 @@
             }
           ],
           "ConfigProvider.WaveConfig": [
-            "triggerType",
             "showEffect",
             "disabled"
           ]
@@ -18550,7 +18549,7 @@
         {
           "name": "trigger",
           "type": "`hover` | `focus` | `click` | `contextMenu` | Array<string>",
-          "default": "`hover`",
+          "default": "`click`",
           "description": "Tooltip trigger mode. Could be multiple by passing an array",
           "descriptionZh": "触发行为，可选 `hover` | `focus` | `click` | `contextMenu`，可使用数组设置多个触发行为"
         },

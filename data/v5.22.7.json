@@ -7725,14 +7725,14 @@
       "props": [
         {
           "name": "vertical",
-          "type": "",
+          "type": "boolean",
           "default": "`false`",
           "description": "Is direction of the flex vertical, use `flex-direction: column`",
           "descriptionZh": "flex 主轴的方向是否垂直，使用 `flex-direction: column`"
         },
         {
           "name": "wrap",
-          "type": "",
+          "type": "[flex-wrap](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-wrap) | boolean",
           "default": "nowrap",
           "description": "Set whether the element is displayed in a single line or in multiple lines",
           "since": "boolean: 5.17.0",
@@ -7740,35 +7740,35 @@
         },
         {
           "name": "justify",
-          "type": "",
+          "type": "[justify-content](https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content)",
           "default": "normal",
           "description": "Sets the alignment of elements in the direction of the main axis",
           "descriptionZh": "设置元素在主轴方向上的对齐方式"
         },
         {
           "name": "align",
-          "type": "",
+          "type": "[align-items](https://developer.mozilla.org/en-US/docs/Web/CSS/align-items)",
           "default": "normal",
           "description": "Sets the alignment of elements in the direction of the cross axis",
           "descriptionZh": "设置元素在交叉轴方向上的对齐方式"
         },
         {
           "name": "flex",
-          "type": "",
+          "type": "[flex](https://developer.mozilla.org/en-US/docs/Web/CSS/flex)",
           "default": "normal",
           "description": "flex CSS shorthand properties",
           "descriptionZh": "flex CSS 简写属性"
         },
         {
           "name": "gap",
-          "type": "",
+          "type": "`small` | `middle` | `large` | string | number",
           "default": "-",
           "description": "Sets the gap between grids",
           "descriptionZh": "设置网格之间的间隙"
         },
         {
           "name": "component",
-          "type": "",
+          "type": "React.ComponentType",
           "default": "`div`",
           "description": "custom element type",
           "descriptionZh": "自定义元素类型"
@@ -15228,7 +15228,7 @@
         {
           "name": "trigger",
           "type": "`hover` | `focus` | `click` | `contextMenu` | Array<string>",
-          "default": "`hover`",
+          "default": "`click`",
           "description": "Tooltip trigger mode. Could be multiple by passing an array",
           "descriptionZh": "触发行为，可选 `hover` | `focus` | `click` | `contextMenu`，可使用数组设置多个触发行为"
         },
@@ -15343,26 +15343,22 @@
       "doc": "\n## When To Use\n\nA simple and compact dialog used for asking for user confirmation.\n\nThe difference with the `confirm` modal dialog is that it's more lightweight than the static popped full-screen confirm modal.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">Basic</code>\n<code src=\"./demo/locale.tsx\">Locale text</code>\n<code src=\"./demo/placement.tsx\">Placement</code>\n<code src=\"./demo/shift.tsx\" iframe=\"300\">Auto Shift</code>\n<code src=\"./demo/dynamic-trigger.tsx\">Conditional trigger</code>\n<code src=\"./demo/icon.tsx\">Customize icon</code>\n<code src=\"./demo/async.tsx\">Asynchronously close</code>\n<code src=\"./demo/promise.tsx\">Asynchronously close on Promise</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/wireframe.tsx\" debug>Wireframe</code>\n\n## API\n\nCommon props ref：[Common props](/docs/react/common-props)\n\n| Param | Description | Type | Default value | Version |\n| --- | --- | --- | --- | --- |\n| cancelButtonProps | The cancel button props | [ButtonProps](/components/button/#api) | - | |\n| cancelText | The text of the Cancel button | string | `Cancel` | |\n| disabled | Whether show popconfirm when click its childrenNode | boolean | false | |\n| icon | Customize icon of confirmation | ReactNode | &lt;ExclamationCircle /> | |\n| okButtonProps | The ok button props | [ButtonProps](/components/button/#api) | - | |\n| okText | The text of the Confirm button | string | `OK` | |\n| okType | Button `type` of the Confirm button | string | `primary` | |\n| showCancel | Show cancel button | boolean | true | 4.18.0 |\n| title | The title of the confirmation box | ReactNode \\| () => ReactNode | - | |\n| description | The description of the confirmation box title | ReactNode \\| () => ReactNode | - | 5.1.0 |\n| onCancel | A callback of cancel | function(e) | - | |\n| onConfirm | A callback of confirmation | function(e) | - | |\n| onPopupClick | A callback of popup click | function(e) | - | 5.5.0 |\n\n<!-- Common API -->\n\n<embed src=\"../tooltip/shared/sharedProps.en-US.md\"></embed>\n\n## Design Token\n\n<ComponentTokenTable component=\"Popconfirm\"></ComponentTokenTable>\n\n## FAQ\n\n### Why does the warning `findDOMNode is deprecated` sometimes appear in strict mode?\n\nThis is due to the implementation of `rc-trigger`. `rc-trigger` forces children to accept ref, otherwise it will fall back to findDOMNode, so children need to be native html tags. If not, you need to use `React.forwardRef` transparently passes `ref` to native html tags.\n\n- `findDOMNode is deprecated` reproduce: <https://codesandbox.io/p/sandbox/finddomnode-c5hy96>\n- Using `forwardRef` to fix: <https://codesandbox.io/p/sandbox/no-finddomnode-warning-forked-gdxczs>\n\n## Note\n\nPlease ensure that the child node of `Popconfirm` accepts `onMouseEnter`, `onMouseLeave`, `onFocus`, `onClick` events.\n",
       "docZh": "\n## 何时使用\n\n目标元素的操作需要用户进一步的确认时，在目标元素附近弹出浮层提示，询问用户。\n\n和 `confirm` 弹出的全屏居中模态对话框相比，交互形式更轻量。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本</code>\n<code src=\"./demo/locale.tsx\">国际化</code>\n<code src=\"./demo/placement.tsx\">位置</code>\n<code src=\"./demo/shift.tsx\" iframe=\"300\">贴边偏移</code>\n<code src=\"./demo/dynamic-trigger.tsx\">条件触发</code>\n<code src=\"./demo/icon.tsx\">自定义 Icon 图标</code>\n<code src=\"./demo/async.tsx\">异步关闭</code>\n<code src=\"./demo/promise.tsx\">基于 Promise 的异步关闭</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/wireframe.tsx\" debug>线框风格</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| cancelButtonProps | cancel 按钮 props | [ButtonProps](/components/button-cn#api) | - | |\n| cancelText | 取消按钮文字 | string | `取消` | |\n| disabled | 阻止点击 Popconfirm 子元素时弹出确认框 | boolean | false | |\n| icon | 自定义弹出气泡 Icon 图标 | ReactNode | &lt;ExclamationCircle /> | |\n| okButtonProps | ok 按钮 props | [ButtonProps](/components/button-cn#api) | - | |\n| okText | 确认按钮文字 | string | `确定` | |\n| okType | 确认按钮类型 | string | `primary` | |\n| showCancel | 是否显示取消按钮 | boolean | true | 4.18.0 |\n| title | 确认框标题 | ReactNode \\| () => ReactNode | - | |\n| description | 确认内容的详细描述 | ReactNode \\| () => ReactNode | - | 5.1.0 |\n| onCancel | 点击取消的回调 | function(e) | - | |\n| onConfirm | 点击确认的回调 | function(e) | - | |\n| onPopupClick | 弹出气泡点击事件 | function(e) | - | 5.5.0 |\n\n<!-- 共同的 API -->\n\n<embed src=\"../tooltip/shared/sharedProps.zh-CN.md\"></embed>\n\n## 主题变量（Design Token）\n\n<ComponentTokenTable component=\"Popconfirm\"></ComponentTokenTable>\n\n## FAQ\n\n### 为何在严格模式中有时候会出现 `findDOMNode is deprecated` 这个警告？\n\n这是由于 `rc-trigger` 的实现方式导致的，`rc-trigger` 强制要求 children 能够接受 ref，否则就会 fallback 到 findDOMNode，所以 children 需要是原生 html 标签，如果不是，则需要使用 `React.forwardRef` 把 `ref` 透传到原生 html 标签。\n\n- `findDOMNode is deprecated` 重现：<https://codesandbox.io/p/sandbox/finddomnode-c5hy96>\n- 使用 `forwardRef` 消除警告：<https://codesandbox.io/p/sandbox/no-finddomnode-warning-forked-gdxczs>\n\n## 注意\n\n请确保 `Popconfirm` 的子元素能接受 `onMouseEnter`、`onMouseLeave`、`onFocus`、`onClick` 事件。\n",
       "apiHistory": {
-        "5.22.3": {
+        "5.22.2": {
           "Popconfirm": [
-            "onOpenChange",
-            "zIndex",
-            "open",
-            "trigger",
-            "placement",
-            "overlayInnerStyle",
-            "overlayStyle",
-            "overlayClassName",
-            "mouseLeaveDelay",
-            "mouseEnterDelay",
-            "getPopupContainer",
-            "fresh",
-            "destroyTooltipOnHide",
-            "defaultOpen",
-            "color",
-            "autoAdjustOverflow",
-            "arrow",
-            "align"
+            {
+              "name": "overlayInnerStyle",
+              "type": "object",
+              "default": "-",
+              "description": "Style of the tooltip inner content",
+              "descriptionZh": "卡片内容区域的样式对象"
+            },
+            {
+              "name": "overlayStyle",
+              "type": "object",
+              "default": "-",
+              "description": "Style of the tooltip card",
+              "descriptionZh": "卡片样式"
+            }
           ]
         }
       }
@@ -15612,26 +15608,22 @@
       "doc": "\n## When To Use\n\nA simple popup menu to provide extra information or operations.\n\nComparing with `Tooltip`, besides information `Popover` card can also provide action elements like links and buttons.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">Basic</code>\n<code src=\"./demo/triggerType.tsx\">Three ways to trigger</code>\n<code src=\"./demo/placement.tsx\">Placement</code>\n<code src=\"./demo/arrow.tsx\">Arrow</code>\n<code src=\"./demo/arrow-point-at-center.tsx\" debug>Arrow.pointAtCenter</code>\n<code src=\"./demo/shift.tsx\" iframe=\"300\">Auto Shift</code>\n<code src=\"./demo/control.tsx\">Controlling the close of the dialog</code>\n<code src=\"./demo/hover-with-click.tsx\">Hover with click popover</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/wireframe.tsx\" debug>Wireframe</code>\n<code src=\"./demo/component-token.tsx\" debug>Component Token</code>\n\n## API\n\nCommon props ref：[Common props](/docs/react/common-props)\n\n| Param | Description | Type | Default value | Version |\n| ------- | ------------------- | ---------------------------- | ------------- | ------- |\n| content | Content of the card | ReactNode \\| () => ReactNode | - | |\n| title | Title of the card | ReactNode \\| () => ReactNode | - | |\n\n<!-- Common API -->\n\n<embed src=\"../tooltip/shared/sharedProps.en-US.md\"></embed>\n\n## Note\n\nPlease ensure that the child node of `Popover` accepts `onMouseEnter`, `onMouseLeave`, `onFocus`, `onClick` events.\n\n## Design Token\n\n<ComponentTokenTable component=\"Popover\"></ComponentTokenTable>\n\n## FAQ\n\n### Why does the warning `findDOMNode is deprecated` sometimes appear in strict mode?\n\nThis is due to the implementation of `rc-trigger`. `rc-trigger` forces children to accept ref, otherwise it will fall back to findDOMNode, so children need to be native html tags. If not, you need to use `React.forwardRef` transparently passes `ref` to native html tags.\n\n- `findDOMNode is deprecated` reproduce: <https://codesandbox.io/p/sandbox/finddomnode-c5hy96>\n- Using `forwardRef` to fix: <https://codesandbox.io/p/sandbox/no-finddomnode-warning-forked-gdxczs>\n\n### Why sometime not work on HOC?\n\nPlease ensure that the child node of `Tooltip` accepts `onMouseEnter`, `onMouseLeave`, `onPointerEnter`, `onPointerLeave`, `onFocus`, `onClick` events.\n\nFor more questions, please refer to [Tooltip FAQ](/components/tooltip#faq).\n",
       "docZh": "\n## 何时使用\n\n当目标元素有进一步的描述和相关操作时，可以收纳到卡片中，根据用户的操作行为进行展现。\n\n和 `Tooltip` 的区别是，用户可以对浮层上的元素进行操作，因此它可以承载更复杂的内容，比如链接或按钮等。\n\n## 代码演示\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本</code>\n<code src=\"./demo/triggerType.tsx\">三种触发方式</code>\n<code src=\"./demo/placement.tsx\">位置</code>\n<code src=\"./demo/arrow.tsx\">箭头展示</code>\n<code src=\"./demo/arrow-point-at-center.tsx\" debug>Arrow.pointAtCenter</code>\n<code src=\"./demo/shift.tsx\" iframe=\"300\">贴边偏移</code>\n<code src=\"./demo/control.tsx\">从浮层内关闭</code>\n<code src=\"./demo/hover-with-click.tsx\">悬停点击弹出窗口</code>\n<code src=\"./demo/render-panel.tsx\" debug>_InternalPanelDoNotUseOrYouWillBeFired</code>\n<code src=\"./demo/wireframe.tsx\" debug>线框风格</code>\n<code src=\"./demo/component-token.tsx\" debug>组件 Token</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| ------- | -------- | ---------------------------- | ------ | ---- |\n| content | 卡片内容 | ReactNode \\| () => ReactNode | - | |\n| title | 卡片标题 | ReactNode \\| () => ReactNode | - | |\n\n<!-- 共同的 API -->\n\n<embed src=\"../tooltip/shared/sharedProps.zh-CN.md\"></embed>\n\n## 注意\n\n请确保 `Popover` 的子元素能接受 `onMouseEnter`、`onMouseLeave`、`onFocus`、`onClick` 事件。\n\n## 主题变量（Design Token）\n\n<ComponentTokenTable component=\"Popover\"></ComponentTokenTable>\n\n## FAQ\n\n### 为何在严格模式中有时候会出现 `findDOMNode is deprecated` 这个警告？\n\n这是由于 `rc-trigger` 的实现方式导致的，`rc-trigger` 强制要求 children 能够接受 ref，否则就会 fallback 到 findDOMNode，所以 children 需要是原生 html 标签，如果不是，则需要使用 `React.forwardRef` 把 `ref` 透传到原生 html 标签。\n\n- `findDOMNode is deprecated` 重现：<https://codesandbox.io/p/sandbox/finddomnode-c5hy96>\n- 使用 `forwardRef` 消除警告：<https://codesandbox.io/p/sandbox/no-finddomnode-warning-forked-gdxczs>\n\n### 为何有时候 HOC 组件无法生效？\n\n请确保 `Popover` 的子元素能接受 `onMouseEnter`、`onMouseLeave`、`onPointerEnter`、`onPointerLeave`、`onFocus`、`onClick` 事件。\n\n更多问题，请参考 [Tooltip FAQ](/components/tooltip-cn#faq)。\n",
       "apiHistory": {
-        "5.22.3": {
+        "5.22.2": {
           "Popover": [
-            "onOpenChange",
-            "zIndex",
-            "open",
-            "trigger",
-            "placement",
-            "overlayInnerStyle",
-            "overlayStyle",
-            "overlayClassName",
-            "mouseLeaveDelay",
-            "mouseEnterDelay",
-            "getPopupContainer",
-            "fresh",
-            "destroyTooltipOnHide",
-            "defaultOpen",
-            "color",
-            "autoAdjustOverflow",
-            "arrow",
-            "align"
+            {
+              "name": "overlayInnerStyle",
+              "type": "object",
+              "default": "-",
+              "description": "Style of the tooltip inner content",
+              "descriptionZh": "卡片内容区域的样式对象"
+            },
+            {
+              "name": "overlayStyle",
+              "type": "object",
+              "default": "-",
+              "description": "Style of the tooltip card",
+              "descriptionZh": "卡片样式"
+            }
           ]
         }
       }
@@ -16565,28 +16557,28 @@
       "props": [
         {
           "name": "allowClear",
-          "type": "",
+          "type": "boolean",
           "default": "true",
           "description": "Whether to allow clear when click again",
           "descriptionZh": "是否允许再次点击后清除"
         },
         {
           "name": "allowHalf",
-          "type": "",
+          "type": "boolean",
           "default": "false",
           "description": "Whether to allow semi selection",
           "descriptionZh": "是否允许半选"
         },
         {
           "name": "autoFocus",
-          "type": "",
+          "type": "boolean",
           "default": "false",
           "description": "If get focus when component mounted",
           "descriptionZh": "自动获取焦点"
         },
         {
           "name": "character",
-          "type": "",
+          "type": "ReactNode | (RateProps) => ReactNode",
           "default": "<StarFilled />",
           "description": "The custom character of rate",
           "since": "function(): 4.4.0",
@@ -16594,35 +16586,35 @@
         },
         {
           "name": "className",
-          "type": "",
+          "type": "string",
           "default": "-",
           "description": "The custom class name of rate",
           "descriptionZh": "自定义样式类名"
         },
         {
           "name": "count",
-          "type": "",
+          "type": "number",
           "default": "5",
           "description": "Star count",
           "descriptionZh": "star 总数"
         },
         {
           "name": "defaultValue",
-          "type": "",
+          "type": "number",
           "default": "0",
           "description": "The default value",
           "descriptionZh": "默认值"
         },
         {
           "name": "disabled",
-          "type": "",
+          "type": "boolean",
           "default": "false",
           "description": "If read only, unable to interact",
           "descriptionZh": "只读，无法进行交互"
         },
         {
           "name": "keyboard",
-          "type": "",
+          "type": "boolean",
           "default": "true",
           "description": "Support keyboard operation",
           "since": "5.18.0",
@@ -16630,56 +16622,56 @@
         },
         {
           "name": "style",
-          "type": "",
+          "type": "CSSProperties",
           "default": "-",
           "description": "The custom style object of rate",
           "descriptionZh": "自定义样式对象"
         },
         {
           "name": "tooltips",
-          "type": "",
+          "type": "string[]",
           "default": "-",
           "description": "Customize tooltip by each character",
           "descriptionZh": "自定义每项的提示信息"
         },
         {
           "name": "value",
-          "type": "",
+          "type": "number",
           "default": "-",
           "description": "The current value",
           "descriptionZh": "当前数，受控值"
         },
         {
           "name": "onBlur",
-          "type": "",
+          "type": "function()",
           "default": "-",
           "description": "Callback when component lose focus",
           "descriptionZh": "失去焦点时的回调"
         },
         {
           "name": "onChange",
-          "type": "",
+          "type": "function(value: number)",
           "default": "-",
           "description": "Callback when select value",
           "descriptionZh": "选择时的回调"
         },
         {
           "name": "onFocus",
-          "type": "",
+          "type": "function()",
           "default": "-",
           "description": "Callback when component get focus",
           "descriptionZh": "获取焦点时的回调"
         },
         {
           "name": "onHoverChange",
-          "type": "",
+          "type": "function(value: number)",
           "default": "-",
           "description": "Callback when hover item",
           "descriptionZh": "鼠标经过时数值变化的回调"
         },
         {
           "name": "onKeyDown",
-          "type": "",
+          "type": "function(event)",
           "default": "-",
           "description": "Callback when keydown on component",
           "descriptionZh": "按键回调"

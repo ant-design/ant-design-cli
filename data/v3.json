@@ -1985,42 +1985,6 @@
           "default": "-",
           "description": "callback when popup shown or hidden",
           "descriptionZh": "显示/隐藏浮层的回调"
-        },
-        {
-          "name": "filter",
-          "type": "`function(inputValue, path): boolean`",
-          "default": "-",
-          "description": "The function will receive two arguments, inputValue and option, if the function returns true, the option will be included in the filtered set; Otherwise, it will be excluded.",
-          "descriptionZh": "接收 `inputValue` `path` 两个参数，当 `path` 符合筛选条件时，应返回 true，反之则返回 false。"
-        },
-        {
-          "name": "limit",
-          "type": "number | false",
-          "default": "50",
-          "description": "Set the count of filtered items",
-          "since": "3.11.0",
-          "descriptionZh": "搜索结果展示数量"
-        },
-        {
-          "name": "matchInputWidth",
-          "type": "boolean",
-          "default": "-",
-          "description": "Whether the width of result list equals to input's",
-          "descriptionZh": "搜索结果列表是否与输入框同宽"
-        },
-        {
-          "name": "render",
-          "type": "`function(inputValue, path): ReactNode`",
-          "default": "-",
-          "description": "Used to render filtered options.",
-          "descriptionZh": "用于渲染 filter 后的选项"
-        },
-        {
-          "name": "sort",
-          "type": "`function(a, b, inputValue)`",
-          "default": "-",
-          "description": "Used to sort filtered options.",
-          "descriptionZh": "用于排序 filter 后的选项"
         }
       ],
       "demos": [
@@ -2114,6 +2078,44 @@
         }
       ],
       "subComponentProps": {
+        "Cascader.showSearch": [
+          {
+            "name": "filter",
+            "type": "`function(inputValue, path): boolean`",
+            "default": "-",
+            "description": "The function will receive two arguments, inputValue and option, if the function returns true, the option will be included in the filtered set; Otherwise, it will be excluded.",
+            "descriptionZh": "接收 `inputValue` `path` 两个参数，当 `path` 符合筛选条件时，应返回 true，反之则返回 false。"
+          },
+          {
+            "name": "limit",
+            "type": "number | false",
+            "default": "50",
+            "description": "Set the count of filtered items",
+            "since": "3.11.0",
+            "descriptionZh": "搜索结果展示数量"
+          },
+          {
+            "name": "matchInputWidth",
+            "type": "boolean",
+            "default": "-",
+            "description": "Whether the width of result list equals to input's",
+            "descriptionZh": "搜索结果列表是否与输入框同宽"
+          },
+          {
+            "name": "render",
+            "type": "`function(inputValue, path): ReactNode`",
+            "default": "-",
+            "description": "Used to render filtered options.",
+            "descriptionZh": "用于渲染 filter 后的选项"
+          },
+          {
+            "name": "sort",
+            "type": "`function(a, b, inputValue)`",
+            "default": "-",
+            "description": "Used to sort filtered options.",
+            "descriptionZh": "用于排序 filter 后的选项"
+          }
+        ],
         "Cascader.Methods": [
           {
             "name": "blur()",
@@ -2831,10 +2833,9 @@
         },
         {
           "name": "mode",
-          "type": "`time",
-          "default": "date",
+          "type": "`time|date|month|year|decade`",
+          "default": "'date'",
           "description": "picker panel mode（[Cannot select year or month anymore?](/docs/react/faq#When-set-mode-to-DatePicker/RangePicker,-cannot-select-year-or-month-anymore?)",
-          "since": "month",
           "descriptionZh": "日期面板的状态（[设置后无法选择年份/月份？](/docs/react/faq#当我指定了-DatePicker/RangePicker-的-mode-属性后，点击后无法选择年份/月份？)）"
         },
         {
@@ -3111,8 +3112,8 @@
           },
           {
             "name": "disabledTime",
-            "type": "function(dates: [moment, moment], partial: `'start'",
-            "default": "'end'`)",
+            "type": "function(dates: [moment, moment], partial: `'start'|'end'`)",
+            "default": "-",
             "description": "to specify the time that cannot be selected",
             "descriptionZh": "不可选择的时间"
           },
@@ -3242,18 +3243,18 @@
         },
         {
           "name": "size",
-          "type": "`default",
-          "default": "middle",
+          "type": "`default | middle | small`",
+          "default": "false",
           "description": "set the size of the list. Can be set to `middle`,`small`, or not filled",
-          "since": "small`",
+          "since": "3.19.0",
           "descriptionZh": "设置列表的大小。可以设置为 `middle` 、`small`, 或不填（只有设置 `bordered={true}` 生效）"
         },
         {
           "name": "layout",
-          "type": "`horizontal",
-          "default": "vertical`",
+          "type": "`horizontal | vertical`",
+          "default": "`horizontal`",
           "description": "Define description layout",
-          "since": "`horizontal`",
+          "since": "3.19.8",
           "descriptionZh": "描述布局"
         },
         {
@@ -5176,11 +5177,11 @@
         "Input.TextArea": [
           {
             "name": "autoSize",
-            "type": "false` or an object `{ minRows: 2, maxRows: 6 }`. `autosize` is deprecated after `3.24.0`, please use `autoSize`.",
-            "default": "boolean|object",
-            "description": "Height autosize feature, can be set to `true",
-            "since": "false",
-            "descriptionZh": "自适应内容高度，可设置为 `true"
+            "type": "boolean|object",
+            "default": "false",
+            "description": "Height autosize feature, can be set to `true|false` or an object `{ minRows: 2, maxRows: 6 }`. `autosize` is deprecated after `3.24.0`, please use `autoSize`.",
+            "since": "3.24.0",
+            "descriptionZh": "自适应内容高度，可设置为 `true|false` 或对象：`{ minRows: 2, maxRows: 6 }`。`3.24.0` 后 `autosize` 被废弃，请使用 `autoSize`。"
           },
           {
             "name": "defaultValue",
@@ -8068,6 +8069,98 @@
           "description": "is show popconfirm when click its childrenNode",
           "since": "3.19.8",
           "descriptionZh": "点击 Popconfirm 子元素是否弹出气泡确认框"
+        },
+        {
+          "name": "arrowPointAtCenter",
+          "type": "boolean",
+          "default": "`false`",
+          "description": "Whether the arrow is pointed at the center of target, supported after `antd@1.11+`",
+          "descriptionZh": "箭头是否指向目标元素中心，`antd@1.11+` 支持"
+        },
+        {
+          "name": "autoAdjustOverflow",
+          "type": "boolean",
+          "default": "`true`",
+          "description": "Whether to adjust popup placement automatically when popup is off screen",
+          "descriptionZh": "气泡被遮挡时自动调整位置"
+        },
+        {
+          "name": "defaultVisible",
+          "type": "boolean",
+          "default": "`false`",
+          "description": "Whether the floating tooltip card is visible by default",
+          "descriptionZh": "默认是否显隐"
+        },
+        {
+          "name": "getPopupContainer",
+          "type": "Function(triggerNode)",
+          "default": "() => document.body",
+          "description": "The DOM container of the tip, the default behavior is to create a `div` element in `body`",
+          "descriptionZh": "浮层渲染父节点，默认渲染到 body 上"
+        },
+        {
+          "name": "mouseEnterDelay",
+          "type": "number",
+          "default": "0.1",
+          "description": "Delay in seconds, before tooltip is shown on mouse enter",
+          "descriptionZh": "鼠标移入后延时多少才显示 Tooltip，单位：秒"
+        },
+        {
+          "name": "mouseLeaveDelay",
+          "type": "number",
+          "default": "0.1",
+          "description": "Delay in seconds, before tooltip is hidden on mouse leave",
+          "descriptionZh": "鼠标移出后延时多少才隐藏 Tooltip，单位：秒"
+        },
+        {
+          "name": "overlayClassName",
+          "type": "string",
+          "default": "-",
+          "description": "Class name of the tooltip card",
+          "descriptionZh": "卡片类名"
+        },
+        {
+          "name": "overlayStyle",
+          "type": "object",
+          "default": "-",
+          "description": "Style of the tooltip card",
+          "descriptionZh": "卡片样式"
+        },
+        {
+          "name": "placement",
+          "type": "string",
+          "default": "`top`",
+          "description": "The position of the tooltip relative to the target, which can be one of `top` `left` `right` `bottom` `topLeft` `topRight` `bottomLeft` `bottomRight` `leftTop` `leftBottom` `rightTop` `rightBottom`",
+          "descriptionZh": "气泡框位置，可选 `top` `left` `right` `bottom` `topLeft` `topRight` `bottomLeft` `bottomRight` `leftTop` `leftBottom` `rightTop` `rightBottom`"
+        },
+        {
+          "name": "trigger",
+          "type": "`hover` | `focus` | `click` | `contextMenu`",
+          "default": "`click`",
+          "description": "Tooltip trigger mode",
+          "descriptionZh": "触发行为，可选 `hover/focus/click/contextMenu`"
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "default": "`false`",
+          "description": "Whether the floating tooltip card is visible or not",
+          "descriptionZh": "用于手动控制浮层显隐"
+        },
+        {
+          "name": "onVisibleChange",
+          "type": "(visible) => void",
+          "default": "-",
+          "description": "Callback executed when visibility of the tooltip card is changed",
+          "descriptionZh": "显示隐藏的回调"
+        },
+        {
+          "name": "align",
+          "type": "Object",
+          "default": "-",
+          "description": "this value will be merged into placement's config, please refer to the settings [rc-tooltip](https://github.com/react-component/tooltip)",
+          "since": "3.10.0",
+          "descriptionZh": "该值将合并到 placement 的配置中，设置参考 [rc-tooltip](https://github.com/react-component/tooltip)"
         }
       ],
       "demos": [
@@ -8137,6 +8230,98 @@
           "default": "-",
           "description": "Title of the card",
           "descriptionZh": "卡片标题"
+        },
+        {
+          "name": "arrowPointAtCenter",
+          "type": "boolean",
+          "default": "`false`",
+          "description": "Whether the arrow is pointed at the center of target, supported after `antd@1.11+`",
+          "descriptionZh": "箭头是否指向目标元素中心，`antd@1.11+` 支持"
+        },
+        {
+          "name": "autoAdjustOverflow",
+          "type": "boolean",
+          "default": "`true`",
+          "description": "Whether to adjust popup placement automatically when popup is off screen",
+          "descriptionZh": "气泡被遮挡时自动调整位置"
+        },
+        {
+          "name": "defaultVisible",
+          "type": "boolean",
+          "default": "`false`",
+          "description": "Whether the floating tooltip card is visible by default",
+          "descriptionZh": "默认是否显隐"
+        },
+        {
+          "name": "getPopupContainer",
+          "type": "Function(triggerNode)",
+          "default": "() => document.body",
+          "description": "The DOM container of the tip, the default behavior is to create a `div` element in `body`",
+          "descriptionZh": "浮层渲染父节点，默认渲染到 body 上"
+        },
+        {
+          "name": "mouseEnterDelay",
+          "type": "number",
+          "default": "0.1",
+          "description": "Delay in seconds, before tooltip is shown on mouse enter",
+          "descriptionZh": "鼠标移入后延时多少才显示 Tooltip，单位：秒"
+        },
+        {
+          "name": "mouseLeaveDelay",
+          "type": "number",
+          "default": "0.1",
+          "description": "Delay in seconds, before tooltip is hidden on mouse leave",
+          "descriptionZh": "鼠标移出后延时多少才隐藏 Tooltip，单位：秒"
+        },
+        {
+          "name": "overlayClassName",
+          "type": "string",
+          "default": "-",
+          "description": "Class name of the tooltip card",
+          "descriptionZh": "卡片类名"
+        },
+        {
+          "name": "overlayStyle",
+          "type": "object",
+          "default": "-",
+          "description": "Style of the tooltip card",
+          "descriptionZh": "卡片样式"
+        },
+        {
+          "name": "placement",
+          "type": "string",
+          "default": "`top`",
+          "description": "The position of the tooltip relative to the target, which can be one of `top` `left` `right` `bottom` `topLeft` `topRight` `bottomLeft` `bottomRight` `leftTop` `leftBottom` `rightTop` `rightBottom`",
+          "descriptionZh": "气泡框位置，可选 `top` `left` `right` `bottom` `topLeft` `topRight` `bottomLeft` `bottomRight` `leftTop` `leftBottom` `rightTop` `rightBottom`"
+        },
+        {
+          "name": "trigger",
+          "type": "`hover` | `focus` | `click` | `contextMenu`",
+          "default": "`hover`",
+          "description": "Tooltip trigger mode",
+          "descriptionZh": "触发行为，可选 `hover/focus/click/contextMenu`"
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "default": "`false`",
+          "description": "Whether the floating tooltip card is visible or not",
+          "descriptionZh": "用于手动控制浮层显隐"
+        },
+        {
+          "name": "onVisibleChange",
+          "type": "(visible) => void",
+          "default": "-",
+          "description": "Callback executed when visibility of the tooltip card is changed",
+          "descriptionZh": "显示隐藏的回调"
+        },
+        {
+          "name": "align",
+          "type": "Object",
+          "default": "-",
+          "description": "this value will be merged into placement's config, please refer to the settings [rc-tooltip](https://github.com/react-component/tooltip)",
+          "since": "3.10.0",
+          "descriptionZh": "该值将合并到 placement 的配置中，设置参考 [rc-tooltip](https://github.com/react-component/tooltip)"
         }
       ],
       "demos": [
@@ -8644,7 +8829,7 @@
       "props": [
         {
           "name": "allowClear",
-          "type": "",
+          "type": "boolean",
           "default": "true",
           "description": "whether to allow clear when click again",
           "since": "3.1.0",
@@ -8652,63 +8837,63 @@
         },
         {
           "name": "allowHalf",
-          "type": "",
+          "type": "boolean",
           "default": "false",
           "description": "whether to allow semi selection",
           "descriptionZh": "是否允许半选"
         },
         {
           "name": "autoFocus",
-          "type": "",
+          "type": "boolean",
           "default": "false",
           "description": "get focus when component mounted",
           "descriptionZh": "自动获取焦点"
         },
         {
           "name": "character",
-          "type": "",
+          "type": "ReactNode",
           "default": "`<Icon type=\"star\" />`",
           "description": "custom character of rate",
           "descriptionZh": "自定义字符"
         },
         {
           "name": "className",
-          "type": "",
+          "type": "string",
           "default": "-",
           "description": "custom class name of rate",
           "descriptionZh": "自定义样式类名"
         },
         {
           "name": "count",
-          "type": "",
+          "type": "number",
           "default": "5",
           "description": "star count",
           "descriptionZh": "star 总数"
         },
         {
           "name": "defaultValue",
-          "type": "",
+          "type": "number",
           "default": "0",
           "description": "default value",
           "descriptionZh": "默认值"
         },
         {
           "name": "disabled",
-          "type": "",
+          "type": "boolean",
           "default": "false",
           "description": "read only, unable to interact",
           "descriptionZh": "只读，无法进行交互"
         },
         {
           "name": "style",
-          "type": "",
+          "type": "object",
           "default": "-",
           "description": "custom style object of rate",
           "descriptionZh": "自定义样式对象"
         },
         {
           "name": "tooltips",
-          "type": "",
+          "type": "string[]",
           "default": "-",
           "description": "Customize tooltip by each character",
           "since": "3.12.0",
@@ -8716,42 +8901,42 @@
         },
         {
           "name": "value",
-          "type": "",
+          "type": "number",
           "default": "-",
           "description": "current value",
           "descriptionZh": "当前数，受控值"
         },
         {
           "name": "onBlur",
-          "type": "",
+          "type": "Function()",
           "default": "-",
           "description": "callback when component lose focus",
           "descriptionZh": "失去焦点时的回调"
         },
         {
           "name": "onChange",
-          "type": "",
+          "type": "Function(value: number)",
           "default": "-",
           "description": "callback when select value",
           "descriptionZh": "选择时的回调"
         },
         {
           "name": "onFocus",
-          "type": "",
+          "type": "Function()",
           "default": "-",
           "description": "callback when component get focus",
           "descriptionZh": "获取焦点时的回调"
         },
         {
           "name": "onHoverChange",
-          "type": "",
+          "type": "Function(value: number)",
           "default": "-",
           "description": "callback when hover item",
           "descriptionZh": "鼠标经过时数值变化的回调"
         },
         {
           "name": "onKeyDown",
-          "type": "",
+          "type": "Function(event)",
           "default": "-",
           "description": "callback when keydown on component",
           "descriptionZh": "按键回调"
@@ -8855,10 +9040,10 @@
         },
         {
           "name": "status",
-          "type": "`'success'",
-          "default": "'error'",
+          "type": "`'success' | 'error' | 'info' | 'warning'| '404' | '403' | '500'`",
+          "default": "'info'",
           "description": "result status,decide icons and colors",
-          "since": "'info'",
+          "since": "3.20.0",
           "descriptionZh": "结果的状态,决定图标和颜色"
         },
         {
@@ -11365,7 +11550,7 @@
           "type": "boolean | {inkBar:boolean, tabPane:boolean}",
           "default": "`true`, `false` when `type=\"card\"`",
           "description": "Whether to change tabs with animation. Only works while `tabPosition=\"top\"|\"bottom\"`",
-          "descriptionZh": "是否使用动画切换 Tabs，在 `tabPosition=top"
+          "descriptionZh": "是否使用动画切换 Tabs，在 `tabPosition=top|bottom` 时有效"
         },
         {
           "name": "renderTabBar",
@@ -13820,8 +14005,8 @@
         },
         {
           "name": "beforeUpload",
-          "type": "(file, fileList) => `boolean",
-          "default": "Promise`",
+          "type": "(file, fileList) => `boolean | Promise`",
+          "default": "-",
           "description": "Hook function which will be executed before uploading. Uploading will be stopped with `false` or a rejected Promise returned. **Warning：this function is not supported in IE9**。",
           "descriptionZh": "上传文件之前的钩子，参数为上传的文件，若返回 `false` 则停止上传。支持返回一个 Promise 对象，Promise 对象 reject 时则停止上传，resolve 时开始上传（ resolve 传入 `File` 或 `Blob` 对象则上传 resolve 传入对象）。**注意：IE9 不支持该方法**。"
         },
@@ -13941,8 +14126,8 @@
         },
         {
           "name": "onRemove",
-          "type": "Function(file): `boolean",
-          "default": "Promise`",
+          "type": "Function(file): `boolean | Promise`",
+          "default": "-",
           "description": "A callback function, will be executed when removing file button is clicked, remove event will be prevented when return value is `false` or a Promise which resolve(false) or reject",
           "descriptionZh": "点击移除文件时的回调，返回值为 false 时不移除。支持返回一个 Promise 对象，Promise 对象 resolve(false) 或 reject 时不移除。"
         },
@@ -13955,10 +14140,10 @@
         },
         {
           "name": "transformFile",
-          "type": "Function(file): `string",
-          "default": "Blob",
+          "type": "Function(file): `string | Blob | File | Promise<string | Blob | File>`",
+          "default": "-",
           "description": "Customize transform file before request",
-          "since": "File",
+          "since": "3.21.0",
           "descriptionZh": "在上传之前转换文件。支持返回一个 Promise 对象"
         }
       ],

@@ -8935,14 +8935,14 @@
       "props": [
         {
           "name": "vertical",
-          "type": "",
+          "type": "boolean",
           "default": "`false`",
           "description": "Is direction of the flex vertical, use `flex-direction: column`",
           "descriptionZh": "flex 主轴的方向是否垂直，使用 `flex-direction: column`"
         },
         {
           "name": "wrap",
-          "type": "",
+          "type": "[flex-wrap](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-wrap) | boolean",
           "default": "nowrap",
           "description": "Set whether the element is displayed in a single line or in multiple lines",
           "since": "boolean: 5.17.0",
@@ -8950,42 +8950,42 @@
         },
         {
           "name": "justify",
-          "type": "",
+          "type": "[justify-content](https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content)",
           "default": "normal",
           "description": "Sets the alignment of elements in the direction of the main axis",
           "descriptionZh": "设置元素在主轴方向上的对齐方式"
         },
         {
           "name": "align",
-          "type": "",
+          "type": "[align-items](https://developer.mozilla.org/en-US/docs/Web/CSS/align-items)",
           "default": "normal",
           "description": "Sets the alignment of elements in the direction of the cross axis",
           "descriptionZh": "设置元素在交叉轴方向上的对齐方式"
         },
         {
           "name": "flex",
-          "type": "",
+          "type": "[flex](https://developer.mozilla.org/en-US/docs/Web/CSS/flex)",
           "default": "normal",
           "description": "flex CSS shorthand properties",
           "descriptionZh": "flex CSS 简写属性"
         },
         {
           "name": "gap",
-          "type": "",
+          "type": "`small` | `middle` | `large` | string | number",
           "default": "-",
           "description": "Sets the gap between grids",
           "descriptionZh": "设置网格之间的间隙"
         },
         {
           "name": "component",
-          "type": "",
+          "type": "React.ComponentType",
           "default": "`div`",
           "description": "custom element type",
           "descriptionZh": "自定义元素类型"
         },
         {
           "name": "orientation",
-          "type": "",
+          "type": "`horizontal` | `vertical`",
           "default": "`horizontal`",
           "description": "direction of the flex",
           "descriptionZh": "主轴的方向类型"
@@ -17410,7 +17410,7 @@
         {
           "name": "trigger",
           "type": "`hover` | `focus` | `click` | `contextMenu` | Array<string>",
-          "default": "`hover`",
+          "default": "`click`",
           "description": "Tooltip trigger mode. Could be multiple by passing an array",
           "descriptionZh": "触发行为，可选 `hover` | `focus` | `click` | `contextMenu`，可使用数组设置多个触发行为"
         },
@@ -18979,21 +18979,21 @@
       "props": [
         {
           "name": "allowClear",
-          "type": "",
+          "type": "boolean",
           "default": "true",
           "description": "Whether to allow clear when click again",
           "descriptionZh": "是否允许再次点击后清除"
         },
         {
           "name": "allowHalf",
-          "type": "",
+          "type": "boolean",
           "default": "false",
           "description": "Whether to allow semi selection",
           "descriptionZh": "是否允许半选"
         },
         {
           "name": "character",
-          "type": "",
+          "type": "ReactNode | (RateProps) => ReactNode",
           "default": "<StarFilled />",
           "description": "The custom character of rate",
           "since": "function(): 4.4.0",
@@ -19001,35 +19001,35 @@
         },
         {
           "name": "className",
-          "type": "",
+          "type": "string",
           "default": "-",
           "description": "The custom class name of rate",
           "descriptionZh": "自定义样式类名"
         },
         {
           "name": "count",
-          "type": "",
+          "type": "number",
           "default": "5",
           "description": "Star count",
           "descriptionZh": "star 总数"
         },
         {
           "name": "defaultValue",
-          "type": "",
+          "type": "number",
           "default": "0",
           "description": "The default value",
           "descriptionZh": "默认值"
         },
         {
           "name": "disabled",
-          "type": "",
+          "type": "boolean",
           "default": "false",
           "description": "If read only, unable to interact",
           "descriptionZh": "只读，无法进行交互"
         },
         {
           "name": "keyboard",
-          "type": "",
+          "type": "boolean",
           "default": "true",
           "description": "Support keyboard operation",
           "since": "5.18.0",
@@ -19037,63 +19037,63 @@
         },
         {
           "name": "size",
-          "type": "",
+          "type": "'small' | 'middle' | 'large'",
           "default": "'middle'",
           "description": "Star size",
           "descriptionZh": "星星尺寸"
         },
         {
           "name": "style",
-          "type": "",
+          "type": "CSSProperties",
           "default": "-",
           "description": "The custom style object of rate",
           "descriptionZh": "自定义样式对象"
         },
         {
           "name": "tooltips",
-          "type": "",
+          "type": "[TooltipProps](/components/tooltip#api)[] | string[]",
           "default": "-",
           "description": "Customize tooltip by each character",
           "descriptionZh": "自定义每项的提示信息"
         },
         {
           "name": "value",
-          "type": "",
+          "type": "number",
           "default": "-",
           "description": "The current value",
           "descriptionZh": "当前数，受控值"
         },
         {
           "name": "onBlur",
-          "type": "",
+          "type": "function()",
           "default": "-",
           "description": "Callback when component lose focus",
           "descriptionZh": "失去焦点时的回调"
         },
         {
           "name": "onChange",
-          "type": "",
+          "type": "function(value: number)",
           "default": "-",
           "description": "Callback when select value",
           "descriptionZh": "选择时的回调"
         },
         {
           "name": "onFocus",
-          "type": "",
+          "type": "function()",
           "default": "-",
           "description": "Callback when component get focus",
           "descriptionZh": "获取焦点时的回调"
         },
         {
           "name": "onHoverChange",
-          "type": "",
+          "type": "function(value: number)",
           "default": "-",
           "description": "Callback when hover item",
           "descriptionZh": "鼠标经过时数值变化的回调"
         },
         {
           "name": "onKeyDown",
-          "type": "",
+          "type": "function(event)",
           "default": "-",
           "description": "Callback when keydown on component",
           "descriptionZh": "按键回调"
