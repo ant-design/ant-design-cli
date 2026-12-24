@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import type { ComponentData, PropData } from '../../src/types.js';
 import { extractComponents } from './components.js';
-import { extractProps, publicProps } from './props.js';
+import { extractComponentApis, publicProps } from './props.js';
 
 type Tables = Record<string, PropData[]>;
 
@@ -40,9 +40,10 @@ function readPatch(repo: string, tag: string, dirs: Map<string, string>, newer: 
     execFileSync('tar', ['-xf', '-', '-C', dir], { input });
     // QRCode changed directories in 5.7.1. Descriptions changed only its title in 3.26.4.
     const byTitle = new Map(extractComponents(dir).map(meta => [meta.name, meta.dirName]));
-    return new Map(Array.from(dirs, ([name, folder]) => {
-      const source = byTitle.get(name) ?? folder;
-      const { props, subComponentProps } = extractProps(dir, source, name);
+    const sources = new Map(Array.from(dirs, ([name, folder]) => [name, byTitle.get(name) ?? folder]));
+    const apis = extractComponentApis(dir, sources);
+    return new Map(Array.from(sources, ([name, source]) => {
+      const { props, subComponentProps } = apis.get(name)!;
       const tables: Tables = { [name]: props, ...subComponentProps };
       // Restore later-documented deprecations only when this tag already declares them.
       let declarations: ReturnType<typeof publicProps> | undefined;

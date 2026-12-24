@@ -32,6 +32,44 @@ it('keeps the Color API separate from ColorPicker props', () => {
   expect(result?.subComponentProps['ColorPicker.Color']).toMatchObject([{ name: 'toHex' }]);
 });
 
+it('keeps scrollTo argument shapes out of the Listy ref members', () => {
+  const result = parsePropsFromDoc({
+    name: 'Listy',
+    doc: `## API
+### Ref
+| Name | Description | Type |
+| --- | --- | --- |
+| scrollTo | Scroll to an item | (config?: ListyScrollToConfig) => void |
+
+\`ListyScrollToConfig\` is one of:
+
+| Shape | Description |
+| --- | --- |
+| number | Scroll to a pixel offset |
+| \`{ top?, left? }\` | Scroll to an absolute position |`,
+  });
+  expect(result?.subComponentProps['Listy.Ref']).toMatchObject([{ name: 'scrollTo' }]);
+});
+
+it('drops a documented inheritance link while keeping linked fields in MoreProps', () => {
+  const result = parsePropsFromDoc({
+    name: 'Tabs',
+    doc: `## API
+### MoreProps
+| Property | Description | Type | Default | Version |
+| --- | --- | --- | --- | --- |
+| icon | Custom icon | ReactNode | - | |
+| [DropdownProps](/components/dropdown#api) | Support other Dropdown props | | | |
+| [buttonProps](#button) | Button options | ButtonProps | | |
+| ~~visible~~ | Use \`open\` instead | boolean | - | |`,
+  });
+  expect(result?.subComponentProps['Tabs.MoreProps']).toMatchObject([
+    { name: 'icon' },
+    { name: 'buttonProps', type: 'ButtonProps' },
+    { name: 'visible', deprecated: true },
+  ]);
+});
+
 it('accepts the extra delimiter column in legacy Menu, Tabs and Message docs', () => {
   const result = parsePropsFromDoc({
     name: 'Tabs',

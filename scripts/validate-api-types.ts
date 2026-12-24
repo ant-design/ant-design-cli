@@ -59,8 +59,11 @@ export function validateApiTypes(antdDir: string, snapshot = join(getDataPath(),
   const warnings: string[] = [];
   const skipped: string[] = [];
   for (const { name, props, subComponentProps } of store.components) {
+    const subtableOnly = ['Grid', 'Icon', 'Typography'].includes(name)
+      && Object.values(subComponentProps ?? {}).some(rows => rows.length);
+    if (!props || (!props.length && !subtableOnly)) errors.push(`${name} is missing its main API table`);
     for (const [table, rows] of Object.entries({ [name]: props, ...subComponentProps })) {
-      if (!rows.length) continue;
+      if (table === name && !rows?.length) continue;
       let types: ts.Type[];
       let prefix = '';
       try {
@@ -84,6 +87,7 @@ export function validateApiTypes(antdDir: string, snapshot = join(getDataPath(),
         errors.push(`${table}: ${error}`);
         continue;
       }
+      if (!rows.length) errors.push(`${table} has an empty API table`);
       for (const prop of rows) {
         const key = `${table}.${prop.name}`;
         const symbols = members(types, (prefix + prop.name).split('.'));

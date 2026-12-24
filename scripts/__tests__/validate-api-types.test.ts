@@ -57,6 +57,36 @@ it('resolves exported aliases, inherited keys, nested unions and both Slider var
   expect(result.warnings).toEqual([expect.stringContaining('Button.onClick')]);
 });
 
+it('rejects lost or misplaced main tables even when a global setting passes', () => {
+  const result = fixture('export type ConfigProviderProps = { button?: { loadingIcon: string } };', [
+    { name: 'Button', props: [], subComponentProps: { 'Button.Global Config': props('loadingIcon') } },
+    { name: 'Select', props: [], subComponentProps: { 'Select.Options': props('value') } },
+    { name: 'Grid', props: [], subComponentProps: { 'Grid.Row': props('align') } },
+    { name: 'Icon', props: [], subComponentProps: { 'Icon.Common Icon': props('spin') } },
+    { name: 'Typography', props: [], subComponentProps: { 'Typography.Text': props('strong') } },
+  ]);
+  expect(result.errors).toEqual([
+    'Button is missing its main API table',
+    'Select is missing its main API table',
+  ]);
+});
+
+it('rejects missing props and empty mapped subtables', () => {
+  const result = fixture(`
+    export type ButtonProps = { loading: boolean };
+    export type ConfigProviderProps = { button?: { loadingIcon: string } };
+  `, [
+    { name: 'Grid', props: [] },
+    { name: 'Input' },
+    { name: 'Button', props: props('loading'), subComponentProps: { 'Button.Global Config': [] } },
+  ]);
+  expect(result.errors).toEqual([
+    expect.stringContaining('Grid'),
+    expect.stringContaining('Input'),
+    expect.stringContaining('Button.Global Config'),
+  ]);
+});
+
 it('checks global-only options and Color methods against their own types', () => {
   mkdirSync(join(dir, 'es/color-picker'));
   writeFileSync(join(dir, 'es/color-picker/index.d.ts'), `
@@ -75,7 +105,7 @@ it('checks global-only options and Color methods against their own types', () =>
       'Button.Global Config': props('loadingIcon', 'loading'),
       'Button.Methods': props('focus'),
     } },
-    { name: 'ColorPicker', props: [], subComponentProps: { 'ColorPicker.Color': props('toHex', 'value') } },
+    { name: 'ColorPicker', props: props('value'), subComponentProps: { 'ColorPicker.Color': props('toHex', 'value') } },
   ]);
   expect(result.errors).toEqual([
     expect.stringContaining('Button.loadingIcon'),

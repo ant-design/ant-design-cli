@@ -21,10 +21,7 @@ jobs:
       - run: npm run typecheck
       - run: npx tsx scripts/validate-data.ts --quiet
       - name: Check the latest API snapshot against published types
-        run: |
-          version=$(node -p "require('./data/v6.json').version")
-          npm install --prefix "$RUNNER_TEMP/api-types" --ignore-scripts --no-audit --no-fund "antd@$version" @types/react@19 @types/react-dom@19
-          npm run validate:api -- "$RUNNER_TEMP/api-types/node_modules/antd"
+        run: bash .github/scripts/validate-api.sh
       - run: npm run build
       - run: npm test -- --coverage
       - uses: codecov/codecov-action@v5

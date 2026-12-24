@@ -50,9 +50,7 @@ jobs:
         if: steps.check-version.outputs.needs_sync == 'true'
         run: |
           npx tsx scripts/validate-data.ts --quiet
-          version=$(node -p "require('./data/v6.json').version")
-          npm install --prefix "$RUNNER_TEMP/api-types" --ignore-scripts --no-audit --no-fund "antd@$version" @types/react@19 @types/react-dom@19
-          npm run validate:api -- "$RUNNER_TEMP/api-types/node_modules/antd"
+          bash .github/scripts/validate-api.sh
 
       - name: Build and publish
         if: steps.check-version.outputs.needs_publish == 'true'

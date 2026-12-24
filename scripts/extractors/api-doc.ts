@@ -33,6 +33,9 @@ function readTable(
     const first = cell.children[0];
     return sourceOf(first?.type === 'link' ? first : cell, source);
   });
+  // A shape table lists alternatives for one argument, e.g. ListyScrollToConfig.
+  if (columns[0] === 'Shape' || columns[0] === '形态') return;
+
   const nameIdx = Math.max(0, columns.findIndex(h =>
     ['Property', 'Name', 'Option', 'Param', 'Props', 'Argument', '属性', '名称', '参数', '字段'].includes(h),
   ));
@@ -46,10 +49,13 @@ function readTable(
     const nameCell = row.children[nameIdx];
     if (!nameCell?.children.length) continue;
     const single = nameCell.children.length === 1 ? nameCell.children[0] : undefined;
-    // A standalone link to another props table documents inheritance.
-    if (single?.type === 'link' && row.children.every(cell => cell === nameCell || !cell.children.length)) continue;
-
     const cells = row.children.map(cell => cellText(cell, source));
+    const name = single?.type === 'delete' || single?.type === 'link' ? sourceOf(single, source) : cells[nameIdx];
+    // Inherited props may have an explanatory description but no field definition.
+    if (single?.type === 'link' && row.children.every((cell, i) =>
+      cell === nameCell || !cell.children.length || (i === descIdx && /^[A-Z]\w*Props$/.test(name))
+    )) continue;
+
     const desc = cells[descIdx] || '';
     const globalOnly = globalIdx !== -1 && (
       cells[versionIdx] === '×' ||
@@ -57,7 +63,7 @@ function readTable(
       desc.startsWith('（仅支持全局配置）')
     );
     const prop: PropData = {
-      name: single?.type === 'delete' ? sourceOf(single, source) : cells[nameIdx],
+      name,
       type: cells[typeIdx] || '',
       default: cells[defaultIdx] || '-',
     };

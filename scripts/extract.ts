@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { extractComponents } from './extractors/components.js';
 import { addApiHistory } from './extractors/api-history.js';
-import { extractProps } from './extractors/props.js';
+import { extractComponentApis } from './extractors/props.js';
 import { extractDemos } from './extractors/demos.js';
 import { extractTokens } from './extractors/tokens.js';
 import { extractSemantic } from './extractors/semantic.js';
@@ -81,8 +81,10 @@ function main() {
   console.log(`Found ${componentMetas.length} components`);
 
   // 2. Build full ComponentData for each
+  const dirs = new Map(componentMetas.map(meta => [meta.name, meta.dirName]));
+  const apis = extractComponentApis(antdDir, dirs);
   const components: ComponentData[] = componentMetas.map((meta) => {
-    const { props, subComponentProps } = extractProps(antdDir, meta.dirName, meta.name);
+    const { props, subComponentProps } = apis.get(meta.name)!;
     const demos = extractDemos(antdDir, meta.dirName, majorVersion);
     const tokens = componentTokens.get(meta.name);
     const semantic = extractSemantic(antdDir, meta.dirName);
@@ -120,7 +122,6 @@ function main() {
   });
 
   if (apiVersions) {
-    const dirs = new Map(componentMetas.map(meta => [meta.name, meta.dirName]));
     addApiHistory(antdDir, components, dirs, apiVersions.slice(0, -1).reverse());
   }
 

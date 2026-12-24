@@ -63,7 +63,7 @@ Version ordering uses semver precedence, including prerelease identifiers. For e
 
 ### Data Layer Notes
 
-- On load, component props are deduplicated by name within each API table (first entry wins). A link-only inheritance row does not declare a property. Both single and double Markdown strikethrough indicate deprecation.
+- On load, component props are deduplicated by name within each API table (first entry wins). Inheritance links such as `DropdownProps` in `Tabs.MoreProps` may have explanatory text and do not declare properties. Argument shapes such as the alternatives for `ListyScrollToConfig` do not declare ref members. Both single and double Markdown strikethrough indicate deprecation.
 - The CLI caches up to 32 distinct snapshot files per process, evicting the oldest entry first. Patch requests resolving to the same file share a single store. The snapshot lists the stable tags covered by `apiVersions`. Components store only changed rows in `apiHistory`, keyed by earlier tag and API table, in descending patch order. A name removes a later addition and a row restores an earlier definition. Component queries, lint, CLI and MCP comparisons replay these changes on copies and apply unambiguous `since` versions.
 - Historical component API data comes from the selected minor's release tags. Sync passes their sorted stable versions to extraction via `--api-tags`. The extractor reads older API documents and TypeScript declarations with `git archive`, matching component titles across directory renames and using stable directory names across title changes. Missing English or Chinese component descriptions may fall back to the latest major snapshot. CLI and MCP read only the precomputed API tables and patch history. An empty API stays empty even when the bundled Markdown contains tables.
 - The build uses remark with GitHub Flavored Markdown to parse headings, tables, links and strikethrough. It preserves inline Markdown in cell values, decodes escaped pipes and excludes examples in code blocks.
@@ -147,6 +147,8 @@ JSON output (concise):
 Components without additional API tables omit `subComponentProps`.
 
 Extraction recognizes headings through level six. It keeps sections such as `Checkbox.Group`, `Statistic.Timer`, `Checkbox.Methods` and `ColorPicker.Color` separate from root props. It uses heading anchors to match translated sections and the name column to match method rows. Global-only settings live under `<Component>.Global Config` with the version from the global configuration column. For example, `Button.Global Config` contains `loadingIcon`. A deprecated component prop can share a name with a global setting.
+
+For older tags, the extractor checks that release's ConfigProvider component table for the five Alert icons and Button's loading icon. It exposes them in the same global groups as newer releases. The 6.4.0 documentation move therefore produces no extra additions. The global `Alert.closeIcon` date follows 5.14.0, including the correction to the 6.4.0–6.4.3 tables confirmed in 6.4.4.
 
 Patch comparisons describe the documented API. The extractor excludes semantic slot lists from prop tables. When an older table omits a later-documented deprecated prop, an explicit `@deprecated` declaration in the corresponding exported props interface of that tag preserves it. The `Slider.ariaDescribedByForHandle` supplement requires the public declaration introduced by antd #59110 and yields to an official table row. Validation warns about named prop additions in the release notes that are absent from all tables for the component.
 
@@ -1006,7 +1008,9 @@ Extraction sources:
 
 Extractors are organized as `scripts/extractors/*.ts` modules (components, props, api-doc, api-history, demos, tokens, semantic, changelog, faq).
 
-CI and data sync run `npm run validate:api -- <antd-package-dir>` against the latest indexed snapshot. The directory must contain the matching published antd package with its dependencies and React types installed. The TypeScript checker resolves aliases, inheritance, union members and nested paths. It checks main props, both Slider variants, global settings and Color methods. Missing declarations, missing members or a version mismatch fail validation. Deprecation differences and incompatible simple primitive types are warnings. The check reports skipped tables and the deprecated `DatePicker.onSelect` compatibility case. It never adds undocumented members to the snapshot.
+CI and data sync run `npm run validate:api -- <antd-package-dir>` against the latest indexed snapshot. The directory must contain the matching published antd package with its dependencies and React types installed. Each component must have a nonempty main table. Grid, Icon and Typography may have an empty main table when they have a nonempty subtable. Empty mapped subtables also fail validation.
+
+The TypeScript checker resolves aliases, inheritance, union members and nested paths. It checks main props, both Slider variants, global settings and Color methods. Missing declarations, missing members or a version mismatch fail validation. A main prop marked deprecated only in TypeScript and incompatible simple primitive types produce warnings. The check reports skipped tables and the deprecated `DatePicker.onSelect` compatibility case. It never adds undocumented members to the snapshot.
 
 ### Update Check
 

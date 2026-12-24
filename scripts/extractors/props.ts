@@ -98,3 +98,35 @@ export function extractProps(antdDir: string, dirName: string, componentName: st
   }
   return api;
 }
+
+// Before 6.4 these icons were documented only in ConfigProvider's Component Config table.
+const legacyGlobalIcons = [
+  ['Alert', 'closeIcon', '5.14.0', 'Custom close icon', '自定义关闭图标'],
+  ['Alert', 'errorIcon', '6.2.0', 'Custom error icon', '自定义错误图标'],
+  ['Alert', 'infoIcon', '6.2.0', 'Custom info icon', '自定义信息图标'],
+  ['Alert', 'successIcon', '6.2.0', 'Custom success icon', '自定义成功图标'],
+  ['Alert', 'warningIcon', '6.2.0', 'Custom warning icon', '自定义警告图标'],
+  ['Button', 'loadingIcon', '6.3.0', 'Set the loading icon of button', '设置按钮的加载图标'],
+];
+
+export function extractComponentApis(antdDir: string, dirs: Map<string, string>) {
+  const apis = new Map(Array.from(dirs, ([name, dir]) => [name, extractProps(antdDir, dir, name)]));
+  const config = apis.get('ConfigProvider')?.subComponentProps['ConfigProvider.Component Config'];
+  if (!config) return apis;
+
+  for (const [component, name, since, description, descriptionZh] of legacyGlobalIcons) {
+    const tables = apis.get(component)?.subComponentProps;
+    if (!tables) continue;
+    const owner = `${component}.Global Config`;
+    const documented = tables[owner]?.find(prop => prop.name === name);
+    if (documented) {
+      // 6.4.0–6.4.3 misdated Alert.closeIcon. 6.4.4 restored the original 5.14.0 date.
+      if (name === 'closeIcon' && documented.since === '6.3.0') documented.since = since;
+      continue;
+    }
+    const row = config.find(prop => prop.name === component.toLowerCase());
+    if (!row?.type.includes(` ${name}?: React.ReactNode`) && !row?.type.includes(` ${name}?: ReactNode`)) continue;
+    (tables[owner] ??= []).push({ name, type: 'ReactNode', default: '-', description, since, descriptionZh });
+  }
+  return apis;
+}

@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, it, expect } from 'vitest';
 import { parseApiSections } from '../api-doc.js';
-import { extractProps } from '../props.js';
+import { extractComponentApis, extractProps } from '../props.js';
 
 const tempDirs: string[] = [];
 
@@ -267,6 +267,33 @@ title: Tooltip
 
     expect(extractProps(antdDir, 'tooltip', 'Tooltip').props).toEqual([]);
   });
+});
+
+it('uses only matching ConfigProvider fields and preserves explicit global settings', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'antd-component-config-'));
+  tempDirs.push(dir);
+  const dirs = new Map([['Alert', 'alert'], ['Button', 'button'], ['ConfigProvider', 'config-provider']]);
+  for (const folder of dirs.values()) fs.mkdirSync(path.join(dir, 'components', folder), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'components/config-provider/index.en-US.md'), `## API
+### Component Config
+| Property | Type |
+| --- | --- |
+| alert | { closeIcon?: React.ReactNode, loadingIcon?: ReactNode } |
+| button | { loadingIcon?: ReactNode } |`);
+  fs.writeFileSync(path.join(dir, 'components/alert/index.en-US.md'), `## API
+| Property | Type | Version | Global Config |
+| --- | --- | --- | --- |
+| closeIcon | CustomIcon | × | 5.14.0 |`);
+  const read = () => extractComponentApis(dir, dirs);
+  const result = read();
+  expect(result.get('Alert')?.subComponentProps['Alert.Global Config']).toMatchObject([
+    { name: 'closeIcon', type: 'CustomIcon' },
+  ]);
+  expect(result.get('Button')?.subComponentProps['Button.Global Config']).toMatchObject([
+    { name: 'loadingIcon', type: 'ReactNode', since: '6.3.0' },
+  ]);
+  dirs.delete('ConfigProvider');
+  expect(read().get('Button')?.subComponentProps).toEqual({});
 });
 
 it('fills a verified source-only prop until the official table documents it', () => {

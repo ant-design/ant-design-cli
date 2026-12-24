@@ -3,6 +3,33 @@ import { createToolHandler } from '../mcp/tools.js';
 import { run, runCLI } from './helper.js';
 
 describe('patch-level API history', () => {
+  it('reports global settings when first supported, even before they had dedicated columns', async () => {
+    const added = async (from: string, to: string, component: string) => {
+      const diff = JSON.parse(await run('changelog', from, to, component, '--format', 'json'));
+      return diff.added.map((p: { name: string }) => p.name).filter((name: string) => name.includes('.Global Config.'));
+    };
+    expect(await added('5.13.3', '5.14.0', 'Alert')).toEqual(['Alert.Global Config.closeIcon']);
+    expect(await added('6.1.4', '6.2.0', 'Alert')).toEqual([
+      'Alert.Global Config.errorIcon', 'Alert.Global Config.infoIcon',
+      'Alert.Global Config.successIcon', 'Alert.Global Config.warningIcon',
+    ]);
+    expect(await added('6.2.3', '6.3.0', 'Button')).toEqual(['Button.Global Config.loadingIcon']);
+    expect(await added('6.3.7', '6.4.0', 'DatePicker')).toEqual(['DatePicker.Global Config.clearIcon']);
+    const alert = JSON.parse(await run('info', 'Alert', '--version', '6.4.0', '--format', 'json'));
+    expect(alert.subComponentProps['Alert.Global Config']).toContainEqual(
+      expect.objectContaining({ name: 'closeIcon', since: '5.14.0' }),
+    );
+  });
+
+  it('does not report a move from ConfigProvider to the component docs as a new API', async () => {
+    const cli = JSON.parse(await run('changelog', '6.3.7', '6.4.0', '--format', 'json'));
+    const affected = cli.diffs.filter((d: { component: string }) => ['Alert', 'Button'].includes(d.component));
+    expect(affected).toMatchObject([{ component: 'Alert', added: [{ name: 'variant' }], changed: [], removed: [] }]);
+    const tools = createToolHandler({ version: '6.7.4', lang: 'en' });
+    const result = await tools('antd_changelog', { v1: '6.3.7', v2: '6.4.0', component: 'Alert' });
+    expect(JSON.parse(result.content[0].text).diffs).toEqual(affected);
+  });
+
   it('keeps global settings and deprecated component props distinct in CLI and MCP', async () => {
     const cli = JSON.parse(await run('info', 'Alert', '--version', '6.7.4', '--format', 'json', '--detail'));
     expect(cli.props).toContainEqual(expect.objectContaining({ name: 'closeIcon', deprecated: true }));
