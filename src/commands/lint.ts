@@ -1,9 +1,9 @@
 import type { Command } from 'commander';
 import type { GlobalOptions } from '../types.js';
 import { localize } from '../types.js';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { execFileSync, type ExecFileSyncOptionsWithStringEncoding } from 'node:child_process';
-import { dirname, extname, join, relative, resolve, sep } from 'node:path';
+import { basename, dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { apiTables, loadMetadataForVersion } from '../data/loader.js';
 import { detectVersion } from '../data/version.js';
 import { formatTable, output } from '../output/formatter.js';
@@ -225,18 +225,21 @@ function execGit(cwd: string, args: string[]): string {
   }
 }
 
-function getGitRoot(targetPath: string, staged = false): string {
+function getGitTarget(targetPath: string, staged = false) {
   const absoluteTarget = resolve(targetPath);
   const stat = statSync(absoluteTarget, { throwIfNoEntry: false });
   if (!stat && !staged) {
     throw new Error(`Lint target not found: ${targetPath}`);
   }
-  const gitCwd = stat?.isDirectory() ? absoluteTarget : dirname(absoluteTarget);
-  const root = execGit(gitCwd, ['rev-parse', '--show-toplevel']).trim();
+  // Git reports a physical root. Resolve the directory but keep the index filename.
+  const directory = stat?.isDirectory();
+  const cwd = realpathSync(directory ? absoluteTarget : dirname(absoluteTarget));
+  const repoRoot = execGit(cwd, ['rev-parse', '--show-toplevel']).trim();
+  const pathspec = getPathspec(repoRoot, directory ? cwd : join(cwd, basename(absoluteTarget)));
   if (!stat) {
-    execGit(root, ['ls-files', '--error-unmatch', '--', getPathspec(root, absoluteTarget)]);
+    execGit(repoRoot, ['--literal-pathspecs', 'ls-files', '--error-unmatch', '--', pathspec]);
   }
-  return root;
+  return { repoRoot, pathspec };
 }
 
 function getPathspec(repoRoot: string, targetPath: string): string {
@@ -299,9 +302,9 @@ function resolveDiffBase(repoRoot: string, diff: boolean | string | undefined): 
   }
 }
 
-function collectGitFiles(repoRoot: string, targetPath: string, opts: LintCommandOptions): string[] {
-  const args = ['diff', '--name-only', '-z', '--diff-filter=ACMR'];
-  args.push(opts.staged ? '--cached' : resolveDiffBase(repoRoot, opts.diff), '--', getPathspec(repoRoot, targetPath));
+function collectGitFiles(repoRoot: string, pathspec: string, opts: LintCommandOptions): string[] {
+  const args = ['--literal-pathspecs', 'diff', '--name-only', '-z', '--diff-filter=ACMR'];
+  args.push(opts.staged ? '--cached' : resolveDiffBase(repoRoot, opts.diff), '--', pathspec);
   return execGit(repoRoot, args)
     .split('\0')
     .filter((file) => file && isLintableSource(join(repoRoot, file), file, !!opts.staged))
@@ -631,8 +634,8 @@ export function registerLintCommand(program: Command): void {
       let readSource = (file: string) => readFileSync(file, 'utf-8');
       try {
         if (cmdOpts.staged || cmdOpts.diff) {
-          const repoRoot = getGitRoot(targetPath, cmdOpts.staged);
-          files = collectGitFiles(repoRoot, targetPath, cmdOpts);
+          const { repoRoot, pathspec } = getGitTarget(targetPath, cmdOpts.staged);
+          files = collectGitFiles(repoRoot, pathspec, cmdOpts);
           if (cmdOpts.staged && files.length) readSource = stagedReader(repoRoot, files);
         } else {
           files = collectFiles(targetPath);

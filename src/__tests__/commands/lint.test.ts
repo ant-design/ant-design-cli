@@ -384,6 +384,25 @@ UI.Modal.confirm({});`,
     }
   });
 
+  it.skipIf(process.platform === 'win32')('treats Git targets literally through a directory symlink', async () => {
+    const parent = realpathSync(mkdtempSync(join(tmpdir(), 'antd-cli-git-alias-')));
+    try {
+      const repo = gitFixture('literal', join(parent, 'repo'));
+      const alias = join(parent, 'alias');
+      symlinkSync(repo, alias, 'dir');
+      for (const name of ['[id].tsx', 'i.tsx']) {
+        writeFileSync(join(repo, name), "import { Image } from 'antd'; export default <Image />;");
+      }
+      execFileSync('git', ['add', '.'], { cwd: repo });
+      const target = join(alias, '[id].tsx');
+      const result = await runCLI('lint', target, '--staged', '--format', 'json');
+      expect(result.stderr).toBe('');
+      expect(JSON.parse(result.stdout).issues.map((i: LintIssue) => i.file)).toEqual([join(repo, '[id].tsx')]);
+    } finally {
+      rmSync(parent, { recursive: true, force: true });
+    }
+  });
+
   it('should reject --diff and --staged without duplicating the error prefix', async () => {
     const result = await runCLI('lint', '--diff', 'HEAD', '--staged');
 

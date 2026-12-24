@@ -619,7 +619,7 @@ Options:
 - `--only <category>` — limit checks to `deprecated`, `a11y`, `usage`, or `performance`. Other values return `INVALID_ARGUMENT` and exit code 1.
 - `--antd-alias <source>` — treat additional package names as aliases of `antd`; repeat the flag for multiple wrapper packages. `antd` remains enabled by default.
 - `--diff [base]` — limit checks to changed git files. Without `base`, compares against the merge-base of `origin/main` and `HEAD`; if `origin/main` is unavailable, falls back to `HEAD`. When `base` is provided, compares against the merge-base of that ref and `HEAD`, falling back to the provided ref if no merge-base can be computed. Includes staged and unstaged working tree changes relative to the base.
-- `--staged` — read the staged contents from the Git index, including files later edited or removed in the working tree. Cannot be combined with `--diff`. Both modes preserve non-ASCII filenames and embedded newlines.
+- `--staged` — read the staged contents from the Git index, including files later edited or removed in the working tree. Cannot be combined with `--diff`. Both modes resolve directory symlinks and treat target paths literally, including brackets, non-ASCII characters and embedded newlines.
 
 Component rules resolve named aliases, component subpaths and root namespace/default imports using their local bindings. Local declarations that shadow an import are excluded. A `switch` expression uses the enclosing scope. Its cases share a separate scope. Deprecated prop checks use the same versioned API tables as `info` and `changelog`, so a warning for `Avatar.Group.maxCount` only applies to the owning component.
 
