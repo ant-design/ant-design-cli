@@ -1,0 +1,66 @@
+.github/scripts/validate-api.sh
+  s_15a66ce156eab5::t_09fe2eb76367cd 1-7
+scripts/validate-api-types.ts
+  s_15a66ce156eab5::t_8bfcb0dbd6f19c 62-64,66,90
+scripts/extractors/__tests__/api-doc.test.ts
+  s_15a66ce156eab5::t_3b557d573f23b6 35-72
+src/__tests__/patch-api.test.ts
+  s_15a66ce156eab5::t_f2d5ccc4a67c4e 6-17,22-32
+  s_15a66ce156eab5::t_49962349c1f738 18-21
+scripts/extractors/api-history.ts
+  s_15a66ce156eab5::t_3d10a9fa4ee3d1 8,43-46
+scripts/extractors/__tests__/props.test.ts
+  s_15a66ce156eab5::t_cc7e2266c9feb8 6,272-296
+  s_15a66ce156eab5::t_359e9d5c12bd79 297-298
+scripts/extractors/api-doc.ts
+  s_15a66ce156eab5::t_303a26ba90302f 36-38,53-58,66
+scripts/extractors/props.ts
+  s_15a66ce156eab5::t_3d10a9fa4ee3d1 101-118,120,127-132
+  s_15a66ce156eab5::t_6eefd041a7e7d8 119,121-126
+CHANGELOG.md
+  s_15a66ce156eab5::t_639a0657a73230 5
+.github/workflows/sync.yml
+  s_15a66ce156eab5::t_09fe2eb76367cd 53
+CHANGELOG.zh-CN.md
+  s_15a66ce156eab5::t_639a0657a73230 5
+scripts/extract.ts
+  s_15a66ce156eab5::t_3d10a9fa4ee3d1 14,84-85,87
+.github/workflows/ci.yml
+  s_15a66ce156eab5::t_09fe2eb76367cd 24
+scripts/__tests__/validate-api-types.test.ts
+  s_15a66ce156eab5::t_a3e9817a1cbc6b 63-68,71-89,108
+  s_15a66ce156eab5::t_3cf0b0141dd18b 60-62,69-70
+spec.md
+  s_15a66ce156eab5::t_639a0657a73230 66,151-152,1011-1013
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "b2b7ee8c60bc14eab3940fe25716966c6aa5c892",
+  "prompts": {},
+  "sessions": {
+    "s_15a66ce156eab5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a20b-4b40-7bd2-bd9f-04bd831cd8be",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_09fe2eb76367cd": 5,
+    "t_303a26ba90302f": 1,
+    "t_3b557d573f23b6": 1,
+    "t_3cf0b0141dd18b": 5,
+    "t_3d10a9fa4ee3d1": 5,
+    "t_49962349c1f738": 5,
+    "t_639a0657a73230": 5,
+    "t_6eefd041a7e7d8": 5,
+    "t_8bfcb0dbd6f19c": 1,
+    "t_a121a3707c7659": 5,
+    "t_a3e9817a1cbc6b": 1,
+    "t_cc7e2266c9feb8": 5,
+    "t_f2d5ccc4a67c4e": 5
+  }
+}
