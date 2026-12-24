@@ -34749,14 +34749,12 @@
         {
           "component": "Tree",
           "type": "fix",
-          "description": "🐞 Fix Tree unexpectedly scrolling when a focusable element inside a node title receives focus.",
-          "descriptionZh": "🐞 修复 Tree 标题内子元素获得焦点时列表意外滚动的问题。"
+          "description": "🐞 Fix Tree unexpectedly scrolling when a focusable element inside a node title receives focus."
         },
         {
           "component": "Tree",
           "type": "fix",
-          "description": "🐞 Fix Tree drop targets before nested first-child nodes, overwritten custom drag text, and delayed hover expansion after unmount.",
-          "descriptionZh": "🐞 修复 Tree 拖拽到嵌套首个子节点前方时目标错误、自定义拖拽文本被覆盖，以及卸载后仍触发悬停展开的问题。"
+          "description": "🐞 Fix Tree drop targets before nested first-child nodes, overwritten custom drag text, and delayed hover expansion after unmount."
         },
         {
           "component": "Listy",

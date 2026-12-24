@@ -33060,8 +33060,7 @@
         {
           "component": "General",
           "type": "style",
-          "description": "💄 Added initial styles for `SubMenu` node in Menu.",
-          "descriptionZh": "🐞 修复 Dropdown 次级菜单 reset 样式丢失的问题。"
+          "description": "💄 Added initial styles for `SubMenu` node in Menu."
         },
         {
           "component": "General",
@@ -37747,8 +37746,7 @@
         {
           "component": "TypeScript",
           "type": "other",
-          "description": "🤖 Optimize Breadcrumb `params` type and support generics.",
-          "descriptionZh": "🤖 优化 Typography `copyIdRef` 类型。"
+          "description": "🤖 Optimize Breadcrumb `params` type and support generics."
         },
         {
           "component": "TypeScript",

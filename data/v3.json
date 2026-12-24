@@ -18421,8 +18421,7 @@
         {
           "component": "Typography",
           "type": "fix",
-          "description": "🐞 Fix Typography dom structure.",
-          "descriptionZh": "⚡️ 重构并简化了 List Item 的 dom 结构，并且修复了 Item 中内容空格丢失的问题。"
+          "description": "🐞 Fix Typography dom structure."
         },
         {
           "component": "Affix",
@@ -18469,8 +18468,7 @@
         {
           "component": "TypeScript",
           "type": "performance",
-          "description": "⚡️ Refactor and simplify List Item dom structure, and fix spaces lost inside List Item.",
-          "descriptionZh": "🐞 修复 Typography 的 `setContentRef` 定义。"
+          "description": "⚡️ Refactor and simplify List Item dom structure, and fix spaces lost inside List Item."
         },
         {
           "component": "TypeScript",
@@ -19906,8 +19904,7 @@
         {
           "component": "General",
           "type": "fix",
-          "description": "🐞 Fixed another border problem of Button when customized less variable `@border-width-base`.",
-          "descriptionZh": "🐞 修复另一个 Input 在自定义了 less 变量 `@border-width-base` 时的边框问题。"
+          "description": "🐞 Fixed another border problem of Button when customized less variable `@border-width-base`."
         },
         {
           "component": "General",
@@ -19936,8 +19933,7 @@
         {
           "component": "General",
           "type": "fix",
-          "description": "🐞 Fixed the border problem of Button when customized less variable `@border-width-base`.",
-          "descriptionZh": "🐞 修复 Input 在自定义了 less 变量 `@border-width-base` 时的边框问题。"
+          "description": "🐞 Fixed the border problem of Button when customized less variable `@border-width-base`."
         },
         {
           "component": "General",
@@ -21134,7 +21130,7 @@
           "component": "General",
           "type": "fix",
           "description": "🐞 Fixed that the icons are set to have 90deg rotation in the `header` property in `Collapse`.",
-          "descriptionZh": "🐞 修复 `Collapse` 组件中的 `header` 中的图标会顺时针旋转 90\b 度的问题。"
+          "descriptionZh": "🐞 修复 `Collapse` 组件中的 `header` 中的图标会顺时针旋转 90 度的问题。"
         },
         {
           "component": "General",
@@ -23723,7 +23719,7 @@
           "component": "General",
           "type": "fix",
           "description": "🐞 Fix contextMenu event for trigger prop in the TypeScript definition of Dropdown.",
-          "descriptionZh": "🐞 修复 \bDropdown 组件的 TypeScript 类型定义中 trigger 属性缺少 contextMenu\b 事件的问题。"
+          "descriptionZh": "🐞 修复 Dropdown 组件的 TypeScript 类型定义中 trigger 属性缺少 contextMenu 事件的问题。"
         },
         {
           "component": "General",
