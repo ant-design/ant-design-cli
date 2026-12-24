@@ -1,0 +1,28 @@
+src/__tests__/version-fallback.test.ts
+  s_15a66ce156eab5::t_3266206ec4a162 1-124
+spec.md
+  s_15a66ce156eab5::t_bbef9529eba82a 70-71
+src/data/loader.ts
+  s_15a66ce156eab5::t_bbef9529eba82a 24,26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "6cd4e363f44ca9591d3bff6468b0f21ad4584184",
+  "prompts": {},
+  "sessions": {
+    "s_15a66ce156eab5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a20b-4b40-7bd2-bd9f-04bd831cd8be",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3266206ec4a162": 3,
+    "t_88abb4223edef9": 3,
+    "t_bbef9529eba82a": 3
+  }
+}
