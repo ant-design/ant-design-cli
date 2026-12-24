@@ -405,6 +405,48 @@
             "description": "Custom error title to show",
             "descriptionZh": "自定义错误标题，如果未指定会展示原生报错信息"
           }
+        ],
+        "Alert.Global Config": [
+          {
+            "name": "closeIcon",
+            "type": "ReactNode",
+            "default": "-",
+            "description": "Custom close icon",
+            "since": "5.14.0",
+            "descriptionZh": "自定义关闭图标"
+          },
+          {
+            "name": "errorIcon",
+            "type": "ReactNode",
+            "default": "-",
+            "description": "Custom error icon",
+            "since": "6.2.0",
+            "descriptionZh": "自定义错误图标"
+          },
+          {
+            "name": "infoIcon",
+            "type": "ReactNode",
+            "default": "-",
+            "description": "Custom info icon",
+            "since": "6.2.0",
+            "descriptionZh": "自定义信息图标"
+          },
+          {
+            "name": "successIcon",
+            "type": "ReactNode",
+            "default": "-",
+            "description": "Custom success icon",
+            "since": "6.2.0",
+            "descriptionZh": "自定义成功图标"
+          },
+          {
+            "name": "warningIcon",
+            "type": "ReactNode",
+            "default": "-",
+            "description": "Custom warning icon",
+            "since": "6.2.0",
+            "descriptionZh": "自定义警告图标"
+          }
         ]
       }
     },

@@ -14586,34 +14586,6 @@
             "default": "-",
             "description": "Scroll to a position, an item, or a group",
             "descriptionZh": "滚动到某个位置、某一项或某个分组"
-          },
-          {
-            "name": "number",
-            "type": "",
-            "default": "-",
-            "description": "Scroll to a pixel offset (scrollTop)",
-            "descriptionZh": "滚动到某个像素位置（scrollTop）"
-          },
-          {
-            "name": "`{ top?, left? }`",
-            "type": "",
-            "default": "-",
-            "description": "Scroll to an absolute pixel position",
-            "descriptionZh": "滚动到绝对像素坐标"
-          },
-          {
-            "name": "`{ key, align?, offset? }`",
-            "type": "",
-            "default": "-",
-            "description": "Scroll to the item whose `rowKey` matches `key`",
-            "descriptionZh": "滚动到 `rowKey` 等于 `key` 的数据项"
-          },
-          {
-            "name": "`{ groupKey, align?, offset? }`",
-            "type": "",
-            "default": "-",
-            "description": "Scroll to a group header",
-            "descriptionZh": "滚动到某个分组标题"
           }
         ]
       },
@@ -26906,13 +26878,6 @@
             "description": "Whether the dropdown menu is open, use `open` instead",
             "deprecated": true,
             "descriptionZh": "折叠菜单是否显示，使用 `open` 代替"
-          },
-          {
-            "name": "[DropdownProps](/components/dropdown#api)",
-            "type": "",
-            "default": "-",
-            "description": "Support other Dropdown props",
-            "descriptionZh": "支持 Dropdown 的其他属性"
           },
           {
             "name": "onVisibleChange",

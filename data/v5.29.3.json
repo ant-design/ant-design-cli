@@ -278,6 +278,16 @@
             "description": "Custom error message to show",
             "descriptionZh": "自定义错误标题，如果未指定会展示原生报错信息"
           }
+        ],
+        "Alert.Global Config": [
+          {
+            "name": "closeIcon",
+            "type": "ReactNode",
+            "default": "-",
+            "description": "Custom close icon",
+            "since": "5.14.0",
+            "descriptionZh": "自定义关闭图标"
+          }
         ]
       },
       "doc": "\n## When To Use\n\n- When you need to show alert messages to users.\n- When you need a persistent static container which is closable by user actions.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">Basic</code>\n<code src=\"./demo/style.tsx\">More types</code>\n<code src=\"./demo/closable.tsx\">Closable</code>\n<code src=\"./demo/description.tsx\">Description</code>\n<code src=\"./demo/icon.tsx\">Icon</code>\n<code src=\"./demo/banner.tsx\" iframe=\"250\">Banner</code>\n<code src=\"./demo/loop-banner.tsx\">Loop Banner</code>\n<code src=\"./demo/smooth-closed.tsx\">Smoothly Unmount</code>\n<code src=\"./demo/error-boundary.tsx\">ErrorBoundary</code>\n<code src=\"./demo/custom-icon.tsx\" debug>Custom Icon</code>\n<code src=\"./demo/action.tsx\">Custom action</code>\n<code src=\"./demo/component-token.tsx\" debug>Component Token</code>\n\n## API\n\nCommon props ref：[Common props](/docs/react/common-props)\n\n| Property | Description | Type | Default | Version |\n| --- | --- | --- | --- | --- |\n| action | The action of Alert | ReactNode | - | 4.9.0 |\n| afterClose | Called when close animation is finished | () => void | - |  |\n| banner | Whether to show as banner | boolean | false |  |\n| closable | The config of closable, >=5.15.0: support `aria-*` | boolean \\| ({ closeIcon?: React.ReactNode } & React.AriaAttributes) | `false` |  |\n| description | Additional content of Alert | ReactNode | - |  |\n| icon | Custom icon, effective when `showIcon` is true | ReactNode | - |  |\n| message | Content of Alert | ReactNode | - |  |\n| showIcon | Whether to show icon | boolean | false, in `banner` mode default is true |  |\n| type | Type of Alert styles, options: `success`, `info`, `warning`, `error` | string | `info`, in `banner` mode default is `warning` |  |\n| onClose | Callback when Alert is closed | (e: MouseEvent) => void | - |  |\n\n### Alert.ErrorBoundary\n\n| Property    | Description                      | Type      | Default           | Version |\n| ----------- | -------------------------------- | --------- | ----------------- | ------- |\n| description | Custom error description to show | ReactNode | {{ error stack }} |         |\n| message     | Custom error message to show     | ReactNode | {{ error }}       |         |\n\n## Design Token\n\n<ComponentTokenTable component=\"Alert\"></ComponentTokenTable>\n",
