@@ -1,0 +1,24 @@
+package.json
+  s_15a66ce156eab5::t_3e4ce8b1f4cf6a 56,65,70
+package-lock.json
+  s_15a66ce156eab5::t_882700616bf5c4 17,29,34,2175-2177,2181,2183,2185-2188,2192-2205,4393-4395,4398-4399,4402,4717-4719,4723-4724,4727
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "6159156520d981de29a18856bdfd9e8ec9b4ad70",
+  "prompts": {},
+  "sessions": {
+    "s_15a66ce156eab5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a20b-4b40-7bd2-bd9f-04bd831cd8be",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3e4ce8b1f4cf6a": 7
+  }
+}
