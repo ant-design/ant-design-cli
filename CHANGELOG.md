@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Ignore version badges and semantic slots in historical API comparisons. Fall back to English for ambiguous changelog translations.
 - Preserve the original release dates of Alert and Button global icons in API comparisons. Exclude Listy argument shapes and the Tabs inheritance link from reported members.
 - Separate Color methods and global settings from component props, restore translated API descriptions and check the latest snapshot against published TypeScript declarations.
 - Improve patch-level API comparisons in the CLI and MCP. Keep subcomponent props separate and include Slider's `ariaDescribedByForHandle`.

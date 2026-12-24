@@ -227,7 +227,8 @@ function collectScopeBindings(program: Program, Visitor: SourceParser['Visitor']
       scopeStack.pop();
     },
     SwitchStatement(node: any) {
-      pushScope(node, 'switch');
+      // All cases share bindings. The discriminant still uses the enclosing scope.
+      pushScope(node.cases[0] ?? node, 'switch');
     },
     'SwitchStatement:exit'() {
       scopeStack.pop();
@@ -280,8 +281,12 @@ export function trackScopes(program: Program, parser: SourceParser) {
     'ForInStatement:exit': popScope,
     ForOfStatement: pushScope,
     'ForOfStatement:exit': popScope,
-    SwitchStatement: pushScope,
-    'SwitchStatement:exit': popScope,
+    SwitchCase(node: any) {
+      if (bindings.has(node)) pushScope(node);
+    },
+    'SwitchStatement:exit'(node: any) {
+      if (node.cases.length) popScope();
+    },
     StaticBlock: pushScope,
     'StaticBlock:exit': popScope,
     CatchClause: pushScope,

@@ -63,6 +63,24 @@ describe('snapshot sync', () => {
     expect(readFileSync(join(dataDir, 'v5.json'), 'utf8')).toBe(snapshot('5.29.3'));
   });
 
+  it('preserves component introduction versions when rebuilding a snapshot', () => {
+    const file = join(dataDir, 'v4.6.1.json');
+    const old = JSON.parse(snapshot('4.6.1'));
+    old.components = [{ name: 'Image', since: '4.6.0' }, { name: 'Removed', since: '4.0.0' }];
+    writeFileSync(file, JSON.stringify(old));
+    vi.mocked(execFileSync).mockImplementation((cmd, args = []) => {
+      if (cmd === process.execPath) {
+        const data = JSON.parse(snapshot('4.6.1'));
+        data.components[0].name = 'Image';
+        writeFileSync(args.at(-1)!, JSON.stringify(data));
+      }
+      return '';
+    });
+    syncSnapshots(repo, dataDir, new Map([[4, ['4.6.1']]]), { force: true });
+    expect(JSON.parse(readFileSync(file, 'utf8')).components).toEqual([{ name: 'Image', since: '4.6.0', demos: [{}] }]);
+    expect(readFileSync(join(dataDir, 'v4.json'), 'utf8')).toBe(readFileSync(file, 'utf8'));
+  });
+
   it('keeps old snapshots and the index if a later extraction fails validation', () => {
     const original = JSON.stringify({ v4: { '4.1': '4.1.1' } });
     writeFileSync(index, original);

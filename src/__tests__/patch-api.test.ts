@@ -3,6 +3,17 @@ import { createToolHandler } from '../mcp/tools.js';
 import { run, runCLI } from './helper.js';
 
 describe('patch-level API history', () => {
+  it.each([
+    ['Avatar', '5.23.4', '5.24.9'],
+    ['Avatar', '5.24.5', '5.24.6'],
+    ['Badge', '5.8.4', '5.8.5'],
+    ['ConfigProvider', '5.25.1', '5.25.2'],
+    ['Input', '5.14.0', '5.14.1'],
+  ])('ignores documentation-only changes to %s headings and semantic slots', async (name, from, to) => {
+    const diff = JSON.parse(await run('changelog', from, to, name, '--format', 'json'));
+    expect(diff.diffs).toEqual([]);
+  });
+
   it('reports global settings when first supported, even before they had dedicated columns', async () => {
     const added = async (from: string, to: string, component: string) => {
       const diff = JSON.parse(await run('changelog', from, to, component, '--format', 'json'));

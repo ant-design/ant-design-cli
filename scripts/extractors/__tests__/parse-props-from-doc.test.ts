@@ -217,14 +217,14 @@ describe('parsePropsFromDoc', () => {
     });
   });
 
-  it('uses dot-prefixed label as-is for subComponentProps', () => {
+  it.each(['', ' `5.3.0+`'])('keeps the hook name and parentheses in useConfig()%s', (suffix) => {
     const result = parsePropsFromDoc(withDoc('ConfigProvider', `## API
 
 | Property | Description | Type | Default |
 | --- | --- | --- | --- |
 | locale | Locale | object | - |
 
-### ConfigProvider.useConfig()
+### ConfigProvider.useConfig()${suffix}
 
 | Property | Description | Type | Default |
 | --- | --- | --- | --- |
@@ -232,8 +232,7 @@ describe('parsePropsFromDoc', () => {
 
     expect(result).not.toBeNull();
     expect(result!.props.some(p => p.name === 'locale')).toBe(true);
-    const keys = Object.keys(result!.subComponentProps);
-    expect(keys.some(k => k.includes('useConfig'))).toBe(true);
+    expect(result!.subComponentProps['ConfigProvider.useConfig()']).toMatchObject([{ name: 'componentConfig' }]);
   });
 
   it('prepends component name to non-dotted sub-section labels', () => {
@@ -301,7 +300,7 @@ describe('parsePropsFromDoc', () => {
     expect(result!.props.some(p => p.name === 'prefix')).toBe(true);
   });
 
-  it.each(['<Badge>4.5.0+</Badge>', '<Badge type="error">Deprecated</Badge>'])('strips %s and anchors from headings', (badge) => {
+  it.each(['(4.5.0+)', '<Badge>4.5.0+</Badge>', '<Badge type="error">Deprecated</Badge>'])('strips %s and anchors from headings', (badge) => {
     const result = parsePropsFromDoc(withDoc('Avatar', `## API
 
 #### Avatar.Group ${badge}
@@ -317,12 +316,8 @@ describe('parsePropsFromDoc', () => {
 | shape | Shape | string | circle |`));
 
     expect(result).not.toBeNull();
-    // "Avatar.Group" (after Badge stripped) is not a slash format, so it's a sub-component.
-    // "Avatar" (after anchor stripped) matches the component name exactly, so it's main.
     expect(result!.props.some(p => p.name === 'shape')).toBe(true);
-    expect(result!.subComponentProps).toBeDefined();
-    // "Avatar.Group" goes to subComponentProps since it doesn't match any isMainSection rule
-    expect(Object.keys(result!.subComponentProps).some(k => k.includes('Avatar.Group'))).toBe(true);
+    expect(result!.subComponentProps['Avatar.Group']).toMatchObject([{ name: 'gap' }]);
   });
 
   it('handles h2 sub-sections as non-main subComponentProps', () => {

@@ -1,7 +1,7 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { gzipSync } from 'node:zlib';
+import { brotliCompressSync, gzipSync } from 'node:zlib';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 // Legacy installations may have only major snapshots and no version index.
@@ -24,6 +24,20 @@ beforeEach(() => {
 afterEach(() => {
   process.chdir(cwd);
   rmSync(dir, { recursive: true, force: true });
+});
+
+it.each(['br', 'gz'])('discovers a standalone .%s snapshot from the source layout', async (ext) => {
+  const root = join(dir, 'data');
+  mkdirSync(root);
+  const compress = ext === 'br' ? brotliCompressSync : gzipSync;
+  writeFileSync(join(root, 'v5.json.' + ext), compress('{"version":"5.0.0"}'));
+  vi.doMock('node:url', () => ({ fileURLToPath: () => join(dir, 'src/data/files.ts') }));
+  try {
+    const files = await vi.importActual<typeof import('../data/files.js')>('../data/files.js');
+    expect(files.readDataFile(join(files.getDataPath(), 'v5.json'))).toBe('{"version":"5.0.0"}');
+  } finally {
+    vi.doUnmock('node:url');
+  }
 });
 
 it('resolves the newest standalone major and reads only its precomputed API tables', async () => {

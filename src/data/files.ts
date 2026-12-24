@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { brotliDecompressSync, gunzipSync } from 'node:zlib';
@@ -8,9 +8,12 @@ import { readJson } from '../utils/json.js';
 const here = dirname(fileURLToPath(import.meta.url));
 const candidates = [join(here, '..', 'data'), join(here, '..', '..', 'data')];
 let dataPath: string | undefined;
+export const MAJOR_SNAPSHOT = /^v(\d+)\.json(?:\.(?:br|gz))?$/;
 
 export function getDataPath(): string {
-  return dataPath ??= candidates.find(dir => existsSync(join(dir, 'versions.json')) || existsSync(join(dir, 'v5.json'))) ?? candidates[0];
+  return dataPath ??= candidates.find(dir => existsSync(join(dir, 'versions.json')))
+    ?? candidates.find(dir => existsSync(dir) && readdirSync(dir).some(file => MAJOR_SNAPSHOT.test(file)))
+    ?? candidates[0];
 }
 
 export function readDataFile(filePath: string): string {

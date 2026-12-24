@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { formatTable, output } from '../output/formatter.js';
 import { readJson, type PackageJson } from '../utils/json.js';
-import { satisfies } from '../data/version.js';
+import { satisfies } from 'semver';
 import { loadBundledBugVersions, findBugInfo } from '../utils/bug-versions.js';
 
 interface DoctorPkgJson extends PackageJson {

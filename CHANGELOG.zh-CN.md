@@ -2,6 +2,7 @@
 
 ## 未发布
 
+- 修复历史 API 对比把标题版本标记和语义槽位误报为属性变更的问题。更新日志无法确定译文对应关系时保留英文。
 - 修复 Alert 和 Button 全局图标配置在版本对比中误报新增的问题，排除被误识别为 API 成员的 Listy 参数形态和 Tabs 继承链接。
 - 区分 Color 对象方法、全局配置与组件属性，补齐遗漏的中文 API 说明，并用已发布的 TypeScript 声明校验最新快照。
 - 改进 CLI 和 MCP 的补丁版本 API 对比，区分组件与子组件属性，补充 Slider 的 `ariaDescribedByForHandle`。

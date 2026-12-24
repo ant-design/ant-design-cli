@@ -85,7 +85,8 @@ function normalizeSectionLabel(raw: string): string {
     .replace(/<Badge\b[^>]*>[^<]*<\/Badge>/gi, '')
     .replace(/\{#[^}]+\}/g, '')
     .trim()
-    .replace(/\s*\(Added in [\d.]+\)$/i, '');
+    .replace(/\s*\(Added in [\d.]+\)$/i, '')
+    .replace(/\s+(?:\(\d+\.\d+\.\d+\+\)|`\d+\.\d+\.\d+\+`)$/, '');
   if (
     /^common\s+(api|props?|options?)$/i.test(label) ||
     /^(?:共同|通用)(?:的)?\s*(?:API|属性|选项)$/i.test(label)
@@ -181,6 +182,7 @@ export function parseApiSections(
   let inApi = false;
   let label = '';
   let methodsDepth = 0;
+  let semanticDepth = 0;
   for (const node of children) {
     if (node.type === 'table' && label) readTable(node, source, lang, label, sections);
     if (node.type !== 'heading') continue;
@@ -194,10 +196,12 @@ export function parseApiSections(
       break;
     }
 
+    if (semanticDepth && depth > semanticDepth) continue;
     label = normalizeSectionLabel(raw);
+    semanticDepth = label === 'Semantic DOM' ? depth : 0;
     if (depth <= methodsDepth) methodsDepth = 0;
     const owner = label.match(/^(?:(.+) )?(?:Methods|方法)$/i);
-    if (/^`styles` (?:and|和) `classNames` (?:attribute|属性)$/.test(label)) {
+    if (semanticDepth || /^`styles` (?:and|和) `classNames` (?:attribute|属性)$/.test(label)) {
       // Older docs list semantic slots in their own table under API.
       label = '';
     } else if (owner && (!owner[1] || (componentName && isMainSection(owner[1], componentName)))) {

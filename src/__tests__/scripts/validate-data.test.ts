@@ -44,6 +44,21 @@ describe('validate data versions index', () => {
     expect(findMissingAnnouncements(store)).toContain('Missing API for Widget.focusable announced in 4.1.0');
   });
 
+  it.each(['Input.Search', 'Input.Search Props'])('checks an announced nested prop on its own table %s', (key) => {
+    const prop = { name: 'searchIcon', type: 'ReactNode', default: '-' };
+    const store = {
+      version: '6.4.5', majorVersion: 'v6',
+      components: [{ name: 'Input', category: 'Test', description: '', props: [prop],
+        subComponentProps: { [key]: [] as typeof prop[] } }],
+      changelog: [{ version: '6.4.0', date: '', changes: [
+        { component: 'Input.Search', type: 'feature' as const, description: '🆕 Add Input.Search `searchIcon` prop.' },
+      ] }],
+    };
+    expect(findMissingAnnouncements(store)).toEqual(['Missing API for Input.Search.searchIcon announced in 6.4.0']);
+    store.components[0].subComponentProps[key].push(prop);
+    expect(findMissingAnnouncements(store)).toEqual([]);
+  });
+
   it('rejects an incomplete or unordered API history', () => {
     const store = { version: '4.1.2', majorVersion: 'v4', apiVersions: ['4.1.0', '4.1.1', '4.1.2'],
       components: [{ name: 'Widget', category: 'Test', description: '', props: [],

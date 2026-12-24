@@ -49,6 +49,17 @@ describe('usage', () => {
     expect(data.summary.totalImports).toBe(4);
   });
 
+  it('applies switch bindings to all cases but leaves the discriminant in the outer scope', async () => {
+    const out = await usageFixture(`import { Form } from 'antd';
+switch (<Form.Item />) {
+  case 1: <Form.Item />; break;
+  default: const Form = {}; <Form.Item />;
+}
+switch (0) {}
+const after = <Form.List />;`, ['--format', 'json']);
+    expect(JSON.parse(out).components[0].subComponents).toEqual({ 'Form.Item': 1, 'Form.List': 1 });
+  });
+
   it('counts aliased subcomponents by canonical name and ignores unrelated imports', async () => {
     const out = await usageFixture(
       `import { Form as AForm, Pagination } from 'antd';

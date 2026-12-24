@@ -117,11 +117,13 @@ export function findMissingAnnouncements(store: MetadataStore): string[] {
   for (const entry of store.changelog ?? []) {
     if (!entry.version.startsWith(series)) continue;
     for (const { description } of entry.changes) {
-      const match = description.match(/\b(?:Add|Support) (\w+) `(\w+)` prop(?:erty)?\b/);
+      const match = description.match(/\b(?:Add|Support) (\w+(?:\.\w+)*) `(\w+)` prop(?:erty)?\b/);
       if (!match) continue;
       const [, name, prop] = match;
-      const component = store.components.find(c => c.name === name);
-      if (component && !apiTables(component, entry.version).some(([, rows]) => rows.some(p => p.name === prop))) {
+      const root = name.split('.')[0];
+      const component = store.components.find(c => c.name === root);
+      if (component && !apiTables(component, entry.version).some(([owner, rows]) =>
+        (name === root || owner === name || owner === name + ' Props') && rows.some(p => p.name === prop))) {
         missing.push(`Missing API for ${name}.${prop} announced in ${entry.version}`);
       }
     }

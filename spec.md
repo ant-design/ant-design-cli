@@ -57,7 +57,7 @@ When `--version 4.3.5` is requested, `loadMetadataForVersion("4.3.5")` resolves 
 
 1. **Exact minor match** — look up `"4.3"` in `versions.json["v4"]` → e.g. `"4.3.4"` → load `data/v4.3.4.json`
 2. **Nearest earlier minor** — if `"4.3"` is absent, find the largest available minor ≤ 4.3 (e.g. `"4.1"`) → load that snapshot
-3. **Fallback** — resolve the latest indexed v4 tag, using `data/v4.json` if the index is unavailable in a source checkout.
+3. **Fallback** — resolve the latest indexed v4 tag, using a standalone `data/v4.json`, `v4.json.br` or `v4.json.gz` if the index is unavailable.
 
 Version ordering uses semver precedence, including prerelease identifiers. For example, `6.0.0-beta.1 < 6.0.0-beta.2 < 6.0.0`.
 
@@ -66,10 +66,10 @@ Version ordering uses semver precedence, including prerelease identifiers. For e
 - On load, component props are deduplicated by name within each API table (first entry wins). Inheritance links such as `DropdownProps` in `Tabs.MoreProps` may have explanatory text and do not declare properties. Argument shapes such as the alternatives for `ListyScrollToConfig` do not declare ref members. Both single and double Markdown strikethrough indicate deprecation.
 - The CLI caches up to 32 distinct snapshot files per process, evicting the oldest entry first. Patch requests resolving to the same file share a single store. The snapshot lists the stable tags covered by `apiVersions`. Components store only changed rows in `apiHistory`, keyed by earlier tag and API table, in descending patch order. A name removes a later addition and a row restores an earlier definition. Component queries, lint, CLI and MCP comparisons replay these changes on copies and apply unambiguous `since` versions.
 - Historical component API data comes from the selected minor's release tags. Sync passes their sorted stable versions to extraction via `--api-tags`. The extractor reads older API documents and TypeScript declarations with `git archive`, matching component titles across directory renames and using stable directory names across title changes. Missing English or Chinese component descriptions may fall back to the latest major snapshot. CLI and MCP read only the precomputed API tables and patch history. An empty API stays empty even when the bundled Markdown contains tables.
-- The build uses remark with GitHub Flavored Markdown to parse headings, tables, links and strikethrough. It preserves inline Markdown in cell values, decodes escaped pipes and excludes examples in code blocks.
+- The build uses remark with GitHub Flavored Markdown to parse headings, tables, links and strikethrough. It preserves inline Markdown in cell values, decodes escaped pipes and excludes examples in code blocks. Version badges on headings do not change the owning component. Nested Semantic DOM tables describe slots and are excluded from the API.
 - Each version file contains both `en` and `zh` descriptions, keyed by language
 - `semantic` data extracted from `components/*/demo/_semantic.tsx` files, including dotted nested keys such as `popup.root` from quoted locale properties and bracket access (`locale['popup.root']`); escaped quotes and backslashes in localized descriptions are decoded from their source literals.
-- Changelog extraction classifies the leading emoji, including `⚡` for performance and `🗑` for deprecation. It recognizes country flags, skips group headings and strips trailing PR and contributor links while preserving inline links, code and scoped package names. English and Chinese bullets are matched by release and referenced PRs, using source order within equal-sized groups. Missing translations fall back to English.
+- Changelog extraction classifies the leading emoji, including `⚡` for performance and `🗑` for deprecation. It recognizes country flags, skips group headings and strips trailing PR and contributor links while preserving inline links, code and scoped package names. It removes control characters such as stray backspaces. English and Chinese bullets are grouped by release and referenced PRs. Within equal-sized groups of multiple changes, shared component names, identifiers and inline code must give a unique match. Conflicting components and missing or ambiguous translations fall back to English.
 - Only indented changes inherit a component group. A top-level bullet is assigned to a component only when its verb-adjacent candidate matches a real public component directory. Internal, overview, and infrastructure folders such as `style`, `locale`, `theme`, and `version` are excluded. Prose such as “Add the…” otherwise remains under `General`.
 - Data is auto-extracted from antd source via `scripts/extract.ts`
 - `data/design-v{major}.md` (the design-language document served by `antd design.md`) is **not** extracted but **copied verbatim** from antd's repo-root `DESIGN.md` during sync, since it is hand-curated prose, not derivable data. It is major-grained, so `scripts/sync.ts` checks out each major's latest tag and copies the file to `data/design-v{major}.md` (only `design-v6.md` exists today; antd has not published `DESIGN.md` for v3/v4/v5). If the source `DESIGN.md` is absent for a major, the existing bundled copy is kept rather than deleted.
@@ -77,9 +77,9 @@ Version ordering uses semver precedence, including prerelease identifiers. For e
 - antd 5.0 through 5.6 published only a flat global token map. Component token queries for these snapshots return an empty list. Later snapshots read global and component tokens from the corresponding package.
 - The hourly GitHub Actions workflow (`sync.yml`) and local bootstrap extract tags in temporary detached Git worktrees. The source checkout and its local changes remain untouched. Each extraction uses the token data from its own release.
 - Sync fails closed if release tags cannot be fetched for any configured major line, instead of publishing partially refreshed data.
-- Sync stages the new snapshots, checks each tag and verifies index references before replacing the files. The index is replaced last. Cleanup of obsolete files runs after the new index is in place. A missing or older release series stops the update.
+- Sync stages the new snapshots, checks each tag and verifies index references before replacing the files. Rebuilding a snapshot preserves existing component introduction versions (`since`) by name when extraction omits them. The index is replaced last. Cleanup of obsolete files runs after the new index is in place. A missing or older release series stops the update.
 - If `versions.json` cannot be parsed, sync fails closed instead of overwriting it with a partial index, so stale snapshot cleanup never runs from corrupted version metadata.
-- CI runs `scripts/validate-data.ts --quiet` to check the indexed tags, snapshot identities, primary copies, API fields, demos and global tokens for v5+. A component with only subcomponent API tables counts as populated.
+- CI runs `scripts/validate-data.ts --quiet` to check the indexed tags, snapshot identities, primary copies, API fields, demos and global tokens for v5+. A component with only subcomponent API tables counts as populated. For a changelog announcement such as `Input.Search.searchIcon`, validation checks the named subcomponent table.
 - For a local rebuild, fetch the antd tags and run `npx tsx scripts/bootstrap-snapshots.ts --antd-dir <path> --major 5 --force`. Omit `--force` to reuse existing snapshots.
 - CLI version aligns with the latest antd version (e.g., antd 6.3.2 → CLI 6.3.2)
 - The components schema is consistent across major versions to enable cross-version diffing
@@ -531,7 +531,7 @@ antd doctor --format json
 
 Checks (in order):
 1. `antd-installed` — verifies antd is installed in the project and checks the installed version against bundled BUG_VERSIONS data; severity: error. This check is fully offline and does not fetch remote bug metadata or write runtime cache.
-2. `react-compat` — checks installed React against the installed antd package's `peerDependencies.react` range when declared. For example, React 17 satisfies antd 5.20.0's `>=16.9.0` range.
+2. `react-compat` — checks installed React against the installed antd package's `peerDependencies.react` range when declared. For example, React 17 satisfies antd 5.20.0's `>=16.9.0` range. Peer ranges follow standard semver rules. A prerelease must be explicitly allowed by the range.
 3. `duplicate-install` — detects multiple antd installations
 4. `dayjs-duplicate` — detects multiple dayjs installations in node_modules; severity: error
 5. `cssinjs-duplicate` — detects multiple @ant-design/cssinjs installations in node_modules; severity: error
@@ -621,7 +621,7 @@ Options:
 - `--diff [base]` — limit checks to changed git files. Without `base`, compares against the merge-base of `origin/main` and `HEAD`; if `origin/main` is unavailable, falls back to `HEAD`. When `base` is provided, compares against the merge-base of that ref and `HEAD`, falling back to the provided ref if no merge-base can be computed. Includes staged and unstaged working tree changes relative to the base.
 - `--staged` — read the staged contents from the Git index, including files later edited or removed in the working tree. Cannot be combined with `--diff`. Both modes preserve non-ASCII filenames and embedded newlines.
 
-Component rules resolve named aliases, component subpaths and root namespace/default imports using their local bindings. Local declarations that shadow an import are excluded. Deprecated prop checks use the same versioned API tables as `info` and `changelog`, so a warning for `Avatar.Group.maxCount` only applies to the owning component.
+Component rules resolve named aliases, component subpaths and root namespace/default imports using their local bindings. Local declarations that shadow an import are excluded. A `switch` expression uses the enclosing scope. Its cases share a separate scope. Deprecated prop checks use the same versioned API tables as `info` and `changelog`, so a warning for `Avatar.Group.maxCount` only applies to the owning component.
 
 JSON output:
 ```json
@@ -939,7 +939,7 @@ Priority order:
 3. Declared version in project `package.json` dependencies
 4. Latest bundled release by semver in `data/versions.json`
 
-Snapshots represent minor series. The CLI excludes props introduced after the requested version when the entire `since` value is an exact semver. Deprecation alone does not imply removal. API rows without a version annotation also follow patch history. Prose, examples, semantic structure and tokens reflect the selected minor snapshot. Successful `list`, `info`, `doc`, `demo`, `token` and `semantic` commands report the actual snapshot on stderr when it differs from an explicit full `--version`. JSON stdout and structured errors remain parseable.
+Snapshots represent minor series. The CLI excludes props introduced after the requested version when the entire `since` value is an exact semver. Deprecation alone does not imply removal. API rows without a version annotation also follow patch history. Prose, examples, semantic structure and tokens reflect the selected minor snapshot. Successful `list`, `info`, `doc`, `demo`, `token` and `semantic` commands report the actual snapshot on stderr when it differs from an explicit full `--version`, ignoring a leading `v` and build metadata. If no snapshot is bundled, the notice says so. JSON stdout and structured errors remain parseable.
 
 ## Error Handling
 
@@ -1070,7 +1070,7 @@ The CLI version is kept in sync with antd — e.g., when antd publishes v6.3.2, 
 If sync produces data-only changes while the current CLI version has already been published, the workflow commits and pushes those data changes without attempting to republish the same npm version.
 If the package version was already committed but a previous publish attempt failed, `scripts/publish.ts` recovers missing release artifacts without requiring a new version bump. The sync gate treats a missing npm package, git tag, or GitHub Release for the synced v6 version as `needs_publish=true`; the check step passes `GH_TOKEN` so GitHub Release lookup can run in Actions.
 Npm registry lookups fail closed: only explicit package/version not-found errors are treated as unpublished; network, registry, or auth failures stop the workflow instead of triggering a false recovery.
-Write CLI changes under the first `## Unreleased` and `## 未发布` headings in the English and Chinese changelogs. When the version changes, sync moves those notes into the new version alongside links to the changed snapshots and leaves the pending headings empty for the next release. A missing or misplaced heading stops the update.
+Write CLI changes under the first `## Unreleased` and `## 未发布` headings in the English and Chinese changelogs. When the version changes, sync moves those notes into the new version alongside links to the changed snapshots and leaves the pending headings empty for the next release. Both headings are checked before either file is written. A missing or misplaced heading stops the update.
 
 Before publishing to npm or creating a GitHub Release, the workflow matches the exact version in a level-two `CHANGELOG.md` heading, ignoring compare URLs. A missing or empty section stops the run before any commit, tag, push or publish. GitHub Releases use that section's body.
 

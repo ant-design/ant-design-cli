@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -6,7 +6,7 @@ import { run, runCLI } from '../helper.js';
 
 let FIXTURE_DIR: string;
 
-beforeAll(() => {
+beforeEach(() => {
   FIXTURE_DIR = mkdtempSync(join(tmpdir(), 'antd-cli-migrate-'));
   writeFileSync(join(FIXTURE_DIR, 'App.tsx'), `
 import { Button, Select, Form } from 'antd';
@@ -23,7 +23,7 @@ const Other = () => <Input />;
 `);
 });
 
-afterAll(() => {
+afterEach(() => {
   rmSync(FIXTURE_DIR, { recursive: true, force: true });
 });
 

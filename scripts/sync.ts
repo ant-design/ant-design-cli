@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import semver from 'semver';
 import { validateSnapshot } from './validate-data.js';
+import type { MetadataStore } from '../src/types.js';
+import { readJson } from '../src/utils/json.js';
 
 const MAJORS = [4, 5, 6];
 const ANTD_REMOTE = 'https://github.com/ant-design/ant-design.git';
@@ -191,8 +193,16 @@ export function syncSnapshots(
         }
         const snapshot = rebuild ? pending(name) : existing(name);
         if (rebuild || tag === latest) {
-          const errors = validateSnapshot(JSON.parse(fs.readFileSync(snapshot, 'utf8')), tag);
+          const data: MetadataStore = JSON.parse(fs.readFileSync(snapshot, 'utf8'));
+          const errors = validateSnapshot(data, tag);
           if (errors.length) throw new Error(`${name}: ${errors.join(', ')}`);
+          if (rebuild) {
+            // Component introduction dates were curated separately from the source docs.
+            const previous = readJson<MetadataStore>(existing(name));
+            const since = new Map(previous?.components?.map(c => [c.name, c.since]));
+            for (const component of data.components) component.since ??= since.get(component.name);
+            if (since.size) fs.writeFileSync(snapshot, JSON.stringify(data, null, 2) + '\n');
+          }
         }
         indexed[minor] = tag;
         if (tag === latest) fs.copyFileSync(snapshot, pending(`v${major}.json`));

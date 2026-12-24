@@ -75,6 +75,7 @@ function parseChangelog(content: string, componentNames: Set<string>) {
         && lines[index + 1]?.match(CHANGE_BULLET)?.[1]) continue;
       // Strip trailing attribution only. Inline links and scoped package names are content.
       const description = line.replace(/^\s*-\s*/, '')
+        .replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '')
         .replace(/(?:(?:\[[\w./-]*#\d+\]\([^)]+\)|\[@?[\w.-]+\]\(https?:\/\/github\.com\/(?:apps\/)?[\w-]+\/?\))\s*)+$/, '')
         .trim();
       const component = isIndented && currentComponent ? currentComponent : extractComponent(line, componentNames);
@@ -101,6 +102,43 @@ function parseChangelog(content: string, componentNames: Set<string>) {
   }
 
   return { entries, byReference };
+}
+
+function pairTranslations(changes: Change[], translations: Change[], componentNames: Set<string>) {
+  const words = ({ component, description }: Change) =>
+    [component, ...(description.match(/\w+(?:\.\w+)*/g) ?? [])].filter(word => word !== 'General');
+  const components = (change: Change) => words(change)
+    .filter(word => /^[A-Z]/.test(word) && componentNames.has(normalizeComponentName(word)))
+    .map(normalizeComponentName);
+  function assign(en: Change, zh: Change) {
+    // Even a single PR can be linked to different components in the two locales.
+    const names = components(zh);
+    if (names.length && components(en).length
+      && !words(en).some(word => names.includes(normalizeComponentName(word)))) return;
+    en.descriptionZh = zh.description;
+  }
+  if (changes.length === 1) return assign(changes[0], translations[0]);
+
+  // Only compare markers that occur in both languages, regardless of their order.
+  const markers = (change: Change) => new Set([
+    ...words(change)
+      .filter(word => /[A-Z0-9]/.test(word) || word === change.component)
+      .map(word => word.toLowerCase()),
+    ...(change.description.match(/`[^`]+`/g) ?? []),
+  ]);
+  const signatures = (rows: Set<string>[], other: Set<string>[]) =>
+    rows.map(row => [...row].filter(word => other.some(keys => keys.has(word))).sort().join(' '));
+  const en = changes.map(markers);
+  const zh = translations.map(markers);
+  const keys = signatures(en, zh);
+  const translated = signatures(zh, en);
+  // A repeated signature on either side is ambiguous. Leave it in English.
+  for (const [i, key] of keys.entries()) {
+    const j = translated.indexOf(key);
+    if (key && j >= 0 && j === translated.lastIndexOf(key) && keys.indexOf(key) === keys.lastIndexOf(key)) {
+      assign(changes[i], translations[j]);
+    }
+  }
 }
 
 /** Extract changelog entries from antd source */
@@ -130,7 +168,7 @@ export function extractChangelog(antdDir: string): ChangelogEntry[] {
       const translations = zh.byReference.get(key);
       // One upstream PR can describe several changes. Never shift a partial translation.
       if (translations?.length !== changes.length) continue;
-      changes.forEach((change, i) => { change.descriptionZh = translations[i].description; });
+      pairTranslations(changes, translations, componentNames);
     }
   }
   return entries;

@@ -267,6 +267,14 @@ describe('doctor ecosystem peerDeps', () => {
     expect(chartsCheck.status).toBe('pass');
   });
 
+  it.each([['>=16.9.0', 'fail'], ['>=17.0.0-rc.0', 'pass']])('checks a React prerelease against %s', async (range, status) => {
+    const data = await runDoctorInTempDir({
+      antd: { version: '5.20.0', peerDependencies: { react: range } },
+      react: { version: '17.0.0-rc.0' },
+    });
+    expect(data.checks.find((c: any) => c.name === 'react-compat').status).toBe(status);
+  });
+
   it('accepts React 17 with the antd 5 peer range', async () => {
     const data = await runDoctorInTempDir({
       antd: { version: '5.20.0', peerDependencies: { react: '>=16.9.0' } },

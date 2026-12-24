@@ -40,8 +40,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const oldVersion = flag('old');
   const newVersion = flag('new');
   const versions = flag('versions');
-  for (const [file, lang] of [['CHANGELOG.md', 'en'], ['CHANGELOG.zh-CN.md', 'zh']] as const) {
-    const content = fs.readFileSync(file, 'utf8');
-    fs.writeFileSync(file, updateChangelog(content, lang, oldVersion, newVersion, versions));
-  }
+  const files = [['CHANGELOG.md', 'en'], ['CHANGELOG.zh-CN.md', 'zh']] as const;
+  const updates = files.map(([file, lang]) => ({
+    file,
+    content: updateChangelog(fs.readFileSync(file, 'utf8'), lang, oldVersion, newVersion, versions),
+  }));
+  for (const { file, content } of updates) fs.writeFileSync(file, content);
 }

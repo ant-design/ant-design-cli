@@ -1,6 +1,36 @@
 import { expect, it } from 'vitest';
 import { parsePropsFromDoc } from '../api-doc.js';
 
+it('skips nested Semantic DOM tables without dropping real props or later API sections', () => {
+  const result = parsePropsFromDoc({
+    name: 'Input',
+    doc: `## API
+### Input
+| Property | Type |
+| --- | --- |
+| prefix | ReactNode |
+
+### Semantic DOM
+#### Input
+| Property | Description |
+| --- | --- |
+| input | Input element |
+| prefix | Wrapper of prefix |
+
+#### Input.TextArea
+| Property | Description |
+| --- | --- |
+| count | Character count |
+
+### Input.Search
+| Property | Type |
+| --- | --- |
+| loading | boolean |`,
+  });
+  expect(result?.props).toMatchObject([{ name: 'prefix', type: 'ReactNode' }]);
+  expect(Object.keys(result!.subComponentProps)).toEqual(['Input.Search']);
+});
+
 it('reads GFM tables outside examples and preserves inline Markdown', () => {
   const result = parsePropsFromDoc({
     name: 'Select',

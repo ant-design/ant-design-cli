@@ -1,6 +1,6 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { getDataPath, latestTag, readDataFile } from './files.js';
+import { getDataPath, latestTag, MAJOR_SNAPSHOT, readDataFile } from './files.js';
 import semver from 'semver';
 import { readJson, type PackageJson } from '../utils/json.js';
 
@@ -19,7 +19,7 @@ function resolveFallback(): string {
   // Legacy installs without a usable index can still have standalone primary snapshots.
   try {
     const dir = getDataPath();
-    const majors = readdirSync(dir).map(file => file.match(/^v(\d+)\.json(?:\.(?:br|gz))?$/)?.[1]);
+    const majors = readdirSync(dir).map(file => file.match(MAJOR_SNAPSHOT)?.[1]);
     const major = Math.max(...majors.filter(Boolean).map(Number));
     if (major > 0) return JSON.parse(readDataFile(join(dir, `v${major}.json`))).version || `${major}.0.0`;
   } catch {

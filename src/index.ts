@@ -19,7 +19,7 @@ import { registerSetupCommand } from './commands/setup.js';
 import { checkForUpdate } from './utils/update-check.js';
 import { createHelpBanner } from './output/banner.js';
 import { loadMetadataForVersion } from './data/loader.js';
-import { valid } from './data/version.js';
+import { compare, valid } from './data/version.js';
 import { localize, type GlobalOptions } from './types.js';
 declare const __CLI_VERSION__: string;
 const CLI_VERSION = __CLI_VERSION__;
@@ -103,7 +103,13 @@ export function createProgram(): Command {
     if (version && valid(version) && !process.exitCode &&
       ['list', 'info', 'doc', 'demo', 'token', 'semantic'].includes(actionCommand.name())) {
       const snapshot = loadMetadataForVersion(version);
-      if (snapshot.components.length && version.replace(/^v/, '') !== snapshot.version) {
+      if (!snapshot.components.length) {
+        console.error(localize(
+          `[antd-cli] No bundled snapshot for antd ${version}.`,
+          `[antd-cli] 未内置 antd ${version} 的快照。`,
+          lang,
+        ));
+      } else if (compare(version, snapshot.version) !== 0) {
         console.error(localize(
           `[antd-cli] Using the ${snapshot.version} snapshot for antd ${version}.`,
           `[antd-cli] 查询 antd ${version} 使用的是 ${snapshot.version} 快照。`,
