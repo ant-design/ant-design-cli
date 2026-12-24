@@ -1,14 +1,13 @@
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { run, runCLI } from '../helper.js';
 
-const FIXTURE_DIR = join(import.meta.dirname, '..', '__fixtures_migrate_tmp__');
-// Fixed empty dir for --apply tests that expect no antd imports
-const EMPTY_TMP_DIR = join(import.meta.dirname, '..', '__fixtures_apply_empty__');
+let FIXTURE_DIR: string;
 
-beforeAll(() => {
-  mkdirSync(FIXTURE_DIR, { recursive: true });
+beforeEach(() => {
+  FIXTURE_DIR = mkdtempSync(join(tmpdir(), 'antd-cli-migrate-'));
   writeFileSync(join(FIXTURE_DIR, 'App.tsx'), `
 import { Button, Select, Form } from 'antd';
 const App = () => (
@@ -22,12 +21,10 @@ const App = () => (
 import { Input } from 'antd';
 const Other = () => <Input />;
 `);
-  mkdirSync(EMPTY_TMP_DIR, { recursive: true });
 });
 
-afterAll(() => {
+afterEach(() => {
   rmSync(FIXTURE_DIR, { recursive: true, force: true });
-  rmSync(EMPTY_TMP_DIR, { recursive: true, force: true });
 });
 
 describe('migrate', () => {
@@ -53,18 +50,19 @@ describe('migrate', () => {
   });
 
   it('should show migrate --apply as agent prompt', async () => {
-    const out = await run('migrate', '4', '5', '--apply', EMPTY_TMP_DIR);
+    const out = await run('migrate', '4', '5', '--apply', FIXTURE_DIR);
     expect(out).toContain('Auto-Migration Prompt');
+    expect(out).toContain(FIXTURE_DIR);
     expect(out).toContain('Auto-fixable Changes');
     expect(out).toContain('Manual Changes');
   });
 
   it('should show migrate --apply as JSON', async () => {
-    const out = await run('migrate', '4', '5', '--apply', './src', '--format', 'json');
+    const out = await run('migrate', '4', '5', '--apply', FIXTURE_DIR, '--format', 'json');
     const data = JSON.parse(out);
     expect(data.from).toBe('4');
     expect(data.to).toBe('5');
-    expect(data.targetDir).toBe('./src');
+    expect(data.targetDir).toBe(FIXTURE_DIR);
     expect(data.autoFixSteps.length).toBeGreaterThan(0);
     expect(data.manualSteps.length).toBeGreaterThan(0);
   });
