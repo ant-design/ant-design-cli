@@ -21,6 +21,19 @@ describe('semantic', () => {
     expect(data.semanticStructure.length).toBeGreaterThan(0);
   });
 
+  it.each(['6.6.1', '6.6.8'])('returns an empty semantic array in JSON for Input at %s', async (version) => {
+    const result = await runCLI('semantic', 'Input', '--version', version, '--format', 'json');
+    expect(result.exitCode).toBe(0);
+    if (version === '6.6.1' && result.stderr) {
+      expect(result.stderr).toMatch(/^\[antd-cli\] .*snapshot.*$/);
+      expect(result.stderr).toContain(version);
+      expect(result.stderr).toContain('6.6.8');
+    } else {
+      expect(result.stderr).toBe('');
+    }
+    expect(JSON.parse(result.stdout)).toEqual({ name: 'Input', semanticStructure: [] });
+  });
+
   it('should handle unknown component for semantic', async () => {
     const result = await runCLI('semantic', 'NonExistent');
     expect(result.exitCode).toBe(1);

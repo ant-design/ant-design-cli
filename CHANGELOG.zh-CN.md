@@ -17,6 +17,11 @@
 - 6.7.0 的 `usage` 和 `lint` 开始支持 `.js` 文件中的 JSX（[#241](https://github.com/ant-design/ant-design-cli/pull/241)）。
 - 6.7.2 将内置 MCP SDK 从 1.30.0 升级到 1.32.0，并更新了 `fast-uri`、`ip-address`、`hono` 和 `@hono/node-server`（[版本对比](https://github.com/ant-design/ant-design-cli/compare/v6.7.1...v6.7.2)）。
 
+## [6.7.5](https://github.com/ant-design/ant-design-cli/compare/v6.7.4...v6.7.5) (2026-12-24)
+
+- 同步 antd 元数据 ([v6@6.7.5](https://github.com/ant-design/ant-design-cli/compare/v6.7.4...v6.7.5#diff-ebaa5874f72b5c0a62edf9d98d6ae55fffc16dc881ade7a697e589c8614c7436))
+
+
 ## [6.7.4](https://github.com/ant-design/ant-design-cli/compare/v6.7.3...v6.7.4) (2026-12-14)
 
 - 同步 antd 元数据 ([v6@6.7.4](https://github.com/ant-design/ant-design-cli/compare/v6.7.3...v6.7.4#diff-ebaa5874f72b5c0a62edf9d98d6ae55fffc16dc881ade7a697e589c8614c7436))

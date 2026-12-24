@@ -303,6 +303,8 @@ Output (json):
 }
 ```
 
+For a component with no semantic structure data, JSON output includes the component's `name` and an empty `semanticStructure` array. Text and Markdown output show a localized message.
+
 #### `antd changelog [version]`
 
 Query changelog entries and compare API differences between versions.
