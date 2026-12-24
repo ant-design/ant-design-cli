@@ -5,11 +5,11 @@ exports[`migrate > migrate 3 6 (invalid) 1`] = `
 Suggestion: Available migrations: v3 → v4, v4 → v5, v5 → v6"
 `;
 
-exports[`migrate > migrate 4 5 --apply /tmp --format json 1`] = `
+exports[`migrate > migrate 4 5 --apply empty directory --format json 1`] = `
 "{
   "from": "4",
   "to": "5",
-  "targetDir": "/tmp",
+  "targetDir": "<empty>",
   "scan": {
     "fileCount": 0,
     "components": {}
@@ -73,13 +73,13 @@ exports[`migrate > migrate 4 5 --apply /tmp --format json 1`] = `
 }"
 `;
 
-exports[`migrate > migrate 4 5 --apply /tmp 1`] = `
+exports[`migrate > migrate 4 5 --apply empty directory --format text 1`] = `
 "# Auto-Migration Prompt: antd v4 → v5
-# Target directory: /tmp
+# Target directory: <empty>
 
 ## Scan Results
 
-Scanned 0 files in \`/tmp\`
+Scanned 0 files in \`<empty>\`
 
 **No antd component imports detected.**
 
