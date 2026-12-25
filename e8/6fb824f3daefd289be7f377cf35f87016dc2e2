@@ -1,0 +1,22 @@
+src/__tests__/commands/lint-staged.test.ts
+  s_15a66ce156eab5::t_9b02b86ed4c407 1-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "e86fb824f3daefd289be7f377cf35f87016dc2e2",
+  "prompts": {},
+  "sessions": {
+    "s_15a66ce156eab5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a20b-4b40-7bd2-bd9f-04bd831cd8be",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_9b02b86ed4c407": 12
+  }
+}
