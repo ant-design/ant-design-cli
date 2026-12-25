@@ -128,7 +128,7 @@ export const V5_TO_V6_STEPS: MigrationStep[] = [
     breaking: false,
     description: '`maxCount`/`maxStyle`/`maxPopoverPlacement`/`maxPopoverTrigger` deprecated, use `max` prop object.',
     autoFixable: false,
-    searchPattern: `<Avatar\\.Group[^>]*\\b(maxCount|maxStyle|maxPopoverPlacement|maxPopoverTrigger)\\b`,
+    searchPattern: `<Avatar\\.Group[^>]*\\s(maxCount|maxStyle|maxPopoverPlacement|maxPopoverTrigger)(?=[\\s=/>])`,
     before: `<Avatar.Group maxCount={3} maxStyle={{ color: 'red' }}>`,
     after: `<Avatar.Group max={{ count: 3, style: { color: 'red' } }}>`,
   },

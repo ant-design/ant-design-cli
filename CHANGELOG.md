@@ -14,6 +14,7 @@
 - Resolve component aliases consistently in `usage`, `lint` and `migrate`. Read staged file contents in `lint --staged`.
 - Check React compatibility against the installed antd package in `doctor`, bound update checks and verify the active CLI version after upgrades.
 - Keep hand-written CLI notes when syncing data and verify npm availability before publishing GitHub Releases.
+- Include subcomponent steps in `migrate --apply` for direct and aliased imports. Correct the v3 migration guidance for `Form.Item`, `Button.Group` and `Input.Group`.
 
 ### Additions to earlier release notes
 

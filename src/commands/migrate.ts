@@ -139,6 +139,7 @@ interface MigrationScanResult {
 async function scanForMigration(files: string[], steps: MigrationStep[], from: string): Promise<MigrationScanResult> {
   const parser = await import('oxc-parser');
   const componentBySubpath = getComponentBySubpath(loadMetadata(`v${from}`));
+  const subComponentSteps = steps.filter(step => step.component.includes('.'));
   const componentFiles = new Map<string, string[]>();
   const patternMatches = new Map<string, string[]>();
 
@@ -152,8 +153,20 @@ async function scanForMigration(files: string[], steps: MigrationStep[], from: s
   }
 
   for (const file of files) {
-    const { usage, migrationSource } = scanFile(file, parser, componentBySubpath);
-    for (const [name] of usage) {
+    const matched = new Set<string>();
+    const { usage, migrationSource } = scanFile(file, parser, componentBySubpath, (name, node) => {
+      const step = subComponentSteps.find(s => s.component === name);
+      if (!step || matched.has(name)) return;
+      if (step.searchPattern) {
+        // Match aliases by their resolved tag and ignore prop values and nested JSX.
+        const props = node.attributes.flatMap(attr =>
+          attr.type === 'JSXAttribute' && attr.name.type === 'JSXIdentifier' ? [attr.name.name] : [],
+        );
+        if (!patternsToSearch.get(step.searchPattern)?.regex.test(`<${name} ${props.join(' ')}>`)) return;
+      }
+      matched.add(name);
+    });
+    for (const name of [...usage.keys(), ...matched]) {
       if (!componentFiles.has(name)) componentFiles.set(name, []);
       componentFiles.get(name)!.push(file);
     }

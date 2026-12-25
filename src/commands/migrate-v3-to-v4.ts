@@ -149,8 +149,9 @@ The field value is now automatically managed by Form.`,
   {
     component: 'Form.Item',
     breaking: true,
-    description: 'fieldId prop removed. Form.Item automatically generates id.',
+    description: 'Use `htmlFor` instead of `id` to associate a Form.Item label with a custom control.',
     autoFixable: false,
+    searchPattern: `<Form\\.Item[^>]*\\sid(?=[\\s=/>])`,
   },
 
   // BackTop
@@ -170,8 +171,7 @@ Start migrating to FloatButton.BackTop when moving to v5.`,
     breaking: false,
     description: 'Button.Group still exists in v4 but will be deprecated in v5. Use Space or Space.Compact instead.',
     autoFixable: false,
-    migrationGuide: `v4: Button.Group works but start migrating to Space for consistency.
-v5: Button.Group removed, use Space.Compact instead.`,
+    migrationGuide: 'Button.Group still works in v4. Use Space.Compact in v5.',
   },
 
   // Input.Group
@@ -180,8 +180,7 @@ v5: Button.Group removed, use Space.Compact instead.`,
     breaking: false,
     description: 'Input.Group still exists in v4 but will be deprecated in v5. Use Space.Compact instead.',
     autoFixable: false,
-    migrationGuide: `v4: Input.Group works but start migrating to Space.Compact.
-v5: Input.Group removed, use Space.Compact instead.`,
+    migrationGuide: 'Input.Group still works in v4. Use Space.Compact in v5.',
   },
 
   // DatePicker
