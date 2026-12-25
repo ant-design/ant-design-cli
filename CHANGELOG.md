@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Mark `dateRender` as deprecated on DatePicker and RangePicker from antd 5.4.0 and suggest `cellRender` in lint warnings.
 - Correct historical Calendar, DatePicker and Pagination comparisons and deprecated props documented in 6.3.6. Fix the Chinese InputNumber configuration label and classify 🌟 release notes as features.
 - Restore missing historical prop types, defaults and nested API tables. Recover the Chinese Descriptions and Tree fixes in the changelog.
 - Roll back interrupted snapshot replacements and allow new data syncs while an older GitHub Release is pending.
