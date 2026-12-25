@@ -1,0 +1,50 @@
+scripts/extractors/__tests__/props.test.ts
+  s_c9f61700d535bc::t_f35d1f26a78e1c 291-310
+scripts/extractors/changelog.ts
+  s_c9f61700d535bc::t_4749fca30e9914 11
+scripts/extractors/props.ts
+  s_c9f61700d535bc::t_a68bca5c577d7b 55,64,67-68,107-130,191
+  s_c9f61700d535bc::t_4749fca30e9914 189-190,192-194
+spec.md
+  s_c9f61700d535bc::t_a68bca5c577d7b 72
+  s_c9f61700d535bc::t_4749fca30e9914 71,328
+  s_c9f61700d535bc::t_2e174407e44555 73
+CHANGELOG.md
+  s_c9f61700d535bc::t_f4c33c0e08dbf0 5
+CHANGELOG.zh-CN.md
+  s_c9f61700d535bc::t_f4c33c0e08dbf0 5
+src/__tests__/patch-api.test.ts
+  s_c9f61700d535bc::t_595695bfe79dbc 12-14
+  s_c9f61700d535bc::t_d14d3c399eefd9 15-18
+scripts/extractors/__tests__/changelog.test.ts
+  s_c9f61700d535bc::t_f35d1f26a78e1c 36
+scripts/extractors/api-history.ts
+  s_c9f61700d535bc::t_2e174407e44555 2,37-38,41,48-50,79-83
+  s_c9f61700d535bc::t_a68bca5c577d7b 61-66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "dfc6e0a9d9718017b8f5b4faec295267ef143633",
+  "prompts": {},
+  "sessions": {
+    "s_c9f61700d535bc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2aafd-3df5-78c0-ab65-476676084013",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_17470a3df4f218": 6,
+    "t_2e174407e44555": 6,
+    "t_4749fca30e9914": 6,
+    "t_595695bfe79dbc": 6,
+    "t_a68bca5c577d7b": 6,
+    "t_d14d3c399eefd9": 6,
+    "t_f35d1f26a78e1c": 6,
+    "t_f4c33c0e08dbf0": 6
+  }
+}
