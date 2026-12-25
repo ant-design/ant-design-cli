@@ -56,22 +56,19 @@ export async function collectEnvinfo(cwd = process.cwd()): Promise<EnvinfoData> 
   const path = (process.env.PATH ?? '').split(delimiter).filter(dir =>
     isAbsolute(dir) && !dir.split(sep).includes('node_modules') &&
     dir !== project && !dir.startsWith(project + sep),
-  ).join(delimiter) || nodeDir;
+  ).join(delimiter);
   const env = {
     ...process.env, PATH: path, COREPACK_ENABLE_NETWORK: '0', COREPACK_ENABLE_AUTO_PIN: '0',
     YARN_IGNORE_PATH: '1', npm_config_offline: 'true', npm_config_update_notifier: 'false',
+    // Keep cmd.exe from looking for npm.cmd in the project whose registry we're reading.
+    NoDefaultCurrentDirectoryInExePath: '1',
   };
 
   function query(file: string, args: string[], dir = nodeDir): Promise<string> {
-    if (platform === 'win32') {
-      // Read the project's registry without looking up npm.cmd in the project.
-      if (file === 'npm') {
-        args = [join(nodeDir, 'node_modules/npm/bin/npm-cli.js'), ...args];
-        file = process.execPath;
-      } else if (['pnpm', 'yarn', 'code'].includes(file)) {
-        args = ['/d', '/c', file, ...args];
-        file = 'cmd.exe';
-      }
+    if (!path) return Promise.resolve('');
+    if (platform === 'win32' && ['npm', 'pnpm', 'yarn', 'code'].includes(file)) {
+      args = ['/d', '/c', file, ...args];
+      file = 'cmd.exe';
     }
     return new Promise(resolve => {
       execFile(file, args, { cwd: dir, env, encoding: 'utf8', timeout: 5000, windowsHide: true },
@@ -92,8 +89,8 @@ export async function collectEnvinfo(cwd = process.cwd()): Promise<EnvinfoData> 
   const gb = (n: number) => (n / 2 ** 30).toFixed(2);
   const shell = process.env.SHELL || process.env.ComSpec || '';
   const name = basename(shell);
-  const shellInfo = ['bash', 'zsh', 'fish', 'sh', 'ksh', 'tcsh'].includes(name)
-    ? toolVersion('System', [name]) : undefined;
+  const knownShell = ['bash', 'zsh', 'fish', 'sh', 'ksh', 'tcsh'].find(file => file === name);
+  const shellInfo = knownShell ? toolVersion('System', [knownShell]) : undefined;
   let system = `${os.type()} ${os.release()}`;
   if (platform === 'darwin') {
     const version = await query('sw_vers', ['-productVersion']);

@@ -778,7 +778,7 @@ JSON output:
 ```
 
 Notes:
-- Project dependencies are read from package manifests. System details come from Node.js and local version commands. Each subprocess has a five-second timeout. The npm registry is read in the selected directory and is `null` if unavailable.
+- Project dependencies are read from package manifests. System details come from Node.js and local version commands. Each subprocess has a five-second timeout. Probes skip relative paths, the selected project and `node_modules` entries in `PATH`. When no usable search path remains, only built-in checks run. The npm registry is read in the selected directory and is `null` if unavailable.
 - Uninstalled core deps show as "Not found" (text) or `null` (JSON)
 - Ecosystem/rc-* packages only list installed ones
 - The JSON key `envinfo` groups system details, binaries, browsers and any detected managers, utilities, servers, IDEs, languages and databases. Browser versions come from macOS application metadata, Windows registry entries or Linux version commands. Unavailable tools are omitted.

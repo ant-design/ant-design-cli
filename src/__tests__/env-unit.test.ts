@@ -29,6 +29,7 @@ describe('collectEnvinfo', () => {
     responses.set('lsb_release -ds', 'Debian GNU/Linux 13');
     responses.set('bash --version', 'GNU bash, version 5.2.15');
     responses.set('npm config get registry', 'https://registry.example.org/\n');
+    responses.set('npm --version', '11.2.0');
     responses.set('git --version', 'git version 2.49.0');
     responses.set('which git', '/usr/bin/git\n');
     responses.set('pnpm --version', 'unavailable');
@@ -39,6 +40,7 @@ describe('collectEnvinfo', () => {
     expect(data.System.Shell).toEqual({ version: '5.2.15', path: '/bin/bash' });
     expect(data.Binaries.Node).toMatchObject({ version: process.versions.node });
     expect(data.Binaries.Registry).toBe('https://registry.example.org/');
+    expect(data.Binaries.npm).toEqual({ version: '11.2.0' });
     expect(execFile).toHaveBeenCalledWith('npm', ['config', 'get', 'registry'],
       expect.objectContaining({ cwd, timeout: expect.any(Number) }), expect.any(Function));
     expect(execFile).toHaveBeenCalledWith('git', ['--version'],
@@ -49,11 +51,29 @@ describe('collectEnvinfo', () => {
   });
 
   it('keeps system and Node details when optional tools are missing', async () => {
+    vi.spyOn(os, 'platform').mockReturnValue('linux');
+    vi.stubEnv('SHELL', undefined);
+    vi.stubEnv('ComSpec', undefined);
     const data = await collectEnvinfo();
-    expect(data.System.OS).toBeTruthy();
+    expect(data.System.OS).toBe(`${os.type()} ${os.release()}`);
+    expect(data.System.Shell).toBeNull();
     expect(data.Binaries.Node).toMatchObject({ version: process.versions.node });
     expect(data.Binaries.Registry).toBeNull();
     expect(data.Browsers).toBeUndefined();
+  });
+
+  it('skips subprocesses when PATH is missing or contains only project binaries', async () => {
+    vi.spyOn(os, 'platform').mockReturnValue('freebsd');
+    vi.spyOn(os, 'cpus').mockReturnValue([]);
+    const cwd = join(os.tmpdir(), 'test-app');
+    for (const path of [undefined, ['.', join(cwd, 'bin')].join(delimiter)]) {
+      vi.stubEnv('PATH', path);
+      const data = await collectEnvinfo(cwd);
+      expect(data.System.CPU).toBe(`(0) ${os.arch()}`);
+      expect(data.Binaries.Node).toMatchObject({ version: process.versions.node });
+      expect(data.Binaries.Registry).toBeNull();
+    }
+    expect(execFile).not.toHaveBeenCalled();
   });
 
   it('reads macOS versions from the OS and application metadata', async () => {
@@ -67,11 +87,19 @@ describe('collectEnvinfo', () => {
 
   it('reads Windows browser versions without starting the browser', async () => {
     vi.spyOn(os, 'platform').mockReturnValue('win32');
+    vi.stubEnv('SHELL', undefined);
+    vi.stubEnv('ComSpec', 'cmd.exe');
+    responses.set('cmd.exe /d /c npm config get registry', 'https://registry.example.org/');
+    responses.set('cmd.exe /d /c npm --version', '11.2.0');
+    responses.set('where npm', 'C:\\Node\\npm.cmd\r\nD:\\Node\\npm.cmd');
     responses.set('reg query HKCU\\Software\\Microsoft\\Edge\\BLBeacon /v version', 'version    REG_SZ    136.0.1.2');
     const data = await collectEnvinfo();
     expect(data.Browsers.Edge).toMatchObject({ version: '136.0.1.2' });
-    expect(execFile).toHaveBeenCalledWith(process.execPath,
-      [expect.stringMatching(/npm-cli\.js$/), 'config', 'get', 'registry'], expect.anything(), expect.any(Function));
+    expect(data.Binaries.npm).toEqual({ version: '11.2.0', path: 'C:\\Node\\npm.cmd' });
+    expect(data.Binaries.Registry).toBe('https://registry.example.org/');
+    expect(execFile).toHaveBeenCalledWith('cmd.exe', ['/d', '/c', 'npm', 'config', 'get', 'registry'],
+      expect.objectContaining({ env: expect.objectContaining({ NoDefaultCurrentDirectoryInExePath: '1' }) }),
+      expect.any(Function));
   });
 });
 
