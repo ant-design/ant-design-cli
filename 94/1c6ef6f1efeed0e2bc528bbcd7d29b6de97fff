@@ -1,0 +1,38 @@
+src/commands/info.ts
+  s_c9f61700d535bc::t_8afcc5339d6c78 166-175,181,216
+spec.md
+  s_c9f61700d535bc::t_8afcc5339d6c78 185-186
+src/__tests__/commands/info.test.ts
+  s_c9f61700d535bc::t_b180498576e320 25-31,121
+src/__tests__/snapshots/__snapshots__/info.test.ts.snap
+  s_6fa78f282fbb01::t_c8e2b12dfff9c0 250,305
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "941c6ef6f1efeed0e2bc528bbcd7d29b6de97fff",
+  "prompts": {},
+  "sessions": {
+    "s_6fa78f282fbb01": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a894-92e7-74e0-831c-666e2b0b6b94",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    },
+    "s_c9f61700d535bc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2aafd-3df5-78c0-ab65-476676084013",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_8afcc5339d6c78": 3,
+    "t_b180498576e320": 3,
+    "t_f344554d6f2ede": 3
+  }
+}
