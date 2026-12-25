@@ -1,0 +1,22 @@
+spec.md
+  s_c9f61700d535bc::t_74e4372cacadd1 957
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "1332311417ba7aa3bd66e18c0430e5d4cf8977cd",
+  "prompts": {},
+  "sessions": {
+    "s_c9f61700d535bc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2aafd-3df5-78c0-ab65-476676084013",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_74e4372cacadd1": 3
+  }
+}
