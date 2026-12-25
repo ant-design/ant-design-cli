@@ -111,6 +111,10 @@ function isBooleanFalse(attrs: any[], name: string): boolean {
     a.value.expression.value === false;
 }
 
+function hasEnabledAttr(attrs: any[], name: string): boolean {
+  return hasAttr(attrs, name) && !isBooleanFalse(attrs, name);
+}
+
 function isObjectExpression(attrs: any[], name: string): boolean {
   const a = findAttr(attrs, name);
   if (!a) return false;
@@ -228,7 +232,7 @@ function execGit(cwd: string, args: string[]): string {
   }
 }
 
-function getGitTarget(targetPath: string, staged?: boolean): { repoRoot: string; pathspec: string } {
+function getGitTarget(targetPath: string, roots: Map<string, string>, staged?: boolean): { repoRoot: string; pathspec: string } {
   const absoluteTarget = resolve(targetPath);
   const stat = statSync(absoluteTarget, { throwIfNoEntry: false });
   if (!stat && !staged) {
@@ -251,7 +255,8 @@ function getGitTarget(targetPath: string, staged?: boolean): { repoRoot: string;
       }
     }
   }
-  const repoRoot = execGit(cwd, ['rev-parse', '--show-toplevel']).trim();
+  const repoRoot = roots.get(cwd) ?? execGit(cwd, ['rev-parse', '--show-toplevel']).trim();
+  roots.set(cwd, repoRoot);
   const pathspec = getPathspec(repoRoot, join(cwd, relative(directory, absoluteTarget)));
   if (!stat) {
     execGit(repoRoot, ['--literal-pathspecs', 'ls-files', '--error-unmatch', '--', pathspec]);
@@ -318,8 +323,9 @@ function resolveDiffBase(repoRoot: string, diff: boolean | string | undefined): 
   }
 }
 
-function collectGitFiles(repoRoot: string, pathspec: string, opts: LintCommandOptions): string[] {
-  const base = opts.staged ? '--cached' : resolveDiffBase(repoRoot, opts.diff);
+function collectGitFiles(repoRoot: string, pathspec: string, opts: LintCommandOptions, bases: Map<string, string>): string[] {
+  const base = bases.get(repoRoot) ?? (opts.staged ? '--cached' : resolveDiffBase(repoRoot, opts.diff));
+  bases.set(repoRoot, base);
   const args = ['--literal-pathspecs', 'diff', '--name-only', '-z', '--diff-filter=ACMR', base, '--', pathspec];
 
   return execGit(repoRoot, args)
@@ -511,13 +517,13 @@ function lintFile(
       // --- Usage checks ---
       if (!only || only === 'usage') {
         if (compName === 'Form.Item') {
-          if (hasAttr(attrs, 'shouldUpdate') && hasAttr(attrs, 'dependencies')) {
+          if (hasEnabledAttr(attrs, 'shouldUpdate') && hasAttr(attrs, 'dependencies')) {
             report('usage', 'warning', line, '`shouldUpdate` and `dependencies` should not be used together on Form.Item');
           }
         }
 
         if (compName === 'Button') {
-          if (hasAttr(attrs, 'ghost')) {
+          if (hasEnabledAttr(attrs, 'ghost')) {
             const typeVal = getStringAttrValue(attrs, 'type');
             if (typeVal === 'link' || typeVal === 'text') {
               report('usage', 'warning', line, 'Button `ghost` prop cannot be used with `type="link"` or `type="text"`');
@@ -584,7 +590,7 @@ function lintFile(
         }
 
         if (compName === 'TreeSelect') {
-          if (isBooleanFalse(attrs, 'multiple') && hasAttr(attrs, 'treeCheckable')) {
+          if (isBooleanFalse(attrs, 'multiple') && hasEnabledAttr(attrs, 'treeCheckable')) {
             report('usage', 'warning', line, 'TreeSelect `multiple={false}` is ignored when `treeCheckable` is true');
           }
         }
@@ -659,12 +665,14 @@ export function registerLintCommand(program: Command): void {
       const files: LintTarget[] = [];
       try {
         const groups = new Map<string | undefined, Map<string, LintTarget>>();
+        const gitRoots = new Map<string, string>();
+        const diffBases = new Map<string, string>();
         for (const targetPath of targets.length ? targets : ['.']) {
-          const git = cmdOpts.staged || cmdOpts.diff ? getGitTarget(targetPath, cmdOpts.staged) : undefined;
+          const git = cmdOpts.staged || cmdOpts.diff ? getGitTarget(targetPath, gitRoots, cmdOpts.staged) : undefined;
           if (!git && !existsSync(resolve(targetPath))) {
             throw new Error(`Lint target not found: ${targetPath}`);
           }
-          const next = git ? collectGitFiles(git.repoRoot, git.pathspec, cmdOpts) : collectFiles(targetPath);
+          const next = git ? collectGitFiles(git.repoRoot, git.pathspec, cmdOpts, diffBases) : collectFiles(targetPath);
           const stagedRoot = cmdOpts.staged ? git?.repoRoot : undefined;
           const seen = groups.get(stagedRoot) ?? new Map<string, LintTarget>();
           groups.set(stagedRoot, seen);

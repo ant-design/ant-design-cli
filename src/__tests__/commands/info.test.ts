@@ -40,6 +40,13 @@ describe('info', () => {
     expect(out).toContain('Description');
   });
 
+  it('marks deprecated props in both the component and sub-component descriptions', async () => {
+    const out = await run('info', 'Alert', '--version', '6.7.5', '--detail', '--format', 'markdown', '--lang', 'zh');
+    expect(out).toContain('[已废弃] 警告提示内容');
+    expect(out).toContain('[已废弃] 自定义错误标题');
+    expect(out).not.toMatch(/^\| title .*\[已废弃\]/m);
+  });
+
   it('should show info as markdown', async () => {
     const out = await run('info', 'Button', '--format', 'markdown');
     expect(out).toContain('Button');

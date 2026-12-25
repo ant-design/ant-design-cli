@@ -188,6 +188,8 @@ JSON output (--detail):
 
 Text output for components with sub-components shows main props first, then each sub-component section labeled with its full name (e.g. `Splitter.Panel`).
 
+With `--detail`, text and Markdown descriptions of deprecated props start with `[Deprecated]` or `[已废弃]` in both component and sub-component tables. If the metadata specifies a deprecation version, the label includes it (e.g. `[Deprecated since 5.0.0]`). The `Since` column still reports when the prop was introduced.
+
 #### `antd doc <Component>`
 
 Output the full API documentation for a component in markdown format. Useful for agents that need the complete component reference in one call.
@@ -473,6 +475,8 @@ Check output reports the selected setup targets. In text mode, each checked file
 
 `--write-instructions` is a compatibility convenience for the default `mcp` mode. It writes the MCP-oriented block to the selected agent instructions file in addition to the MCP config. Existing content outside the managed block is preserved. Running the command again updates the managed block rather than duplicating it. When combined with `--check`, it also checks that the MCP-oriented instruction block is present in the same selected file.
 
+When managing instructions, setup accepts a file with no markers or one ordered pair of `<!-- antd-cli setup start -->` and `<!-- antd-cli setup end -->`. An incomplete, reversed or duplicate pair at startup causes setup and `--dry-run` to fail before writing any files. `--check` reports the problem and exits with code `1`. Setup reads and validates the instruction file again after installing the selected config or skill to preserve intervening edits. It treats LF and CRLF as equivalent when comparing instructions and installed skills.
+
 Text output reports every file or directory that was actually changed, one per line. For example, `--mode both` can print the MCP config file, `.claude/skills/antd` or `.agents/skills/antd`, and the selected `CLAUDE.md` or `AGENTS.md` path.
 In `--dry-run` mode, text output reports `Would write` only when the selected setup would change files; otherwise it reports `Already configured` for the selected setup targets.
 
@@ -605,7 +609,7 @@ JSON output:
 
 Check antd usage against best practices. Uses AST-based analysis (powered by `oxc-parser`) on source files for precise detection. It uses the same JSX-in-`.js` fallback as `antd usage`; files that remain invalid in JSX mode are still reported in `skippedFiles` as parse errors.
 
-Pass any combination of files and directories, or omit targets to scan the current directory. Overlapping disk targets scan each real file once and report the first path encountered. A missing target or unreadable directory fails the entire command with `INVALID_ARGUMENT` on stderr. Individual unreadable files appear in `skippedFiles`.
+Pass any combination of files and directories, or omit targets to scan the current directory. Overlapping disk targets scan each real file once and report the first path encountered. A missing target or unreadable directory fails the entire command with `INVALID_ARGUMENT` on stderr. Individual unreadable files appear in `skippedFiles`. Each invocation reuses Git root lookups per physical directory and diff bases per repository while preserving target order.
 
 For `--diff` and `--staged`, directory symlinks resolve to the physical repository path. Git treats filenames with brackets (such as `[id].tsx`), non-ASCII characters or embedded newlines literally and preserves the final filename when the file is a symlink.
 
@@ -665,17 +669,17 @@ Note: This is complementary to ESLint. `antd lint` focuses on antd-specific know
 - **deprecated** — Deprecated props (with replacement info from metadata) and deprecated components. Component-level `Deprecated Notice` blocks in bundled metadata are reported automatically and localized by `--lang` (for example, `List` in antd v6); named aliases, root namespace/default imports, component subpath imports, and member usage resolve to their canonical antd component. Legacy structural rules include `BackTop` → `FloatButton.BackTop` and `Button.Group` / `Input.Group` → `Space.Compact`. Deprecated prop detection uses AST traversal to precisely match props to their owning JSX element, eliminating false positives from sibling components.
 - **a11y** — Accessibility: missing `alt` on Image, missing `aria-label` on clickable icons
 - **usage** — Prop combination mistakes detected from antd runtime warnings:
-  - Form.Item `shouldUpdate` + `dependencies` conflict
-  - Button `ghost` + `type="link"` / `type="text"` conflict
+  - Form.Item `shouldUpdate` + `dependencies` conflict unless `shouldUpdate={false}`
+  - Button `ghost` + `type="link"` / `type="text"` conflict unless `ghost={false}`
   - Checkbox `value` prop outside Checkbox.Group (should be `checked`; `value` is valid inside Checkbox.Group)
   - Divider `type="vertical"` with children
   - Select `maxCount` without `mode="multiple"` / `mode="tags"`
-  - Menu `inlineCollapsed` without `mode="inline"`
+  - Menu `inlineCollapsed` without `mode="inline"`, even when `inlineCollapsed={false}`
   - QRCode missing `value` prop
   - Typography.Link `ellipsis` as object (only boolean supported)
   - Typography.Text `ellipsis` with `expandable` / `rows` (not supported)
   - Radio `optionType` outside Radio.Group (only valid inside Radio.Group)
-  - TreeSelect `multiple={false}` + `treeCheckable` conflict
+  - TreeSelect `multiple={false}` + `treeCheckable` conflict unless `treeCheckable={false}`
   - antd v5+ static feedback APIs (`message.*`, `notification.*`, `Modal.confirm` / `Modal.info` / `Modal.success` / `Modal.error` / `Modal.warning` / `Modal.warn`) that cannot consume `ConfigProvider` context; use `App.useApp()` instead
   - antd v5+ Upload controlled/uncontrolled conflicts: using both `fileList` and `defaultFileList`, or using controlled `fileList` without `onChange`
   - antd v5+ Select children APIs (`Select.Option`, `Select.OptGroup`); use the `options` prop instead
@@ -749,7 +753,7 @@ Collects six categories of information:
 2. **Binaries** — Node.js version, package managers (npm/pnpm/yarn/bun), npm registry URL
 3. **Browsers** — Installed system browser versions (Chrome, Firefox, Safari, Edge)
 4. **Dependencies** — Core antd-related packages (antd, react, react-dom, dayjs, @ant-design/cssinjs, @ant-design/icons)
-5. **Ecosystem** — All installed `@ant-design/*` and `rc-*` packages
+5. **Ecosystem** — Installed `@ant-design/*`, `@rc-component/*` and `rc-*` packages in the project's top-level `node_modules`, excluding core dependencies
 6. **Build Tools** — Frameworks (umi, next, remix, gatsby, taro, etc.), bundlers (webpack, vite, rspack, turbopack, farm), compilers (typescript, babel, swc), CSS tools (less, sass, tailwindcss)
 
 Text output example:
@@ -803,7 +807,7 @@ JSON output:
 Notes:
 - Project dependencies are read from package manifests. System details come from Node.js and local version commands. Each subprocess has a five-second timeout. Probes skip relative paths, the selected project and `node_modules` entries in `PATH`. When no usable search path remains, only built-in checks run. The npm registry is read in the selected directory and is `null` if unavailable.
 - Uninstalled core deps show as "Not found" (text) or `null` (JSON)
-- Ecosystem/rc-* packages only list installed ones
+- Scoped and legacy packages such as `@rc-component/select` and `rc-select` are listed separately when both are installed.
 - The JSON key `envinfo` groups system details, binaries, browsers and any detected managers, utilities, servers, IDEs, languages and databases. Browser versions come from macOS application metadata, Windows registry entries or Linux version commands. Unavailable tools are omitted.
 
 ### Issue Reporting
@@ -972,7 +976,7 @@ Exit codes:
 
 Common error codes: `COMPONENT_NOT_FOUND`, `VERSION_NOT_FOUND`, `NO_PROJECT_DETECTED`, `UNSUPPORTED_VERSION_FEATURE` (e.g. tokens for v3/v4), `NETWORK_ERROR`, `PM_NOT_FOUND`, `UPGRADE_FAILED`, `VERSION_UNCHANGED`.
 
-Invalid global options such as `--format` and `--lang` exit with code `1` and print only the validation message to stderr; internal sentinel errors or Node.js stack traces must not be shown to users.
+Before running a command, the CLI validates the final parsed values of `--format` and `--lang`. Omitted options use their defaults. For repeated options, the last value wins. If either final value is empty or unsupported, the CLI exits with code `1` and prints only the validation message to stderr, without internal errors or stack traces. Help and CLI version requests exit before this validation.
 
 ## Technical Architecture
 

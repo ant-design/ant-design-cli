@@ -305,7 +305,7 @@ antd doctor --format json
 
 ### `antd env [dir]`
 
-一键收集 antd 相关的所有环境信息 — 系统、Node、包管理器、浏览器、依赖包、生态包（`@ant-design/*`、`rc-*`）和构建工具。
+一键收集 antd 相关的所有环境信息 — 系统、Node、包管理器、浏览器、依赖包、生态包（`@ant-design/*`、`@rc-component/*`、`rc-*`）和构建工具。
 
 ```bash
 antd env                            # 文本输出（粘贴到 GitHub Issue）

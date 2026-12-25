@@ -139,21 +139,25 @@ export function scanEcosystem(cwd: string): Record<string, string> {
   const result: Record<string, string> = {};
   const coreSet = new Set(CORE_DEPS);
 
-  // @ant-design/* packages
-  const scopeDir = join(cwd, 'node_modules', '@ant-design');
-  try {
-    const entries = readdirSync(scopeDir);
+  const nmDir = join(cwd, 'node_modules');
+  for (const scope of ['@ant-design', '@rc-component']) {
+    const scopeDir = join(nmDir, scope);
+    let entries: string[];
+    try {
+      entries = readdirSync(scopeDir);
+    } catch {
+      continue;
+    }
     for (const entry of entries) {
       if (entry.startsWith('.')) continue;
-      const fullName = `@ant-design/${entry}`;
+      const fullName = `${scope}/${entry}`;
       if (coreSet.has(fullName)) continue;
       const pkg = readJson<PackageJson>(join(scopeDir, entry, 'package.json'));
       if (pkg?.version) result[fullName] = pkg.version;
     }
-  } catch { /* scope dir doesn't exist */ }
+  }
 
   // rc-* packages
-  const nmDir = join(cwd, 'node_modules');
   try {
     const entries = readdirSync(nmDir);
     for (const entry of entries) {
