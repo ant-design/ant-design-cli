@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { fetchWithTimeout, fetchFirstJson } from '../utils/fetch.js';
+import { fetchFirstJson } from '../utils/fetch.js';
 import { findBugInfo } from '../utils/bug-versions.js';
 
 describe('utils/fetch', () => {
@@ -13,25 +13,38 @@ describe('utils/fetch', () => {
 
   afterEach(() => {
     fetchSpy.mockRestore();
+    vi.useRealTimers();
   });
 
-  it('fetchWithTimeout returns response on success', async () => {
-    fetchSpy.mockResolvedValue(new Response('{"ok":1}', { status: 200 }));
-    const res = await fetchWithTimeout('https://x', 1000);
-    expect(res.ok).toBe(true);
+  it('ignores HTTP errors even when their bodies are valid JSON', async () => {
+    fetchSpy.mockResolvedValue(new Response('{"error":true}', { status: 500 }));
+    expect(await fetchFirstJson(['https://x'], 1000)).toBeNull();
   });
 
-  it('fetchWithTimeout throws on non-ok status', async () => {
-    fetchSpy.mockResolvedValue(new Response('err', { status: 500 }));
-    await expect(fetchWithTimeout('https://x', 1000)).rejects.toThrow(/HTTP 500/);
+  it('times out while waiting for a stalled JSON body after headers arrive', async () => {
+    vi.useFakeTimers();
+    fetchSpy.mockImplementation(async (_url, { signal }) => new Response(new ReadableStream({
+      start(controller) {
+        signal.addEventListener('abort', () => controller.error(signal.reason));
+      },
+    })));
+    const pending = fetchFirstJson(['https://x'], 1000);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(fetchSpy.mock.calls[0][1].signal.aborted).toBe(true);
+    await expect(pending).resolves.toBeNull();
   });
 
-  it('fetchFirstJson returns first successful JSON', async () => {
+  it('cancels slower mirrors after the first successful JSON response', async () => {
+    vi.useFakeTimers();
     fetchSpy
       .mockResolvedValueOnce(new Response('{"v":"1"}', { status: 200 }))
-      .mockResolvedValueOnce(new Response('{"v":"2"}', { status: 200 }));
+      .mockImplementationOnce((_url, { signal }) => new Promise((_, reject) => {
+        signal.addEventListener('abort', () => reject(signal.reason));
+      }));
     const result = await fetchFirstJson<{ v: string }>(['https://a', 'https://b'], 1000);
-    expect(result?.v).toMatch(/[12]/);
+    expect(result?.v).toBe('1');
+    expect(fetchSpy.mock.calls[1][1].signal.aborted).toBe(true);
+    expect(vi.getTimerCount()).toBe(0);
   });
 
   it('fetchFirstJson returns null when all fail', async () => {

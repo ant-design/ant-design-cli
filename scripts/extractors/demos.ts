@@ -3,44 +3,23 @@ import path from 'node:path';
 import type { DemoData } from '../../src/types.js';
 import { parseFrontMatter } from '../utils/frontMatter.js';
 
-/** Parse a demo .md file which has `## zh-CN` and `## en-US` sections (v4+ format) */
-function parseDemoMd(content: string): { titleZh: string; titleEn: string; descZh: string; descEn: string } {
-  const result = { titleZh: '', titleEn: '', descZh: '', descEn: '' };
+/** Collect whole language sections, stopping before embedded source and styles. */
+function parseDemoMd(content: string) {
+  const { data, content: body } = parseFrontMatter(content);
+  const title = data.title;
+  const localized = title && typeof title === 'object' ? title : {};
+  const sections = body.split(/^(?:`{3,}(?:jsx?|tsx?|css)\b|<style>)/m, 1)[0].split(/^## /m);
+  const description = (lang: string) => sections.find((s) => s.startsWith(lang))?.slice(lang.length).trim() || '';
 
-  const zhMatch = content.match(/^## zh-CN\s*\n([\s\S]*?)(?=^## en-US|$)/m);
-  const enMatch = content.match(/^## en-US\s*\n([\s\S]*?)$/m);
-
-  if (zhMatch) result.descZh = zhMatch[1].trim();
-  if (enMatch) result.descEn = enMatch[1].trim();
-
-  return result;
-}
-
-/** Parse v3 demo .md file with frontmatter and embedded JSX code block */
-function parseV3DemoMd(content: string): {
-  titleEn: string;
-  titleZh: string;
-  descEn: string;
-  descZh: string;
-  code: string;
-} {
-  const parsed = parseFrontMatter(content);
-  const titleObj = parsed.data.title || {};
-  const titleEn = typeof titleObj === 'string' ? titleObj : titleObj['en-US'] || '';
-  const titleZh = typeof titleObj === 'string' ? '' : titleObj['zh-CN'] || '';
-
-  // Extract zh-CN and en-US sections
-  const zhMatch = parsed.content.match(/^## zh-CN\s*\n([\s\S]*?)(?=^## en-US|$)/m);
-  const enMatch = parsed.content.match(/^## en-US\s*\n([\s\S]*?)(?=^## zh-CN|$)/m);
-
-  const descZh = zhMatch ? zhMatch[1].trim() : '';
-  const descEn = enMatch ? enMatch[1].trim() : '';
-
-  // Extract JSX code block
-  const codeMatch = parsed.content.match(/```jsx?\s*\n([\s\S]*?)```/);
-  const code = codeMatch ? codeMatch[1].trim() : '';
-
-  return { titleEn, titleZh, descEn, descZh, code };
+  return {
+    title: typeof title === 'string' ? title
+      : 'en-US' in localized && typeof localized['en-US'] === 'string' ? localized['en-US'] : '',
+    titleZh: 'zh-CN' in localized && typeof localized['zh-CN'] === 'string' ? localized['zh-CN'] : '',
+    description: description('en-US'),
+    descriptionZh: description('zh-CN'),
+    code: body.match(/^```(?:jsx?|tsx?)[ \t]*\r?\n([\s\S]*?)^```/m)?.[1].trim() || '',
+    debug: data.debug === true,
+  };
 }
 
 /** Extract demo title from the component markdown's `<code>` tags */
@@ -51,11 +30,13 @@ function extractDemoTitles(
   const titles = new Map<string, { titleEn: string; titleZh: string }>();
 
   // Parse <code src="./demo/basic.tsx">Title</code>
-  const enRegex = /<code\s+src="\.\/demo\/([^"]+?)(?:\.tsx)?"\s*[^>]*>([^<]*)<\/code>/g;
+  const enRegex = /<code\s+src="\.\/demo\/([^"]+?)(?:\.tsx)?"([^>]*)>([^<]*)<\/code>/g;
   let match;
   while ((match = enRegex.exec(enMdContent)) !== null) {
     const name = match[1].replace(/\.tsx$/, '');
-    titles.set(name, { titleEn: match[2].trim(), titleZh: '' });
+    if (!/\bdebug\b/.test(match[2])) {
+      titles.set(name, { titleEn: match[3].trim(), titleZh: '' });
+    }
   }
 
   const zhRegex = /<code\s+src="\.\/demo\/([^"]+?)(?:\.tsx)?"\s*[^>]*>([^<]*)<\/code>/g;
@@ -82,67 +63,27 @@ export function extractDemos(antdDir: string, dirName: string, majorVersion: str
 
   const demos: DemoData[] = [];
 
-  // v3 format: .md files with embedded JSX code blocks
-  if (majorVersion === 'v3') {
-    const files = fs.readdirSync(demoDir);
-    const mdFiles = files.filter((f) => f.endsWith('.md') && !f.startsWith('_'));
-
-    for (const md of mdFiles) {
-      const name = md.replace(/\.md$/, '');
-      const content = fs.readFileSync(path.join(demoDir, md), 'utf-8');
-      const parsed = parseV3DemoMd(content);
-
-      // Skip if no code found
-      if (!parsed.code) continue;
-
-      demos.push({
-        name,
-        title: parsed.titleEn || name,
-        titleZh: parsed.titleZh || '',
-        description: parsed.descEn,
-        descriptionZh: parsed.descZh,
-        code: parsed.code,
-      });
-    }
-
-    return demos;
-  }
-
-  // v4+ format: .tsx files with separate .md descriptions
+  const embedded = majorVersion === 'v3' || majorVersion === 'v4';
   const titles = extractDemoTitles(enMdContent, zhMdContent);
+  const extension = embedded ? '.md' : '.tsx';
 
-  const files = fs.readdirSync(demoDir);
-  const tsxFiles = files.filter((f) => f.endsWith('.tsx') && !f.startsWith('_'));
-
-  for (const tsx of tsxFiles) {
-    const name = tsx.replace(/\.tsx$/, '');
-    const code = fs.readFileSync(path.join(demoDir, tsx), 'utf-8');
-
-    // Check for matching .md file with descriptions
-    const mdFile = path.join(demoDir, `${name}.md`);
-    let descEn = '';
-    let descZh = '';
-    if (fs.existsSync(mdFile)) {
-      const parsed = parseDemoMd(fs.readFileSync(mdFile, 'utf-8'));
-      descEn = parsed.descEn;
-      descZh = parsed.descZh;
-    }
-
+  for (const file of fs.readdirSync(demoDir)) {
+    if (!file.endsWith(extension) || file.startsWith('_')) continue;
+    const name = path.basename(file, extension);
     const titleInfo = titles.get(name);
+    if (!embedded && !titleInfo) continue;
 
-    // Skip debug-only demos (tagged with the `debug` attribute in the component doc)
-    const isDebug = new RegExp(`<code[^>]*src="[^"]*/${name}(?:\\.tsx)?"[^>]*\\bdebug\\b`).test(enMdContent);
-    if (isDebug) continue;
-
-    // Skip if not referenced in the component doc at all
-    if (!titles.has(name)) continue;
+    const mdFile = path.join(demoDir, `${name}.md`);
+    const parsed = parseDemoMd(fs.existsSync(mdFile) ? fs.readFileSync(mdFile, 'utf-8') : '');
+    const code = embedded ? parsed.code : fs.readFileSync(path.join(demoDir, file), 'utf-8');
+    if (parsed.debug || !code) continue;
 
     demos.push({
       name,
-      title: titleInfo?.titleEn || name,
-      titleZh: titleInfo?.titleZh || '',
-      description: descEn,
-      descriptionZh: descZh,
+      title: titleInfo?.titleEn || parsed.title || name,
+      titleZh: titleInfo?.titleZh || parsed.titleZh,
+      description: parsed.description,
+      descriptionZh: parsed.descriptionZh,
       code,
     });
   }

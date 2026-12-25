@@ -137,6 +137,25 @@ describe('migrate', () => {
   });
 
   describe('--apply with antd components', () => {
+    it('matches subpath components and standalone global imports without targeting unrelated JSX', async () => {
+      const dir = mkdtempSync(join(tmpdir(), 'antd-cli-migration-imports-'));
+      try {
+        writeFileSync(join(dir, 'modal.tsx'), "import Modal from 'antd/es/modal'; export default <Modal visible />;");
+        writeFileSync(join(dir, 'other.tsx'), "import Modal from 'elsewhere'; export default <Modal visible />;");
+        writeFileSync(join(dir, 'style.ts'), "import 'antd/dist/antd.css';");
+        writeFileSync(join(dir, 'dates.ts'), "import moment from 'moment';\n// import 'antd/dist/antd.css';");
+        const data = JSON.parse(await run('migrate', '4', '5', '--apply', dir, '--format', 'json'));
+        const modal = data.autoFixSteps.find((step: any) => step.component === 'Modal');
+        const style = data.autoFixSteps.find((step: any) => step.description.includes('antd/dist/antd.css'));
+        const moment = data.autoFixSteps.find((step: any) => step.description.includes('Moment.js'));
+        expect(modal.affectedFiles).toEqual([expect.stringContaining('modal.tsx')]);
+        expect(style.affectedFiles).toEqual([expect.stringContaining('style.ts')]);
+        expect(moment.affectedFiles).toEqual([]);
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    });
+
     it('should filter steps to only used components', async () => {
       const out = await run('migrate', '5', '6', '--apply', FIXTURE_DIR);
       expect(out).toContain('Detected antd components:');

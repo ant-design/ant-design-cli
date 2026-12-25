@@ -119,13 +119,6 @@ exports[`info > info Button --detail --format json 1`] = `
       "descriptionZh": "设置按钮载入状态"
     },
     {
-      "name": "loadingIcon",
-      "type": "ReactNode",
-      "default": "\`<LoadingOutlined />\`",
-      "description": "(Only supports global configuration) Set the loading icon of button",
-      "descriptionZh": "（仅支持全局配置）设置按钮的加载图标"
-    },
-    {
       "name": "onClick",
       "type": "(event: React.MouseEvent<HTMLElement, MouseEvent>) => void",
       "default": "-",
@@ -177,6 +170,18 @@ exports[`info > info Button --detail --format json 1`] = `
       "descriptionZh": "设置按钮的变体"
     }
   ],
+  "subComponentProps": {
+    "Button.Global Config": [
+      {
+        "name": "loadingIcon",
+        "type": "ReactNode",
+        "default": "\`<LoadingOutlined />\`",
+        "description": "(Only supports global configuration) Set the loading icon of button",
+        "since": "6.3.0",
+        "descriptionZh": "（仅支持全局配置）设置按钮的加载图标"
+      }
+    ]
+  },
   "commonProps": [
     {
       "name": "className",
@@ -249,7 +254,6 @@ And 4 other properties additionally.
 | iconPlacement | \`start\` \\| \`end\` | \`start\` | - | Set the icon position of button |
 | iconPosition | \`start\` \\| \`end\` | \`start\` | 5.17.0 | [Deprecated] Set the icon position of button, please use \`iconPlacement\` instead |
 | loading | boolean \\| { delay: number, icon: ReactNode } | false | icon: 5.23.0 | Set the loading status of button |
-| loadingIcon | ReactNode | \`<LoadingOutlined />\` | - | (Only supports global configuration) Set the loading icon of button |
 | onClick | (event: React.MouseEvent<HTMLElement, MouseEvent>) => void | - | - | Set the handler to handle \`click\` event |
 | shape | \`default\` \\| \`circle\` \\| \`round\` | \`default\` | - | Can be used to set button shape |
 | size | \`large\` \\| \`medium\` \\| \`small\` | \`medium\` | - | Set the size of button |
@@ -257,6 +261,12 @@ And 4 other properties additionally.
 | target | string | - | - | Same as target attribute of a, works when href is specified |
 | type | \`primary\` \\| \`dashed\` \\| \`link\` \\| \`text\` \\| \`default\` | \`default\` | - | Syntactic sugar. Set button type. Will follow \`variant\` & \`color\` if provided |
 | variant | \`outlined\` \\| \`dashed\` \\| \`solid\` \\| \`filled\` \\| \`text\` \\| \`link\` | \`outlined\` | 5.21.0 | Set button variant |
+
+Button.Global Config
+
+| Property | Type | Default | Since | Description |
+| --- | --- | --- | --- | --- |
+| loadingIcon | ReactNode | \`<LoadingOutlined />\` | 6.3.0 | (Only supports global configuration) Set the loading icon of button |
 
 Common Props (inherited by all components, not listed individually)
 
@@ -304,7 +314,6 @@ icon             ReactNode                                                      
 iconPlacement    \`start\` | \`end\`                                                                                                                \`start\`                           -                                                                                                Set the icon position of button                                                                                            
 iconPosition     \`start\` | \`end\`                                                                                                                \`start\`                           5.17.0                                                                                           [Deprecated] Set the icon position of button, please use \`iconPlacement\` instead                                           
 loading          boolean | { delay: number, icon: ReactNode }                                                                                   false                             icon: 5.23.0                                                                                     Set the loading status of button                                                                                           
-loadingIcon      ReactNode                                                                                                                      \`<LoadingOutlined />\`             -                                                                                                (Only supports global configuration) Set the loading icon of button                                                        
 onClick          (event: React.MouseEvent<HTMLElement, MouseEvent>) => void                                                                     -                                 -                                                                                                Set the handler to handle \`click\` event                                                                                    
 shape            \`default\` | \`circle\` | \`round\`                                                                                                 \`default\`                         -                                                                                                Can be used to set button shape                                                                                            
 size             \`large\` | \`medium\` | \`small\`                                                                                                   \`medium\`                          -                                                                                                Set the size of button                                                                                                     
@@ -312,6 +321,12 @@ styles           Record<[SemanticDOM](#semantic-dom), CSSProperties> | (info: { 
 target           string                                                                                                                         -                                 -                                                                                                Same as target attribute of a, works when href is specified                                                                
 type             \`primary\` | \`dashed\` | \`link\` | \`text\` | \`default\`                                                                             \`default\`                         -                                                                                                Syntactic sugar. Set button type. Will follow \`variant\` & \`color\` if provided                                              
 variant          \`outlined\` | \`dashed\` | \`solid\` | \`filled\` | \`text\` | \`link\`                                                                   \`outlined\`                        5.21.0                                                                                           Set button variant                                                                                                         
+
+Button.Global Config
+
+Property     Type       Default                Since  Description                                                        
+-----------  ---------  ---------------------  -----  -------------------------------------------------------------------
+loadingIcon  ReactNode  \`<LoadingOutlined />\`  6.3.0  (Only supports global configuration) Set the loading icon of button
 
 Common Props (inherited by all components, not listed individually)
 
@@ -409,12 +424,6 @@ exports[`info > info Button --format json --lang en 1`] = `
       "since": "icon: 5.23.0"
     },
     {
-      "name": "loadingIcon",
-      "type": "ReactNode",
-      "default": "\`<LoadingOutlined />\`",
-      "since": ""
-    },
-    {
       "name": "onClick",
       "type": "(event: React.MouseEvent<HTMLElement, MouseEvent>) => void",
       "default": "-",
@@ -457,6 +466,16 @@ exports[`info > info Button --format json --lang en 1`] = `
       "since": "5.21.0"
     }
   ],
+  "subComponentProps": {
+    "Button.Global Config": [
+      {
+        "name": "loadingIcon",
+        "type": "ReactNode",
+        "default": "\`<LoadingOutlined />\`",
+        "since": "6.3.0"
+      }
+    ]
+  },
   "commonProps": [
     {
       "name": "className",
@@ -569,12 +588,6 @@ exports[`info > info Button --format json --lang zh 1`] = `
       "since": "icon: 5.23.0"
     },
     {
-      "name": "loadingIcon",
-      "type": "ReactNode",
-      "default": "\`<LoadingOutlined />\`",
-      "since": ""
-    },
-    {
       "name": "onClick",
       "type": "(event: React.MouseEvent<HTMLElement, MouseEvent>) => void",
       "default": "-",
@@ -617,6 +630,16 @@ exports[`info > info Button --format json --lang zh 1`] = `
       "since": "5.21.0"
     }
   ],
+  "subComponentProps": {
+    "Button.Global Config": [
+      {
+        "name": "loadingIcon",
+        "type": "ReactNode",
+        "default": "\`<LoadingOutlined />\`",
+        "since": "6.3.0"
+      }
+    ]
+  },
   "commonProps": [
     {
       "name": "className",
@@ -662,7 +685,6 @@ exports[`info > info Button --format markdown --lang en 1`] = `
 | iconPlacement | \`start\` \\| \`end\` | \`start\` | - |
 | iconPosition | \`start\` \\| \`end\` | \`start\` | 5.17.0 |
 | loading | boolean \\| { delay: number, icon: ReactNode } | false | icon: 5.23.0 |
-| loadingIcon | ReactNode | \`<LoadingOutlined />\` | - |
 | onClick | (event: React.MouseEvent<HTMLElement, MouseEvent>) => void | - | - |
 | shape | \`default\` \\| \`circle\` \\| \`round\` | \`default\` | - |
 | size | \`large\` \\| \`medium\` \\| \`small\` | \`medium\` | - |
@@ -670,6 +692,12 @@ exports[`info > info Button --format markdown --lang en 1`] = `
 | target | string | - | - |
 | type | \`primary\` \\| \`dashed\` \\| \`link\` \\| \`text\` \\| \`default\` | \`default\` | - |
 | variant | \`outlined\` \\| \`dashed\` \\| \`solid\` \\| \`filled\` \\| \`text\` \\| \`link\` | \`outlined\` | 5.21.0 |
+
+Button.Global Config
+
+| Property | Type | Default | Since |
+| --- | --- | --- | --- |
+| loadingIcon | ReactNode | \`<LoadingOutlined />\` | 6.3.0 |
 
 Common Props (inherited by all components, not listed individually)
 
@@ -700,7 +728,6 @@ exports[`info > info Button --format markdown --lang zh 1`] = `
 | iconPlacement | \`start\` \\| \`end\` | \`start\` | - |
 | iconPosition | \`start\` \\| \`end\` | \`start\` | 5.17.0 |
 | loading | boolean \\| { delay: number, icon: ReactNode } | false | icon: 5.23.0 |
-| loadingIcon | ReactNode | \`<LoadingOutlined />\` | - |
 | onClick | (event: React.MouseEvent<HTMLElement, MouseEvent>) => void | - | - |
 | shape | \`default\` \\| \`circle\` \\| \`round\` | \`default\` | - |
 | size | \`large\` \\| \`medium\` \\| \`small\` | \`medium\` | - |
@@ -708,6 +735,12 @@ exports[`info > info Button --format markdown --lang zh 1`] = `
 | target | string | - | - |
 | type | \`primary\` \\| \`dashed\` \\| \`link\` \\| \`text\` \\| \`default\` | \`default\` | - |
 | variant | \`outlined\` \\| \`dashed\` \\| \`solid\` \\| \`filled\` \\| \`text\` \\| \`link\` | \`outlined\` | 5.21.0 |
+
+Button.Global Config
+
+| Property | Type | Default | Since |
+| --- | --- | --- | --- |
+| loadingIcon | ReactNode | \`<LoadingOutlined />\` | 6.3.0 |
 
 通用属性（所有组件均支持，无需单独列出）
 
@@ -738,7 +771,6 @@ icon             ReactNode                                                      
 iconPlacement    \`start\` | \`end\`                                                                                                                \`start\`                           -                                                                                              
 iconPosition     \`start\` | \`end\`                                                                                                                \`start\`                           5.17.0                                                                                         
 loading          boolean | { delay: number, icon: ReactNode }                                                                                   false                             icon: 5.23.0                                                                                   
-loadingIcon      ReactNode                                                                                                                      \`<LoadingOutlined />\`             -                                                                                              
 onClick          (event: React.MouseEvent<HTMLElement, MouseEvent>) => void                                                                     -                                 -                                                                                              
 shape            \`default\` | \`circle\` | \`round\`                                                                                                 \`default\`                         -                                                                                              
 size             \`large\` | \`medium\` | \`small\`                                                                                                   \`medium\`                          -                                                                                              
@@ -746,6 +778,12 @@ styles           Record<[SemanticDOM](#semantic-dom), CSSProperties> | (info: { 
 target           string                                                                                                                         -                                 -                                                                                              
 type             \`primary\` | \`dashed\` | \`link\` | \`text\` | \`default\`                                                                             \`default\`                         -                                                                                              
 variant          \`outlined\` | \`dashed\` | \`solid\` | \`filled\` | \`text\` | \`link\`                                                                   \`outlined\`                        5.21.0                                                                                         
+
+Button.Global Config
+
+Property     Type       Default                Since
+-----------  ---------  ---------------------  -----
+loadingIcon  ReactNode  \`<LoadingOutlined />\`  6.3.0
 
 Common Props (inherited by all components, not listed individually)
 
@@ -776,7 +814,6 @@ icon             ReactNode                                                      
 iconPlacement    \`start\` | \`end\`                                                                                                                \`start\`                           -                                                                                              
 iconPosition     \`start\` | \`end\`                                                                                                                \`start\`                           5.17.0                                                                                         
 loading          boolean | { delay: number, icon: ReactNode }                                                                                   false                             icon: 5.23.0                                                                                   
-loadingIcon      ReactNode                                                                                                                      \`<LoadingOutlined />\`             -                                                                                              
 onClick          (event: React.MouseEvent<HTMLElement, MouseEvent>) => void                                                                     -                                 -                                                                                              
 shape            \`default\` | \`circle\` | \`round\`                                                                                                 \`default\`                         -                                                                                              
 size             \`large\` | \`medium\` | \`small\`                                                                                                   \`medium\`                          -                                                                                              
@@ -784,6 +821,12 @@ styles           Record<[SemanticDOM](#semantic-dom), CSSProperties> | (info: { 
 target           string                                                                                                                         -                                 -                                                                                              
 type             \`primary\` | \`dashed\` | \`link\` | \`text\` | \`default\`                                                                             \`default\`                         -                                                                                              
 variant          \`outlined\` | \`dashed\` | \`solid\` | \`filled\` | \`text\` | \`link\`                                                                   \`outlined\`                        5.21.0                                                                                         
+
+Button.Global Config
+
+Property     Type       Default                Since
+-----------  ---------  ---------------------  -----
+loadingIcon  ReactNode  \`<LoadingOutlined />\`  6.3.0
 
 通用属性（所有组件均支持，无需单独列出）
 
@@ -824,7 +867,6 @@ icon             ReactNode                                                      
 iconPlacement    \`start\` | \`end\`                                                                                                                \`start\`                           -                                                                                              
 iconPosition     \`start\` | \`end\`                                                                                                                \`start\`                           5.17.0                                                                                         
 loading          boolean | { delay: number, icon: ReactNode }                                                                                   false                             icon: 5.23.0                                                                                   
-loadingIcon      ReactNode                                                                                                                      \`<LoadingOutlined />\`             -                                                                                              
 onClick          (event: React.MouseEvent<HTMLElement, MouseEvent>) => void                                                                     -                                 -                                                                                              
 shape            \`default\` | \`circle\` | \`round\`                                                                                                 \`default\`                         -                                                                                              
 size             \`large\` | \`medium\` | \`small\`                                                                                                   \`medium\`                          -                                                                                              
@@ -832,6 +874,12 @@ styles           Record<[SemanticDOM](#semantic-dom), CSSProperties> | (info: { 
 target           string                                                                                                                         -                                 -                                                                                              
 type             \`primary\` | \`dashed\` | \`link\` | \`text\` | \`default\`                                                                             \`default\`                         -                                                                                              
 variant          \`outlined\` | \`dashed\` | \`solid\` | \`filled\` | \`text\` | \`link\`                                                                   \`outlined\`                        5.21.0                                                                                         
+
+Button.Global Config
+
+Property     Type       Default                Since
+-----------  ---------  ---------------------  -----
+loadingIcon  ReactNode  \`<LoadingOutlined />\`  6.3.0
 
 Common Props (inherited by all components, not listed individually)
 

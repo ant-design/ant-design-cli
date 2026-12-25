@@ -2,6 +2,24 @@ import { describe, it, expect } from 'vitest';
 import { run, runCLI } from '../helper.js';
 
 describe('info', () => {
+  it('keeps the Checkbox.Group API separate from the Checkbox API', async () => {
+    const data = JSON.parse(await run('info', 'Checkbox', '--format', 'json'));
+    expect(data.props).not.toContainEqual(expect.objectContaining({ name: 'options' }));
+    expect(data.props).toContainEqual(expect.objectContaining({ name: 'onChange', type: expect.stringContaining('CheckboxChangeEvent') }));
+    const group = data.subComponentProps['Checkbox.Group'];
+    expect(group).toContainEqual(expect.objectContaining({ name: 'options' }));
+    expect(group).toContainEqual(expect.objectContaining({ name: 'onChange', type: expect.stringContaining('checkedValue') }));
+  });
+
+  it('identifies the actual snapshot without decorating JSON or mixing warnings into errors', async () => {
+    const args = ['--version', '5.17.0', '--format', 'json'];
+    const result = await runCLI('info', 'Checkbox', ...args);
+    expect(JSON.parse(result.stdout).name).toBe('Checkbox');
+    expect(result.stderr).toContain('5.17.4');
+    const missing = await runCLI('info', 'Missing', ...args);
+    expect(JSON.parse(missing.stderr).code).toBe('COMPONENT_NOT_FOUND');
+  });
+
   it('should show component info', async () => {
     const out = await run('info', 'Button');
     expect(out).toContain('Button');

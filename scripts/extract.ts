@@ -10,22 +10,26 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { extractComponents } from './extractors/components.js';
-import { extractProps } from './extractors/props.js';
+import { addApiHistory } from './extractors/api-history.js';
+import { extractComponentApis } from './extractors/props.js';
 import { extractDemos } from './extractors/demos.js';
-import { extractTokens, extractGlobalTokens, resetTokenCache } from './extractors/tokens.js';
+import { extractTokens } from './extractors/tokens.js';
 import { extractSemantic } from './extractors/semantic.js';
 import { extractChangelog } from './extractors/changelog.js';
 import { extractFaq } from './extractors/faq.js';
 import { parseFrontMatter } from './utils/frontMatter.js';
 import type { MetadataStore, ComponentData } from '../src/types.js';
 
-function parseArgs(args: string[]): { antdDir: string; output: string } {
+function parseArgs(args: string[]) {
   let antdDir = '';
   let output = '';
+  let apiVersions: string[] | undefined;
 
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--antd-dir' && args[i + 1]) {
       antdDir = args[++i];
+    } else if (args[i] === '--api-tags' && args[i + 1]) {
+      apiVersions = args[++i].split(',');
     } else if (args[i] === '--output' && args[i + 1]) {
       output = args[++i];
     }
@@ -46,7 +50,7 @@ function parseArgs(args: string[]): { antdDir: string; output: string } {
     process.exit(1);
   }
 
-  return { antdDir, output };
+  return { antdDir, output, apiVersions };
 }
 
 function getAntdVersion(antdDir: string): string {
@@ -64,24 +68,25 @@ function getMajorVersion(version: string): string {
 }
 
 function main() {
-  const { antdDir, output } = parseArgs(process.argv.slice(2));
+  const { antdDir, output, apiVersions } = parseArgs(process.argv.slice(2));
   const version = getAntdVersion(antdDir);
   const majorVersion = getMajorVersion(version);
 
   console.log(`Extracting metadata from ${antdDir} (antd v${version})...`);
 
-  // Reset caches
-  resetTokenCache();
+  const { componentTokens, globalTokens } = extractTokens(antdDir);
 
   // 1. Discover all components
   const componentMetas = extractComponents(antdDir);
   console.log(`Found ${componentMetas.length} components`);
 
   // 2. Build full ComponentData for each
+  const dirs = new Map(componentMetas.map(meta => [meta.name, meta.dirName]));
+  const apis = extractComponentApis(antdDir, dirs);
   const components: ComponentData[] = componentMetas.map((meta) => {
-    const { props, subComponentProps } = extractProps(antdDir, meta.dirName, meta.name);
+    const { props, subComponentProps } = apis.get(meta.name)!;
     const demos = extractDemos(antdDir, meta.dirName, majorVersion);
-    const tokens = extractTokens(antdDir, meta.name);
+    const tokens = componentTokens.get(meta.name);
     const semantic = extractSemantic(antdDir, meta.dirName);
     const faq = extractFaq(antdDir, meta.dirName);
 
@@ -104,7 +109,7 @@ function main() {
       whenToUseZh: meta.whenToUseZh || undefined,
       props,
       demos: demos.length > 0 ? demos : undefined,
-      tokens: tokens.length > 0 ? tokens : undefined,
+      tokens: tokens?.length ? tokens : undefined,
       semanticStructure: semantic.length > 0 ? semantic : undefined,
       faq: faq.length > 0 ? faq : undefined,
       subComponents: meta.subComponents.length > 0 ? meta.subComponents : undefined,
@@ -116,8 +121,9 @@ function main() {
     return component;
   });
 
-  // 3. Extract global tokens
-  const globalTokens = extractGlobalTokens(antdDir);
+  if (apiVersions) {
+    addApiHistory(antdDir, components, dirs, apiVersions.slice(0, -1).reverse());
+  }
 
   // 4. Extract changelog
   const changelog = extractChangelog(antdDir);
@@ -126,6 +132,7 @@ function main() {
   const store: MetadataStore = {
     version,
     majorVersion,
+    apiVersions,
     components,
     globalTokens: globalTokens.length > 0 ? globalTokens : undefined,
     changelog: changelog.length > 0 ? changelog : undefined,

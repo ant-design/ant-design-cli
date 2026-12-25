@@ -19,8 +19,24 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npm run typecheck
+      - run: npx tsx scripts/validate-data.ts --quiet
+      - name: Check the latest API snapshot against published types
+        run: bash .github/scripts/validate-api.sh
       - run: npm run build
       - run: npm test -- --coverage
       - uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+      - name: Pack the CLI and bundled data
+        run: npm pack --silent
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 20.19.0
+      - name: Check the packaged CLI on the minimum supported Node.js
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cli-smoke" --ignore-scripts --no-audit --no-fund ./ant-design-cli-*.tgz
+          cli="$RUNNER_TEMP/cli-smoke/node_modules/.bin/antd"
+          "$cli" info Button --format json
+          "$cli" lint src/index.ts --format json
+        env:
+          NO_UPDATE_CHECK: '1'

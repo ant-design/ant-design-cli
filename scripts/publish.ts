@@ -5,10 +5,12 @@
  */
 
 import { execFileSync, execSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
-import os from 'node:os';
-import { join, resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+import semver from 'semver';
+import { extractReleaseNotes } from './extract-changelog.js';
 import { getErrorText, isNpmPackageNotFoundError } from './utils/npm-errors.js';
 
 export { isNpmPackageNotFoundError } from './utils/npm-errors.js';
@@ -31,6 +33,40 @@ function getNpmVersion(pkgName: string, version: string): string | null {
       throw err;
     }
     return null;
+  }
+}
+
+async function readRegistry(url: string, headers?: Record<string, string>) {
+  const response = await fetch(url, { headers, signal: AbortSignal.timeout(15_000), redirect: 'error' });
+  if (response.ok) return response;
+  await response.body?.cancel();
+  if (response.status === 404) return null;
+  throw new Error(`npm registry returned HTTP ${response.status} for ${url}`);
+}
+
+export async function waitForNpmPublication(version: string): Promise<void> {
+  const registry = 'https://registry.npmjs.org';
+  const url = `${registry}/@ant-design/cli/-/cli-${version}.tgz`;
+  const deadline = Date.now() + 10 * 60_000;
+  let delay = 5_000;
+  for (;;) {
+    const response = await readRegistry(`${registry}/@ant-design%2fcli/${version}`);
+    if (response) {
+      const pkg = await response.json() as { name: string; version: string; dist: { tarball: string } };
+      if (pkg?.name !== '@ant-design/cli' || pkg.version !== version || pkg.dist?.tarball !== url) {
+        throw new Error(`Unexpected npm metadata for @ant-design/cli@${version}`);
+      }
+      const tarball = await readRegistry(url, { Range: 'bytes=0-0' });
+      if (tarball) {
+        if (!(await tarball.arrayBuffer()).byteLength) throw new Error(`Empty npm tarball for @ant-design/cli@${version}`);
+        return;
+      }
+    }
+
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) throw new Error(`Timed out waiting for @ant-design/cli@${version} on npm`);
+    await new Promise(resolve => setTimeout(resolve, Math.min(delay, remaining)));
+    delay = Math.min(delay * 2, 30_000);
   }
 }
 
@@ -57,7 +93,7 @@ export function getPublishPlan(input: PublishPlanInput) {
   };
 }
 
-type PublishStep = 'commit' | 'tag' | 'push' | 'publish' | 'release';
+type PublishStep = 'commit' | 'tag' | 'push' | 'publish' | 'verify' | 'release';
 
 export function getPublishSteps(plan: ReturnType<typeof getPublishPlan>): PublishStep[] {
   const steps: PublishStep[] = [];
@@ -65,6 +101,7 @@ export function getPublishSteps(plan: ReturnType<typeof getPublishPlan>): Publis
   if (plan.shouldTag) steps.push('tag');
   if (plan.shouldCommit || plan.shouldTag) steps.push('push');
   if (plan.shouldPublish) steps.push('publish');
+  if (plan.shouldPublish || plan.shouldRelease) steps.push('verify');
   if (plan.shouldRelease) steps.push('release');
   return steps;
 }
@@ -96,7 +133,28 @@ function githubReleaseExists(version: string): boolean {
   }
 }
 
-function main() {
+function createRelease(version: string, notes: string, recovery = false) {
+  const tag = `v${version}`;
+  const args = ['release', 'create', tag, '--title', tag, '--verify-tag', '--notes-file', '-'];
+  if (recovery) args.push('--latest=false');
+  execFileSync('gh', args, { input: notes, stdio: ['pipe', 'inherit', 'inherit'] });
+}
+
+export async function recoverRelease(version: string, changelog: string) {
+  if (semver.valid(version) !== version) throw new Error(`Invalid release version: ${version}`);
+  if (githubReleaseExists(version)) return;
+  if (!gitTagExists(version)) throw new Error(`Missing remote tag v${version}`);
+  const notes = extractReleaseNotes(changelog, version);
+  await waitForNpmPublication(version);
+  createRelease(version, notes, true);
+}
+
+async function main() {
+  const { values } = parseArgs({ options: { 'recover-release': { type: 'string' } } });
+  if (values['recover-release'] !== undefined) {
+    return recoverRelease(values['recover-release'], readFileSync('CHANGELOG.md', 'utf-8'));
+  }
+
   // Get CLI version from v6.json (antd v6 version as CLI version)
   const v6Data = JSON.parse(readFileSync('data/v6.json', 'utf-8'));
   const cliVersion = v6Data.version;
@@ -136,6 +194,10 @@ function main() {
     console.log(`package.json already has version ${cliVersion}, proceeding with publish`);
   }
 
+  const releaseNotes = plan.shouldPublish || plan.shouldRelease
+    ? extractReleaseNotes(readFileSync('CHANGELOG.md', 'utf-8'), cliVersion)
+    : '';
+
   // Build and test BEFORE any git operations
   run('npm run build', { stdio: 'inherit' });
   run('npx vitest run --update', { stdio: 'inherit' });
@@ -156,12 +218,11 @@ function main() {
       }
     } else if (step === 'publish') {
       run('NODE_AUTH_TOKEN="" npm publish --provenance --access public', { stdio: 'inherit' });
-      console.log(`Successfully published @ant-design/cli@${cliVersion}`);
+    } else if (step === 'verify') {
+      console.log(`Waiting for @ant-design/cli@${cliVersion} and its tarball on npm`);
+      await waitForNpmPublication(cliVersion);
     } else if (step === 'release') {
-      const releaseNotes = run(`npx tsx scripts/extract-changelog.ts "${cliVersion}"`);
-      const releaseNotesPath = join(os.tmpdir(), `release-notes-${Date.now()}.md`);
-      writeFileSync(releaseNotesPath, releaseNotes);
-      run(`gh release create "v${cliVersion}" --title "v${cliVersion}" --notes-file "${releaseNotesPath}"`, { stdio: 'inherit' });
+      createRelease(cliVersion, releaseNotes);
     }
   }
 
@@ -171,5 +232,5 @@ function main() {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
-  main();
+  await main();
 }

@@ -78,7 +78,7 @@ export function extractComponents(antdDir: string): ComponentMeta[] {
 
   for (const dir of dirs) {
     if (!dir.isDirectory()) continue;
-    if (dir.name.startsWith('_')) continue;
+    if (dir.name.startsWith('_') || dir.name === 'overview') continue;
 
     const enPath = path.join(componentsDir, dir.name, 'index.en-US.md');
     const zhPath = path.join(componentsDir, dir.name, 'index.zh-CN.md');

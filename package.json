@@ -19,13 +19,14 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
+    "validate:api": "tsx scripts/validate-api-types.ts",
     "generate:logo": "tsx scripts/generate-logo.ts",
     "extract": "tsx scripts/extract.ts",
     "prepack": "npm run build && tsx scripts/compress-data.ts",
     "postpack": "tsx scripts/compress-data.ts --undo"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": "^20.19.0 || >=22.12.0"
   },
   "keywords": [
     "ant-design",
@@ -58,15 +59,19 @@
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.30.0",
     "@types/fast-levenshtein": "^0.0.4",
+    "@types/mdast": "^4.0.4",
     "@types/node": "^26.0.0",
     "@types/semver": "^7.7.1",
     "@vitest/coverage-v8": "^4.1.2",
     "commander": "^15.0.0",
     "conf": "^15.1.0",
     "env-paths": "^4.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
     "tsup": "^8.4.0",
     "tsx": "^4.19.0",
     "typescript": "^6.0.3",
+    "unified": "^11.0.5",
     "vitest": "^4.1.2",
     "yaml": "^2.9.0"
   }

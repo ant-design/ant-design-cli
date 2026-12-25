@@ -48,6 +48,8 @@ export interface ComponentData {
   faq?: { question: string; answer: string }[];
   subComponents?: string[];
   subComponentProps?: Record<string, PropData[]>;
+  /** Earlier patch → table → previous rows or names to remove, newest patch first. */
+  apiHistory?: Record<string, Record<string, (PropData | string)[]>>;
   doc?: string;
   docZh?: string;
 }
@@ -63,8 +65,9 @@ export interface ChangelogEntry {
   date: string;
   changes: {
     component: string;
-    type: 'feature' | 'fix' | 'style' | 'deprecation' | 'breaking' | 'other';
+    type: 'feature' | 'fix' | 'style' | 'performance' | 'deprecation' | 'breaking' | 'other';
     description: string;
+    descriptionZh?: string;
   }[];
 }
 
@@ -72,6 +75,7 @@ export interface MetadataStore {
   version: string;
   majorVersion: string;
   components: ComponentData[];
+  apiVersions?: string[];
   globalTokens?: TokenData[];
   changelog?: ChangelogEntry[];
 }

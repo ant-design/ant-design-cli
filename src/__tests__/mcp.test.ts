@@ -10,6 +10,16 @@ function parseResult(result: { content: { text: string }[]; isError?: boolean })
 }
 
 describe('mcp tools', () => {
+  it('resolves an explicit changelog filter independently of the auto-detected major', async () => {
+    const tools = createToolHandler({ version: '6.7.4', lang: 'zh' });
+    const result = await tools('antd_changelog', { version: '5.20.0' });
+    expect(parseResult(result)).toMatchObject({ entries: [{ version: '5.20.0' }] });
+    const pinned = createToolHandler({ version: '6.7.4', pinned: true, lang: 'en' });
+    expect((await pinned('antd_changelog', { version: '5.20.0' })).isError).toBe(true);
+    expect(parseResult(await tools('antd_demo', { component: 'Button', name: 'basic' })))
+      .toMatchObject({ title: '语法糖' });
+  });
+
   it('exposes 8 tool definitions with consistent annotations', () => {
     expect(TOOL_DEFINITIONS).toHaveLength(8);
     for (const def of TOOL_DEFINITIONS) {
@@ -140,6 +150,16 @@ describe('mcp tools', () => {
     const data = parseResult(result) as { entries: { version: string }[] };
     expect(Array.isArray(data.entries)).toBe(true);
     expect(data.entries.some((e) => e.version === '5.20.0')).toBe(true);
+  });
+
+  it('localizes distinct changes from the same pull request in MCP results', async () => {
+    const tools = createToolHandler({ version: '6.7.4', lang: 'zh' });
+    const result = await tools('antd_changelog', { version: '6.7.3' });
+    const { entries } = parseResult(result) as { entries: { changes: { description: string }[] }[] };
+    expect(entries[0].changes.map(change => change.description)).toEqual(expect.arrayContaining([
+      expect.stringContaining('Table 隐藏测量行'),
+      expect.stringContaining('Drawer 在进场动画'),
+    ]));
   });
 
   it('antd_changelog diff mode with v1 and v2 returns from/to/diffs', async () => {

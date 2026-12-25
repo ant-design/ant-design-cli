@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, it, expect } from 'vitest';
-import { extractProps, parseTableRow } from '../props.js';
+import { parseApiSections } from '../api-doc.js';
+import { extractComponentApis, extractProps } from '../props.js';
 
 const tempDirs: string[] = [];
 
@@ -13,79 +14,62 @@ afterEach(() => {
   tempDirs.length = 0;
 });
 
-describe('parseTableRow', () => {
-  it('handles normal rows', () => {
-    const cells = parseTableRow('| foo | bar | baz |');
-    expect(cells).toEqual(['foo', 'bar', 'baz']);
-  });
+it('treats both Markdown strikethrough spellings as deprecation', () => {
+  const doc = '## API\n| Property | Type |\n| --- | --- |\n| ~foo~ | boolean |\n| ~~bar~~ | string |';
+  expect(parseApiSections(doc, 'en').get('__main__')).toMatchObject([
+    { name: 'foo', deprecated: true }, { name: 'bar', deprecated: true },
+  ]);
+});
 
-  it('handles escaped pipes in type values', () => {
-    const cells = parseTableRow(
-      '| color | Set color | `default` \\| `primary` \\| `danger` | `default` | 5.21.0 |',
-    );
-    expect(cells).toEqual([
-      'color',
-      'Set color',
-      '`default` | `primary` | `danger`',
-      '`default`',
-      '5.21.0',
+it('excludes standalone references to inherited props from the property list', () => {
+  const doc = '## API\n| Property | Type |\n| --- | --- |\n| icon | ReactNode |\n| [DropdownProps](/dropdown) | |';
+  expect(parseApiSections(doc, 'en').get('__main__')).toMatchObject([{ name: 'icon' }]);
+});
+
+describe('API table cells', () => {
+  it.each([
+    ['`default` \\| `primary` \\| `danger`', '`default` | `primary` | `danger`'],
+    ['`top` \\| `bottom` \\  | `left`', '`top` | `bottom` | `left`'],
+    ['boolean', 'boolean'],
+    ['string\\[]', 'string[]'],
+    ['(item: T) \\<ReactNode>', '(item: T) <ReactNode>'],
+    ['\\[ItemType\\[]](#itemtype)', '[ItemType[]](#itemtype)'],
+    ['React.ReactElement&lt;InputProps>', 'React.ReactElement<InputProps>'],
+    ['string &amp; number', 'string & number'],
+    ['Array&lt;{key: string}&gt;\\[]', 'Array<{key: string}>[]'],
+  ])('parses %s without shifting adjacent columns', (raw, type) => {
+    const doc = `## API
+| Property | Description | Type | Default | Version |
+| --- | --- | --- | --- | --- |
+| value | Set value | ${raw} | &lt;Input /&gt; | 5.21.0 |
+| items | Optional items | string\\[] | \\[] | |`;
+    expect(parseApiSections(doc, 'en').get('__main__')).toMatchObject([
+      { name: 'value', description: 'Set value', type, default: '<Input />', since: '5.21.0' },
+      { name: 'items', type: 'string[]', default: '[]' },
     ]);
-  });
-
-  it('handles multiple escaped pipes in a single cell', () => {
-    const cells = parseTableRow('| type | desc | `a` \\| `b` \\| `c` | - |  |');
-    expect(cells[2]).toBe('`a` | `b` | `c`');
-    expect(cells[3]).toBe('-');
-  });
-
-  it('handles rows without escaped pipes (no regression)', () => {
-    const cells = parseTableRow('| disabled | Whether disabled | boolean | false |  |');
-    expect(cells).toEqual(['disabled', 'Whether disabled', 'boolean', 'false', '']);
-  });
-
-  it('cleans up escaped brackets from markdown', () => {
-    const cells = parseTableRow('| options | Options | string\\[] | - |  |');
-    expect(cells[2]).toBe('string[]');
-  });
-
-  it('cleans up escaped angle brackets from markdown', () => {
-    const cells = parseTableRow('| render | Render | (item: T) \\<ReactNode> | - |  |');
-    expect(cells[2]).toBe('(item: T) <ReactNode>');
-  });
-
-  it('cleans up multiple escape types in one cell', () => {
-    const cells = parseTableRow('| items | Items | \\[ItemType\\[]](#itemtype) | - |  |');
-    expect(cells[2]).toBe('[ItemType[]](#itemtype)');
-  });
-
-  it('handles escaped brackets in default values', () => {
-    const cells = parseTableRow('| defaultValue | Default | string\\[] | \\[] |  |');
-    expect(cells[2]).toBe('string[]');
-    expect(cells[3]).toBe('[]');
-  });
-
-  it('decodes HTML entities in type values', () => {
-    const cells = parseTableRow('| render | Render | React.ReactElement&lt;InputProps> | - |  |');
-    expect(cells[2]).toBe('React.ReactElement<InputProps>');
-  });
-
-  it('decodes HTML entities in default values', () => {
-    const cells = parseTableRow('| icon | Icon | ReactNode | &lt;Input /&gt; |  |');
-    expect(cells[3]).toBe('<Input />');
-  });
-
-  it('decodes &amp; entity', () => {
-    const cells = parseTableRow('| key | Key | string &amp; number | - |  |');
-    expect(cells[2]).toBe('string & number');
-  });
-
-  it('handles mixed HTML entities and escaped brackets', () => {
-    const cells = parseTableRow('| items | Items | Array&lt;{key: string}&gt;\\[] | - |  |');
-    expect(cells[2]).toBe('Array<{key: string}>[]');
   });
 });
 
 describe('extractProps', () => {
+  it('follows legacy Tooltip API links without inheriting Tooltip-only rows', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'antd-cli-common-'));
+    tempDirs.push(root);
+    const dirs = new Map([['Tooltip', 'tooltip'], ['Popover', 'popover'], ['Popconfirm', 'popconfirm']]);
+    const table = (name: string) => `| Property | Type |\n| --- | --- |\n| ${name} | boolean |`;
+    for (const [name, folder] of dirs) {
+      const dir = path.join(root, 'components', folder);
+      fs.mkdirSync(dir, { recursive: true });
+      const body = name === 'Tooltip'
+        ? `${table('title')}\n\n### Common API\n\n${table('open')}`
+        : `${table('content')}\n\nConsult [Tooltip](/components/tooltip/#API).`;
+      fs.writeFileSync(path.join(dir, 'index.en-US.md'), `## API\n\n${body}`);
+    }
+    const apis = extractComponentApis(root, dirs);
+    for (const name of ['Popover', 'Popconfirm']) {
+      expect(apis.get(name)!.props.map(p => p.name)).toEqual(['content', 'open']);
+    }
+  });
+
   it('expands common props, fills missing fields, and preserves specific duplicates', () => {
     const antdDir = fs.mkdtempSync(path.join(os.tmpdir(), 'antd-cli-props-'));
     tempDirs.push(antdDir);
@@ -230,14 +214,18 @@ title: Tooltip
         descriptionZh: '嵌套共享属性',
       }),
     ]);
-    expect(result.subComponentProps['Tooltip.ItemType']).toEqual([
+    expect(result.subComponentProps['Tooltip.MenuItem']).toEqual([
       expect.objectContaining({
         name: 'disabled',
         description: 'Whether the menu item is disabled',
+        descriptionZh: '菜单项是否禁用',
       }),
+    ]);
+    expect(result.subComponentProps['Tooltip.SubMenu']).toEqual([
       expect.objectContaining({
         name: 'disabled',
         description: 'Whether the sub-menu is disabled',
+        descriptionZh: '子菜单是否禁用',
       }),
     ]);
   });
@@ -298,4 +286,72 @@ title: Tooltip
 
     expect(extractProps(antdDir, 'tooltip', 'Tooltip').props).toEqual([]);
   });
+});
+
+it('distinguishes InputNumber from Input in legacy ConfigProvider translations', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'antd-component-config-'));
+  tempDirs.push(dir);
+  const folder = path.join(dir, 'components/config-provider');
+  fs.mkdirSync(folder, { recursive: true });
+  for (const lang of ['en-US', 'zh-CN']) {
+    fs.writeFileSync(path.join(folder, `index.${lang}.md`), `## API
+### Component Config
+| Property | Description | Type |
+| --- | --- | --- |
+| input | ${lang === 'en-US' ? 'Set Input common props' : '设置 Input 组件的通用属性'} | object |
+| inputNumber | ${lang === 'en-US' ? 'Set InputNumber common props' : '设置 Input 组件的通用属性'} | object |`);
+  }
+  const api = extractComponentApis(dir, new Map([['ConfigProvider', 'config-provider']]));
+  expect(api.get('ConfigProvider')?.subComponentProps['ConfigProvider.Component Config']).toMatchObject([
+    { name: 'input', descriptionZh: '设置 Input 组件的通用属性' },
+    { name: 'inputNumber', descriptionZh: '设置 InputNumber 组件的通用属性' },
+  ]);
+});
+
+it('uses only matching ConfigProvider fields and preserves explicit global settings', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'antd-component-config-'));
+  tempDirs.push(dir);
+  const dirs = new Map([['Alert', 'alert'], ['Button', 'button'], ['ConfigProvider', 'config-provider']]);
+  for (const folder of dirs.values()) fs.mkdirSync(path.join(dir, 'components', folder), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'components/config-provider/index.en-US.md'), `## API
+### Component Config
+| Property | Type |
+| --- | --- |
+| alert | { closeIcon?: React.ReactNode, loadingIcon?: ReactNode } |
+| button | { loadingIcon?: ReactNode } |`);
+  fs.writeFileSync(path.join(dir, 'components/alert/index.en-US.md'), `## API
+| Property | Type | Version | Global Config |
+| --- | --- | --- | --- |
+| closeIcon | CustomIcon | × | 5.14.0 |`);
+  const read = () => extractComponentApis(dir, dirs);
+  const result = read();
+  expect(result.get('Alert')?.subComponentProps['Alert.Global Config']).toMatchObject([
+    { name: 'closeIcon', type: 'CustomIcon' },
+  ]);
+  expect(result.get('Button')?.subComponentProps['Button.Global Config']).toMatchObject([
+    { name: 'loadingIcon', type: 'ReactNode', since: '6.3.0' },
+  ]);
+  dirs.delete('ConfigProvider');
+  expect(read().get('Button')?.subComponentProps).toEqual({});
+});
+
+it('fills a verified source-only prop until the official table documents it', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'antd-source-props-'));
+  tempDirs.push(dir);
+  const slider = path.join(dir, 'components', 'slider');
+  fs.mkdirSync(slider, { recursive: true });
+  const read = () => extractProps(dir, 'slider', 'Slider').props;
+  const declaration = "  ariaDescribedByForHandle?: SliderProps['ariaDescribedByForHandle'];";
+  fs.writeFileSync(path.join(slider, 'index.tsx'), 'export interface SliderBaseProps {}');
+  expect(read()).toEqual([]);
+  fs.writeFileSync(path.join(slider, 'index.tsx'), `export interface SliderBaseProps {\n${declaration}\n}`);
+  expect(read()).toMatchObject([{ name: 'ariaDescribedByForHandle', since: '6.7.0' }]);
+  fs.writeFileSync(path.join(slider, 'index.en-US.md'),
+    '## API\n| Property | Type |\n| --- | --- |\n| ariaDescribedByForHandle | DocumentedType |');
+  expect(read()).toMatchObject([{ name: 'ariaDescribedByForHandle', type: 'DocumentedType' }]);
+});
+
+it('keeps semantic slot names out of the API diff', () => {
+  const doc = '## API\n### `styles` 和 `classNames` attribute\n| Property | Description | Version |\n| --- | --- | --- |\n| cover | Cover | 5.14.0 |';
+  expect(parseApiSections(doc, 'en', 'Card').size).toBe(0);
 });

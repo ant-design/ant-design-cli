@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { run } from '../helper.js';
+import { run, runCLI } from '../helper.js';
 
 describe('list', () => {
   it('should list components', async () => {
@@ -37,6 +37,17 @@ describe('list', () => {
   it('should show empty message when no components for an unknown major', async () => {
     const out = await run('list', '--version', '999.0.0');
     expect(out).toContain('No component data available');
+  });
+
+  it('reports missing snapshots separately from JSON results', async () => {
+    const result = await runCLI('list', '--version', '999.0.0', '--format', 'json');
+    expect(JSON.parse(result.stdout)).toEqual([]);
+    expect(result.stderr).toContain('No bundled snapshot for antd 999.0.0');
+  });
+
+  it('ignores build metadata when matching a snapshot', async () => {
+    const result = await runCLI('list', '--version', 'v5.17.4+local', '--format', 'json');
+    expect(result.stderr).toBe('');
   });
 
   it('should show empty message in Chinese with --lang zh for unknown version', async () => {

@@ -4,7 +4,8 @@ import { relative } from 'node:path';
 import { localize } from '../types.js';
 import { output } from '../output/formatter.js';
 import { printError, createError, ErrorCodes } from '../output/error.js';
-import { collectFiles, scanFile } from '../utils/scan.js';
+import { loadMetadata } from '../data/loader.js';
+import { collectFiles, getComponentBySubpath, reportScanError, scanFile } from '../utils/scan.js';
 import { V3_TO_V4_STEPS } from './migrate-v3-to-v4.js';
 import { V4_TO_V5_STEPS } from './migrate-v4-to-v5.js';
 import { V5_TO_V6_STEPS } from './migrate-v5-to-v6.js';
@@ -135,30 +136,32 @@ interface MigrationScanResult {
   patternMatches: Map<string, string[]>;
 }
 
-function scanForMigration(dir: string, steps: MigrationStep[]): MigrationScanResult {
-  const files = collectFiles(dir);
+async function scanForMigration(files: string[], steps: MigrationStep[], from: string): Promise<MigrationScanResult> {
+  const parser = await import('oxc-parser');
+  const componentBySubpath = getComponentBySubpath(loadMetadata(`v${from}`));
   const componentFiles = new Map<string, string[]>();
   const patternMatches = new Map<string, string[]>();
 
-  const patternsToSearch = new Map<string, RegExp>();
+  const patternsToSearch = new Map<string, { regex: RegExp; component: string }>();
   for (const step of steps) {
     if (step.searchPattern && !patternsToSearch.has(step.searchPattern)) {
       try {
-        patternsToSearch.set(step.searchPattern, new RegExp(step.searchPattern));
+        patternsToSearch.set(step.searchPattern, { regex: new RegExp(step.searchPattern), component: step.component });
       } catch { /* skip invalid regex */ }
     }
   }
 
   for (const file of files) {
-    const { usage, content } = scanFile(file, { returnContent: patternsToSearch.size > 0 });
+    const { usage, migrationSource } = scanFile(file, parser, componentBySubpath);
     for (const [name] of usage) {
       if (!componentFiles.has(name)) componentFiles.set(name, []);
       componentFiles.get(name)!.push(file);
     }
 
-    if (content && usage.size > 0) {
-      for (const [pattern, regex] of patternsToSearch) {
-        if (regex.test(content)) {
+    if (migrationSource) {
+      for (const [pattern, { regex, component }] of patternsToSearch) {
+        if (component !== GLOBAL_COMPONENT && !usage.has(component)) continue;
+        if (regex.test(migrationSource)) {
           if (!patternMatches.has(pattern)) patternMatches.set(pattern, []);
           patternMatches.get(pattern)!.push(file);
         }
@@ -183,8 +186,14 @@ function getAffectedFiles(
   return [];
 }
 
-function formatApplyPrompt(from: string, to: string, steps: MigrationStep[], dir: string, format: OutputFormat): void {
-  const scan = scanForMigration(dir, steps);
+async function formatApplyPrompt(from: string, to: string, steps: MigrationStep[], dir: string, format: OutputFormat): Promise<void> {
+  let files: string[];
+  try {
+    files = collectFiles(dir);
+  } catch (error) {
+    return reportScanError(error, format);
+  }
+  const scan = await scanForMigration(files, steps, from);
   const usedComponents = new Set(scan.componentFiles.keys());
 
   const relevantSteps = steps.filter((s) =>
@@ -375,9 +384,8 @@ export function registerMigrateCommand(program: Command): void {
       }
 
       // --apply mode: generate agent-consumable migration prompt
-      if (cmdOpts.apply) {
-        formatApplyPrompt(from, to, steps, cmdOpts.apply, opts.format);
-        return;
+      if (cmdOpts.apply !== undefined) {
+        return formatApplyPrompt(from, to, steps, cmdOpts.apply, opts.format);
       }
 
       // Standard guide output

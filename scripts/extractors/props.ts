@@ -1,248 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import ts from 'typescript';
 import { parseFrontMatter } from '../utils/frontMatter.js';
-import type { PropData } from '../../src/types.js';
-
-/** Parse a markdown table row into cells, handling escaped pipes (`\|`) */
-export function parseTableRow(row: string): string[] {
-  const PIPE = '\x00PIPE\x00';
-  return row
-    .replace(/\\\|/g, PIPE)   // protect \| before splitting
-    .replace(/^\|/, '')
-    .replace(/\|$/, '')
-    .split('|')
-    .map((cell) =>
-      cell
-        .trim()
-        .replace(new RegExp(PIPE, 'g'), '|')
-        // Clean up markdown escape remnants that are not meaningful in TypeScript type syntax
-        .replace(/\\\[/g, '[')             // \[ → [
-        .replace(/\\\]/g, ']')             // \] → ]
-        .replace(/\\</g, '<')              // \< → <
-        .replace(/\\>/g, '>')              // \> → >
-        // Decode HTML entities that appear in older antd markdown docs
-        .replace(/&lt;/g, '<')             // &lt; → <
-        .replace(/&gt;/g, '>')             // &gt; → >
-        .replace(/&amp;/g, '&')            // &amp; → &
-    );
-}
-
-/** Detect if a prop name indicates deprecation (~~name~~) */
-function parseDeprecation(name: string): { cleanName: string; deprecated: boolean | string } {
-  const strikethrough = name.match(/^~~(.+?)~~$/);
-  if (strikethrough) {
-    return { cleanName: strikethrough[1], deprecated: true };
-  }
-  return { cleanName: name, deprecated: false };
-}
-
-/** Parse all props from a single markdown table block */
-function parseTable(tableText: string, lang: 'en' | 'zh'): PropData[] {
-  const lines = tableText.trim().split('\n');
-  if (lines.length < 3) return [];
-
-  const headerRow = parseTableRow(lines[0]);
-  const descIdx = lang === 'zh'
-    ? headerRow.findIndex((h) => h === '说明' || h === '描述')
-    : headerRow.findIndex((h) => h === 'Description');
-  const typeIdx = headerRow.findIndex((h) => h === 'Type' || h === '类型');
-  const defaultIdx = headerRow.findIndex(
-    (h) => h === 'Default' || h === 'Default value' || h === '默认值',
-  );
-  const versionIdx = headerRow.findIndex((h) => h === 'Version' || h === '版本');
-  // "Param" used in some components (e.g. Menu), "Props" (e.g. Drawer), "Argument" alongside the standard "Property"
-  let nameIdx = headerRow.findIndex((h) =>
-    h === 'Property' || h === '属性' ||
-    h === 'Name' || h === '参数' ||
-    h === 'Option' || h === '字段' ||
-    h === 'Param' || h === 'Props' || h === 'Argument'
-  );
-
-  if (nameIdx === -1) {
-    // Fallback: assume first column is the prop name so future antd headers don't silently produce empty props
-    console.warn(`[extract] Unknown API table header: [${headerRow.join(', ')}], using first column as name`);
-    nameIdx = 0;
-  }
-
-  return parseTableRows(lines, lang, nameIdx, descIdx, typeIdx, defaultIdx, versionIdx);
-}
-
-/** Parse table rows given resolved column indices */
-function parseTableRows(
-  lines: string[],
-  lang: 'en' | 'zh',
-  nameIdx: number,
-  descIdx: number,
-  typeIdx: number,
-  defaultIdx: number,
-  versionIdx: number,
-): PropData[] {
-  const props: PropData[] = [];
-
-  for (let i = 2; i < lines.length; i++) {
-    const row = lines[i];
-    if (!row.trim()) continue;
-    const cells = parseTableRow(row);
-
-    const rawName = cells[nameIdx] || '';
-    const { cleanName, deprecated } = parseDeprecation(rawName);
-    if (!cleanName) continue;
-
-    const prop: PropData = {
-      name: cleanName,
-      type: cells[typeIdx] || '',
-      default: cells[defaultIdx] || '-',
-    };
-
-    const desc = descIdx >= 0 ? cells[descIdx] : '';
-    if (lang === 'zh') {
-      prop.descriptionZh = desc;
-    } else {
-      prop.description = desc;
-    }
-
-    const version = versionIdx >= 0 ? cells[versionIdx] : '';
-    if (version && !/^`?-`?$/.test(version)) {
-      prop.since = version;
-    }
-
-    if (deprecated) {
-      prop.deprecated = deprecated;
-    }
-
-    props.push(prop);
-  }
-
-  return props;
-}
-
-/**
- * Strip markdown / HTML noise from a heading label.
- * e.g. "Avatar.Group <Badge>4.5.0+</Badge>" → "Avatar.Group"
- *      "useConfig() <Badge>5.3.0+</Badge> {#useconfig}" → "useConfig()"
- *      "RequestOptions {#request-options}" → "RequestOptions"
- */
-function cleanLabel(raw: string): string {
-  return raw
-    .replace(/<Badge>[^<]*<\/Badge>/gi, '')   // strip <Badge>...</Badge>
-    .replace(/\{#[^}]+\}/g, '')               // strip {#anchor} fragments
-    .trim();
-}
-
-/** Normalize localized labels used for shared component props. */
-function normalizeSectionLabel(raw: string): string {
-  const label = cleanLabel(raw);
-  if (
-    /^common\s+(api|props?|options?)$/i.test(label) ||
-    /^(?:共同|通用)(?:的)?\s*(?:API|属性|选项)$/i.test(label)
-  ) {
-    return 'Common API';
-  }
-  return label;
-}
-
-function isCommonSection(label: string): boolean {
-  return label === 'Common API';
-}
+import { mergeProps, mergeSharedProps, parseApiSections, parsePropsFromDoc, type PropsExtractResult } from './api-doc.js';
 
 function isSharedPropsEmbed(src: string): boolean {
   return /^sharedProps(?:\.[^.]+)*\.md$/i.test(path.basename(src));
-}
-
-/**
- * Determine whether a section heading represents the main component props.
- *
- * Handles naming conventions found across antd's markdown docs:
- *   - Exact: "Splitter" → main for Splitter
- *   - With suffix: "Select props", "Anchor Props", "Tree props" → main
- *   - Slash variants: "Radio/Radio.Button" → main for Radio
- *   - Singular/plural: "Mention" → main for Mentions
- *   - Prefix match with suffix: "Tree props" → main for TreeSelect
- *   - Generic phrase: "common API" → main
- */
-function isMainSection(label: string, componentName: string): boolean {
-  if (label === '__main__') return true;
-
-  const lcLabel = label.toLowerCase();
-  const lcName = componentName.toLowerCase();
-
-  // Exact match
-  if (lcLabel === lcName) return true;
-
-  // Strip common suffixes to get the base topic word(s)
-  const lcBase = lcLabel
-    .replace(/\s+(props?|api|options?|config(?:uration)?|ref|methods?|types?)$/, '')
-    .trim();
-
-  // Base exactly matches component name: "Select props" → "select" === "select"
-  if (lcBase === lcName) return true;
-
-  // Base is a prefix of component name (handles "Tree props" for "TreeSelect")
-  // Require at least 4 chars to avoid spurious matches
-  if (lcBase.length >= 4 && lcName.startsWith(lcBase)) return true;
-
-  // Component name starts with the label: singular/plural "Mention" for "Mentions"
-  if (lcName.startsWith(lcLabel) && lcLabel.length >= lcName.length - 2) return true;
-
-  // Slash format: "Radio/Radio.Button" → first part is the component name
-  if (lcLabel.startsWith(lcName + '/')) return true;
-
-  // Generic phrases that always describe the main component
-  if (/^common\s+(api|props?|options?)$/i.test(label)) return true;
-
-  return false;
-}
-
-/** Fill empty fields in a prop definition without replacing its existing values. */
-function fillMissingPropFields(primary: PropData, fallback: PropData): PropData {
-  const result = { ...primary };
-
-  for (const key of Object.keys(fallback) as (keyof PropData)[]) {
-    const currentValue = result[key];
-    const fallbackValue = fallback[key];
-    const currentIsEmpty =
-      currentValue === undefined ||
-      currentValue === '' ||
-      (key === 'default' && typeof currentValue === 'string' && /^`?-`?$/.test(currentValue));
-    const fallbackIsEmpty =
-      fallbackValue === undefined ||
-      fallbackValue === '' ||
-      (key === 'default' && typeof fallbackValue === 'string' && /^`?-`?$/.test(fallbackValue));
-    if (
-      currentIsEmpty &&
-      !fallbackIsEmpty
-    ) {
-      Object.assign(result, { [key]: fallbackValue });
-    }
-  }
-
-  return result;
-}
-
-/** Add shared props without collapsing duplicate component-specific definitions. */
-function mergeSharedProps(componentProps: PropData[], sharedProps: PropData[]): PropData[] {
-  const result = [...componentProps];
-  const indexes = new Map<string, number[]>();
-
-  for (const [index, prop] of result.entries()) {
-    const propIndexes = indexes.get(prop.name) || [];
-    propIndexes.push(index);
-    indexes.set(prop.name, propIndexes);
-  }
-
-  for (const prop of sharedProps) {
-    const existingIndexes = indexes.get(prop.name);
-    if (!existingIndexes) {
-      indexes.set(prop.name, [result.length]);
-      result.push(prop);
-    } else {
-      for (const index of existingIndexes) {
-        result[index] = fillMissingPropFields(result[index], prop);
-      }
-    }
-  }
-
-  return result;
 }
 
 /** Read markdown and recursively expand local dumi <embed src="..."> references. */
@@ -287,103 +50,27 @@ function readMarkdownWithEmbeds(
   });
 }
 
-/** Extract all tables from a block of text and accumulate props */
-function extractTablesFromBlock(block: string, lang: 'en' | 'zh'): PropData[] {
-  const result: PropData[] = [];
-  const tableRegex = /\|(.+)\|\n\|[\s:|-]+\|\n((?:\|.+\|\n?)*)/g;
-  let m;
-  while ((m = tableRegex.exec(block)) !== null) {
-    result.push(...parseTable(m[0], lang));
-  }
-  return result;
-}
-
-/**
- * Split the API documentation into per-section prop arrays.
- *
- * Scans from "## API" through all intermediate ## sections until it hits a
- * terminal section (Design Token, FAQ, Note, Examples, When To Use).
- * Within each block, ### headings create named sub-sections; content
- * appearing before the first ### belongs to the ## heading itself.
- *
- * Returns a Map<label, PropData[]>.
- */
-export function parseApiSections(content: string, lang: 'en' | 'zh'): Map<string, PropData[]> {
-  const sections = new Map<string, PropData[]>();
-
-  // Find the start of ## API
-  const apiMatch = content.match(/^## API\b/m);
-  if (!apiMatch || apiMatch.index === undefined) return sections;
-
-  const afterApi = content.slice(apiMatch.index);
-
-  // Stop at terminal ## sections that never contain API tables
-  const terminalRe = /^## (?:Design Token|FAQ|Note|Examples?|When To Use|When to use|Best Practices?|Semantic DOM)\b/im;
-  const terminalMatch = afterApi.match(terminalRe);
-  const apiBlock = terminalMatch?.index !== undefined
-    ? afterApi.slice(0, terminalMatch.index)
-    : afterApi;
-
-  // Split the whole API block by ## headings (level 2)
-  // Each chunk is one ## section; first chunk is the "## API" section itself
-  const h2Chunks = apiBlock.split(/^(?=## )/m).filter(Boolean);
-
-  for (const chunk of h2Chunks) {
-    // Determine this chunk's ## heading label
-    const h2Match = chunk.match(/^## (.+)$/m);
-    const rawH2 = h2Match ? h2Match[1].trim() : 'API';
-    // "API" itself is treated as the root section (no sub-component label)
-    const h2Label = rawH2 === 'API' ? '__api_root__' : normalizeSectionLabel(rawH2);
-
-    // Split the chunk by ### headings
-    const h3Parts = chunk.split(/^(?=### )/m);
-
-    for (const part of h3Parts) {
-      const h3Match = part.match(/^### (.+)$/m);
-
-      let sectionLabel: string;
-      if (!h3Match) {
-        // Content before any ###: belongs to the ## heading
-        sectionLabel = h2Label === '__api_root__' ? '__main__' : h2Label;
-      } else {
-        // Content under a ### heading
-        sectionLabel = normalizeSectionLabel(h3Match[1].trim());
-      }
-
-      const props = extractTablesFromBlock(part, lang);
-      if (props.length > 0) {
-        const existing = sections.get(sectionLabel) || [];
-        sections.set(sectionLabel, [...existing, ...props]);
+/** Check named properties on public interfaces without resolving antd's dependencies. */
+export function publicProps(folder: string, marker: string) {
+  const props = new Map<string, { type?: string; deprecated: boolean; note?: string }>();
+  for (const file of fs.readdirSync(folder).filter(f => /\.tsx?$/.test(f))) {
+    const text = fs.readFileSync(path.join(folder, file), 'utf8');
+    if (!text.includes(marker)) continue;
+    const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
+    for (const node of source.statements) {
+      if (!ts.isInterfaceDeclaration(node) || !node.modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword)) continue;
+      for (const member of node.members) {
+        if (!ts.isPropertySignature(member)) continue;
+        const deprecated = ts.getJSDocDeprecatedTag(member);
+        props.set(`${node.name.text}.${member.name.getText(source)}`, {
+          type: member.type?.getText(source),
+          deprecated: !!deprecated,
+          note: ts.getTextOfJSDocComment(deprecated?.comment),
+        });
       }
     }
   }
-
-  return sections;
-}
-
-/** Merge English and Chinese props into bilingual PropData[] */
-export function mergeProps(enProps: PropData[], zhProps: PropData[]): PropData[] {
-  const zhMap = new Map<string, PropData[]>();
-  for (const prop of zhProps) {
-    const matches = zhMap.get(prop.name) || [];
-    matches.push(prop);
-    zhMap.set(prop.name, matches);
-  }
-
-  return enProps.map((enProp) => {
-    const zhProp = zhMap.get(enProp.name)?.shift();
-    return {
-      ...enProp,
-      descriptionZh: zhProp?.descriptionZh || zhProp?.description || '',
-    };
-  });
-}
-
-export interface PropsExtractResult {
-  /** Main component props */
-  props: PropData[];
-  /** Sub-component / sub-type props keyed by qualified name e.g. "Splitter.Panel" */
-  subComponentProps: Record<string, PropData[]>;
+  return props;
 }
 
 /**
@@ -394,44 +81,130 @@ export function extractProps(antdDir: string, dirName: string, componentName: st
   const enPath = path.join(antdDir, 'components', dirName, 'index.en-US.md');
   const zhPath = path.join(antdDir, 'components', dirName, 'index.zh-CN.md');
 
-  if (!fs.existsSync(enPath)) return { props: [], subComponentProps: {} };
+  const doc = readMarkdownWithEmbeds(enPath, antdDir);
+  const api = parsePropsFromDoc({
+    name: componentName,
+    doc,
+    docZh: readMarkdownWithEmbeds(zhPath, antdDir),
+  }) ?? { props: [], subComponentProps: {} };
 
-  const enContent = readMarkdownWithEmbeds(enPath, antdDir);
-  const enSections = parseApiSections(enContent, 'en');
-
-  let zhSections = new Map<string, PropData[]>();
-  if (fs.existsSync(zhPath)) {
-    const zhContent = readMarkdownWithEmbeds(zhPath, antdDir);
-    zhSections = parseApiSections(zhContent, 'zh');
+  // Before dumi embeds, these docs linked to Tooltip's Common API table.
+  if (['Popover', 'Popconfirm'].includes(componentName) && /\/components\/tooltip\/#api\)/i.test(doc)) {
+    const shared = (lang: 'en' | 'zh') => {
+      const file = lang === 'en' ? 'index.en-US.md' : 'index.zh-CN.md';
+      const source = readMarkdownWithEmbeds(path.join(antdDir, 'components', 'tooltip', file), antdDir);
+      return parseApiSections(source, lang, 'Tooltip').get('Common API') ?? [];
+    };
+    api.props = mergeSharedProps(api.props, mergeProps(shared('en'), shared('zh')));
   }
 
-  const result: PropsExtractResult = { props: [], subComponentProps: {} };
-  const componentProps: PropData[] = [];
-  const commonProps: PropData[] = [];
+  // Popconfirm overrides the trigger default in Tooltip's shared table.
+  if (componentName === 'Popconfirm') {
+    const trigger = api.props.find(p => p.name === 'trigger');
+    if (trigger?.default === '`hover`') trigger.default = '`click`';
+  }
 
-  for (const [label, enProps] of enSections) {
-    const zhProps = zhSections.get(label) || [];
-    const merged = mergeProps(enProps, zhProps);
-
-    if (isMainSection(label, componentName)) {
-      if (isCommonSection(label)) {
-        commonProps.push(...merged);
-      } else {
-        componentProps.push(...merged);
-      }
-    } else {
-      // Qualify as "ComponentName.Label" unless it already contains a dot
-      const fullName = label.includes('.')
-        ? label
-        : `${componentName}.${label}`;
-      result.subComponentProps[fullName] = [
-        ...(result.subComponentProps[fullName] || []),
-        ...merged,
-      ];
+  // The week table added showWeek in 5.21.6 and dates it back to 5.14.0.
+  if (componentName === 'DatePicker') {
+    const week = Object.entries(api.subComponentProps).find(([owner]) => owner.endsWith('[picker=week]'))?.[1];
+    const showWeek = api.props.find(p => p.name === 'showWeek');
+    if (week && showWeek?.since === '5.14.0' && !week.some(p => p.name === 'showWeek')) {
+      week.push({ ...showWeek, default: 'true' });
     }
   }
 
-  result.props = mergeSharedProps(componentProps, commonProps);
+  // In 5.21.3 the docs dropped three callbacks that still share dateFullCellRender's signature.
+  if (componentName === 'Calendar') {
+    const callbacks = publicProps(path.dirname(enPath), 'CellRender');
+    const full = api.props.find(p => p.name === 'dateFullCellRender');
+    for (const name of ['dateFullCellRender', 'dateCellRender', 'monthFullCellRender', 'monthCellRender']) {
+      const field = callbacks.get(`CalendarProps.${name}`);
+      if (!field?.deprecated) continue;
+      const prop = api.props.find(p => p.name === name);
+      if (prop) prop.deprecated = true;
+      else if (full && field.type && field.type === callbacks.get('CalendarProps.dateFullCellRender')?.type) {
+        api.props.push({ name, type: full.type, default: full.default, description: field.note, deprecated: true });
+      }
+    }
+  }
 
-  return result;
+  // In 5.5.0 both languages put the object half of the union in the default column.
+  if (componentName === 'ColorPicker') {
+    const arrow = api.props.find(p => p.name === 'arrow' && p.default === '`{ pointAtCenter: boolean }`');
+    if (arrow) {
+      const declaration = publicProps(path.dirname(enPath), 'arrow?').get('ColorPickerProps.arrow');
+      if (declaration?.type === 'boolean | { pointAtCenter: boolean }') {
+        arrow.type = '`' + declaration.type + '`';
+        arrow.default = '`true`';
+      }
+    }
+  }
+
+  // antd#59110. Prefer the official API table as soon as it includes this public prop.
+  if (componentName === 'Slider' && !api.props.some(p => p.name === 'ariaDescribedByForHandle')) {
+    const declared = publicProps(path.join(antdDir, 'components', dirName), 'ariaDescribedByForHandle');
+    if (declared.get('SliderBaseProps.ariaDescribedByForHandle')?.type === "SliderProps['ariaDescribedByForHandle']") {
+      api.props.push({
+        name: 'ariaDescribedByForHandle', type: 'string | string[]', default: '-', since: '6.7.0',
+        description: 'IDs of elements describing the slider handles',
+        descriptionZh: '为滑块提供无障碍说明的元素 ID',
+      });
+    }
+  }
+  return api;
+}
+
+// Before 6.4 these icons were documented only in ConfigProvider's Component Config table.
+const legacyGlobalIcons = [
+  ['Alert', 'closeIcon', '5.14.0', 'Custom close icon', '自定义关闭图标'],
+  ['Alert', 'errorIcon', '6.2.0', 'Custom error icon', '自定义错误图标'],
+  ['Alert', 'infoIcon', '6.2.0', 'Custom info icon', '自定义信息图标'],
+  ['Alert', 'successIcon', '6.2.0', 'Custom success icon', '自定义成功图标'],
+  ['Alert', 'warningIcon', '6.2.0', 'Custom warning icon', '自定义警告图标'],
+  ['Button', 'loadingIcon', '6.3.0', 'Set the loading icon of button', '设置按钮的加载图标'],
+];
+
+export function extractComponentApis(antdDir: string, dirs: Map<string, string>) {
+  const apis = new Map(Array.from(dirs, ([name, dir]) => [name, extractProps(antdDir, dir, name)]));
+  // Shared props shipped in 5.23.0 but only appeared in the common table in 5.28.1.
+  const tooltip = apis.get('Tooltip');
+  if (tooltip && !tooltip.props.some(p => p.name === 'classNames')) {
+    const declarations = publicProps(path.join(antdDir, 'components', dirs.get('Tooltip')!), 'classNames?');
+    for (const [name, type, field] of [['classNames', 'string', 'class'], ['styles', 'CSSProperties', 'style']]) {
+      if (!declarations.has(`AbstractTooltipProps.${name}`)) continue;
+      for (const component of ['Tooltip', 'Popover', 'Popconfirm']) {
+        const api = apis.get(component);
+        if (api && !api.props.some(p => p.name === name)) {
+          api.props.push({
+            name, type: `[Record<SemanticDOM, ${type}>](#semantic-dom)`, since: '5.23.0', default: '-',
+            description: `Semantic DOM ${field}`, descriptionZh: `语义化结构 ${field}`,
+          });
+        }
+      }
+    }
+  }
+  const config = apis.get('ConfigProvider')?.subComponentProps['ConfigProvider.Component Config'];
+  if (!config) return apis;
+
+  // The 6.0–6.4.3 Chinese table copied Input's description into the inputNumber row.
+  const inputNumber = config.find(row => row.name === 'inputNumber');
+  if (inputNumber?.descriptionZh === '设置 Input 组件的通用属性' && inputNumber.description?.includes('InputNumber')) {
+    inputNumber.descriptionZh = inputNumber.descriptionZh.replace('Input', 'InputNumber');
+  }
+
+  for (const [component, name, since, description, descriptionZh] of legacyGlobalIcons) {
+    const tables = apis.get(component)?.subComponentProps;
+    if (!tables) continue;
+    const owner = `${component}.Global Config`;
+    const documented = tables[owner]?.find(prop => prop.name === name);
+    if (documented) {
+      // 6.4.0–6.4.3 misdated Alert.closeIcon. 6.4.4 restored the original 5.14.0 date.
+      if (name === 'closeIcon' && documented.since === '6.3.0') documented.since = since;
+      continue;
+    }
+    const row = config.find(prop => prop.name === component.toLowerCase());
+    if (!row?.type.includes(` ${name}?: React.ReactNode`) && !row?.type.includes(` ${name}?: ReactNode`)) continue;
+    (tables[owner] ??= []).push({ name, type: 'ReactNode', default: '-', description, since, descriptionZh });
+  }
+  return apis;
 }

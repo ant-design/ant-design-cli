@@ -67,7 +67,7 @@ exports[`demo > demo Button --format json --lang en 1`] = `
     {
       "name": "size",
       "title": "Size",
-      "description": "Ant Design supports three sizes of buttons: small, medium and large."
+      "description": "Ant Design supports three sizes of buttons: small, medium and large.\\n\\nIf a large or small button is desired, set the \`size\` property to either \`large\` or \`small\` respectively. Omit the \`size\` property for a button with the default \`medium\` size."
     },
     {
       "name": "style-class",
@@ -89,78 +89,78 @@ exports[`demo > demo Button --format json --lang zh 1`] = `
   "demos": [
     {
       "name": "basic",
-      "title": "Syntactic sugar",
-      "description": "Through the \`type\` syntactic sugar, use the preset button styles: \`primary\` buttons, \`default\` buttons, \`dashed\` buttons, \`text\` buttons, and \`link\` buttons."
+      "title": "语法糖",
+      "description": "通过 \`type\` 语法糖，使用预设的按钮样式：主按钮、次按钮、虚线按钮、文本按钮和链接按钮。推荐主按钮在同一个操作区域最多出现一次。"
     },
     {
       "name": "block",
-      "title": "Block Button",
-      "description": "The \`block\` property will make a button fit to its parent width."
+      "title": "Block 按钮",
+      "description": "\`block\` 属性将使按钮适合其父宽度。"
     },
     {
       "name": "color-variant",
-      "title": "Color & Variant",
-      "description": "You can set the \`color\` and \`variant\` attributes at the same time can derive more variant buttons."
+      "title": "颜色与变体",
+      "description": "同时设置 \`color\` 和 \`variant\` 属性，可以衍生出更多的变体按钮。"
     },
     {
       "name": "custom-disabled-bg",
-      "title": "Custom disabled backgroundColor",
-      "description": "Customize the background color with disable (applicable to type \`default\` and \`dashed\`)"
+      "title": "自定义禁用样式背景",
+      "description": "自定义disable下的背景颜色(适用 \`default\` 和 \`dashed\` 类型)"
     },
     {
       "name": "danger",
-      "title": "Danger Buttons",
-      "description": "The \`danger\` is a property of buttons after antd 4.0."
+      "title": "危险按钮",
+      "description": "在 4.0 之后，危险成为一种按钮属性而不是按钮类型。"
     },
     {
       "name": "disabled",
-      "title": "Disabled",
-      "description": "To mark a button as disabled, add the \`disabled\` property to the \`Button\`."
+      "title": "不可用状态",
+      "description": "添加 \`disabled\` 属性即可让按钮处于不可用状态，同时按钮样式也会改变。"
     },
     {
       "name": "ghost",
-      "title": "Ghost Button",
-      "description": "The \`ghost\` property will make a button's background transparent, this is commonly used in colored background."
+      "title": "幽灵按钮",
+      "description": "幽灵按钮将按钮的内容反色，背景变为透明，常用在有色背景上。"
     },
     {
       "name": "icon-placement",
-      "title": "Icon Placement",
-      "description": "You can set the position of a button's icon by setting the \`iconPlacement\` to \`start\` or \`end\` respectively."
+      "title": "按钮图标位置",
+      "description": "通过设置 \`iconPlacement\` 为 \`start\` 或 \`end\` 分别设置按钮图标的位置。"
     },
     {
       "name": "icon",
-      "title": "Icon",
-      "description": "You can add an icon using the \`icon\` property."
+      "title": "按钮图标",
+      "description": "可以通过 \`icon\`属性添加图标。"
     },
     {
       "name": "linear-gradient",
-      "title": "Gradient Button",
-      "description": "Buttons with a gradient background."
+      "title": "渐变按钮",
+      "description": "自定义为渐变背景按钮。"
     },
     {
       "name": "loading",
-      "title": "Loading",
-      "description": "A loading indicator can be added to a button by setting the \`loading\` property on the \`Button\`. The \`loading.icon\` can be used to customize the loading icon."
+      "title": "加载中状态",
+      "description": "添加 \`loading\` 属性即可让按钮处于加载状态，\`loading.icon\` 可以自定义加载图标，最后三个按钮演示点击后进入加载状态。"
     },
     {
       "name": "multiple",
-      "title": "Multiple Buttons",
-      "description": "If you need several buttons, we recommend that you use 1 primary button + n secondary buttons. If there are more than three operations, you can group some of them into a [Dropdown](/components/dropdown/#dropdown-demo-dropdown-button)."
+      "title": "多个按钮组合",
+      "description": "按钮组合使用时，推荐使用 1 个主操作 + n 个次操作，3 个以上操作时把更多操作放到 [Dropdown](/components/dropdown-cn/#dropdown-demo-dropdown-button) 中组合使用。"
     },
     {
       "name": "size",
-      "title": "Size",
-      "description": "Ant Design supports three sizes of buttons: small, medium and large."
+      "title": "按钮尺寸",
+      "description": "按钮有大、中、小三种尺寸。\\n\\n通过设置 \`size\` 为 \`large\` \`small\` 分别把按钮设为大、小尺寸。若不设置 \`size\`，则尺寸默认为 \`medium\`。"
     },
     {
       "name": "style-class",
-      "title": "Custom semantic dom styling",
-      "description": "You can customize the [semantic dom](#semantic-dom) style of Button by passing objects/functions through \`classNames\` and \`styles\`."
+      "title": "自定义语义结构的样式和类",
+      "description": "通过 \`classNames\` 和 \`styles\` 传入对象/函数可以自定义 Button 的[语义化结构](#semantic-dom)样式。"
     },
     {
       "name": "wave",
-      "title": "Custom Wave",
-      "description": "Wave effect brings dynamic. You can also use HappyProvider from [\`@ant-design/happy-work-theme\`](https://github.com/ant-design/happy-work-theme) to implement dynamic wave effect."
+      "title": "自定义按钮波纹",
+      "description": "波纹效果带来了灵动性，你也可以使用 [\`@ant-design/happy-work-theme\`](https://github.com/ant-design/happy-work-theme) 提供的 HappyProvider 实现动态波纹效果。"
     }
   ]
 }"
@@ -183,7 +183,7 @@ exports[`demo > demo Button --format markdown --lang en 1`] = `
 | linear-gradient | Gradient Button | Buttons with a gradient background. |
 | loading | Loading | A loading indicator can be added to a button by setting the \`loading\` property on the \`Button\`. The \`loading.icon\` can be used to customize the loading icon. |
 | multiple | Multiple Buttons | If you need several buttons, we recommend that you use 1 primary button + n secondary buttons. If there are more than three operations, you can group some of them into a [Dropdown](/components/dropdown/#dropdown-demo-dropdown-button). |
-| size | Size | Ant Design supports three sizes of buttons: small, medium and large. |
+| size | Size | Ant Design supports three sizes of buttons: small, medium and large.<br><br>If a large or small button is desired, set the \`size\` property to either \`large\` or \`small\` respectively. Omit the \`size\` property for a button with the default \`medium\` size. |
 | style-class | Custom semantic dom styling | You can customize the [semantic dom](#semantic-dom) style of Button by passing objects/functions through \`classNames\` and \`styles\`. |
 | wave | Custom Wave | Wave effect brings dynamic. You can also use HappyProvider from [\`@ant-design/happy-work-theme\`](https://github.com/ant-design/happy-work-theme) to implement dynamic wave effect. |"
 `;
@@ -193,21 +193,21 @@ exports[`demo > demo Button --format markdown --lang zh 1`] = `
 
 | 名称 | 标题 | 描述 |
 | --- | --- | --- |
-| basic | Syntactic sugar | Through the \`type\` syntactic sugar, use the preset button styles: \`primary\` buttons, \`default\` buttons, \`dashed\` buttons, \`text\` buttons, and \`link\` buttons. |
-| block | Block Button | The \`block\` property will make a button fit to its parent width. |
-| color-variant | Color & Variant | You can set the \`color\` and \`variant\` attributes at the same time can derive more variant buttons. |
-| custom-disabled-bg | Custom disabled backgroundColor | Customize the background color with disable (applicable to type \`default\` and \`dashed\`) |
-| danger | Danger Buttons | The \`danger\` is a property of buttons after antd 4.0. |
-| disabled | Disabled | To mark a button as disabled, add the \`disabled\` property to the \`Button\`. |
-| ghost | Ghost Button | The \`ghost\` property will make a button's background transparent, this is commonly used in colored background. |
-| icon-placement | Icon Placement | You can set the position of a button's icon by setting the \`iconPlacement\` to \`start\` or \`end\` respectively. |
-| icon | Icon | You can add an icon using the \`icon\` property. |
-| linear-gradient | Gradient Button | Buttons with a gradient background. |
-| loading | Loading | A loading indicator can be added to a button by setting the \`loading\` property on the \`Button\`. The \`loading.icon\` can be used to customize the loading icon. |
-| multiple | Multiple Buttons | If you need several buttons, we recommend that you use 1 primary button + n secondary buttons. If there are more than three operations, you can group some of them into a [Dropdown](/components/dropdown/#dropdown-demo-dropdown-button). |
-| size | Size | Ant Design supports three sizes of buttons: small, medium and large. |
-| style-class | Custom semantic dom styling | You can customize the [semantic dom](#semantic-dom) style of Button by passing objects/functions through \`classNames\` and \`styles\`. |
-| wave | Custom Wave | Wave effect brings dynamic. You can also use HappyProvider from [\`@ant-design/happy-work-theme\`](https://github.com/ant-design/happy-work-theme) to implement dynamic wave effect. |"
+| basic | 语法糖 | 通过 \`type\` 语法糖，使用预设的按钮样式：主按钮、次按钮、虚线按钮、文本按钮和链接按钮。推荐主按钮在同一个操作区域最多出现一次。 |
+| block | Block 按钮 | \`block\` 属性将使按钮适合其父宽度。 |
+| color-variant | 颜色与变体 | 同时设置 \`color\` 和 \`variant\` 属性，可以衍生出更多的变体按钮。 |
+| custom-disabled-bg | 自定义禁用样式背景 | 自定义disable下的背景颜色(适用 \`default\` 和 \`dashed\` 类型) |
+| danger | 危险按钮 | 在 4.0 之后，危险成为一种按钮属性而不是按钮类型。 |
+| disabled | 不可用状态 | 添加 \`disabled\` 属性即可让按钮处于不可用状态，同时按钮样式也会改变。 |
+| ghost | 幽灵按钮 | 幽灵按钮将按钮的内容反色，背景变为透明，常用在有色背景上。 |
+| icon-placement | 按钮图标位置 | 通过设置 \`iconPlacement\` 为 \`start\` 或 \`end\` 分别设置按钮图标的位置。 |
+| icon | 按钮图标 | 可以通过 \`icon\`属性添加图标。 |
+| linear-gradient | 渐变按钮 | 自定义为渐变背景按钮。 |
+| loading | 加载中状态 | 添加 \`loading\` 属性即可让按钮处于加载状态，\`loading.icon\` 可以自定义加载图标，最后三个按钮演示点击后进入加载状态。 |
+| multiple | 多个按钮组合 | 按钮组合使用时，推荐使用 1 个主操作 + n 个次操作，3 个以上操作时把更多操作放到 [Dropdown](/components/dropdown-cn/#dropdown-demo-dropdown-button) 中组合使用。 |
+| size | 按钮尺寸 | 按钮有大、中、小三种尺寸。<br><br>通过设置 \`size\` 为 \`large\` \`small\` 分别把按钮设为大、小尺寸。若不设置 \`size\`，则尺寸默认为 \`medium\`。 |
+| style-class | 自定义语义结构的样式和类 | 通过 \`classNames\` 和 \`styles\` 传入对象/函数可以自定义 Button 的[语义化结构](#semantic-dom)样式。 |
+| wave | 自定义按钮波纹 | 波纹效果带来了灵动性，你也可以使用 [\`@ant-design/happy-work-theme\`](https://github.com/ant-design/happy-work-theme) 提供的 HappyProvider 实现动态波纹效果。 |"
 `;
 
 exports[`demo > demo Button --format text --lang en 1`] = `
@@ -239,6 +239,8 @@ exports[`demo > demo Button --format text --lang en 1`] = `
     If you need several buttons, we recommend that you use 1 primary button + n secondary buttons. If there are more than three operations, you can group some of them into a [Dropdown](/components/dropdown/#dropdown-demo-dropdown-button).
   size — Size
     Ant Design supports three sizes of buttons: small, medium and large.
+
+If a large or small button is desired, set the \`size\` property to either \`large\` or \`small\` respectively. Omit the \`size\` property for a button with the default \`medium\` size.
   style-class — Custom semantic dom styling
     You can customize the [semantic dom](#semantic-dom) style of Button by passing objects/functions through \`classNames\` and \`styles\`.
   wave — Custom Wave
@@ -248,36 +250,38 @@ exports[`demo > demo Button --format text --lang en 1`] = `
 exports[`demo > demo Button --format text --lang zh 1`] = `
 "Button 示例：
 
-  basic — Syntactic sugar
-    Through the \`type\` syntactic sugar, use the preset button styles: \`primary\` buttons, \`default\` buttons, \`dashed\` buttons, \`text\` buttons, and \`link\` buttons.
-  block — Block Button
-    The \`block\` property will make a button fit to its parent width.
-  color-variant — Color & Variant
-    You can set the \`color\` and \`variant\` attributes at the same time can derive more variant buttons.
-  custom-disabled-bg — Custom disabled backgroundColor
-    Customize the background color with disable (applicable to type \`default\` and \`dashed\`)
-  danger — Danger Buttons
-    The \`danger\` is a property of buttons after antd 4.0.
-  disabled — Disabled
-    To mark a button as disabled, add the \`disabled\` property to the \`Button\`.
-  ghost — Ghost Button
-    The \`ghost\` property will make a button's background transparent, this is commonly used in colored background.
-  icon-placement — Icon Placement
-    You can set the position of a button's icon by setting the \`iconPlacement\` to \`start\` or \`end\` respectively.
-  icon — Icon
-    You can add an icon using the \`icon\` property.
-  linear-gradient — Gradient Button
-    Buttons with a gradient background.
-  loading — Loading
-    A loading indicator can be added to a button by setting the \`loading\` property on the \`Button\`. The \`loading.icon\` can be used to customize the loading icon.
-  multiple — Multiple Buttons
-    If you need several buttons, we recommend that you use 1 primary button + n secondary buttons. If there are more than three operations, you can group some of them into a [Dropdown](/components/dropdown/#dropdown-demo-dropdown-button).
-  size — Size
-    Ant Design supports three sizes of buttons: small, medium and large.
-  style-class — Custom semantic dom styling
-    You can customize the [semantic dom](#semantic-dom) style of Button by passing objects/functions through \`classNames\` and \`styles\`.
-  wave — Custom Wave
-    Wave effect brings dynamic. You can also use HappyProvider from [\`@ant-design/happy-work-theme\`](https://github.com/ant-design/happy-work-theme) to implement dynamic wave effect."
+  basic — 语法糖
+    通过 \`type\` 语法糖，使用预设的按钮样式：主按钮、次按钮、虚线按钮、文本按钮和链接按钮。推荐主按钮在同一个操作区域最多出现一次。
+  block — Block 按钮
+    \`block\` 属性将使按钮适合其父宽度。
+  color-variant — 颜色与变体
+    同时设置 \`color\` 和 \`variant\` 属性，可以衍生出更多的变体按钮。
+  custom-disabled-bg — 自定义禁用样式背景
+    自定义disable下的背景颜色(适用 \`default\` 和 \`dashed\` 类型)
+  danger — 危险按钮
+    在 4.0 之后，危险成为一种按钮属性而不是按钮类型。
+  disabled — 不可用状态
+    添加 \`disabled\` 属性即可让按钮处于不可用状态，同时按钮样式也会改变。
+  ghost — 幽灵按钮
+    幽灵按钮将按钮的内容反色，背景变为透明，常用在有色背景上。
+  icon-placement — 按钮图标位置
+    通过设置 \`iconPlacement\` 为 \`start\` 或 \`end\` 分别设置按钮图标的位置。
+  icon — 按钮图标
+    可以通过 \`icon\`属性添加图标。
+  linear-gradient — 渐变按钮
+    自定义为渐变背景按钮。
+  loading — 加载中状态
+    添加 \`loading\` 属性即可让按钮处于加载状态，\`loading.icon\` 可以自定义加载图标，最后三个按钮演示点击后进入加载状态。
+  multiple — 多个按钮组合
+    按钮组合使用时，推荐使用 1 个主操作 + n 个次操作，3 个以上操作时把更多操作放到 [Dropdown](/components/dropdown-cn/#dropdown-demo-dropdown-button) 中组合使用。
+  size — 按钮尺寸
+    按钮有大、中、小三种尺寸。
+
+通过设置 \`size\` 为 \`large\` \`small\` 分别把按钮设为大、小尺寸。若不设置 \`size\`，则尺寸默认为 \`medium\`。
+  style-class — 自定义语义结构的样式和类
+    通过 \`classNames\` 和 \`styles\` 传入对象/函数可以自定义 Button 的[语义化结构](#semantic-dom)样式。
+  wave — 自定义按钮波纹
+    波纹效果带来了灵动性，你也可以使用 [\`@ant-design/happy-work-theme\`](https://github.com/ant-design/happy-work-theme) 提供的 HappyProvider 实现动态波纹效果。"
 `;
 
 exports[`demo > demo Button basic --format json 1`] = `

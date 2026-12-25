@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+- Correct historical Calendar, DatePicker and Pagination comparisons and deprecated props documented in 6.3.6. Fix the Chinese InputNumber configuration label and classify 🌟 release notes as features.
+- Restore missing historical prop types, defaults and nested API tables. Recover the Chinese Descriptions and Tree fixes in the changelog.
+- Roll back interrupted snapshot replacements and allow new data syncs while an older GitHub Release is pending.
+- Ignore version badges and semantic slots in historical API comparisons. Fall back to English for ambiguous changelog translations.
+- Preserve the original release dates of Alert and Button global icons in API comparisons. Exclude Listy argument shapes and the Tabs inheritance link from reported members.
+- Separate Color methods and global settings from component props, restore translated API descriptions and check the latest snapshot against published TypeScript declarations.
+- Improve patch-level API comparisons in the CLI and MCP. Keep subcomponent props separate and include Slider's `ariaDescribedByForHandle`.
+- Show changelog entries in English or Chinese, classify performance improvements correctly and preserve scoped package names.
+- Rebuild historical API tables, demos and tokens from matching releases. Reduce package size with Brotli and load the parser and MCP SDK on demand. Supported Node.js versions are `^20.19.0 || >=22.12.0`.
+- Resolve component aliases consistently in `usage`, `lint` and `migrate`. Read staged file contents in `lint --staged`.
+- Check React compatibility against the installed antd package in `doctor`, bound update checks and verify the active CLI version after upgrades.
+- Keep hand-written CLI notes when syncing data and verify npm availability before publishing GitHub Releases.
+
+### Additions to earlier release notes
+
+- 6.7.0 added JSX support in `.js` files for `usage` and `lint` ([#241](https://github.com/ant-design/ant-design-cli/pull/241)).
+- 6.7.2 updated the bundled MCP SDK from 1.30.0 to 1.32.0 and upgraded `fast-uri`, `ip-address`, `hono` and `@hono/node-server` ([changes](https://github.com/ant-design/ant-design-cli/compare/v6.7.1...v6.7.2)).
+
 ## [6.7.5](https://github.com/ant-design/ant-design-cli/compare/v6.7.4...v6.7.5) (2026-12-24)
 
 - Update antd metadata ([v6@6.7.5](https://github.com/ant-design/ant-design-cli/compare/v6.7.4...v6.7.5#diff-ebaa5874f72b5c0a62edf9d98d6ae55fffc16dc881ade7a697e589c8614c7436))

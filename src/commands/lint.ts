@@ -4,16 +4,18 @@ import { localize } from '../types.js';
 import { existsSync, lstatSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { execFileSync, type ExecFileSyncOptionsWithStringEncoding } from 'node:child_process';
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
-import { Visitor } from 'oxc-parser';
-import { loadMetadataForVersion } from '../data/loader.js';
+import { apiTables, loadMetadataForVersion } from '../data/loader.js';
 import { detectVersion } from '../data/version.js';
-import { createError, ErrorCodes, printError } from '../output/error.js';
 import { formatTable, output } from '../output/formatter.js';
 import {
+  collectAntdImports,
   collectFiles,
+  getComponentBySubpath,
   getJSXElementName,
-  normalizeComponentKey,
   parseSourceFile,
+  reportScanError,
+  trackScopes,
+  type SourceParser,
   SCAN_EXTENSIONS,
   SKIP_DIRS,
 } from '../utils/scan.js';
@@ -32,24 +34,19 @@ interface SkippedFile {
   message: string;
 }
 
-type DeprecatedInfo = { prop: string; since: string; message: string };
 type LintCommandOptions = { only?: string; antdAlias?: string[]; diff?: boolean | string; staged?: boolean };
 type LintTarget = { filePath: string; parseFilePath: string; readStaged?: (file: string) => string };
 
-function getDeprecatedProps(store: ReturnType<typeof loadMetadataForVersion>): Map<string, DeprecatedInfo[]> {
-  const result = new Map<string, DeprecatedInfo[]>();
+function getDeprecatedProps(store: ReturnType<typeof loadMetadataForVersion>, version: string) {
+  const result = new Map<string, string>();
   for (const comp of store.components) {
-    const deprecated = comp.props.filter((p) => p.deprecated);
-    if (deprecated.length > 0) {
-      result.set(comp.name, deprecated.map((p) => {
-        const sinceStr = typeof p.deprecated === 'string' ? ` (since ${p.deprecated})` : '';
+    for (const [owner, props] of apiTables(comp, version)) {
+      for (const p of props) {
+        if (!p.deprecated) continue;
+        const since = typeof p.deprecated === 'string' ? ` (since ${p.deprecated})` : '';
         const desc = p.description ? `. ${p.description}` : '';
-        return {
-          prop: p.name,
-          since: typeof p.deprecated === 'string' ? p.deprecated : 'unknown',
-          message: `\`${p.name}\` is deprecated${sinceStr}${desc}`,
-        };
-      }));
+        result.set(`${owner}.${p.name}`, `${owner} \`${p.name}\` is deprecated${since}${desc}`);
+      }
     }
   }
   return result;
@@ -159,141 +156,6 @@ function getMemberPath(node: any): string[] {
   return [];
 }
 
-function collectPatternNames(pattern: any, names: string[] = []): string[] {
-  if (!pattern) return names;
-  if (pattern.type === 'Identifier') {
-    names.push(pattern.name);
-  /* v8 ignore start -- defensive support for uncommon binding patterns */
-  } else if (pattern.type === 'AssignmentPattern') {
-    collectPatternNames(pattern.left, names);
-  } else if (pattern.type === 'RestElement') {
-    collectPatternNames(pattern.argument, names);
-  } else if (pattern.type === 'ArrayPattern') {
-    for (const element of pattern.elements ?? []) collectPatternNames(element, names);
-  } else if (pattern.type === 'ObjectPattern') {
-    for (const property of pattern.properties ?? []) {
-      if (property.type === 'Property') {
-        collectPatternNames(property.value, names);
-      } else if (property.type === 'RestElement') {
-        collectPatternNames(property.argument, names);
-      }
-    }
-  } else if (pattern.pattern) {
-    collectPatternNames(pattern.pattern, names);
-  }
-  /* v8 ignore stop */
-  return names;
-}
-
-type BindingScopeKind = 'program' | 'function' | 'block' | 'catch' | 'class' | 'loop' | 'switch' | 'static';
-
-function collectScopeBindings(program: any): Map<any, Set<string>> {
-  const bindings = new Map<any, Set<string>>();
-  const scopeStack: { node: any; kind: BindingScopeKind }[] = [];
-
-  const pushScope = (node: any, kind: BindingScopeKind) => {
-    bindings.set(node, new Set());
-    scopeStack.push({ node, kind });
-  };
-  const declareIn = (scope: { node: any }, pattern: any) => {
-    const names = bindings.get(scope.node)!;
-    for (const name of collectPatternNames(pattern)) names.add(name);
-  };
-  const currentScope = () => scopeStack[scopeStack.length - 1];
-  const nearestFunctionScope = () => [...scopeStack].reverse().find(
-    ({ kind }) => kind === 'function' || kind === 'program' || kind === 'static',
-  )!;
-  const pushFunctionScope = (node: any) => {
-    pushScope(node, 'function');
-    if (node.type === 'FunctionExpression' && node.id) declareIn(currentScope(), node.id);
-    for (const param of node.params ?? []) declareIn(currentScope(), param);
-  };
-
-  pushScope(program, 'program');
-  const visitor = new Visitor({
-    BlockStatement(node: any) {
-      pushScope(node, 'block');
-    },
-    'BlockStatement:exit'() {
-      scopeStack.pop();
-    },
-    FunctionDeclaration(node: any) {
-      declareIn(currentScope(), node.id);
-      pushFunctionScope(node);
-    },
-    'FunctionDeclaration:exit'() {
-      scopeStack.pop();
-    },
-    FunctionExpression: pushFunctionScope,
-    'FunctionExpression:exit'() {
-      scopeStack.pop();
-    },
-    ArrowFunctionExpression: pushFunctionScope,
-    'ArrowFunctionExpression:exit'() {
-      scopeStack.pop();
-    },
-    ClassDeclaration(node: any) {
-      declareIn(currentScope(), node.id);
-      pushScope(node, 'class');
-      declareIn(currentScope(), node.id);
-    },
-    'ClassDeclaration:exit'() {
-      scopeStack.pop();
-    },
-    ClassExpression(node: any) {
-      pushScope(node, 'class');
-      if (node.id) declareIn(currentScope(), node.id);
-    },
-    'ClassExpression:exit'() {
-      scopeStack.pop();
-    },
-    ForStatement(node: any) {
-      pushScope(node, 'loop');
-    },
-    'ForStatement:exit'() {
-      scopeStack.pop();
-    },
-    ForInStatement(node: any) {
-      pushScope(node, 'loop');
-    },
-    'ForInStatement:exit'() {
-      scopeStack.pop();
-    },
-    ForOfStatement(node: any) {
-      pushScope(node, 'loop');
-    },
-    'ForOfStatement:exit'() {
-      scopeStack.pop();
-    },
-    SwitchStatement(node: any) {
-      pushScope(node, 'switch');
-    },
-    'SwitchStatement:exit'() {
-      scopeStack.pop();
-    },
-    StaticBlock(node: any) {
-      pushScope(node, 'static');
-    },
-    'StaticBlock:exit'() {
-      scopeStack.pop();
-    },
-    CatchClause(node: any) {
-      pushScope(node, 'catch');
-      if (node.param) declareIn(currentScope(), node.param);
-    },
-    'CatchClause:exit'() {
-      scopeStack.pop();
-    },
-    VariableDeclaration(node: any) {
-      const target = node.kind === 'var' ? nearestFunctionScope() : currentScope();
-      for (const declaration of node.declarations ?? []) declareIn(target, declaration.id);
-    },
-  });
-  visitor.visit(program);
-  scopeStack.pop();
-  return bindings;
-}
-
 const STATIC_FEEDBACK_METHODS: Record<string, string[]> = {
   message: ['open', 'success', 'error', 'info', 'warning', 'warn', 'loading'],
   notification: ['open', 'success', 'error', 'info', 'warning', 'warn'],
@@ -324,31 +186,7 @@ function normalizeAntdAliases(antdAliases?: string[]): string[] {
     .map((source) => source.trim())
     .filter(Boolean);
 
-  return Array.from(new Set(['antd', ...normalized]));
-}
-
-function matchesAntdAlias(source: string, antdAliases: string[]): boolean {
-  return antdAliases.some((antdAlias) => source === antdAlias || source.startsWith(`${antdAlias}/`));
-}
-
-function getComponentFromSubpath(
-  source: string,
-  antdAliases: string[],
-  componentBySubpath: Map<string, string>,
-): string | undefined {
-  const matchedAlias = [...antdAliases]
-    .sort((a, b) => b.length - a.length)
-    .find((antdAlias) => source.startsWith(`${antdAlias}/`))!;
-
-  const parts = source.slice(matchedAlias.length + 1).split('/');
-  const componentParts = parts[0] === 'es' || parts[0] === 'lib' ? parts.slice(1) : parts;
-  if (componentParts.includes('style') || componentParts.includes('locale')) return undefined;
-
-  for (let i = componentParts.length - 1; i >= 0; i--) {
-    const componentName = componentBySubpath.get(normalizeComponentKey(componentParts[i]));
-    if (componentName) return componentName;
-  }
-  return undefined;
+  return Array.from(new Set(['antd', ...normalized])).sort((a, b) => b.length - a.length);
 }
 
 function isLocalePath(source: string, antdAliases: string[]): boolean {
@@ -370,77 +208,6 @@ function isNonModuleSource(source: string): boolean {
   const match = /\.([^./]+)$/.exec(source);
   if (!match) return false;
   return !MODULE_EXTENSIONS.has(match[1].toLowerCase());
-}
-
-interface CollectedAntdImports {
-  importedComponents: Set<string>;
-  antdImportLocals: Map<string, string>;
-  antdRootImportLocals: Set<string>;
-  performanceImports: {
-    node: any;
-    source: string;
-    localName: string;
-    kind: 'namespace' | 'default';
-  }[];
-}
-
-function collectAntdImports(
-  program: any,
-  antdAliases: string[],
-  componentBySubpath: Map<string, string>,
-): CollectedAntdImports {
-  const importedComponents = new Set<string>();
-  const antdImportLocals = new Map<string, string>();
-  const antdRootImportLocals = new Set<string>();
-  const performanceImports: CollectedAntdImports['performanceImports'] = [];
-
-  const visitor = new Visitor({
-    ImportDeclaration(node: any) {
-      const source = node.source.value;
-      if (!matchesAntdAlias(source, antdAliases) || node.importKind === 'type') return;
-
-      const isRootImport = antdAliases.includes(source);
-      for (const spec of node.specifiers) {
-        if (spec.type === 'ImportSpecifier' && spec.importKind !== 'type') {
-          const name = spec.imported?.name || spec.local?.name;
-          const localName = spec.local?.name || name;
-          if (name) importedComponents.add(name);
-          if (name && localName) antdImportLocals.set(localName, name);
-        }
-
-        if (spec.type === 'ImportNamespaceSpecifier' && isRootImport) {
-          antdRootImportLocals.add(spec.local?.name ?? '');
-        }
-
-        if (spec.type === 'ImportDefaultSpecifier') {
-          const localName = spec.local?.name;
-          if (localName && isRootImport) {
-            antdRootImportLocals.add(localName);
-          } else if (localName) {
-            const componentName = getComponentFromSubpath(source, antdAliases, componentBySubpath);
-            if (componentName) {
-              importedComponents.add(componentName);
-              antdImportLocals.set(localName, componentName);
-            }
-          }
-        }
-
-        const isNamespace = spec.type === 'ImportNamespaceSpecifier';
-        const isDefault = spec.type === 'ImportDefaultSpecifier';
-        if ((isNamespace || isDefault) && !isLocalePath(source, antdAliases) && !isNonModuleSource(source)) {
-          performanceImports.push({
-            node,
-            source,
-            localName: spec.local?.name ?? '',
-            kind: isNamespace ? 'namespace' : 'default',
-          });
-        }
-      }
-    },
-  });
-  visitor.visit(program);
-
-  return { importedComponents, antdImportLocals, antdRootImportLocals, performanceImports };
 }
 
 function mayContainAntdAlias(content: string, antdAliases: string[]): boolean {
@@ -579,7 +346,8 @@ export function realpathOrResolve(file: string): string {
 
 function lintFile(
   { filePath, parseFilePath, readStaged }: LintTarget,
-  deprecatedMap: Map<string, DeprecatedInfo[]>,
+  parser: SourceParser,
+  deprecatedMap: Map<string, string>,
   deprecatedComponents: Map<string, string>,
   componentBySubpath: Map<string, string>,
   antdAliases: string[],
@@ -606,7 +374,7 @@ function lintFile(
   if (!mayContainAntdAlias(content, antdAliases)) return { issues: [] };
 
   // parseFilePath keeps the real extension when filePath is a differently-named symlink
-  const result = parseSourceFile(parseFilePath, content);
+  const result = parseSourceFile(parser, parseFilePath, content);
   if (result.errors.length > 0) {
     return {
       issues: [],
@@ -620,11 +388,10 @@ function lintFile(
 
   const issues: LintIssue[] = [];
   const {
-    importedComponents,
     antdImportLocals,
     antdRootImportLocals,
-    performanceImports,
-  } = collectAntdImports(result.program, antdAliases, componentBySubpath);
+    nonNamedImports,
+  } = collectAntdImports(result.program, componentBySubpath, antdAliases);
   const offsetToLine = createLineMapper(content);
   const enableV5UsageRules = antdMajor >= 5;
 
@@ -644,16 +411,14 @@ function lintFile(
 
   // Track namespace/default import usage for performance rule suggestions
   const pendingPerformanceIssues = (!only || only === 'performance')
-    ? performanceImports.map(({ node, ...item }) => ({ line: lineOf(node), ...item }))
+    ? nonNamedImports
+      .filter(({ source }) => !isLocalePath(source, antdAliases) && !isNonModuleSource(source))
+      .map(({ node, ...item }) => ({ line: lineOf(node), ...item }))
     : [];
   const namespaceMemberUsage = new Map(
     pendingPerformanceIssues.map((item) => [item.localName, new Set<string>()]),
   );
-  const scopeBindings = collectScopeBindings(result.program);
-  const scopeStack: Set<string>[] = [scopeBindings.get(result.program) ?? new Set()];
-  const pushScope = (node: any) => scopeStack.push(scopeBindings.get(node) ?? new Set());
-
-  const isShadowed = (name: string): boolean => scopeStack.some((scope) => scope.has(name));
+  const { isShadowed, scopeVisitors } = trackScopes(result.program, parser);
 
   const resolveCanonicalComponent = (
     compName: string,
@@ -671,59 +436,11 @@ function lintFile(
     return null;
   };
 
-  // Single pass: collect imports and check all rules
-  const visitor = new Visitor({
-    BlockStatement: pushScope,
-    'BlockStatement:exit'() {
-      scopeStack.pop();
-    },
-    FunctionDeclaration: pushScope,
-    'FunctionDeclaration:exit'() {
-      scopeStack.pop();
-    },
-    FunctionExpression: pushScope,
-    'FunctionExpression:exit'() {
-      scopeStack.pop();
-    },
-    ArrowFunctionExpression: pushScope,
-    'ArrowFunctionExpression:exit'() {
-      scopeStack.pop();
-    },
-    ClassDeclaration: pushScope,
-    'ClassDeclaration:exit'() {
-      scopeStack.pop();
-    },
-    ClassExpression: pushScope,
-    'ClassExpression:exit'() {
-      scopeStack.pop();
-    },
-    ForStatement: pushScope,
-    'ForStatement:exit'() {
-      scopeStack.pop();
-    },
-    ForInStatement: pushScope,
-    'ForInStatement:exit'() {
-      scopeStack.pop();
-    },
-    ForOfStatement: pushScope,
-    'ForOfStatement:exit'() {
-      scopeStack.pop();
-    },
-    SwitchStatement: pushScope,
-    'SwitchStatement:exit'() {
-      scopeStack.pop();
-    },
-    StaticBlock: pushScope,
-    'StaticBlock:exit'() {
-      scopeStack.pop();
-    },
-    CatchClause: pushScope,
-    'CatchClause:exit'() {
-      scopeStack.pop();
-    },
+  const visitor = new parser.Visitor({
+    ...scopeVisitors,
     JSXElement(node: any) {
       const elName = getJSXElementName(node.openingElement?.name);
-      jsxAncestorStack.push(elName);
+      jsxAncestorStack.push(resolveCanonicalComponent(elName)?.full ?? '');
     },
     'JSXElement:exit'() {
       jsxAncestorStack.pop();
@@ -735,26 +452,25 @@ function lintFile(
 
       const path = getMemberPath(node.callee);
       if (path.length < 2) return;
-      const importedName = antdImportLocals.get(path[0]);
-      const method = path[1];
-      const callName = path.join('.');
-      const line = lineOf(node);
-
-      if (importedName && !isShadowed(path[0]) && STATIC_FEEDBACK_METHODS[importedName]?.includes(method)) {
-        report('usage', 'warning', line, `Static antd feedback API \`${callName}\` cannot consume ConfigProvider context. Use App.useApp() instead.`);
+      const method = path.at(-1)!;
+      const api = resolveCanonicalComponent(path.slice(0, -1).join('.'))?.full;
+      if (api && STATIC_FEEDBACK_METHODS[api]?.includes(method)) {
+        report('usage', 'warning', lineOf(node), `Static antd feedback API \`${path.join('.')}\` cannot consume ConfigProvider context. Use App.useApp() instead.`);
       }
     },
 
     JSXOpeningElement(node: any) {
-      const compName = getJSXElementName(node.name);
-      if (!compName) return;
+      const localName = getJSXElementName(node.name);
+      if (!localName || (node.name.type === 'JSXIdentifier' && /^[a-z]/.test(localName))) return;
+      const canonicalComponent = resolveCanonicalComponent(localName);
+      const compName = canonicalComponent?.full;
       const attrs = node.attributes || [];
       const line = lineOf(node);
 
       // Collect member usage from namespace/default imports (e.g. <Antd.Button />)
-      if (compName.includes('.')) {
-        const [obj, prop] = compName.split('.');
-        if (obj && prop) {
+      if (localName.includes('.')) {
+        const [obj, prop] = localName.split('.');
+        if (obj && prop && !isShadowed(obj)) {
           const members = namespaceMemberUsage.get(obj);
           if (members) members.add(prop);
         }
@@ -762,7 +478,6 @@ function lintFile(
 
       // --- Deprecated checks ---
       if (!only || only === 'deprecated') {
-        const canonicalComponent = resolveCanonicalComponent(compName);
         if (canonicalComponent?.full === 'BackTop') {
           report('deprecated', 'warning', line, '`BackTop` is deprecated, use `FloatButton.BackTop` instead');
         }
@@ -778,42 +493,36 @@ function lintFile(
           if (componentNotice) {
             report('deprecated', 'warning', line, componentNotice);
           }
-          const deprecations = deprecatedMap.get(canonicalComponent.full);
-          if (deprecations) {
-            for (const attr of attrs) {
-              if (attr.type !== 'JSXAttribute') continue;
-              const propName = attr.name?.name;
-              const dep = deprecations.find((d) => d.prop === propName);
-              if (dep) {
-                report('deprecated', 'warning', lineOf(attr) || line, `${canonicalComponent.full} ${dep.message}`);
-              }
-            }
+          for (const attr of attrs) {
+            if (attr.type !== 'JSXAttribute') continue;
+            const message = deprecatedMap.get(`${canonicalComponent.full}.${attr.name?.name}`);
+            if (message) report('deprecated', 'warning', lineOf(attr) || line, message);
           }
         }
       }
 
       // --- Accessibility checks ---
       if (!only || only === 'a11y') {
-        if (compName === 'Image' && importedComponents.has('Image')) {
+        if (compName === 'Image') {
           if (!hasAttr(attrs, 'alt')) {
             report('a11y', 'warning', line, 'Image component is missing `alt` prop for accessibility');
           }
         }
 
-        if (compName.endsWith('Icon') && hasAttr(attrs, 'onClick') && !hasAttr(attrs, 'aria-label')) {
+        if (localName.endsWith('Icon') && hasAttr(attrs, 'onClick') && !hasAttr(attrs, 'aria-label')) {
           report('a11y', 'warning', line, 'Clickable icon should have `aria-label` for screen readers');
         }
       }
 
       // --- Usage checks ---
       if (!only || only === 'usage') {
-        if (compName === 'Form.Item' && importedComponents.has('Form')) {
+        if (compName === 'Form.Item') {
           if (hasEnabledAttr(attrs, 'shouldUpdate') && hasAttr(attrs, 'dependencies')) {
             report('usage', 'warning', line, '`shouldUpdate` and `dependencies` should not be used together on Form.Item');
           }
         }
 
-        if (compName === 'Button' && importedComponents.has('Button')) {
+        if (compName === 'Button') {
           if (hasEnabledAttr(attrs, 'ghost')) {
             const typeVal = getStringAttrValue(attrs, 'type');
             if (typeVal === 'link' || typeVal === 'text') {
@@ -822,20 +531,20 @@ function lintFile(
           }
         }
 
-        if (compName === 'Checkbox' && importedComponents.has('Checkbox')) {
+        if (compName === 'Checkbox') {
           if (hasAttr(attrs, 'value') && !isInsideComponent('Checkbox.Group')) {
             report('usage', 'warning', line, 'Checkbox `value` is not a valid prop outside Checkbox.Group, did you mean `checked`?');
           }
         }
 
-        if (compName === 'Divider' && importedComponents.has('Divider')) {
+        if (compName === 'Divider') {
           const typeVal = getStringAttrValue(attrs, 'type');
           if (typeVal === 'vertical' && (!node.selfClosing || hasAttr(attrs, 'children'))) {
             report('usage', 'warning', line, 'Divider `children` are not supported in `type="vertical"` mode');
           }
         }
 
-        if (compName === 'Select' && importedComponents.has('Select')) {
+        if (compName === 'Select') {
           if (hasAttr(attrs, 'maxCount')) {
             const modeVal = getStringAttrValue(attrs, 'mode');
             if (modeVal !== 'multiple' && modeVal !== 'tags') {
@@ -844,7 +553,7 @@ function lintFile(
           }
         }
 
-        if (compName === 'Menu' && importedComponents.has('Menu')) {
+        if (compName === 'Menu') {
           if (hasAttr(attrs, 'inlineCollapsed')) {
             const modeVal = getStringAttrValue(attrs, 'mode');
             if (modeVal !== 'inline') {
@@ -853,19 +562,19 @@ function lintFile(
           }
         }
 
-        if (compName === 'QRCode' && importedComponents.has('QRCode')) {
+        if (compName === 'QRCode') {
           if (!hasAttr(attrs, 'value')) {
             report('usage', 'warning', line, 'QRCode is missing required `value` prop');
           }
         }
 
-        if (compName === 'Typography.Link' && importedComponents.has('Typography')) {
+        if (compName === 'Typography.Link') {
           if (isObjectExpression(attrs, 'ellipsis')) {
             report('usage', 'warning', line, 'Typography.Link `ellipsis` only supports boolean value, not object config');
           }
         }
 
-        if (compName === 'Typography.Text' && importedComponents.has('Typography')) {
+        if (compName === 'Typography.Text') {
           if (isObjectExpression(attrs, 'ellipsis')) {
             const keys = getObjectExpressionKeys(attrs, 'ellipsis');
             if (keys.includes('expandable') || keys.includes('rows')) {
@@ -874,19 +583,19 @@ function lintFile(
           }
         }
 
-        if (compName === 'Radio' && importedComponents.has('Radio')) {
+        if (compName === 'Radio') {
           if (hasAttr(attrs, 'optionType') && !isInsideComponent('Radio.Group')) {
             report('usage', 'warning', line, '`optionType` is only supported on Radio.Group, not Radio');
           }
         }
 
-        if (compName === 'TreeSelect' && importedComponents.has('TreeSelect')) {
+        if (compName === 'TreeSelect') {
           if (isBooleanFalse(attrs, 'multiple') && hasEnabledAttr(attrs, 'treeCheckable')) {
             report('usage', 'warning', line, 'TreeSelect `multiple={false}` is ignored when `treeCheckable` is true');
           }
         }
 
-        if (enableV5UsageRules && (compName === 'Upload' || compName === 'Upload.Dragger') && importedComponents.has('Upload')) {
+        if (enableV5UsageRules && (compName === 'Upload' || compName === 'Upload.Dragger')) {
           if (hasAttr(attrs, 'fileList') && hasAttr(attrs, 'defaultFileList')) {
             report('usage', 'warning', line, 'Upload should not use both controlled `fileList` and uncontrolled `defaultFileList`');
           } else if (hasAttr(attrs, 'fileList') && !hasAttr(attrs, 'onChange')) {
@@ -894,7 +603,7 @@ function lintFile(
           }
         }
 
-        if (enableV5UsageRules && importedComponents.has('Select')) {
+        if (enableV5UsageRules) {
           if (compName === 'Select.Option') {
             report('usage', 'warning', line, 'Select.Option children are not recommended in antd v5+. Use the `options` prop instead.');
           }
@@ -906,8 +615,7 @@ function lintFile(
 
       // --- Performance checks ---
       if (!only || only === 'performance') {
-        if ((compName === 'Select' && importedComponents.has('Select')) ||
-            (compName === 'TreeSelect' && importedComponents.has('TreeSelect'))) {
+        if (compName === 'Select' || compName === 'TreeSelect') {
           if (isBooleanFalse(attrs, 'virtual')) {
             report('performance', 'warning', line, 'Disabling `virtual` scroll on Select may cause performance issues with large datasets');
           }
@@ -945,22 +653,17 @@ export function registerLintCommand(program: Command): void {
     .option('--antd-alias <source>', 'Treat additional package names as aliases of antd imports', collectAntdAlias, [])
     .option('--diff [base]', 'Only lint files changed from a git diff base (default: origin/main, fallback: HEAD)')
     .option('--staged', 'Only lint staged git files')
-    .action((targets: string[], cmdOpts: LintCommandOptions) => {
+    .action(async (targets: string[], cmdOpts: LintCommandOptions) => {
       const opts = program.opts<GlobalOptions>();
-      const versionInfo = detectVersion(opts.version);
-      const store = loadMetadataForVersion(versionInfo.version);
-      const deprecatedMap = getDeprecatedProps(store);
-      const deprecatedComponents = getDeprecatedComponents(store, opts.lang);
-      const componentBySubpath = new Map(
-        store.components.map((component) => [normalizeComponentKey(component.name), component.name]),
-      );
-      const antdAliases = normalizeAntdAliases(cmdOpts.antdAlias);
+      if (cmdOpts.diff && cmdOpts.staged) {
+        return reportScanError('--diff and --staged cannot be used together', opts.format);
+      }
+      if (cmdOpts.only !== undefined && !['deprecated', 'a11y', 'usage', 'performance'].includes(cmdOpts.only)) {
+        return reportScanError(`Invalid --only category '${cmdOpts.only}'. Expected deprecated, a11y, usage or performance.`, opts.format);
+      }
 
       const files: LintTarget[] = [];
       try {
-        if (cmdOpts.diff && cmdOpts.staged) {
-          throw new Error('--diff and --staged cannot be used together');
-        }
         const groups = new Map<string | undefined, Map<string, LintTarget>>();
         const gitRoots = new Map<string, string>();
         const diffBases = new Map<string, string>();
@@ -969,7 +672,7 @@ export function registerLintCommand(program: Command): void {
           if (!git && !existsSync(resolve(targetPath))) {
             throw new Error(`Lint target not found: ${targetPath}`);
           }
-          const next = git ? collectGitFiles(git.repoRoot, git.pathspec, cmdOpts, diffBases) : collectFiles(targetPath, { strict: true });
+          const next = git ? collectGitFiles(git.repoRoot, git.pathspec, cmdOpts, diffBases) : collectFiles(targetPath);
           const stagedRoot = cmdOpts.staged ? git?.repoRoot : undefined;
           const seen = groups.get(stagedRoot) ?? new Map<string, LintTarget>();
           groups.set(stagedRoot, seen);
@@ -987,23 +690,22 @@ export function registerLintCommand(program: Command): void {
           for (const file of group.values()) file.readStaged = readStaged;
         }
       } catch (error) {
-        printError(createError(ErrorCodes.INVALID_ARGUMENT, error instanceof Error ? error.message : String(error)), opts.format);
-        process.exitCode = 1;
-        return;
+        return reportScanError(error, opts.format);
       }
+
+      const parser = await import('oxc-parser');
+      const versionInfo = detectVersion(opts.version);
+      const store = loadMetadataForVersion(versionInfo.version);
+      const deprecatedMap = getDeprecatedProps(store, versionInfo.version);
+      const deprecatedComponents = getDeprecatedComponents(store, opts.lang);
+      const componentBySubpath = getComponentBySubpath(store);
+      const antdAliases = normalizeAntdAliases(cmdOpts.antdAlias);
+      const antdMajor = parseInt(versionInfo.majorVersion.slice(1), 10);
       const allIssues: LintIssue[] = [];
       const skippedFiles: SkippedFile[] = [];
 
       for (const file of files) {
-        const result = lintFile(
-          file,
-          deprecatedMap,
-          deprecatedComponents,
-          componentBySubpath,
-          antdAliases,
-          parseInt(versionInfo.majorVersion.slice(1), 10),
-          cmdOpts.only,
-        );
+        const result = lintFile(file, parser, deprecatedMap, deprecatedComponents, componentBySubpath, antdAliases, antdMajor, cmdOpts.only);
         allIssues.push(...result.issues);
         if (result.skipped) skippedFiles.push(result.skipped);
       }

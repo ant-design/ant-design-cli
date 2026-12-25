@@ -10,6 +10,7 @@ import { createError, ErrorCodes } from '../output/error.js';
 
 export interface McpContext {
   version: string;
+  pinned?: boolean;
   lang: string;
 }
 
@@ -164,6 +165,7 @@ export function createToolHandler(ctx: McpContext) {
       case 'antd_demo': {
         const result = getComponentDemo(params.component as string, {
           version: ctx.version,
+          lang: ctx.lang,
           name: params.name as string | undefined,
         });
         return toMcpResult(result);
@@ -214,8 +216,10 @@ export function createToolHandler(ctx: McpContext) {
 
         // Changelog query mode
         const result = queryChangelog({
-          snapshotVersion: ctx.version,
+          snapshotVersion: ctx.pinned ? ctx.version : undefined,
+          defaultVersion: ctx.version,
           entryFilter: params.version as string | undefined,
+          lang: ctx.lang,
         });
         return toMcpResult(result);
       }
