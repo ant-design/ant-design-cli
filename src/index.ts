@@ -85,10 +85,10 @@ export function createProgram(): Command {
     const opts = program.opts<GlobalOptions>();
     const validFormats = ['json', 'text', 'markdown'];
     const validLangs = ['en', 'zh'];
-    if (opts.format && !validFormats.includes(opts.format)) {
+    if (!validFormats.includes(opts.format)) {
       program.error(`Error: Invalid format '${opts.format}'. Must be one of: ${validFormats.join(', ')}`);
     }
-    if (opts.lang && !validLangs.includes(opts.lang)) {
+    if (!validLangs.includes(opts.lang)) {
       program.error(`Error: Invalid language '${opts.lang}'. Must be one of: ${validLangs.join(', ')}`);
     }
   });

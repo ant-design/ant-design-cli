@@ -41,10 +41,11 @@ describe('CLI', () => {
     expect(data.suggestion).toContain('Button');
   });
 
-  it('should reject invalid --format values', async () => {
-    const result = await runCLI('info', 'Button', '--format', 'csv');
+  it.each(['csv', ''])('rejects invalid --format value "%s"', async (format) => {
+    const result = await runCLI('info', 'Button', '--format', format);
     expect(result.exitCode).toBe(1);
-    expect(result.stderr).toContain("Invalid format 'csv'");
+    expect(result.stdout).toBe('');
+    expect(result.stderr).toContain(`Invalid format '${format}'`);
     expect(result.stderr).toContain('json, text, markdown');
   });
 
@@ -63,10 +64,11 @@ describe('CLI', () => {
     expect(result.stderr).not.toContain('at Object.callback');
   });
 
-  it('should reject invalid --lang values', async () => {
-    const result = await runCLI('info', 'Button', '--lang', 'fr');
+  it.each(['fr', ''])('rejects invalid --lang value "%s"', async (lang) => {
+    const result = await runCLI('info', 'Button', '--lang', lang);
     expect(result.exitCode).toBe(1);
-    expect(result.stderr).toContain("Invalid language 'fr'");
+    expect(result.stdout).toBe('');
+    expect(result.stderr).toContain(`Invalid language '${lang}'`);
     expect(result.stderr).toContain('en, zh');
   });
 
