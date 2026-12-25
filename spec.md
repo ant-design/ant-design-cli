@@ -585,12 +585,17 @@ JSON output:
 }
 ```
 
-#### `antd lint [file/dir]`
+#### `antd lint [targets...]`
 
 Check antd usage against best practices. Uses AST-based analysis (powered by `oxc-parser`) on source files for precise detection. It uses the same JSX-in-`.js` fallback as `antd usage`; files that remain invalid in JSX mode are still reported in `skippedFiles` as parse errors.
 
+Pass any combination of files and directories, or omit targets to scan the current directory. Overlapping disk targets scan each real file once and report the first path encountered. A missing target or unreadable directory fails the entire command with `INVALID_ARGUMENT` on stderr. Individual unreadable files appear in `skippedFiles`.
+
+For `--diff` and `--staged`, directory symlinks resolve to the physical repository path. Git treats filenames such as `[id].tsx` literally and preserves the final filename when the file is a symlink.
+
 ```bash
 antd lint ./src
+antd lint ./src ./scripts
 antd lint ./src/pages/home.tsx
 antd lint --only deprecated         # only check deprecated APIs
 antd lint --only a11y               # only check accessibility
@@ -607,7 +612,7 @@ Options:
 - `--only <category>` — limit checks to `deprecated`, `a11y`, `usage`, or `performance`
 - `--antd-alias <source>` — treat additional package names as aliases of `antd`; repeat the flag for multiple wrapper packages. `antd` remains enabled by default.
 - `--diff [base]` — limit checks to changed git files. Without `base`, compares against the merge-base of `origin/main` and `HEAD`; if `origin/main` is unavailable, falls back to `HEAD`. When `base` is provided, compares against the merge-base of that ref and `HEAD`, falling back to the provided ref if no merge-base can be computed. Includes staged and unstaged working tree changes relative to the base.
-- `--staged` — limit checks to staged git files. Cannot be combined with `--diff`.
+- `--staged` — read content from each repository's Git index and scan each index path once per repository. A staged path takes precedence over a replacement symlink and remains available after its working tree file or parent directory is removed. Cannot be combined with `--diff`.
 
 JSON output:
 ```json

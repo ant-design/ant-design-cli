@@ -1,12 +1,13 @@
 import type { Command } from 'commander';
 import type { GlobalOptions } from '../types.js';
 import { localize } from '../types.js';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, lstatSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { execFileSync, type ExecFileSyncOptionsWithStringEncoding } from 'node:child_process';
-import { dirname, extname, join, relative, resolve } from 'node:path';
+import { dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { Visitor } from 'oxc-parser';
 import { loadMetadataForVersion } from '../data/loader.js';
 import { detectVersion } from '../data/version.js';
+import { createError, ErrorCodes, printError } from '../output/error.js';
 import { formatTable, output } from '../output/formatter.js';
 import {
   collectFiles,
@@ -33,6 +34,7 @@ interface SkippedFile {
 
 type DeprecatedInfo = { prop: string; since: string; message: string };
 type LintCommandOptions = { only?: string; antdAlias?: string[]; diff?: boolean | string; staged?: boolean };
+type LintTarget = { filePath: string; parseFilePath: string; readStaged?: (file: string) => string };
 
 function getDeprecatedProps(store: ReturnType<typeof loadMetadataForVersion>): Map<string, DeprecatedInfo[]> {
   const result = new Map<string, DeprecatedInfo[]>();
@@ -446,7 +448,9 @@ function collectAntdAlias(source: string, previous: string[]): string[] {
 }
 
 function execGit(cwd: string, args: string[]): string {
-  const options: ExecFileSyncOptionsWithStringEncoding = { cwd, encoding: 'utf-8', stdio: ['ignore', 'pipe', 'pipe'] };
+  const options: ExecFileSyncOptionsWithStringEncoding = {
+    cwd, encoding: 'utf-8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024,
+  };
   try {
     return execFileSync('git', args, options);
   } catch (error) {
@@ -457,40 +461,77 @@ function execGit(cwd: string, args: string[]): string {
   }
 }
 
-function getGitRoot(targetPath: string): string {
+function getGitTarget(targetPath: string, staged?: boolean): { repoRoot: string; pathspec: string } {
   const absoluteTarget = resolve(targetPath);
-  if (!existsSync(absoluteTarget)) {
+  const stat = statSync(absoluteTarget, { throwIfNoEntry: false });
+  if (!stat && !staged) {
     throw new Error(`Lint target not found: ${targetPath}`);
   }
-  let gitCwd = absoluteTarget;
-  try {
-    if (statSync(absoluteTarget).isFile()) {
-      gitCwd = dirname(absoluteTarget);
+  // A staged file and its parent directories may no longer exist on disk.
+  let directory = stat?.isDirectory() ? absoluteTarget : dirname(absoluteTarget);
+  while (!existsSync(directory) && directory !== dirname(directory)) directory = dirname(directory);
+  const cwd = realpathSync(directory);
+  if (staged && cwd !== directory) {
+    // Prefer indexed regular files (mode 100xxx) over replacement directory symlinks.
+    // An indexed symlink itself (120000) still acts as a directory alias.
+    let parent = lstatSync(directory).isSymbolicLink() ? dirname(directory) : directory;
+    while (parent !== dirname(parent) && !existsSync(join(parent, '.git'))) parent = dirname(parent);
+    if (existsSync(join(parent, '.git'))) {
+      const pathspec = getPathspec(parent, absoluteTarget);
+      const entries = execGit(parent, ['--literal-pathspecs', 'ls-files', '--stage', '-z', '--', pathspec]);
+      if (entries.split('\0').some(entry => entry.startsWith('100'))) {
+        return { repoRoot: realpathSync(parent), pathspec };
+      }
     }
-  /* v8 ignore start -- defensive: the path may change between existsSync and statSync */
-  } catch {
-    gitCwd = absoluteTarget;
   }
-  /* v8 ignore stop */
-  return execGit(gitCwd, ['rev-parse', '--show-toplevel']).trim();
+  const repoRoot = execGit(cwd, ['rev-parse', '--show-toplevel']).trim();
+  const pathspec = getPathspec(repoRoot, join(cwd, relative(directory, absoluteTarget)));
+  if (!stat) {
+    execGit(repoRoot, ['--literal-pathspecs', 'ls-files', '--error-unmatch', '--', pathspec]);
+  }
+  return { repoRoot, pathspec };
 }
 
 function getPathspec(repoRoot: string, targetPath: string): string {
   const rel = relative(repoRoot, resolve(targetPath));
-  return rel === '' ? '.' : rel.replace(/\\/g, '/');
+  return rel === '' ? '.' : rel.split(sep).join('/');
 }
 
-function isLintableSource(filePath: string, gitPath = filePath): boolean {
+function stagedReader(root: string, files: string[]): (file: string) => string {
+  const spec = (file: string) => `:./${getPathspec(root, file)}`;
+  const contents = new Map<string, string>();
+  try {
+    const data = execFileSync('git', ['cat-file', '--batch=%(objectsize)', '-z'], {
+      cwd: root, input: files.map(spec).join('\0') + '\0', stdio: 'pipe', maxBuffer: 64 * 1024 * 1024,
+    });
+    // Git prefixes each blob with its byte length and terminates it with LF.
+    let offset = 0;
+    for (const file of files) {
+      const start = data.indexOf(10, offset) + 1;
+      const end = start + Number(data.toString('ascii', offset, start - 1));
+      if (!start || data[end] !== 10) throw new Error(`Invalid blob for ${file}`);
+      contents.set(file, data.toString('utf8', start, end));
+      offset = end + 1;
+    }
+    return (file) => contents.get(file)!;
+  } catch {
+    // Older Git versions lack -z and large batches can exceed the buffer.
+    return (file) => execGit(root, ['cat-file', 'blob', spec(file)]);
+  }
+}
+
+function isLintableSource(filePath: string, gitPath: string, staged?: boolean): boolean {
+  if (!SCAN_EXTENSIONS.has(extname(filePath))) return false;
+  if (gitPath.split('/').some((segment) => SKIP_DIRS.has(segment) || segment.startsWith('.umi'))) return false;
+  if (staged) return true;
   if (!existsSync(filePath)) return false;
   try {
-    if (!statSync(filePath).isFile()) return false;
+    return statSync(filePath).isFile();
   /* v8 ignore start -- defensive: the file may change between existsSync and statSync */
   } catch {
     return false;
   }
   /* v8 ignore stop */
-  if (!SCAN_EXTENSIONS.has(extname(filePath))) return false;
-  return !gitPath.split(/[\\/]/).some((segment) => SKIP_DIRS.has(segment) || segment.startsWith('.umi'));
 }
 
 function resolveDiffBase(repoRoot: string, diff: boolean | string | undefined): string {
@@ -510,23 +551,28 @@ function resolveDiffBase(repoRoot: string, diff: boolean | string | undefined): 
   }
 }
 
-function collectGitFiles(targetPath: string, mode: 'diff' | 'staged', diff?: boolean | string): string[] {
-  const repoRoot = getGitRoot(targetPath);
-  const pathspec = getPathspec(repoRoot, targetPath);
-  const args = mode === 'staged'
-    ? ['diff', '--name-only', '--cached', '--diff-filter=ACMR', '--', pathspec]
-    : ['diff', '--name-only', '--diff-filter=ACMR', resolveDiffBase(repoRoot, diff), '--', pathspec];
+function collectGitFiles(repoRoot: string, pathspec: string, opts: LintCommandOptions): string[] {
+  const base = opts.staged ? '--cached' : resolveDiffBase(repoRoot, opts.diff);
+  const args = ['--literal-pathspecs', 'diff', '--name-only', '-z', '--diff-filter=ACMR', base, '--', pathspec];
 
   return execGit(repoRoot, args)
-    .split('\n')
-    .map((file) => file.trim())
+    .split('\0')
     .filter(Boolean)
-    .filter((file) => isLintableSource(join(repoRoot, file), file))
+    .filter((file) => isLintableSource(join(repoRoot, file), file, opts.staged))
     .map((file) => join(repoRoot, file));
 }
 
+/** Resolve a stable real path for dedupe; fall back to resolve() when realpath fails. */
+export function realpathOrResolve(file: string): string {
+  try {
+    return realpathSync(file);
+  } catch {
+    return resolve(file);
+  }
+}
+
 function lintFile(
-  filePath: string,
+  { filePath, parseFilePath, readStaged }: LintTarget,
   deprecatedMap: Map<string, DeprecatedInfo[]>,
   deprecatedComponents: Map<string, string>,
   componentBySubpath: Map<string, string>,
@@ -536,7 +582,7 @@ function lintFile(
 ): { issues: LintIssue[]; skipped?: SkippedFile } {
   let content: string;
   try {
-    content = readFileSync(filePath, 'utf-8');
+    content = readStaged ? readStaged(filePath) : readFileSync(filePath, 'utf-8');
     /* v8 ignore start -- fs read error */
   } catch (error) {
     return {
@@ -553,7 +599,8 @@ function lintFile(
   // Fast pre-check: skip files that don't reference configured antd aliases
   if (!mayContainAntdAlias(content, antdAliases)) return { issues: [] };
 
-  const result = parseSourceFile(filePath, content);
+  // parseFilePath keeps the real extension when filePath is a differently-named symlink
+  const result = parseSourceFile(parseFilePath, content);
   if (result.errors.length > 0) {
     return {
       issues: [],
@@ -886,18 +933,14 @@ function printSkippedFiles(skippedFiles: SkippedFile[]): void {
 
 export function registerLintCommand(program: Command): void {
   program
-    .command('lint [target]')
+    .command('lint [targets...]')
     .description('Check antd usage against best practices')
     .option('--only <category>', 'Only check specific category (deprecated, a11y, usage, performance)')
     .option('--antd-alias <source>', 'Treat additional package names as aliases of antd imports', collectAntdAlias, [])
     .option('--diff [base]', 'Only lint files changed from a git diff base (default: origin/main, fallback: HEAD)')
     .option('--staged', 'Only lint staged git files')
-    .action((target: string | undefined, cmdOpts: LintCommandOptions) => {
+    .action((targets: string[], cmdOpts: LintCommandOptions) => {
       const opts = program.opts<GlobalOptions>();
-      const targetPath = target || '.';
-      if (cmdOpts.diff && cmdOpts.staged) {
-        program.error('--diff and --staged cannot be used together');
-      }
       const versionInfo = detectVersion(opts.version);
       const store = loadMetadataForVersion(versionInfo.version);
       const deprecatedMap = getDeprecatedProps(store);
@@ -907,21 +950,52 @@ export function registerLintCommand(program: Command): void {
       );
       const antdAliases = normalizeAntdAliases(cmdOpts.antdAlias);
 
-      let files: string[];
+      const files: LintTarget[] = [];
       try {
-        files = cmdOpts.staged
-          ? collectGitFiles(targetPath, 'staged')
-          : cmdOpts.diff
-            ? collectGitFiles(targetPath, 'diff', cmdOpts.diff)
-            : collectFiles(targetPath);
+        if (cmdOpts.diff && cmdOpts.staged) {
+          throw new Error('--diff and --staged cannot be used together');
+        }
+        const groups = new Map<string | undefined, Map<string, LintTarget>>();
+        for (const targetPath of targets.length ? targets : ['.']) {
+          const git = cmdOpts.staged || cmdOpts.diff ? getGitTarget(targetPath, cmdOpts.staged) : undefined;
+          if (!git && !existsSync(resolve(targetPath))) {
+            throw new Error(`Lint target not found: ${targetPath}`);
+          }
+          const next = git ? collectGitFiles(git.repoRoot, git.pathspec, cmdOpts) : collectFiles(targetPath, { strict: true });
+          const stagedRoot = cmdOpts.staged ? git?.repoRoot : undefined;
+          const seen = groups.get(stagedRoot) ?? new Map<string, LintTarget>();
+          groups.set(stagedRoot, seen);
+          for (const filePath of next) {
+            const parseFilePath = stagedRoot ? filePath : realpathOrResolve(filePath);
+            if (seen.has(parseFilePath)) continue;
+            const file = { filePath, parseFilePath };
+            seen.set(parseFilePath, file);
+            files.push(file);
+          }
+        }
+        for (const [root, group] of groups) {
+          if (!root || !group.size) continue;
+          const readStaged = stagedReader(root, [...group.keys()]);
+          for (const file of group.values()) file.readStaged = readStaged;
+        }
       } catch (error) {
-        program.error(error instanceof Error ? error.message : String(error));
+        printError(createError(ErrorCodes.INVALID_ARGUMENT, error instanceof Error ? error.message : String(error)), opts.format);
+        process.exitCode = 1;
+        return;
       }
       const allIssues: LintIssue[] = [];
       const skippedFiles: SkippedFile[] = [];
 
       for (const file of files) {
-        const result = lintFile(file, deprecatedMap, deprecatedComponents, componentBySubpath, antdAliases, parseInt(versionInfo.majorVersion.slice(1), 10), cmdOpts.only);
+        const result = lintFile(
+          file,
+          deprecatedMap,
+          deprecatedComponents,
+          componentBySubpath,
+          antdAliases,
+          parseInt(versionInfo.majorVersion.slice(1), 10),
+          cmdOpts.only,
+        );
         allIssues.push(...result.issues);
         if (result.skipped) skippedFiles.push(result.skipped);
       }
