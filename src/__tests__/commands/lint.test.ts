@@ -72,6 +72,7 @@ describe('lint', () => {
     const lint = async (version: string) =>
       JSON.parse(await lintFixture('date-render', code, ['--only', 'deprecated', '--format', 'json'], version)).issues;
     expect(await lint('5.3.3')).toEqual([]);
+    expect(await lint('5.4.0-beta.1')).toEqual([]);
     expect(await lint('5.4.0')).toMatchObject([
       { message: expect.stringMatching(/^DatePicker `dateRender` is deprecated \(since 5\.4\.0\).*cellRender/) },
       { message: expect.stringMatching(/^DatePicker\.RangePicker `dateRender` is deprecated \(since 5\.4\.0\).*cellRender/) },

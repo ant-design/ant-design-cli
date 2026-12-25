@@ -108,13 +108,26 @@ function propsForVersion(comp: ComponentData, version: string): ComponentData {
     }
   }
   const { [comp.name]: props, ...sub } = tables;
-  const available = (prop: PropData) =>
-    !prop.since || !valid(prop.since) || compare(prop.since, version) !== 1;
+  const isFuture = (tag?: string | boolean) =>
+    typeof tag === 'string' && valid(tag) && compare(tag, version) === 1;
+  const available = (rows: PropData[]) => {
+    const result: PropData[] = [];
+    for (const prop of rows) {
+      if (isFuture(prop.since)) continue;
+      if (isFuture(prop.deprecated)) {
+        const { deprecated, ...active } = prop;
+        result.push(active);
+      } else {
+        result.push(prop);
+      }
+    }
+    return result;
+  };
   return {
     ...comp,
-    props: props.filter(available),
+    props: available(props),
     subComponentProps: Object.keys(sub).length
-      ? Object.fromEntries(Object.entries(sub).map(([name, rows]) => [name, rows.filter(available)]))
+      ? Object.fromEntries(Object.entries(sub).map(([name, rows]) => [name, available(rows)]))
       : undefined,
   };
 }
