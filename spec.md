@@ -182,6 +182,8 @@ JSON output (--detail):
 
 Text output for components with sub-components shows main props first, then each sub-component section labeled with its full name (e.g. `Splitter.Panel`).
 
+With `--detail`, text and Markdown descriptions of deprecated props start with `[Deprecated]` or `[已废弃]` in both component and sub-component tables. If the metadata specifies a deprecation version, the label includes it (e.g. `[Deprecated since 5.0.0]`). The `Since` column still reports when the prop was introduced.
+
 #### `antd doc <Component>`
 
 Output the full API documentation for a component in markdown format. Useful for agents that need the complete component reference in one call.
