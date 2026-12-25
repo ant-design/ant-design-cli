@@ -1,0 +1,31 @@
+src/__tests__/commands/lint-staged.test.ts
+  s_c9f61700d535bc::t_2e8a38efe44aa0 27
+  s_c9f61700d535bc::t_f3e5a317402b44 16,19
+  s_c9f61700d535bc::t_b9ea40dfc028e7 2-4,10-15,17-18,20-26
+spec.md
+  s_c9f61700d535bc::t_26fd5837cdf772 594-595
+src/commands/lint.ts
+  s_c9f61700d535bc::t_efd82fe6052a97 464,487-488,555-557,961-962,964,968
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "dbe824cf471be10ba4125dd65064cc5b4ee4ea5f",
+  "prompts": {},
+  "sessions": {
+    "s_c9f61700d535bc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2aafd-3df5-78c0-ab65-476676084013",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": null
+    }
+  },
+  "trace_turns": {
+    "t_26fd5837cdf772": 3,
+    "t_b9ea40dfc028e7": 3,
+    "t_efd82fe6052a97": 3,
+    "t_f3e5a317402b44": 3
+  }
+}
