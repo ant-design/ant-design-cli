@@ -2659,7 +2659,8 @@
           "type": "function(date: Dayjs): ReactNode",
           "default": "-",
           "description": "Customize the display of the date cell, the returned content will override the cell",
-          "descriptionZh": "自定义渲染日期单元格，返回内容覆盖单元格，>= 5.4.0 请用 `fullCellRender`"
+          "descriptionZh": "自定义渲染日期单元格，返回内容覆盖单元格，>= 5.4.0 请用 `fullCellRender`",
+          "deprecated": true
         },
         {
           "name": "fullCellRender",
@@ -2761,6 +2762,27 @@
           "description": "Callback for when a date is selected, include source info",
           "since": "`info`: 5.6.0",
           "descriptionZh": "选择日期回调，包含来源信息"
+        },
+        {
+          "name": "dateCellRender",
+          "type": "function(date: Dayjs): ReactNode",
+          "default": "-",
+          "description": "Please use cellRender instead.",
+          "deprecated": true
+        },
+        {
+          "name": "monthFullCellRender",
+          "type": "function(date: Dayjs): ReactNode",
+          "default": "-",
+          "description": "Please use fullCellRender instead.",
+          "deprecated": true
+        },
+        {
+          "name": "monthCellRender",
+          "type": "function(date: Dayjs): ReactNode",
+          "default": "-",
+          "description": "Please use cellRender instead.",
+          "deprecated": true
         }
       ],
       "demos": [
@@ -5831,7 +5853,7 @@
             "type": "{ className?: string, style?: React.CSSProperties, classNames?: [InputNumberConfig[\"classNames\"]](/components/input-number#semantic-dom), styles?: [InputNumberConfig[\"styles\"]](/components/input-number#semantic-dom) }",
             "default": "-",
             "description": "Set InputNumber common props",
-            "descriptionZh": "设置 Input 组件的通用属性"
+            "descriptionZh": "设置 InputNumber 组件的通用属性"
           },
           {
             "name": "otp",

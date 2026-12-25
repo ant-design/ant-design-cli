@@ -2228,7 +2228,8 @@
           "type": "function(date: Dayjs): ReactNode",
           "default": "-",
           "description": "Customize the display of the date cell, the returned content will be appended to the cell",
-          "descriptionZh": "自定义渲染日期单元格，返回内容会被追加到单元格，>= 5.4.0 请用 `cellRender`"
+          "descriptionZh": "自定义渲染日期单元格，返回内容会被追加到单元格，>= 5.4.0 请用 `cellRender`",
+          "deprecated": true
         },
         {
           "name": "cellRender",
@@ -2243,7 +2244,8 @@
           "type": "function(date: Dayjs): ReactNode",
           "default": "-",
           "description": "Customize the display of the date cell, the returned content will override the cell",
-          "descriptionZh": "自定义渲染日期单元格，返回内容覆盖单元格，>= 5.4.0 请用 `fullCellRender`"
+          "descriptionZh": "自定义渲染日期单元格，返回内容覆盖单元格，>= 5.4.0 请用 `fullCellRender`",
+          "deprecated": true
         },
         {
           "name": "fullCellRender",
@@ -2300,14 +2302,16 @@
           "type": "function(date: Dayjs): ReactNode",
           "default": "-",
           "description": "Customize the display of the month cell, the returned content will be appended to the cell",
-          "descriptionZh": "自定义渲染月单元格，返回内容会被追加到单元格，>= 5.4.0 请用 `cellRender`"
+          "descriptionZh": "自定义渲染月单元格，返回内容会被追加到单元格，>= 5.4.0 请用 `cellRender`",
+          "deprecated": true
         },
         {
           "name": "monthFullCellRender",
           "type": "function(date: Dayjs): ReactNode",
           "default": "-",
           "description": "Customize the display of the month cell, the returned content will override the cell",
-          "descriptionZh": "自定义渲染月单元格，返回内容覆盖单元格，>= 5.4.0 请用 `fullCellRender`"
+          "descriptionZh": "自定义渲染月单元格，返回内容覆盖单元格，>= 5.4.0 请用 `fullCellRender`",
+          "deprecated": true
         },
         {
           "name": "validRange",
@@ -6290,6 +6294,14 @@
             "default": "-",
             "description": "Callback function, can be executed when the selected time is changing",
             "descriptionZh": "时间发生变化的回调，发生在用户选择时间时"
+          },
+          {
+            "name": "showWeek",
+            "type": "boolean",
+            "default": "true",
+            "description": "Show week info when in DatePicker",
+            "since": "5.14.0",
+            "descriptionZh": "DatePicker 下展示当前周"
           }
         ],
         "DatePicker.RangePicker": [

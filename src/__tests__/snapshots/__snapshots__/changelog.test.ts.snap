@@ -48,20 +48,7 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
     {
       "component": "Calendar",
       "added": [],
-      "removed": [
-        {
-          "name": "dateCellRender",
-          "type": "function(date: Dayjs): ReactNode"
-        },
-        {
-          "name": "monthCellRender",
-          "type": "function(date: Dayjs): ReactNode"
-        },
-        {
-          "name": "monthFullCellRender",
-          "type": "function(date: Dayjs): ReactNode"
-        }
-      ],
+      "removed": [],
       "changed": [
         {
           "name": "cellRender",
@@ -208,10 +195,6 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format json 1`] = `
         {
           "name": "prefix",
           "type": "ReactNode"
-        },
-        {
-          "name": "DatePicker.DatePicker\\\\[picker=week].showWeek",
-          "type": "boolean"
         }
       ],
       "removed": [],
@@ -560,14 +543,6 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 
 ### Calendar
 
-**Removed:**
-
-| Prop | Type |
-| --- | --- |
-| dateCellRender | function(date: Dayjs): ReactNode |
-| monthCellRender | function(date: Dayjs): ReactNode |
-| monthFullCellRender | function(date: Dayjs): ReactNode |
-
 **Changed:**
 
 | Prop | Change |
@@ -660,7 +635,6 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format markdown 1`] = `
 | Prop | Type |
 | --- | --- |
 | prefix | ReactNode |
-| DatePicker.DatePicker\\\\[picker=week].showWeek | boolean |
 
 **Changed:**
 
@@ -877,9 +851,6 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format text 1`] = `
     ~ htmlType: string → \`submit\` | \`reset\` | \`button\`
 
   Calendar:
-    - dateCellRender: function(date: Dayjs): ReactNode
-    - monthCellRender: function(date: Dayjs): ReactNode
-    - monthFullCellRender: function(date: Dayjs): ReactNode
     ~ cellRender: function(current: dayjs, today: dayjs, info: { originNode: React.ReactElement,today: DateType, range?: 'start' | 'end', type: PanelMode, locale?: Locale, subType?: 'hour' | 'minute' | 'second' | 'meridiem' }) => React.ReactNode → function(current: dayjs, info: { prefixCls: string, originNode: React.ReactElement, today: dayjs, range?: 'start' | 'end', type: PanelMode, locale?: Locale, subType?: 'hour' | 'minute' | 'second' | 'meridiem' }) => React.ReactNode
     ~ fullCellRender: function(current: dayjs, today: dayjs, info: { originNode: React.ReactElement,today: DateType, range?: 'start' | 'end', type: PanelMode, locale?: Locale, subType?: 'hour' | 'minute' | 'second' | 'meridiem' }) => React.ReactNode → function(current: dayjs, info: { prefixCls: string, originNode: React.ReactElement, today: dayjs, range?: 'start' | 'end', type: PanelMode, locale?: Locale, subType?: 'hour' | 'minute' | 'second' | 'meridiem' }) => React.ReactNode
 
@@ -918,7 +889,6 @@ exports[`changelog > changelog 5.20.0 5.22.0 --format text 1`] = `
 
   DatePicker:
     + prefix: ReactNode
-    + DatePicker.DatePicker\\[picker=week].showWeek: boolean
     ~ disabledDate: (currentDate: dayjs, info: { from?: dayjs }) => boolean → (currentDate: dayjs, info: { from?: dayjs, type: Picker }) => boolean
 
   Descriptions:

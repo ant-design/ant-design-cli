@@ -2694,7 +2694,8 @@
           "type": "function(date: Dayjs): ReactNode",
           "default": "-",
           "description": "Customize the display of the date cell, the returned content will override the cell",
-          "descriptionZh": "自定义渲染日期单元格，返回内容覆盖单元格，>= 5.4.0 请用 `fullCellRender`"
+          "descriptionZh": "自定义渲染日期单元格，返回内容覆盖单元格，>= 5.4.0 请用 `fullCellRender`",
+          "deprecated": true
         },
         {
           "name": "fullCellRender",
@@ -2796,6 +2797,27 @@
           "description": "Callback for when a date is selected, include source info",
           "since": "`info`: 5.6.0",
           "descriptionZh": "选择日期回调，包含来源信息"
+        },
+        {
+          "name": "dateCellRender",
+          "type": "function(date: Dayjs): ReactNode",
+          "default": "-",
+          "description": "Please use cellRender instead.",
+          "deprecated": true
+        },
+        {
+          "name": "monthFullCellRender",
+          "type": "function(date: Dayjs): ReactNode",
+          "default": "-",
+          "description": "Please use fullCellRender instead.",
+          "deprecated": true
+        },
+        {
+          "name": "monthCellRender",
+          "type": "function(date: Dayjs): ReactNode",
+          "default": "-",
+          "description": "Please use cellRender instead.",
+          "deprecated": true
         }
       ],
       "demos": [
@@ -5841,7 +5863,7 @@
             "type": "{ className?: string, style?: React.CSSProperties, classNames?: [InputNumberConfig[\"classNames\"]](/components/input-number#semantic-dom), styles?: [InputNumberConfig[\"styles\"]](/components/input-number#semantic-dom) }",
             "default": "-",
             "description": "Set InputNumber common props",
-            "descriptionZh": "设置 Input 组件的通用属性"
+            "descriptionZh": "设置 InputNumber 组件的通用属性"
           },
           {
             "name": "otp",
@@ -17201,20 +17223,7 @@
       "nameZh": "分页",
       "since": "4.0.0",
       "doc": "\n## When To Use\n\n- When it will take a long time to load/render all items.\n- If you want to browse the data by navigating through pages.\n\n## Examples\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">Basic</code>\n<code src=\"./demo/align.tsx\" version=\"5.19.0\">Align</code>\n<code src=\"./demo/more.tsx\">More</code>\n<code src=\"./demo/changer.tsx\">Changer</code>\n<code src=\"./demo/jump.tsx\">Jumper</code>\n<code src=\"./demo/mini.tsx\">Size</code>\n<code src=\"./demo/simple.tsx\">Simple mode</code>\n<code src=\"./demo/controlled.tsx\">Controlled</code>\n<code src=\"./demo/total.tsx\">Total number</code>\n<code src=\"./demo/all.tsx\">Show All</code>\n<code src=\"./demo/itemRender.tsx\">Prev and next</code>\n<code src=\"./demo/wireframe.tsx\" debug>Wireframe</code>\n<code src=\"./demo/component-token.tsx\" debug>component Token</code>\n<code src=\"./demo/style-class.tsx\" version=\"6.0.0\">Custom semantic dom styling</code>\n\n## API\n\nCommon props ref：[Common props](/docs/react/common-props)\n\n```jsx\n<Pagination onChange={onChange} total={50} />\n```\n\n| Property | Description | Type | Default | Version |\n| --- | --- | --- | --- | --- |\n| align | Align | start \\| center \\| end | - | 5.19.0 |\n| classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - | |\n| current | Current page number | number | - | |\n| defaultCurrent | Default initial page number | number | 1 | |\n| defaultPageSize | Default number of data items per page | number | 10 | |\n| disabled | Disable pagination | boolean | - | |\n| hideOnSinglePage | Whether to hide pager on single page | boolean | false | |\n| itemRender | To customize item's innerHTML | (page, type: 'page' \\| 'prev' \\| 'next', originalElement) => React.ReactNode | - | |\n| pageSize | Number of data items per page | number | - | |\n| pageSizeOptions | Specify the sizeChanger options | number\\[] | \\[`10`, `20`, `50`, `100`] | |\n| responsive | If `size` is not specified, `Pagination` would resize according to the width of the window | boolean | - | |\n| showLessItems | Show less page items | boolean | false | |\n| showQuickJumper | Determine whether you can jump to pages directly | boolean \\| { goButton: ReactNode } | false | |\n| showSizeChanger | Determine whether to show `pageSize` select | boolean \\| [SelectProps](/components/select#api) | - | SelectProps: 5.21.0 |\n| totalBoundaryShowSizeChanger | When `total` larger than it, `showSizeChanger` will be true | number | 50 | |\n| showTitle | Show page item's title | boolean | true | |\n| showTotal | To display the total number and range | function(total, range) | - | |\n| simple | Whether to use simple mode | boolean \\| { readOnly?: boolean } | - | |\n| size | Component size | `large` \\| `middle` \\| `small` | `middle` | |\n| styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | |\n| total | Total number of data items | number | 0 | |\n| onChange | Called when the page number or `pageSize` is changed, and it takes the resulting page number and pageSize as its arguments | function(page, pageSize) | - | |\n| onShowSizeChange | Called when `pageSize` is changed | function(current, size) | - | |\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## Design Token\n\n<ComponentTokenTable component=\"Pagination\"></ComponentTokenTable>\n",
-      "docZh": "\n## 何时使用 {#when-to-use}\n\n- 当加载/渲染所有数据将花费很多时间时；\n- 可切换页码浏览数据。\n\n## 代码演示 {#examples}\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本</code>\n<code src=\"./demo/align.tsx\" version=\"5.19.0\">方向</code>\n<code src=\"./demo/more.tsx\">更多</code>\n<code src=\"./demo/changer.tsx\">改变</code>\n<code src=\"./demo/jump.tsx\">跳转</code>\n<code src=\"./demo/mini.tsx\">尺寸</code>\n<code src=\"./demo/simple.tsx\">简洁</code>\n<code src=\"./demo/controlled.tsx\">受控</code>\n<code src=\"./demo/total.tsx\">总数</code>\n<code src=\"./demo/all.tsx\">全部展示</code>\n<code src=\"./demo/itemRender.tsx\">上一步和下一步</code>\n<code src=\"./demo/wireframe.tsx\" debug>线框风格</code>\n<code src=\"./demo/component-token.tsx\" debug>组件 Token</code>\n<code src=\"./demo/style-class.tsx\" version=\"6.0.0\">自定义语义结构的样式和类</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n```jsx\n<Pagination onChange={onChange} total={50} />\n```\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| align | 对齐方式 | start \\| center \\| end | - | 5.19.0 |\n| classNames | 自定义组件内部各语义化结构的类名。支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - | |\n| current | 当前页数 | number | - | |\n| defaultCurrent | 默认的当前页数 | number | 1 | |\n| defaultPageSize | 默认的每页条数 | number | 10 | |\n| disabled | 禁用分页 | boolean | - | |\n| hideOnSinglePage | 只有一页时是否隐藏分页器 | boolean | false | |\n| itemRender | 用于自定义页码的结构，可用于优化 SEO | (page, type: 'page' \\| 'prev' \\| 'next', originalElement) => React.ReactNode | - | |\n| pageSize | 每页条数 | number | - | |\n| pageSizeOptions | 指定每页可以显示多少条 | number\\[] | \\[`10`, `20`, `50`, `100`] | |\n| responsive | 当 size 未指定时，根据屏幕宽度自动调整尺寸 | boolean | - | |\n| showLessItems | 是否显示较少页面内容 | boolean | false | |\n| showQuickJumper | 是否可以快速跳转至某页 | boolean \\| { goButton: ReactNode } | false | |\n| showSizeChanger | 是否展示 `pageSize` 切换器 | boolean \\| [SelectProps](/components/select-cn#api) | - | SelectProps: 5.21.0 |\n| totalBoundaryShowSizeChanger | 当 `total` 大于该值时，`showSizeChanger` 默认为 true | number | 50 | |\n| showTitle | 是否显示原生 tooltip 页码提示 | boolean | true | |\n| showTotal | 用于显示数据总量和当前数据顺序 | function(total, range) | - | |\n| simple | 当添加该属性时，显示为简单分页 | boolean \\| { readOnly?: boolean } | - | |\n| size | 组件尺寸 | `large` \\| `middle` \\| `small` | `middle` | |\n| styles | 自定义组件内部各语义化结构的内联样式。支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | |\n| total | 数据总数 | number | 0 | |\n| onChange | 页码或 `pageSize` 改变的回调，参数是改变后的页码及每页条数 | function(page, pageSize) | - | |\n| onShowSizeChange | pageSize 变化的回调 | function(current, size) | - | |\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## 主题变量（Design Token）{#design-token}\n\n<ComponentTokenTable component=\"Pagination\"></ComponentTokenTable>\n",
-      "apiHistory": {
-        "6.2.0": {
-          "Pagination": [
-            {
-              "name": "size",
-              "type": "`default` | `small` | `large`",
-              "default": "`default`",
-              "description": "Component size",
-              "descriptionZh": "组件尺寸"
-            }
-          ]
-        }
-      }
+      "docZh": "\n## 何时使用 {#when-to-use}\n\n- 当加载/渲染所有数据将花费很多时间时；\n- 可切换页码浏览数据。\n\n## 代码演示 {#examples}\n\n<!-- prettier-ignore -->\n<code src=\"./demo/basic.tsx\">基本</code>\n<code src=\"./demo/align.tsx\" version=\"5.19.0\">方向</code>\n<code src=\"./demo/more.tsx\">更多</code>\n<code src=\"./demo/changer.tsx\">改变</code>\n<code src=\"./demo/jump.tsx\">跳转</code>\n<code src=\"./demo/mini.tsx\">尺寸</code>\n<code src=\"./demo/simple.tsx\">简洁</code>\n<code src=\"./demo/controlled.tsx\">受控</code>\n<code src=\"./demo/total.tsx\">总数</code>\n<code src=\"./demo/all.tsx\">全部展示</code>\n<code src=\"./demo/itemRender.tsx\">上一步和下一步</code>\n<code src=\"./demo/wireframe.tsx\" debug>线框风格</code>\n<code src=\"./demo/component-token.tsx\" debug>组件 Token</code>\n<code src=\"./demo/style-class.tsx\" version=\"6.0.0\">自定义语义结构的样式和类</code>\n\n## API\n\n通用属性参考：[通用属性](/docs/react/common-props)\n\n```jsx\n<Pagination onChange={onChange} total={50} />\n```\n\n| 参数 | 说明 | 类型 | 默认值 | 版本 |\n| --- | --- | --- | --- | --- |\n| align | 对齐方式 | start \\| center \\| end | - | 5.19.0 |\n| classNames | 自定义组件内部各语义化结构的类名。支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - | |\n| current | 当前页数 | number | - | |\n| defaultCurrent | 默认的当前页数 | number | 1 | |\n| defaultPageSize | 默认的每页条数 | number | 10 | |\n| disabled | 禁用分页 | boolean | - | |\n| hideOnSinglePage | 只有一页时是否隐藏分页器 | boolean | false | |\n| itemRender | 用于自定义页码的结构，可用于优化 SEO | (page, type: 'page' \\| 'prev' \\| 'next', originalElement) => React.ReactNode | - | |\n| pageSize | 每页条数 | number | - | |\n| pageSizeOptions | 指定每页可以显示多少条 | number\\[] | \\[`10`, `20`, `50`, `100`] | |\n| responsive | 当 size 未指定时，根据屏幕宽度自动调整尺寸 | boolean | - | |\n| showLessItems | 是否显示较少页面内容 | boolean | false | |\n| showQuickJumper | 是否可以快速跳转至某页 | boolean \\| { goButton: ReactNode } | false | |\n| showSizeChanger | 是否展示 `pageSize` 切换器 | boolean \\| [SelectProps](/components/select-cn#api) | - | SelectProps: 5.21.0 |\n| totalBoundaryShowSizeChanger | 当 `total` 大于该值时，`showSizeChanger` 默认为 true | number | 50 | |\n| showTitle | 是否显示原生 tooltip 页码提示 | boolean | true | |\n| showTotal | 用于显示数据总量和当前数据顺序 | function(total, range) | - | |\n| simple | 当添加该属性时，显示为简单分页 | boolean \\| { readOnly?: boolean } | - | |\n| size | 组件尺寸 | `large` \\| `middle` \\| `small` | `middle` | |\n| styles | 自定义组件内部各语义化结构的内联样式。支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | |\n| total | 数据总数 | number | 0 | |\n| onChange | 页码或 `pageSize` 改变的回调，参数是改变后的页码及每页条数 | function(page, pageSize) | - | |\n| onShowSizeChange | pageSize 变化的回调 | function(current, size) | - | |\n\n## Semantic DOM\n\n<code src=\"./demo/_semantic.tsx\" simplify=\"true\"></code>\n\n## 主题变量（Design Token）{#design-token}\n\n<ComponentTokenTable component=\"Pagination\"></ComponentTokenTable>\n"
     },
     {
       "name": "Popconfirm",

@@ -14900,19 +14900,19 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Notification support `closeIcon` props.",
           "descriptionZh": "🌟 Notification 支持 `closeIcon` 属性。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Typography support `pt_BR` locale.",
           "descriptionZh": "🌟 Typography 添加 `pt_BR` 国际化支持。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Table support `defaultFilteredValues` props.",
           "descriptionZh": "🌟 Table 支持 `defaultFilteredValues` 属性。"
         },
@@ -15151,31 +15151,31 @@
       "changes": [
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Transfer `listStyle` support function callback.",
           "descriptionZh": "🌟 Transfer `listStyle` 支持回调函数。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 `icon` of Avatar support ReactNode.",
           "descriptionZh": "🌟 Avatar 的 `icon` 属性支持传递 ReactNode。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 TextArea support `allowClear`.",
           "descriptionZh": "🌟 TextArea 支持 `allowClear`。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Upload support to custom `method` for request.",
           "descriptionZh": "🌟 Upload 新增 `method` 属性用于修改请求方式。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Upload `onChange` add `XMLHttpRequest` as additional param.",
           "descriptionZh": "🌟 Upload `onChange` 新增 `XMLHttpRequest` 作为额外参数。"
         },
@@ -15390,36 +15390,36 @@
         },
         {
           "component": "Table",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `tableLayout` property for `table-layout` attribute. And using `tableLayout=\"fixed\"` by default in scroll table to resolve align issue caused by cell content.",
           "descriptionZh": "🌟 新增 `tableLayout` 属性，支持设置表格的 `table-layout` 布局，并在固定表头/列下默认开启 `tableLayout=\"fixed\"`，解决因为表格自动根据内容排版造成的列对齐问题。"
         },
         {
           "component": "Table",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `column.ellipsis` to ellipsize cell content."
         },
         {
           "component": "Table",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added the `scroll.scrollToFirstRowOnChange` property to set whether to scroll to the top of the table after page changing.",
           "descriptionZh": "🌟 新增 `scroll.scrollToFirstRowOnChange` 属性，用于设置在翻页后是否滚动到表格顶部。"
         },
         {
           "component": "Table",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 `filterDropdown` added a `visible` parameter to get the display state of the dropdown box. [#17614](https://github.com/ant-design/ant-design/pull/17614) [@sedx](https://github.com/ant-design/ant-design/pull/17614)",
           "descriptionZh": "🌟 `filterDropdown` 新增 `visible` 参数，用于获取下拉框的显示状态。[#17614](https://github.com/ant-design/ant-design/pull/17614) [@sedx](https://github.com/ant-design/ant-design/pull/17614)"
         },
         {
           "component": "Table",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 `title` added a `sortColumn` parameter to get the currently sorted column.",
           "descriptionZh": "🌟 `title` 方法新增 `sortColumn` 参数，用于获取当前排序的列。"
         },
         {
           "component": "Table",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 The `sorter` parameter of `onChange` will always contain `column` information when sorting.",
           "descriptionZh": "🌟 排序时 `onChange` 的 `sorter` 参数将始终包含 `column` 信息。"
         },
@@ -15430,49 +15430,49 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Anchor added a `onChange` attribute to listen for changes to anchor links.",
           "descriptionZh": "🌟 Anchor 新增 `onChange` 属性，用于监听锚点链接的改变。"
         },
         {
           "component": "Upload",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `showDownloadIcon` attribute to display download icon.",
           "descriptionZh": "🌟 新增 `showDownloadIcon` 属性，用于展示下载图标。"
         },
         {
           "component": "Upload",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support for `onRemove` control of upload interrupts.",
           "descriptionZh": "🌟 支持 `onRemove` 对上传中断的控制。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Input.Search added a `loading` property to show the state in the load.",
           "descriptionZh": "🌟 Input.Search 新增 `loading` 属性，用于展示加载中的状态。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Grid's `gutter` property added support for vertical spacing. Now you can set an array for `gutter` and the second value of the array for vertical spacing.",
           "descriptionZh": "🌟 Grid 的 `gutter` 属性新增垂直间距的支持，现在你可以给 `gutter` 设置一个数组，数组的第二个值就表示垂直间距。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 message added support for updating content with a unique key.",
           "descriptionZh": "🌟 message 新增支持通过唯一的 `key` 来更新内容。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Layout added a `zeroWidthTriggerStyle` property to control the style of the special `trigger` that appears when `collapsedWidth` is `0`.",
           "descriptionZh": "🌟 Layout 新增 `zeroWidthTriggerStyle` 属性以控制当 `collapsedWidth` 为 `0` 时，出现的特殊 `trigger` 的样式。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Drawer added the `drawerStyle` and `headerStyle` properties.",
           "descriptionZh": "🌟 Drawer 新增 `drawerStyle` 和 `headerStyle` 属性。"
         },
@@ -15484,13 +15484,13 @@
         },
         {
           "component": "PageHeader",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `ghost` property to set whether white background is needed.",
           "descriptionZh": "🌟 新增 `ghost` 属性，用于设置是否需要白底背景。"
         },
         {
           "component": "ConfigProvider",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `pageHeader` to globally control the style of PageHeader.",
           "descriptionZh": "🌟 新增 `pageHeader` 用于全局控制 PageHeader 的样式。"
         },
@@ -15550,7 +15550,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added less variables `@typography-title-margin-top`, `@typography-title-margin-bottom`.",
           "descriptionZh": "🌟 新增 less 变量 `@typography-title-margin-top` 和 `@typography-title-margin-bottom`。"
         },
@@ -15850,25 +15850,25 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Card support `tabBarExtraContent` prop.",
           "descriptionZh": "🌟 Card 组件新增了 `tabBarExtraContent` 属性。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Anchor.Link add add new property `target`.",
           "descriptionZh": "🌟 Anchor.Link 增加 `target` 属性。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Breadcrumb support children use with `React.Fragment`.",
           "descriptionZh": "🌟 Breadcrumb 支持子组件使用 `React.Fragment` 的场景。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Card.Grid add new prop `hoverable` for support disable hover state.",
           "descriptionZh": "🌟 Card.Grid 新增 `hoverable` 属性允许禁用浮动效果。"
         },
@@ -15880,7 +15880,7 @@
         },
         {
           "component": "InputNumber",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support `onPressEnter` prop.",
           "descriptionZh": "🌟 新增 `onPressEnter` 属性。"
         },
@@ -16125,37 +16125,37 @@
         },
         {
           "component": "Anchor",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `getCurrentAnchor` property to specify current active anchor.",
           "descriptionZh": "🌟 新增 `getCurrentAnchor` 属性用于指定当前高亮锚点。"
         },
         {
           "component": "Anchor",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `targetOffset` property to customize scroll position offset.",
           "descriptionZh": "🌟 新增 `targetOffset` 属性用于自定义滚动偏移量。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Drawer supports popup in custom dom node.",
           "descriptionZh": "🌟 支持 Drawer 在局部节点弹出。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Mentions support `getPopupContainer` property.",
           "descriptionZh": "🌟 Mentions 新增 `getPopupContainer` 属性。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Modal support custom `closeIcon`.",
           "descriptionZh": "🌟 Modal 支持 `closeIcon` 属性用于自定义关闭图标。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Upload support to preview `jfif` format images.",
           "descriptionZh": "🌟 Upload 支持预览 `jfif` 格式图片。"
         },
@@ -16167,7 +16167,7 @@
         },
         {
           "component": "Cascader",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Allow input `autoComplete` to be overrided.",
           "descriptionZh": "🌟 允许自定义输入框的 `autoComplete` 属性可以被覆盖。"
         },
@@ -16388,37 +16388,37 @@
       "changes": [
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Breadcrumb adds `Separator` component.",
           "descriptionZh": "🌟 新增 `Breadcrumb.Separator` 组件，可进行 `separator` 自定义。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Descriptions adds `colon` props.",
           "descriptionZh": "🌟 Descriptions 新增 `colon` 属性。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Rotate zero when Sider triggers in right mode.",
           "descriptionZh": "🌟 当 Sider 在右边时，翻转 `trigger` 方向。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Table add `getPopupContainer` props.",
           "descriptionZh": "🌟 Table 新增 `getPopupContainer` 属性用于设置表格内的各类浮层渲染节点。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add new color `gray` for Timeline.Item for unfinished or disabled status.",
           "descriptionZh": "🌟 Timeline.Item 新增 `gray` 色彩类型，可用于未完成或失效状态。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Upload adds `transformFile` to support transforming file before file uploading.",
           "descriptionZh": "🌟 Upload 新增 `transformFile` 支持上传之前转换文件。"
         },
@@ -16724,7 +16724,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Empty `description` supports `false`.",
           "descriptionZh": "🌟 Empty `description` 支持 `false`。"
         },
@@ -16937,13 +16937,13 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Drawer adds `keyboard` to allow opening and closing of responses to keyboard events.",
           "descriptionZh": "🌟 Drawer 新增 `keyboard`，允许打开关闭对键盘事件的响应。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Popconfirm adds the `disabled` props to control whether the click child element pops up.",
           "descriptionZh": "🌟 Popconfirm 增加 `disabled` props，用于控制点击子元素是否弹出。"
         },
@@ -16991,7 +16991,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 The CheckboxGroup`onChange` value keeps the order of the options.",
           "descriptionZh": "🌟 CheckboxGroup `onChange` 值保持选项的顺序。"
         },
@@ -17009,7 +17009,7 @@
         },
         {
           "component": "TypeScript",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Improve the type definition of the Switch.",
           "descriptionZh": "🌟 改进 Switch 的类型定义。"
         },
@@ -17195,7 +17195,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Make Divider style customization easier.",
           "descriptionZh": "🌟 优化 Divider 实现方式以方便样式定制。"
         },
@@ -17207,7 +17207,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add new less variables [#17041](https://github.com/ant-design/ant-design/pull/17041) [#SamKirkland](https://github.com/SamKirkland)：",
           "descriptionZh": "🌟 新增 less 变量 [#17041](https://github.com/ant-design/ant-design/pull/17041) [#SamKirkland](https://github.com/SamKirkland)："
         }
@@ -17415,31 +17415,31 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Drawer support close by press `ESC`.",
           "descriptionZh": "🌟 Drawer 支持 `ESC` 关闭。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Steps support click to switch.",
           "descriptionZh": "🌟 Steps 支持点击切换功能。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Calendar support `headerRender` to customize header。",
           "descriptionZh": "🌟 Calendar 支持 `headerRender` 以自定义头部。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Slider support `tooltipPlacement` to set tooltip position.",
           "descriptionZh": "🌟 Slider 支持 `tooltipPlacement` 以定义提示所在位置。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Slider support `getTooltipPopupContainer` to customize tooltip container.",
           "descriptionZh": "🌟 Slider 支持 `getTooltipPopupContainer` 以允许自定义提示所在容器。"
         },
@@ -17600,19 +17600,19 @@
       "changes": [
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Transfer support `children` prop to customize render list.",
           "descriptionZh": "🌟 Transfer 支持 `children` 来自定义渲染列表。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Pagination support `disabled` prop.",
           "descriptionZh": "🌟 Pagination 支持 `disabled` 属性。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Upgrade `@ant-design/icons` and `@ant-design/icons-react` to 2.0 for fix lots of missing icons.",
           "descriptionZh": "🌟 升级 `@ant-design/icons` 和 `@ant-design/icons-react` 到 2.0 修复一些图标缺失的问题。"
         },
@@ -17708,79 +17708,79 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 TreeSelect support `showSearch` in multiple mode.",
           "descriptionZh": "🌟 TreeSelect 的 `showSearch` 支持多选模式。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Provides `previewFile` to customize preview logic.",
           "descriptionZh": "🌟 Upload 提供 `previewFile` 属性以自定义预览逻辑。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added the `@table-selected-row-color` variable to customize the color selected by the table.",
           "descriptionZh": "🌟 添加了 `@table-selected-row-color` 变量来自定义表格选中的颜色。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `@form-warning-input-bg` and `@form-error-input-bg` variables to customize the background color when the form is in error state.",
           "descriptionZh": "🌟 添加了 `@form-warning-input-bg` 和 `@form-error-input-bg` 变量来自定义表单错误状态时的背景颜色。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Dropdown.Button supports `icon` props to customize icons.",
           "descriptionZh": "🌟 Dropdown.Button 支持 `icon` 属性来自定义图标。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support SkeletonAvatarProps `size` accept number.",
           "descriptionZh": "🌟 SkeletonAvatarProps 的 `size` 属性支持传入数字。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Notification.config now supports `getContainer` for custom dom rendering locations.",
           "descriptionZh": "🌟 notification.config 现在支持 `getContainer` 来进行自定义 dom 渲染位置。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Drawer supports `afterVisibleChange` props, which fires when the drawer animation is complete.",
           "descriptionZh": "🌟 Drawer 支持 `afterVisibleChange` 属性，在抽屉动画完成后触发。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Form.Item supports `htmlFor` props.",
           "descriptionZh": "🌟 Form.Item 支持了 `htmlFor` 属性."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Collapse supports `expandIconPosition` props.",
           "descriptionZh": "🌟 Collapse 支持 `expandIconPosition` 属性。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Carousel supports the location of custom panel indicator points.",
           "descriptionZh": "🌟 Carousel 支持自定义面板指示点的位置。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 TreeNode supports the properties of `checkable`.",
           "descriptionZh": "🌟 TreeNode 支持 `checkable` 属性。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 🇭🇷 Added Croatian language pack.",
           "descriptionZh": "🌟 🇭🇷 新增克罗地亚语言包。"
         },
@@ -18008,7 +18008,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add new less variable `@text-selection-bg;`.",
           "descriptionZh": "🌟 新增 less 变量 `@text-selection-bg;`。"
         }
@@ -18176,7 +18176,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added a new less variable `@html-selector` to enable override of html selector to support theme prefix.",
           "descriptionZh": "🌟 新增 less 变量 `@html-selector` 用于支持主题前缀。"
         },
@@ -18205,43 +18205,43 @@
       "changes": [
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Badge support customize color.",
           "descriptionZh": "🌟 Badge 支持自定义颜色。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Checkbox.Group support `name` prop.",
           "descriptionZh": "🌟 Checkbox.Group 支持 `name` 属性。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Modal support `confirm({ icon: null })` to hide Icon.",
           "descriptionZh": "🌟 Modal 支持通过 `confirm({ icon: null })` 隐藏图标。"
         },
         {
           "component": "Empty",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support `imageStyle` prop.",
           "descriptionZh": "🌟 Empty 支持 `imageStyle` 属性。"
         },
         {
           "component": "Empty",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support `Empty.PRESENTED_IMAGE_DEFAULT` and `Empty.PRESENTED_IMAGE_SIMPLE` for default image.",
           "descriptionZh": "🌟 Empty 支持通过 `Empty.PRESENTED_IMAGE_DEFAULT` 和 `Empty.PRESENTED_IMAGE_SIMPLE` 访问预置图片。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Progress.Line support gradient line color.",
           "descriptionZh": "🌟 Progress.Line 支持渐变色。"
         },
         {
           "component": "DatePicker",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Update `rc-calendar` to support default value can be null.",
           "descriptionZh": "🌟 更新 `rc-calendar` 依赖，允许默认值可以是空。"
         },
@@ -18349,19 +18349,19 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Button add `@btn-border-width` and `@btn-border-style`.",
           "descriptionZh": "🌟 Button 添加 `@btn-border-width` 和 `@btn-border-style`。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Modal add `@modal-body-padding` and `@modal-footer-bg`.",
           "descriptionZh": "🌟 Modal 添加 `@modal-body-padding` 和 `@modal-footer-bg`。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Radio add `@radio-button-checked-bg`.",
           "descriptionZh": "🌟 Radio 添加 `@radio-button-checked-bg`。"
         },
@@ -18373,7 +18373,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Menu add `overflowedIndicator` type.",
           "descriptionZh": "🌟 Menu 添加 `overflowedIndicator` 定义。"
         },
@@ -18391,13 +18391,13 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 CheckBox.Group add `name` type.",
           "descriptionZh": "🌟 CheckBox.Group 添加 `name` 定义。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 RangePicker add `separator` type.",
           "descriptionZh": "🌟 RangePicker 添加 `separator` 定义。"
         }
@@ -18415,7 +18415,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add two less variables `@font-feature-settings` and `@select-item-selected-font-weight`.",
           "descriptionZh": "🌟 新增 less 变量 `@font-feature-settings` 和 `@select-item-selected-font-weight`。"
         },
@@ -18469,7 +18469,7 @@
       "changes": [
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add four less variables `@pagination-item-bg-active`, `@icon-color`."
         },
         {
@@ -18546,13 +18546,13 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 FormComponentProps added a generic type of form values.",
           "descriptionZh": "🌟 FormComponentProps 新增 Form 值的泛型。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Export ConfigProviderProps interface.",
           "descriptionZh": "🌟 导出 ConfigProviderProps 定义。"
         },
@@ -18582,19 +18582,19 @@
       "changes": [
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Tree supports new prop `blockNode`.",
           "descriptionZh": "🌟 Tree 组件支持 `blockNode` 属性。"
         },
         {
           "component": "Form",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Supports `colon` prop in Form.",
           "descriptionZh": "🌟 支持直接在 Form 上面配置 `colon` 属性。"
         },
         {
           "component": "Form",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add new prop `labelAlign`.",
           "descriptionZh": "🌟 支持 `labelAlign` 属性。"
         },
@@ -18687,7 +18687,7 @@
       "changes": [
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 PageHeader support `className` prop.",
           "descriptionZh": "🌟 PageHeader 支持 `className` prop。"
         },
@@ -18727,19 +18727,19 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 TimePicker provides `clearIcon` prop for customizing clear icon.",
           "descriptionZh": "🌟 TimePicker 新增了 `clearIcon` prop，用于自定义清除图标。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Statistic.Countdown supports `onFinish` prop.",
           "descriptionZh": "🌟 Statistic.Countdown 支持 `onFinish` prop。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Collapse.Panel support `extra` prop. [62e65d](https://github.com/ant-design/ant-design/commit/62e65d955065b1862240f9f30d84de44349a0cf9)"
         },
         {
@@ -18750,19 +18750,19 @@
         },
         {
           "component": "DatePicker",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Supports `separator` prop.",
           "descriptionZh": "🌟 支持 `separator` prop。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 The Form supports `labelCol` & `wrapperCol` prop.",
           "descriptionZh": "🌟 Form 支持 `labelCol` & `wrapperCol` prop。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add type `more` for Icon.",
           "descriptionZh": "🌟 Icon 增加了 `more` 的图标。"
         },
@@ -18785,7 +18785,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Select supports `showArrow` in multi-select mode.",
           "descriptionZh": "🌟 Select 在多选模式下支持 `showArrow`。"
         },
@@ -18797,7 +18797,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Two less variables `@drawer-header-padding` and `@drawer-body-padding` have been added to control Drawer padding.",
           "descriptionZh": "🌟 增加了两个 less 变量 `@drawer-header-padding` 和 `@drawer-body-padding` 以控制 Drawer 的 padding。"
         },
@@ -18826,7 +18826,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support goto button in Pagination.",
           "descriptionZh": "🌟 Pagination 支持添加分页跳转按钮。"
         },
@@ -19213,7 +19213,7 @@
         },
         {
           "component": "Less",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Enable monospaced for OpenType font, reduce the font animation shake. [56ac0](https://github.com/ant-design/ant-design/commit/56ac01610f600b3c2d62c33fa87e99156f114ccf)"
         },
         {
@@ -19248,49 +19248,49 @@
         },
         {
           "component": "Button",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Button support `round` shape.",
           "descriptionZh": "🌟 Button 添加圆边形状。"
         },
         {
           "component": "Collapse",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `expandIcon` to allow customization of Collapse icon.",
           "descriptionZh": "🌟 新增 `expandIcon` 属性，允许用户自定义 Collapse 折叠图标。"
         },
         {
           "component": "ConfigProvider",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support Content Security Policy (CSP) config.",
           "descriptionZh": "🌟 支持 Content Security Policy (CSP) 配置。"
         },
         {
           "component": "ConfigProvider",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support `autoInsertSpaceInButton` to remove space between 2 Chinese characters on Button.",
           "descriptionZh": "🌟 提供 `autoInsertSpaceInButton` 属性以移除按钮中 2 个汉字时字间的空格。"
         },
         {
           "component": "DatePicker",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Will read format as default format in locale if provided.",
           "descriptionZh": "🌟 将会读取本地化格式配置作为默认日期格式。"
         },
         {
           "component": "Tabs",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support customize bar node.",
           "descriptionZh": "🌟 支持自定义标签节点。"
         },
         {
           "component": "Icon",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Icon component add `aria-label` prop to enhance accessibility.",
           "descriptionZh": "🌟 Icon 组件添加 `aria-label` 属性以提升无障碍体验。"
         },
         {
           "component": "Icon",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `rotate` to allow icon rotate as specified degrees.",
           "descriptionZh": "🌟 新增 `rotate` 属性，允许用户修改图标旋转角度。"
         },
@@ -19302,13 +19302,13 @@
         },
         {
           "component": "Modal",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `mask` property support for Modal method.",
           "descriptionZh": "🌟 Modal 函数组件新增 `mask` 属性支持。"
         },
         {
           "component": "Modal",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `transitionName` and `maskTransitionName` property support for Modal method.",
           "descriptionZh": "🌟 Modal 函数组件新增 `transitionName` 和 `maskTransitionName` 属性支持。"
         },
@@ -19320,7 +19320,7 @@
         },
         {
           "component": "TimePicker",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Deprecated `allowEmpty` prop and use `allowClear` instead. Sync style with DatePicker.",
           "descriptionZh": "🌟 废弃 `allowEmpty` 属性，改用 `allowClear` 替代。并与 DatePicker 统一样式。"
         },
@@ -19338,7 +19338,7 @@
         },
         {
           "component": "Switch",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Switch support `event` as `onChange`, `onClick` argument.",
           "descriptionZh": "🌟 Switch 为 `onChange`，`onClick` 添加 `event` 参数。"
         },
@@ -19350,7 +19350,7 @@
         },
         {
           "component": "Progress",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 All types support `successPercent` prop.",
           "descriptionZh": "🌟 所有类型都支持 `successPercent` 属性。"
         },
@@ -19374,7 +19374,7 @@
       "changes": [
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Update the \"Use in create-react-app\" document to be compatible with upgraded create-react-app and react-scripts-rewired.",
           "descriptionZh": "🌟 更新《在 create-react-app 中使用》文档以兼容升级后的 create-react-app 和 react-scripts-rewired。"
         },
@@ -19553,7 +19553,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add new `Less` variables, including `@btn-shadow`, `@btn-primary-shadow` and `@btn-text-shadow`.",
           "descriptionZh": "🌟 新增 `@btn-shadow`、`@btn-primary-shadow` 和 `@btn-text-shadow` 样式变量。"
         }
@@ -19591,18 +19591,18 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `eye-invisible` Icon. [b8630b3](https://github.com/ant-design/ant-design/commit/b8630b34556e58af31f51fb42d1299725ddd8219)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 ConfigProvider component support prefixCls.",
           "descriptionZh": "🌟 ConfigProvider 组件添加 `prefixCls` 属性。"
         },
         {
           "component": "Less",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add more less variables for support custom colors definitions of some components.",
           "descriptionZh": "🌟 给部分组件添加更多的 Less 变量支持。"
         },
@@ -19614,79 +19614,79 @@
         },
         {
           "component": "Input",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add Input.Password.",
           "descriptionZh": "🌟 添加 Input.Password 密码输入组件。"
         },
         {
           "component": "Input",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support `allowClear`.",
           "descriptionZh": "🌟 支持 `allowClear`。"
         },
         {
           "component": "Modal",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `forceRender` support. [f791a50](https://github.com/ant-design/ant-design/commit/f791a50084eda5692635fd373bc2ec4a6b8d98e1)"
         },
         {
           "component": "Modal",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `destroyAll`.",
           "descriptionZh": "🌟 添加 `destroyAll` 方法。"
         },
         {
           "component": "Modal",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `icon` to Modal.confirm/info/warning/error, `iconType` is deprecated. [5c26635](https://github.com/ant-design/ant-design/commit/5c266355ec84d54d054ba89d35cc9280aef50a6e)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `small` type Card component.",
           "descriptionZh": "🌟 Card 组件添加 `small` 类型。"
         },
         {
           "component": "Form",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `name` option to `Form.create`. [83b449b](https://github.com/ant-design/ant-design/commit/83b449b1ff00afadde57d96dea457e625509786f)"
         },
         {
           "component": "Form",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 FormItem support error message with reactNode.",
           "descriptionZh": "🌟 FormItem 支持错误提示信息为一个 reactNode。"
         },
         {
           "component": "Form",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `preserve` of Form `getFieldDecorator` option. [f65fb28](https://github.com/ant-design/ant-design/commit/f65fb2867f16dbcec40ba97afb8d3682dde93941)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `switcherIcon` prop to Tree.",
           "descriptionZh": "🌟 Tree 添加 `switcherIcon` 属性。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Mention add `defaultSuggestion`.",
           "descriptionZh": "🌟 Mention 添加 `defaultSuggestion` 属性。"
         },
         {
           "component": "Dropdown",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Dropdown.Button support `href` prop. [607d080](https://github.com/ant-design/ant-design/commit/607d08094d4c59416c17d49e1ed5e87a166f61f7)"
         },
         {
           "component": "Dropdown",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `openClassName`. [c6f267d](https://github.com/ant-design/ant-design/commit/c6f267d740d82ffc3e4f2f2a84cd3b2cc159c595)"
         },
         {
           "component": "Dropdown",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Dropdown `overlay` support function callback.",
           "descriptionZh": "🌟 Dropdown `overlay` 支持回调函数。"
         },
@@ -19704,7 +19704,7 @@
         },
         {
           "component": "Table",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add prop `sortDirections` for Table and Table.Column.",
           "descriptionZh": "🌟 添加属性 `sortDirections` 到 Table 和 Table.Column。"
         },
@@ -19722,7 +19722,7 @@
         },
         {
           "component": "DatePicker",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add new `renderFooter` API for DatePicker. [3c007a8](https://github.com/ant-design/ant-design/commit/3c007a85dd8a670f66c7e0aed95d3537e25ef6ea)"
         },
         {
@@ -19739,7 +19739,7 @@
         },
         {
           "component": "DatePicker",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 support prop `renderExtraFooter` in all mode.",
           "descriptionZh": "🌟 在所有模式中支持 `renderExtraFooter` 属性。"
         },
@@ -19751,7 +19751,7 @@
         },
         {
           "component": "TimePicker",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 TimePicker support new prop `popupStyle` and `onAmPmChange`. [833c181](https://github.com/ant-design/ant-design/commit/833c18192247f265b4004afa11a054846c7ba662)"
         },
         {
@@ -19762,12 +19762,12 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Update `rc-tree-select` to 2.5.0 to support use a ReactNode as `notFoundContent` in TreeSelect. [47b89e5](https://github.com/ant-design/ant-design/commit/47b89e56fbedfa07a4c263ca390a78d58132563f)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Rate component support `tooltips`. [192e188](https://github.com/ant-design/ant-design/commit/192e188fe87018ad9d004b9c2002e2b0045fa4b4)"
         },
         {
@@ -20035,7 +20035,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added some less variables of [Tabs](https://github.com/ant-design/ant-design/pull/13727), [Table](https://github.com/ant-design/ant-design/pull/13754), [Alert](https://github.com/ant-design/ant-design/pull/13768)."
         },
         {
@@ -20223,49 +20223,49 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Avatar Added `srcSet` prop that is a list of sources to use for different screen resolutions.",
           "descriptionZh": "🌟 Avatar 组件增加 `srcSet` 属性，用于设置图片类头像响应式资源地址。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Upgrade `rc-notification` to `3.3.0`, Notification Added `onClick` prop that is called when the notification is clicked.",
           "descriptionZh": "🌟 Notification 组件升级 `rc-notification` 到 `3.3.0`，增加 `onClick` 属性，点击通知时触发的回调函数。"
         },
         {
           "component": "Transfer",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `onSearch` prop that is executed when search field are changed and deprecated `onSearchChange`.",
           "descriptionZh": "🌟 增加 `onSearch` 属性，搜索框内容时改变时的回调函数，并废弃 `onSearchChange` 属性。"
         },
         {
           "component": "Transfer",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `disabled` prop that whether disable transfer.",
           "descriptionZh": "🌟 增加 `disabled` 属性，用于禁用搜索框。"
         },
         {
           "component": "Badge",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Refactor Badge, support `count` as custom component.",
           "descriptionZh": "🌟 Badge 进行了重构，`count` 支持自定义组件。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Slider Added `tooltipVisible` prop that whether Tooltip will always show.",
           "descriptionZh": "🌟 Slider 组件增加 `tooltipVisible` 属性，用于 Tooltip 是否始终显示。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support custom font-variant style through less variable `@font-variant-base`.",
           "descriptionZh": "🌟 增加 less 变量 `@font-variant-base` 定制 font-variant 样式。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `expandIcon` prop that custom the default expand icon.",
           "descriptionZh": "🌟 增加 `expandIcon` 属性，用于自定义表格展开图标。"
         },
@@ -20277,25 +20277,25 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 onCell added `index` prop.",
           "descriptionZh": "🌟 onCell 方法增加 `index` 参数。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `removeIcon`, `clearIcon`, `menuItemSelectedIcon` prop, allow setting `remove`, `clear`, `menuItemSelected` custom icons.",
           "descriptionZh": "🌟 增加 `removeIcon`、`clearIcon`、`menuItemSelectedIcon` 属性，用于自定义删除、清空、选中的图标。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `dropdownRender` prop that custom dropdown content.",
           "descriptionZh": "🌟 增加 `dropdownRender` 属性，用于自定义下拉框内容。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `loading` prop that indicate loading state.",
           "descriptionZh": "🌟 增加 `loading` 属性，用于展示加载中状态。"
         },
@@ -20307,19 +20307,19 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support multiple date format.",
           "descriptionZh": "🌟 支持多种时间格式。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 showSearch added `limit` prop that support limit filtered item count.",
           "descriptionZh": "🌟 showSearch 方法增加 `limit` 参数，用于限制搜索结果展示数量。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added Hungarian locale.",
           "descriptionZh": "🌟 增加匈牙利国际化文案。"
         },
@@ -20361,7 +20361,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Adjust Table sort order from `desc -> asc` to `asc -> desc`.",
           "descriptionZh": "🌟 Table 排序调整为先升序后降序。"
         },
@@ -20433,7 +20433,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Adjusted the types of multiple typescript."
         }
       ]
@@ -20561,7 +20561,7 @@
       "changes": [
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support custom modal header style through less variable `@modal-header-bg`.",
           "descriptionZh": "🌟 增加 less 变量 `@modal-header-bg` 定制 Modal 头部颜色。"
         },
@@ -20638,7 +20638,7 @@
       "changes": [
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Improve util function `getScroll` TypeScript definition.",
           "descriptionZh": "🌟 完善工具方法 `getScroll` 的 TypeScript 定义。"
         },
@@ -20674,7 +20674,7 @@
         },
         {
           "component": "Table",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support custom Table filter backgrounds.",
           "descriptionZh": "🌟 支持自定义 Table 组件的筛选按钮的背景色。"
         },
@@ -20967,71 +20967,71 @@
       "changes": [
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Upload adds `openFileDialogOnClick` prop to allow setting whether to open the upload dialog when the component is clicked.",
           "descriptionZh": "🌟 Upload 组件新增 `openFileDialogOnClick` 属性，用于设置点击组件时是否打开上传对话框。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 InputNumber adds `decimalSeparator` prop to allow setting a custom decimal.",
           "descriptionZh": "🌟 InputNumber 组件新增 `decimalSeparator` 属性，用于设置自定义的小数点。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 TreeSelect adds the `treeExpandedKeys` and `onTreeExpand` props to control the expansion of the tree.",
           "descriptionZh": "🌟 TreeSelect 组件新增 `treeExpandedKeys` 和 `onTreeExpand` 属性，用于控制树的展开收起。"
         },
         {
           "component": "Transfer",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Adds `disabled` prop.",
           "descriptionZh": "🌟 新增 `disabled` 属性。"
         },
         {
           "component": "Modal",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Adds `autoFocusButton` prop to allow specifying a button that automatically gets focus when Modal opens.",
           "descriptionZh": "🌟 新增 `autoFocusButton` 属性，用于指定 Modal 打开时自动获取焦点的按钮。"
         },
         {
           "component": "Modal",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 `confirm` added `okButtonProps` and `cancelButtonProps` prop to allow setting custom props on buttons.",
           "descriptionZh": "🌟 `confirm` 方法的参数新增 `okButtonProps` 和 `cancelButtonProps`，用户设置对应按钮的属性。"
         },
         {
           "component": "Table",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 `column.title` accepts function now.",
           "descriptionZh": "🌟 现在可以把 `column.title` 设置为一个方法了。"
         },
         {
           "component": "Table",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 `onChange` adds a new parameter `extra` to allow you getting filtered data.",
           "descriptionZh": "🌟 `onChange` 属性新增第四个参数 `extra`，用于获取当前显示的筛选后的数据。"
         },
         {
           "component": "Table",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Improve the sort and filter UX, You can now sort by clicking on the entire header.",
           "descriptionZh": "🌟 优化了排序和筛选交互，现在整个列表头都可以点击排序了。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Alert adds `icon` prop to allow setting a custom icon. [Demo](https://ant.design/components/alert/#components-alert-demo-custom-icon)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 The following components add a `suffixIcon` prop, which is used to set the icon behind the input box. For details, please refer to the documentation."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add some new less variables. [f237eff](https://github.com/ant-design/ant-design/commit/f237effc2a35eb249273f6f2826092a2f9b9db45)"
         },
         {
@@ -21229,7 +21229,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 `Popconfirm` can detect whether `onVisibleChange` is triggered by Ok or Cancel buttons.",
           "descriptionZh": "🌟 `Popconfirm` 可以在 `onVisibleChange` 里判断是否触发自确定取消按钮。"
         },
@@ -21357,36 +21357,36 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Two new categories, **Edit Icons** and **Data Icons**, have been added."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add the `theme` attribute to set the theme style of the icon.",
           "descriptionZh": "🌟 新增 `theme` 属性，可以设置图标的主题风格。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `component` attribute, you can externally pass a component to customize the control rendering result.",
           "descriptionZh": "🌟 新增 `component` 属性，可以外部传入一个组件来自定义控制渲染结果。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 The `twoToneColor` property is added to control the theme color of the two-color icon.",
           "descriptionZh": "🌟 新增 `twoToneColor` 属性，可以控制双色图标的主题色。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added static methods `Icon.getTowToneColor()` and `Icon.setTwoToneColor(...)` to globally get and set the theme color of all two-color icons.",
           "descriptionZh": "🌟 新增静态方法 `Icon.getTowToneColor()` 和 `Icon.setTwoToneColor(...)`，可以全局性的获取和设置所有双色图标的主题色。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 The new static method `Icon.createFromIconfontCN({...})` is added to make it easier to use icons hosted on [`iconfont.cn`](http://iconfont.cn/). For more usage, please refer to [Ant Design Pro - Introduction to Business Icons](https://pro.ant.design/docs/biz-icon).",
           "descriptionZh": "🌟 新增静态方法 `Icon.createFromIconfontCN({...})`，可以更加方便地使用 [`iconfont.cn`](http://iconfont.cn/) 上托管的图标。更多用法请参阅 [Ant Design Pro - 业务图标](https://pro.ant.design/docs/biz-icon-cn) 的介绍。"
         },
@@ -21407,42 +21407,42 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added Modal.open for optional icon dialog.",
           "descriptionZh": "🌟 新增 Modal.open 方法，用于可自定义图标的快捷对话框。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Modal.info adds the configuration of `getContainer`.",
           "descriptionZh": "🌟 Modal.info 增加 `getContainer` 的配置。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Improve RangePicker footer UI by merging them."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 The Anchor component adds `onClick` property.",
           "descriptionZh": "🌟 Anchor 组件增加 `onClick` 属性。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 The Tab component adds the `renderTabBar` property.",
           "descriptionZh": "🌟 Tab 组件增加 `renderTabBar` 属性。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 The Input component adds the `select` method.",
           "descriptionZh": "🌟 Input 组件增加 `select` 方法。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Steps adds the `initial` attribute.",
           "descriptionZh": "🌟 Steps 增加 `initial` 属性。"
         },
@@ -21737,13 +21737,13 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Timeline support `mode=\"left|right|alternate\"` now.",
           "descriptionZh": "🌟 Timeline 现在支持左/右/交替三种布局形式。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Button added `block` prop which allow to fit parent container.",
           "descriptionZh": "🌟 Button 增加 `block` 属性用于撑满父容器宽度。"
         },
@@ -21766,7 +21766,7 @@
         },
         {
           "component": "Table",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `rowSelection.columnTitle` to customize selection column title.",
           "descriptionZh": "🌟 新增 `rowSelection.columnTitle` 可以定制选择列的列标题。"
         },
@@ -21783,19 +21783,19 @@
         },
         {
           "component": "Avatar",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `onError` prop that is callback when image loading fail.",
           "descriptionZh": "🌟 新增 `onError` 属性，作为图片加载失败时的回调。"
         },
         {
           "component": "Avatar",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `size` prop for customize size of Avatar.",
           "descriptionZh": "🌟 新增 `size` 属性，方便自定义头像大小。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Card added `headStyle` prop.",
           "descriptionZh": "🌟 Card 新增 `headStyle` 属性用于定制标题样式。"
         },
@@ -21836,19 +21836,19 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Calendar added `onChange` prop.",
           "descriptionZh": "🌟 Calendar 新增了 `onChange` 作为日期改变的回调。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Popconfirm added `icon` prop.",
           "descriptionZh": "🌟 Popconfirm 新增 `icon` 支持自定义图标。"
         },
         {
           "component": "Modal",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `centered` prop to set vertical center position of modal.",
           "descriptionZh": "🌟 新增 `centered` 属性用于设置对话框垂直居中。"
         },
@@ -21866,13 +21866,13 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Progress added `strokeLinecap` to customize shape of edge.",
           "descriptionZh": "🌟 Progress 新增 `strokeLinecap` 属性用于调整边缘形状。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Drawer added `className` and deprecated `wrapClassName`.",
           "descriptionZh": "🌟 Drawer 新增 `className` 并废弃 `wrapClassName`。"
         }
@@ -22048,39 +22048,39 @@
       "changes": [
         {
           "component": "drawer",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add drawer component : [Drawer](https://ant.design/components/drawer-cn/).",
           "descriptionZh": "🔥 增加抽屉组件 : [`Drawer`](https://ant.design/components/drawer-cn/)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `Tree.DirectoryTree` component as the built-in directory tree.",
           "descriptionZh": "🔥 新增 `Tree.DirectoryTree` 组件，作为内置的目录树。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `autoClearSearchValue` prop to clear the value of search input when multiple select is selected or deselected. [10996](https://github.com/ant-design/ant-design/issues/10996)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `searchValue` prop to set the value of search input. [6ff7dd8](https://github.com/ant-design/ant-design/commit/6ff7dd8fb953f079ee51ee638aaf4d832d0e10bf#diff-1e8e47abbdbe6e12d009aa61619ab22f)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `maxTagCount` prop to set the max count of visible tags. [fb96c9d](https://github.com/ant-design/ant-design/commit/fb96c9db351e44a202f64f780470c6319a8a9626)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `maxTagPlaceholder` prop to set the content when the tag is hidden. [fb96c9d](https://github.com/ant-design/ant-design/commit/fb96c9db351e44a202f64f780470c6319a8a9626)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Search input now supports case sensitive search.",
           "descriptionZh": "🌟 搜索框支持大小写敏感。"
         },
@@ -22091,39 +22091,39 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `directory` prop to support folder uploading.",
           "descriptionZh": "🌟 新增 `directory` 属性，支持上传一个文件夹。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 `action` prop supports to be the a function which returns a Promise object. [fd96967](https://github.com/ant-design/ant-design/commit/fd96967c872600b79bb608e9ddf9f8c38814a704)"
         },
         {
           "component": "Dropdown",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Provide default margin for icon in the menu item. [8e60a59](https://github.com/ant-design/ant-design/commit/8e60a591fd24f644de4f67d69c2210e9270be9cc)"
         },
         {
           "component": "Dropdown",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Be able to adjust the menu position for the trigger mode of `contextMenu` automatically. [16e4260](https://github.com/ant-design/ant-design/commit/16e42601d6772fc0830ee237a1e751a38a118676)"
         },
         {
           "component": "Dropdown",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `expanded` as the fourth param of `expandedRowRender` prop to get the expanded state of current row.",
           "descriptionZh": "🌟 新增 `expanded` 作为 `expandedRowRender` 属性函数的第四个参数，用于获取当前行是否展开。"
         },
         {
           "component": "Dropdown",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add the ability to override the filter menu without the fully controlled component. [59cc3a8](https://github.com/ant-design/ant-design/commit/59cc3a8b6c643f7206feedf2dc2c7154296ba3e3)"
         },
         {
           "component": "Dropdown",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 `filterIcon` prop supports to be a render function which returns ReactNode. [1af4392](https://github.com/ant-design/ant-design/commit/1af4392ae9fbdaa6fcfbf2f0de5413100ef4a84a)"
         },
         {
@@ -22134,69 +22134,69 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Allow to pass `data-*`, `aria-*` and `role-*` props to the inner for Alert. [f0b684d](https://github.com/ant-design/ant-design/commit/f0b684de6a7c422f0de56e1ef72aeb35ab25a858)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `alt` prop for Avatar to set the text when the image is unable to display.",
           "descriptionZh": "🌟 Avatar 组件新增 `alt` 属性，用于设置图像无法显示时的替代文本。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Allow to pass `data-*`, `aria-*` and `role-*` props to the inner Input for DatePicker. [e63f9d4](https://github.com/ant-design/ant-design/commit/e63f9d4beb440de92c0b0ce8e6e83f7e24fef792)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `event` object as the second param of `onSearch` prop for Input.Search.",
           "descriptionZh": "🌟 Input.Search 组件新增 `event` 事件对象作为 `onSearch` 属性函数的第二个参数。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `onBreakPoint` prop for Layout.Sider to be the callback function when breakpoint is triggered.",
           "descriptionZh": "🌟 Layout.Sider 组件新增 `onBreakPoint` 属性，用作响应式布局的断点触发时的回调函数。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `okButtonProps` prop to set the props of ok button and add `cancelButtonProps` prop to set the props of cancel button for Modal.",
           "descriptionZh": "🌟 Modal 组件新增 `okButtonProps` 和 `cancelButtonProps` 属性，分别用于设置 `取消` 按钮和 `确定` 按钮的属性。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `strokeColor` prop to set the color of progress bar for Progress.",
           "descriptionZh": "🌟 Progress 组件新增 `strokeColor` 属性，用于设置进度条的颜色。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `buttonStyle` prop whose optional value is `outline` or `solid` to set the Radio.Group style. [60e3cfa](https://github.com/ant-design/ant-design/commit/60e3cfa37ac0dae3a895e74c1fe5351c54536a07#diff-c2ee8b5a368a121e9d2cc2661212045d)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `setDefaultIndicator` static function to set global indicator for Spin.",
           "descriptionZh": "🌟 Spin 组件新增 `setDefaultIndicator` 静态方法，用于设置全局的加载指示符。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `visible` prop to set the visibility for `Tag`. [4ac0277](https://github.com/ant-design/ant-design/commit/4ac027781372dda08a5458bc73836fbc14dfe51f)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `loadedKeys` prop to set the loaded nodes, which usually works with loadData prop.",
           "descriptionZh": "🌟 新增 `loadedKeys` 属性，用于设置已经加载的节点，需要配合 `loadData` 使用。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `onLoad` prop to be the callback function when all the nodes are loaded. [c488aca](https://github.com/ant-design/ant-design/commit/c488aca05e11d942d77c1b6bff45d12bbb1a2bd6)"
         },
         {
@@ -22324,13 +22324,13 @@
         },
         {
           "component": "TypeScript",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `Tree` prop `className` definition.",
           "descriptionZh": "🌟 给 `Tree` 组件添加 `className` 的定义。"
         },
         {
           "component": "TypeScript",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `Tree` prop `selectable` definition. [3fb478e](https://github.com/ant-design/ant-design/commit/3fb478e743f3bad23dc300f501df11e5423468ba)"
         }
       ]
@@ -22383,18 +22383,18 @@
         },
         {
           "component": "TypeScript",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added Form arguments definitions of `validateMessages` and `onFieldsChange`."
         },
         {
           "component": "TypeScript",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Improved Button prop definitions.",
           "descriptionZh": "🌟 优化 Button 的属性定义。"
         },
         {
           "component": "TypeScript",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `backfill` prop for AutoComplete.",
           "descriptionZh": "🌟 补充 AutoComplete 的 `backfill` 属性定义。"
         }
@@ -22476,36 +22476,36 @@
       "changes": [
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 `Form`'s error message now can be customized with ReactNode.",
           "descriptionZh": "🌟 `Form` 表单错误信息展示支持传入 ReactNode。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 `List` support customized configuration for position of pagination.",
           "descriptionZh": "🌟 `List` 组件支持指定分页器的位置。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 `Layout.Sider` now can be configured with `light` or `dark` theme.",
           "descriptionZh": "🌟 `Layout.Sider` 支持 dark/light 主题定制。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Ant Design official site now supports offline mode.",
           "descriptionZh": "🌟 支持 Ant Design 站点的离线模式。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 `Transfer` adding `style` and `operationStyle` props for further customization."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 `Message` adds a promised interface to handle callback.",
           "descriptionZh": "🌟 `Message` 增加 promise 化的回调接口。"
         },
@@ -22558,7 +22558,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 When `Search` not define `enterButton`, click search icon will trigger `onSearch`. [36ffe7e1](https://github.com/ant-design/ant-design/commit/36ffe7e1dc9d9473c8c68168ab79b7a03a604702)"
         }
       ]
@@ -22652,7 +22652,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Allow to use any CSS units for `Layout` width.",
           "descriptionZh": "🌟 设置 `Layout` 宽度时，允许使用任何的 CSS 单位。"
         }
@@ -22722,42 +22722,42 @@
       "changes": [
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `title` prop to `Badge` that shows when hovering it. [74d81c2](https://github.com/ant-design/ant-design/commit/74d81c2d078a3c84b3e44cbfbdd99b8f479ea71d)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `successPercent` as `Progress[format]` argument.",
           "descriptionZh": "🌟 添加 `successPercent` 为 `Progress[format]` 的参数。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Update `rc-notification` to 3.1.0 so that `Notification` support set `maxCount`.",
           "descriptionZh": "🌟 更新 `rc-notification` 到 3.1.0 来支持组件 `Notification` 的 `maxCount` 属性。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Update `rc-cascader` to 1.13.0 so that `Cascader` support set `filedNames`.",
           "descriptionZh": "🌟 更新 `rc-cascader` 到 1.13.0 来支持组件 `Cascader` 的 `filedNames` 属性。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add ability to update `Notification` props by key.",
           "descriptionZh": "🌟 组件 `Notification` 支持通过 key 更新通知属性。"
         },
         {
           "component": "pagination",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 `List` support pagination by default.",
           "descriptionZh": "🌟 组件 `List` 支持内置的翻页功能。"
         },
         {
           "component": "Table",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Column `sorter` function is passed `sortOrder` as param.",
           "descriptionZh": "🌟 新增 `sortOrder` 参数传递给列配置中的 `sorter` 方法。"
         },
@@ -22775,19 +22775,19 @@
         },
         {
           "component": "Table",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Better aria-\\* attributes support.",
           "descriptionZh": "🌟 更好的 aria-\\* 属性支持。"
         },
         {
           "component": "Table",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Improve Menu performance by avoiding unnecessary updates.",
           "descriptionZh": "🌟 一些内部优化提升组件性能。"
         },
         {
           "component": "Table",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support passing props through to MenuItem list item.",
           "descriptionZh": "🌟 支持将属性传递到菜单项中。"
         },
@@ -22799,13 +22799,13 @@
         },
         {
           "component": "Collapse",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support custom `Collapse` styles with less.",
           "descriptionZh": "🌟 支持通过 less 定义组件 `Collapse` 的样式。"
         },
         {
           "component": "Collapse",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Update `rc-collapse` to 1.9.0 to add `Collapse` keyboard support.",
           "descriptionZh": "🌟 更新 `rc-collapse` 到 1.9.0 优化键盘支持。"
         },
@@ -23083,32 +23083,32 @@
         },
         {
           "component": "Tree",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `defaultExpandParent` for expanding parent at first render."
         },
         {
           "component": "Tree",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `disabled` for disabling the whole tree."
         },
         {
           "component": "Tree",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `TreeNode[icon]` to allow setting custom node icon."
         },
         {
           "component": "Tree",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Improved the check logic for disabled TreeNode."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Anchor added `getContainer` for setting the container of scroll content."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Table added a new less variable `@table-expanded-row-bg`.",
           "descriptionZh": "🌟 Table 新增 less 变量 `@table-expanded-row-bg`。"
         },
@@ -23144,7 +23144,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added new locale Slovenian."
         }
       ]
@@ -23242,23 +23242,23 @@
       "changes": [
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `afterClose` prop for `Alert` to achieve smooth unmount.",
           "descriptionZh": "🌟 `Alert` 组件新增 `afterClose` 属性，用于实现更流畅的关闭效果。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `validRange` prop for `Calendar` to set the date range. [71f65a0](https://github.com/ant-design/ant-design/commit/71f65a0be8e72a67f334c57e79ae3ff5fb640630)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `defaultActiveTabKey` prop for `Card` to initial TabPane's active key. [30fe88d](https://github.com/ant-design/ant-design/commit/30fe88d4bdcec765bf92ca32a755d9646b36978e)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `dropdownClassName` prop to set the className of popup calendar.",
           "descriptionZh": "🌟 新增 `dropdownClassName` 属性，用于设置弹出日历的 className。"
         },
@@ -23276,37 +23276,37 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `orientation` prop for `Divider` to set the alignment of text in divider.",
           "descriptionZh": "🌟 `Divider` 组件新增 `orientation` 属性，用于设置分割线内文本的对齐方式。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `keyboard` prop for `Modal` to set whether Modal could be closed by `Esc` key.",
           "descriptionZh": "🌟 `Modal` 组件新增 `keyboard` 属性，用于设置按下 `Esc` 键是否可以关闭 `Modal`。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Improve the TypeScript definition of `event` param in `onChange` prop for `Radio` and `Checkbox`.",
           "descriptionZh": "🌟 优化 `Radio` 和 `Checkbox` 组件 `onChange` 属性中的事件参数的 `TypeScript` 类型定义的问题。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `position` prop in `pagination` prop to set the position of pagination.",
           "descriptionZh": "🌟 新增 `pagination` 属性的配置项 `position`，用于设置分页的显示位置。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add event param of `onSelect` prop in `rowSelection` prop.",
           "descriptionZh": "🌟 新增 `rowSelection` 属性的配置项 `onSelect` 回调函数的事件参数。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `columnWidth` prop in `rowSelection` prop to set the column width of selection.",
           "descriptionZh": "🌟 新增 `rowSelection` 属性的配置项 `columnWidth`，用于设置选择框的列宽。"
         },
@@ -23317,23 +23317,23 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `pendingDot` prop for `Timeline` to set icon of ghost node.",
           "descriptionZh": "🌟 `Timeline` 组件新增 `pendingDot` 属性，用于设置幽灵节点的图标。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `inputReadOnly` prop for `TimePicker` to set if it's read only. [4a69446](https://github.com/ant-design/ant-design/commit/4a69446be155c1c176b18cb2c31459f999aa5d5e)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `dropdownClassName` prop for `TreeSelect`. [69b154f](https://github.com/ant-design/ant-design/commit/69b154f9a9cfa5f2d89a82b6ed730d4d8793de73) [56e4ce0](https://github.com/ant-design/ant-design/commit/56e4ce099d950601538d72243563021e8083776b)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Improve the preview for `Upload` when uploading the file of non-image format.",
           "descriptionZh": "🌟 优化 `Upload` 组件在上传非图片格式文件时的预览效果。"
         },
@@ -23410,13 +23410,13 @@
       "changes": [
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add font-family variable for `Pagination`.",
           "descriptionZh": "🌟 添加 `Pagination` 字体变量。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add font-weight variable for `Badge`.",
           "descriptionZh": "🌟 添加 `Badge` 字重变量。"
         },
@@ -23458,12 +23458,12 @@
       "changes": [
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add icons of some famous products. [c04377e5](https://github.com/ant-design/ant-design/commit/c04377e5413d344b37c34ceac6fee456933fa516)"
         },
         {
           "component": "Mention",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 `multiLines` mode will support autosize."
         },
         {
@@ -23492,7 +23492,7 @@
         },
         {
           "component": "Table",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Improve typescript definition of `column.dataIndex`.",
           "descriptionZh": "🌟 优化了 `column.dataIndex` 的 TypeScript 定义。"
         },
@@ -23557,42 +23557,42 @@
       "changes": [
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add new `tabBarGutter` prop to Tab to allow setting gutter between tabs.",
           "descriptionZh": "🌟 Tab 新增 `tabBarGutter` 属性，用于设置 tabs 之间的间隙。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add new `hasSider` prop to Layout to avoid render error when server rendering.",
           "descriptionZh": "🌟 Layout 新增 `hasSider` 属性，用于避免服务端渲染时显示问题。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add new `successPercent` to Progress to allow showing two phases. [Demo](https://ant.design/components/progress/#components-progress-demo-segment)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add new `iconType` prop to Alert to allow setting icon type. [#8811](https://github.com/ant-design/ant-design/pull/8811) [@minwe](https://github.com/ant-design/ant-design/pull/8811)",
           "descriptionZh": "🌟 Alert 新增 `iconType` 属性，用于显示自定义图标。[#8811](https://github.com/ant-design/ant-design/pull/8811) [@minwe](https://github.com/ant-design/ant-design/pull/8811)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `id` prop to DatePicker.",
           "descriptionZh": "🌟 DatePicker 新增 `id` 属性。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add new `forceRender` prop to Collapse to allow rendering hide panel. [#9192](https://github.com/ant-design/ant-design/pull/9192) [#Pyroboomka](https://github.com/ant-design/ant-design/pull/9192) [@paulcmason](https://github.com/react-component/collapse/pull/82)",
           "descriptionZh": "🌟 Collapse 新增 `forceRender` 属性，用于渲染隐藏的内容。[#9192](https://github.com/ant-design/ant-design/pull/9192) [#Pyroboomka](https://github.com/ant-design/ant-design/pull/9192) [@paulcmason](https://github.com/react-component/collapse/pull/82)"
         },
         {
           "component": "RangePicker",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Improve `ranges` prop to allow passing function to it.",
           "descriptionZh": "🌟 改进 `ranges` 属性，使其支持方法。"
         },
@@ -23616,7 +23616,7 @@
         },
         {
           "component": "Select",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Improve `onChange`, `onDeselect`, they will receive selected `Option` as second parameter."
         },
         {
@@ -23632,7 +23632,7 @@
         },
         {
           "component": "Table",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Improve Table's `rowSelection[getCheckboxProps]` prop, now the all the properties returned by `getCheckboxProps` will be passed to checkbox. [#9054](https://github.com/ant-design/ant-design/pull/9054) [@mgrdevport](https://github.com/ant-design/ant-design/pull/9054)",
           "descriptionZh": "🌟 改进 Table 的 `rowSelection[getCheckboxProps]` 属性，现在可以传任意属性给 checkbox 了。[#9054](https://github.com/ant-design/ant-design/pull/9054) [@mgrdevport](https://github.com/ant-design/ant-design/pull/9054)"
         },
@@ -23667,7 +23667,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add new Kurdish locale."
         }
       ]
@@ -23736,12 +23736,12 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Optimize Avatar default background color. [commit/275946](https://github.com/ant-design/ant-design/commit/275946090823ab8da90f1871976c671b2c7ac851)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add the less variable for Slider and Menu. [pull/9065](https://github.com/ant-design/ant-design/pull/9065) [pull/9115](https://github.com/ant-design/ant-design/pull/9115)"
         }
       ]
@@ -23798,12 +23798,12 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add some new less variables."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add aliyun icon."
         }
       ]
@@ -23871,12 +23871,12 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add some new less variables [b9b5aba](https://github.com/ant-design/ant-design/commit/b9b5abab3364bf752e9644415088b142a153e385) [5931b20](https://github.com/ant-design/ant-design/commit/5931b201da58e993227a04128045e627f2b65c46) [c9d7397](https://github.com/ant-design/ant-design/commit/c9d73978dd2694f9d2bd0111f82a20d237f83621)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Optimize Chinese quotes displaying."
         }
       ]
@@ -23943,7 +23943,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Optimize the font family of Chinese quote. [c6fcc31](https://github.com/ant-design/ant-design/commit/c6fcc3121758dfe6ac5b50c1b55790eb42b805c5)"
         }
       ]
@@ -23984,43 +23984,43 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add onKeyUp TypeScript definition to Input component.",
           "descriptionZh": "🌟 为 Input 添加 onKeyUp。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `showArrow` for disabling arrow icon in collapse panel.",
           "descriptionZh": "🌟 折叠面板 Collapse 添加 `showArrow` 来支持隐藏箭头。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Rate add `allowClear` for reset when click again.",
           "descriptionZh": "🌟 评分 Rate 组件添加 `allowClear`，支持再次点击后重置。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add responsive for BackTop.",
           "descriptionZh": "🌟 优化 BackTop 组件的响应式效果。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `destroyOnClose` to Modal component to support unmount child components on onClose.",
           "descriptionZh": "🌟 Modal 组件添加 `destroyOnClose` 支持关闭时销毁 Modal 里的子元素。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Pagination add `hideOnSinglePage` for support hide it when only one page.",
           "descriptionZh": "🌟 组件 Pagination 添加 `hideOnSinglePage` 支持当只有一页时隐藏组件。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support customize spin for List component."
         },
         {
@@ -24076,13 +24076,13 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Optimize notification display in small screen.",
           "descriptionZh": "🌟 优化 notification 在小屏幕下的显示效果。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Optimize Pagination design and fix some issues of alignment and margin."
         },
         {
@@ -24194,170 +24194,170 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Tabs added new size `size=\"large\"`."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Row's `gutter` now support responsive setting, you can write `gutter={{ sm: 16, lg: 32 }}`."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Spin added new `indicator` prop to allow setting custom indicator. [#7977](https://github.com/ant-design/ant-design/pull/7977) [@kossel](https://github.com/ant-design/ant-design/pull/7977)",
           "descriptionZh": "🌟 Spin 新增 `indicator` 属性，用于设置自定义的加载指示符。[#7977](https://github.com/ant-design/ant-design/pull/7977) [@kossel](https://github.com/ant-design/ant-design/pull/7977)"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Input.Search added new `enterButton` prop to allow setting custom search button.",
           "descriptionZh": "🌟 Input.Search 新增 `enterButton` 用于设置自定义的搜索图标。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Mention added new `placement` prop to allow setting the popup direction."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Carousel added new `next()`, `prev()`, `goTo(slideNumber)` methods to allow controlling slides programmatically."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Button added link support, Button with `href` prop will render to `<a>`.",
           "descriptionZh": "🌟 Button 新增链接支持，当提供 `href` 时会自动渲染为 `<a>`。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Steps was refactored, first rendering won't flash.",
           "descriptionZh": "🌟 Steps 进行了重构，首次渲染的时候不会再闪烁。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Switch added new `loading` prop to show a loading status."
         },
         {
           "component": "Menu",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 We refactored it with [rc-trigger](https://github.com/react-component/trigger) for delay popup and auto overflow in viewport."
         },
         {
           "component": "Menu",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added new `subMenuOpenDelay` and `subMenuCloseDelay` props to allow setting delay time for submenu toggling."
         },
         {
           "component": "Menu",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added new `forceSubMenuRender` prop to render submenu even if it's collapsed.",
           "descriptionZh": "🌟 新增 `forceSubMenuRender`，用于强制渲染子菜单。"
         },
         {
           "component": "Form",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added animations for validation message showing."
         },
         {
           "component": "Form",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added field conditional rendering support. [#react-component/117](https://github.com/react-component/form/issues/117)"
         },
         {
           "component": "Message",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Allow `duration` optional.",
           "descriptionZh": "🌟 `duration` 允许可选"
         },
         {
           "component": "Badge",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added new `offset` prop to allow setting the offset of status point."
         },
         {
           "component": "Badge",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 `status` can use with `children` now.",
           "descriptionZh": "🌟 `status` 允许与 `children` 同时使用。"
         },
         {
           "component": "Card",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added new `inner` type. [Demo](https://ant.design/components/card/#components-card-demo-inner)."
         },
         {
           "component": "Card",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `cover`, `actions` and a new `Meta` component. [Demo](https://ant.design/components/card/#components-card-demo-meta)."
         },
         {
           "component": "DatePicker",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `mode` and `onPanelChange`, to allow controlling the panel mode. [Demo](https://ant.design/components/date-picker/#components-date-picker-demo-mode)."
         },
         {
           "component": "DatePicker",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `WeekPicker` component. [Demo](https://ant.design/components/date-picker/#components-date-picker-demo-basic)"
         },
         {
           "component": "DatePicker",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added new `dateRender` prop to allow customizing date cell."
         },
         {
           "component": "TimePicker",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added new `hourStep`, `minuteStep`, `secondStep` props to allow customizing time steps. [Demo](https://ant.design/components/time-picker/#components-time-picker-demo-interval-options)"
         },
         {
           "component": "TimePicker",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added new `focusOnOpen` prop to focus input after panel is open."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added new `components` prop to allow overriding default table elements."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added new `onRow` prop to allow passing custom props to table body row."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added new `onHeaderRow` props to allow passing custom props to table header row."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `column[onCell]` to allow passing custom props to table body cell."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `column[onHeaderCell]` to allow passing custom props to table header cell."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `column[align]` to allow setting how text aligns."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `column[defaultSortOrder]` to allow setting default sort order.",
           "descriptionZh": "🌟 新增 `column[defaultSortOrder]`，用于设置列的默认排序。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `rowSelection[fixed]` to allow fixing the selection column."
         },
         {
@@ -24372,22 +24372,22 @@
         },
         {
           "component": "Select",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Option's value can be a number in single or multiple mode."
         },
         {
           "component": "Select",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added new `maxTagCount` and `maxTagPlaceholder` props."
         },
         {
           "component": "Select",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added new `showAction` prop to allow setting the trigger action for popup."
         },
         {
           "component": "Select",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added new `onMouseEnter` and `onMouseLeave` callback."
         },
         {

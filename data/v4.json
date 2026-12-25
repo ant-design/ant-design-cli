@@ -29746,7 +29746,7 @@
         },
         {
           "component": "TypeScript",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Upload `UploadProps` support generic typing.",
           "descriptionZh": "🌟 Upload `UploadProps` 支持泛型定义。"
         },
@@ -29758,13 +29758,13 @@
         },
         {
           "component": "TypeScript",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Export Form `Store` interface.",
           "descriptionZh": "🌟 暴露 Form `Store` 接口。"
         },
         {
           "component": "TypeScript",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Improve enum types for Input, Tag, Badge.",
           "descriptionZh": "🌟 优化 Input、Tag、Badge 组件的枚举类型属性定义。"
         },
@@ -30862,7 +30862,7 @@
         },
         {
           "component": "TypeScript",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Improve Form.Item `renderProps` definite.",
           "descriptionZh": "🌟 增强 Form.Item `renderProps` 定义。"
         }
@@ -31029,7 +31029,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Timeline.Item support `label`.",
           "descriptionZh": "🌟 Timeline.Item 支持 `label`。"
         },
@@ -31082,7 +31082,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 new less variable `@popover-customize-border-color`, `@list-customize-card-bg`, `@table-expand-icon-bg`, `@steps-background`, `@pagination-item-input-bg` for theme customization."
         }
       ]
@@ -31093,7 +31093,7 @@
       "changes": [
         {
           "component": "Form",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 support `scrollToFirstError` to simplify submit scroll logic.",
           "descriptionZh": "🌟 支持 `scrollToFirstError` 属性以简化提交表单滚动到错误字段的编码量。"
         },
@@ -31117,7 +31117,7 @@
         },
         {
           "component": "Upload",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Upload added `removeIcon` and `downloadIcon` properties.",
           "descriptionZh": "🌟 Upload 组件 `showUploadList` 新增 `removeIcon` 和 `downloadIcon` 属性。"
         },
@@ -31183,7 +31183,7 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Select added `tagRender` for customized tag rendering.",
           "descriptionZh": "🌟 Select 增加 `tagRender` 支持自定义 tag 内容。"
         },
@@ -31338,37 +31338,37 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `style` field for `options` prop of Checkbox.Group and Radio.Group.",
           "descriptionZh": "🌟 Checkbox.Group 和 Radio.Group 的 `options` 属性中新增 `style` 字段，用于设置可选项的样式。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `validateFirst` prop for Form.Item.",
           "descriptionZh": "🌟 Form.Item 新增 `validateFirst` 属性，用于设置当某一规则校验不通过时，是否停止剩下规则的校验。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `useModal` hook for Modal to support `context` access.",
           "descriptionZh": "🌟 Modal 新增 `useModal` hook，以支持 `context` 访问。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `useNotification` hook for Notification to support `context` access.",
           "descriptionZh": "🌟 Notification 新增 `useNotification` hook，以支持 `context` 访问。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `bordered` prop for Select、TreeSelect、DatePicker、TimePicker and Cascader.",
           "descriptionZh": "🌟 Select、TreeSelect、DatePicker、TimePicker 和 Cascader 新增 `bordered` 属性，用于设置组件是否有边框。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Add `selectAllLabels` prop for Transfer.",
           "descriptionZh": "🌟 Transfer 新增 `selectAllLabels` 属性，用于自定义头部选择框的文案。"
         },
@@ -31746,13 +31746,13 @@
       "changes": [
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Drawer Added `footer` and `footerStyle` properties.",
           "descriptionZh": "🌟 Drawer 增加 `footer` 及 `footerStyle` 属性。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Switch Added `@switch-min-width` and `@switch-sm-min-width` less variables.",
           "descriptionZh": "🌟 Switch 增加 `@switch-min-width` 和 `@switch-sm-min-width` less 变量。"
         },
@@ -31941,7 +31941,7 @@
       "changes": [
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 antd package size optimization, js gzipped dropped from 532.75KB to 289.89 KB.",
           "descriptionZh": "🌟 antd 打包尺寸优化，js gzipped 从 532.75KB 下降到 289.89 KB。"
         },
@@ -31953,120 +31953,120 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 ConfigProvider supports `direction` internationalization setting `rtl`.",
           "descriptionZh": "🌟 ConfigProvider 支持 `direction` 国际化设置 `rtl`。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 New Form component.",
           "descriptionZh": "🌟 全新 Form 组件。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Form comes with data binding function."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Field changes only affect the rendering of related field components and not the entire Form."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `initialValues` to replace the original field initialization."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `validateMessages` to support modify validation templates."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `onFinish` and `onFinishFailed` to complete the overall component verification logic."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `onFieldsChange` and `onValuesChange` for triggering controlled state."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Provide hook support for `useForm`."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Form.Item adds `name` property for data binding."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Form.Item `validateTrigger` will only perform validation trigger and will not collect field values ​​at the same time."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Form.Item adds `rules` property for data validation."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Form.Item adds `shouldUpdate` property to support render props."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Form.Item adds `dependencies` property to simplify related field update logic."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Form.Item adds `noStyle` property and adds unstyled data binding."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added Form.List component to simplify adding, deleting, modifying and checking operations."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added Form.Provider component to support multi-form linkage."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 New Table component.",
           "descriptionZh": "🌟 全新 Table 组件。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `summary` support for summary lines."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Now `fixedColumn`,`expandable`, and `scroll` can be mixed."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support multi-column sort."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support custom `body` and add virtual scrolling example."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Expansion-related props moved into the `expandable` attribute and add `rowExpandable` prop."
         },
         {
@@ -32081,164 +32081,164 @@
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 New DatePicker, TimePicker and Calendar components.",
           "descriptionZh": "🌟 全新 DatePicker、 TimePicker 与 Calendar 组件。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support custom date library."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `picker` support for setting selectors (no longer need to simulate selectors via controlled `mode`)."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Full range selector support: time, date, week, month, year."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Range selector can now select start and end times individually."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 The range selector can be set to `disabled` separately for the start and end time."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 The range selector allows empty start and end times."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Optimized manual input and keyboard interaction support."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added `inputReadOnly` to disable manual input."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Remove Icon and use `@ ant-design / icons` instead.",
           "descriptionZh": "🌟 移除 Icon，使用 `@ant-design/icons` 代替。"
         },
         {
           "component": "Skeleton",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support Skeleton.Avatar placeholder component.",
           "descriptionZh": "🌟 支持 Skeleton.Avatar 占位组件。"
         },
         {
           "component": "Skeleton",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support Skeleton.Button placeholder component.",
           "descriptionZh": "🌟 支持 Skeleton.Button 占位组件。"
         },
         {
           "component": "Skeleton",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Support Skeleton.Input placeholder component.",
           "descriptionZh": "🌟 支持 Skeleton.Input 占位组件。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Tree supports virtual scrolling.",
           "descriptionZh": "🌟 Tree 支持虚拟滚动。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Tree Enhanced accessibility support and keyboard interaction.",
           "descriptionZh": "🌟 Tree 增强无障碍支持以及键盘交互。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Select uses virtual scrolling and enhanced accessibility support and keyboard interaction.",
           "descriptionZh": "🌟 Select 使用虚拟滚动并增强无障碍支持以及键盘交互。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Uncontrolled mode when `value` is `undefined` now."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 multiple Select won't rerender if `value` is mutable."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 TreeSelect uses virtual scrolling and optimizes keyboard support.",
           "descriptionZh": "🌟 TreeSelect 使用虚拟滚动并优化键盘支持。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Uncontrolled mode when `value` is `undefined` now."
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Button adds `default` and `link` styles for `danger`.",
           "descriptionZh": "🌟 Button 添加 `danger` 的 `default` 和 `link` 样式。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Form and ConfigProvider support `size` setting to include component size.",
           "descriptionZh": "🌟 Form 与 ConfigProvider 支持 `size` 设置包含组件尺寸。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Typography adds `suffix` attribute.",
           "descriptionZh": "🌟 Typography 增加 `suffix` 属性。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Progress adds `steps` subcomponent.",
           "descriptionZh": "🌟 Progress 增加 `steps` 子组件。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 TextArea supports `onResize`.",
           "descriptionZh": "🌟 TextArea 支持 `onResize`。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Added Alert.ErrorBoundary to provide friendly error interception and prompting.",
           "descriptionZh": "🌟 新增 Alert.ErrorBoundary 用于提供友好的出错拦截和提示。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Upload supports iconRender to customize icons.",
           "descriptionZh": "🌟 Upload 支持 iconRender 以自定义 icon。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Tag component preset status color.",
           "descriptionZh": "🌟 Tag 组件预设状态颜色。"
         },
         {
           "component": "General",
-          "type": "other",
+          "type": "feature",
           "description": "🌟 Grid uses `flex` layout.",
           "descriptionZh": "🌟 Grid 使用 `flex` 布局。"
         },
