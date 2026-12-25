@@ -1,0 +1,22 @@
+src/commands/lint.ts
+  s_c9f61700d535bc::t_f8a57950a3a2e1 520,526,593,675
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "a81073b418b2fe213bdf60b3a35f6a687a5e2782",
+  "prompts": {},
+  "sessions": {
+    "s_c9f61700d535bc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2aafd-3df5-78c0-ab65-476676084013",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_f8a57950a3a2e1": 3
+  }
+}
