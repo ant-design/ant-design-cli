@@ -461,7 +461,7 @@ function execGit(cwd: string, args: string[]): string {
   }
 }
 
-function getGitTarget(targetPath: string, staged?: boolean): { repoRoot: string; pathspec: string } {
+function getGitTarget(targetPath: string, roots: Map<string, string>, staged?: boolean): { repoRoot: string; pathspec: string } {
   const absoluteTarget = resolve(targetPath);
   const stat = statSync(absoluteTarget, { throwIfNoEntry: false });
   if (!stat && !staged) {
@@ -484,7 +484,8 @@ function getGitTarget(targetPath: string, staged?: boolean): { repoRoot: string;
       }
     }
   }
-  const repoRoot = execGit(cwd, ['rev-parse', '--show-toplevel']).trim();
+  const repoRoot = roots.get(cwd) ?? execGit(cwd, ['rev-parse', '--show-toplevel']).trim();
+  roots.set(cwd, repoRoot);
   const pathspec = getPathspec(repoRoot, join(cwd, relative(directory, absoluteTarget)));
   if (!stat) {
     execGit(repoRoot, ['--literal-pathspecs', 'ls-files', '--error-unmatch', '--', pathspec]);
@@ -551,8 +552,9 @@ function resolveDiffBase(repoRoot: string, diff: boolean | string | undefined): 
   }
 }
 
-function collectGitFiles(repoRoot: string, pathspec: string, opts: LintCommandOptions): string[] {
-  const base = opts.staged ? '--cached' : resolveDiffBase(repoRoot, opts.diff);
+function collectGitFiles(repoRoot: string, pathspec: string, opts: LintCommandOptions, bases: Map<string, string>): string[] {
+  const base = bases.get(repoRoot) ?? (opts.staged ? '--cached' : resolveDiffBase(repoRoot, opts.diff));
+  bases.set(repoRoot, base);
   const args = ['--literal-pathspecs', 'diff', '--name-only', '-z', '--diff-filter=ACMR', base, '--', pathspec];
 
   return execGit(repoRoot, args)
@@ -956,12 +958,14 @@ export function registerLintCommand(program: Command): void {
           throw new Error('--diff and --staged cannot be used together');
         }
         const groups = new Map<string | undefined, Map<string, LintTarget>>();
+        const gitRoots = new Map<string, string>();
+        const diffBases = new Map<string, string>();
         for (const targetPath of targets.length ? targets : ['.']) {
-          const git = cmdOpts.staged || cmdOpts.diff ? getGitTarget(targetPath, cmdOpts.staged) : undefined;
+          const git = cmdOpts.staged || cmdOpts.diff ? getGitTarget(targetPath, gitRoots, cmdOpts.staged) : undefined;
           if (!git && !existsSync(resolve(targetPath))) {
             throw new Error(`Lint target not found: ${targetPath}`);
           }
-          const next = git ? collectGitFiles(git.repoRoot, git.pathspec, cmdOpts) : collectFiles(targetPath, { strict: true });
+          const next = git ? collectGitFiles(git.repoRoot, git.pathspec, cmdOpts, diffBases) : collectFiles(targetPath, { strict: true });
           const stagedRoot = cmdOpts.staged ? git?.repoRoot : undefined;
           const seen = groups.get(stagedRoot) ?? new Map<string, LintTarget>();
           groups.set(stagedRoot, seen);
