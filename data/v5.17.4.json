@@ -5226,7 +5226,8 @@
           "default": "-",
           "description": "Custom rendering function for date cells, >= 5.4.0 use `cellRender` instead.",
           "since": "< 5.4.0",
-          "descriptionZh": "自定义日期单元格的内容，5.4.0 起用 `cellRender` 代替"
+          "descriptionZh": "自定义日期单元格的内容，5.4.0 起用 `cellRender` 代替",
+          "deprecated": "5.4.0"
         },
         {
           "name": "cellRender",
@@ -6181,7 +6182,8 @@
             "default": "-",
             "description": "Custom rendering function for date cells, >= 5.4.0 use `cellRender` instead.",
             "since": "< 5.4.0",
-            "descriptionZh": "自定义日期单元格的内容，5.4.0 起用 `cellRender` 代替"
+            "descriptionZh": "自定义日期单元格的内容，5.4.0 起用 `cellRender` 代替",
+            "deprecated": "5.4.0"
           },
           {
             "name": "defaultPickerValue",

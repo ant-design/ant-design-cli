@@ -104,8 +104,15 @@ export function extractProps(antdDir: string, dirName: string, componentName: st
     if (trigger?.default === '`hover`') trigger.default = '`click`';
   }
 
-  // The week table added showWeek in 5.21.6 and dates it back to 5.14.0.
   if (componentName === 'DatePicker') {
+    // The docs mark dateRender with a version bound instead of strikethrough.
+    for (const props of [api.props, api.subComponentProps['DatePicker.RangePicker'] ?? []]) {
+      const dateRender = props.find(p => p.name === 'dateRender');
+      const since = props.find(p => p.name === 'cellRender')?.since;
+      if (since && dateRender?.since === `< ${since}`) dateRender.deprecated = since;
+    }
+
+    // The week table added showWeek in 5.21.6 and dates it back to 5.14.0.
     const week = Object.entries(api.subComponentProps).find(([owner]) => owner.endsWith('[picker=week]'))?.[1];
     const showWeek = api.props.find(p => p.name === 'showWeek');
     if (week && showWeek?.since === '5.14.0' && !week.some(p => p.name === 'showWeek')) {

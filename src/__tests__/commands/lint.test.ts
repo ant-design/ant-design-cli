@@ -66,6 +66,19 @@ describe('lint', () => {
     expect(issues[0].message).toContain('Avatar.Group `maxCount` is deprecated');
   });
 
+  it('warns on dateRender in both pickers starting with antd 5.4.0', async () => {
+    const code = `import { DatePicker as Picker } from 'antd';
+      export default <><Picker dateRender={render} /><Picker.RangePicker dateRender={render} /><Picker cellRender={render} /></>;`;
+    const lint = async (version: string) =>
+      JSON.parse(await lintFixture('date-render', code, ['--only', 'deprecated', '--format', 'json'], version)).issues;
+    expect(await lint('5.3.3')).toEqual([]);
+    expect(await lint('5.4.0-beta.1')).toEqual([]);
+    expect(await lint('5.4.0')).toMatchObject([
+      { message: expect.stringMatching(/^DatePicker `dateRender` is deprecated \(since 5\.4\.0\).*cellRender/) },
+      { message: expect.stringMatching(/^DatePicker\.RangePicker `dateRender` is deprecated \(since 5\.4\.0\).*cellRender/) },
+    ]);
+  });
+
   it('lint deprecated message includes replacement hint from description', async () => {
     const out = await lintFixture('card', `import { Card } from 'antd';\nconst App = () => <Card bordered={false}>x</Card>;\n`);
     expect(out).toMatch(/bordered.*deprecated/i);

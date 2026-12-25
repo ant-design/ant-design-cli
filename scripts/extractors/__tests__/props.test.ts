@@ -51,6 +51,22 @@ describe('API table cells', () => {
 });
 
 describe('extractProps', () => {
+  it('reads the dateRender deprecation from the cellRender version without strikethrough', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'antd-cli-picker-'));
+    tempDirs.push(root);
+    const dir = path.join(root, 'components', 'date-picker');
+    fs.mkdirSync(dir, { recursive: true });
+    const table = `| Property | Description | Type | Version |
+| --- | --- | --- | --- |
+| dateRender | Use \`cellRender\` instead | Function | < 5.4.0 |
+| cellRender | Render a cell | Function | 5.4.0 |`;
+    fs.writeFileSync(path.join(dir, 'index.en-US.md'), `## API\n\n${table}\n\n### RangePicker\n\n${table}`);
+    const api = extractProps(root, 'date-picker', 'DatePicker');
+    for (const props of [api.props, api.subComponentProps['DatePicker.RangePicker']]) {
+      expect(props.find(p => p.name === 'dateRender')?.deprecated).toBe('5.4.0');
+    }
+  });
+
   it('follows legacy Tooltip API links without inheriting Tooltip-only rows', () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'antd-cli-common-'));
     tempDirs.push(root);
