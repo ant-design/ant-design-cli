@@ -601,12 +601,17 @@ JSON output:
 }
 ```
 
-#### `antd lint [file/dir]`
+#### `antd lint [targets...]`
 
 Check antd usage against best practices. Uses AST-based analysis (powered by `oxc-parser`) on source files for precise detection. It uses the same JSX-in-`.js` fallback as `antd usage`; files that remain invalid in JSX mode are still reported in `skippedFiles` as parse errors.
 
+Pass any combination of files and directories, or omit targets to scan the current directory. Overlapping disk targets scan each real file once and report the first path encountered. A missing target or unreadable directory fails the entire command with `INVALID_ARGUMENT` on stderr. Individual unreadable files appear in `skippedFiles`.
+
+For `--diff` and `--staged`, directory symlinks resolve to the physical repository path. Git treats filenames with brackets (such as `[id].tsx`), non-ASCII characters or embedded newlines literally and preserves the final filename when the file is a symlink.
+
 ```bash
 antd lint ./src
+antd lint ./src ./scripts
 antd lint ./src/pages/home.tsx
 antd lint --only deprecated         # only check deprecated APIs
 antd lint --only a11y               # only check accessibility
@@ -623,7 +628,7 @@ Options:
 - `--only <category>` — limit checks to `deprecated`, `a11y`, `usage`, or `performance`. Other values return `INVALID_ARGUMENT` and exit code 1.
 - `--antd-alias <source>` — treat additional package names as aliases of `antd`; repeat the flag for multiple wrapper packages. `antd` remains enabled by default.
 - `--diff [base]` — limit checks to changed git files. Without `base`, compares against the merge-base of `origin/main` and `HEAD`; if `origin/main` is unavailable, falls back to `HEAD`. When `base` is provided, compares against the merge-base of that ref and `HEAD`, falling back to the provided ref if no merge-base can be computed. Includes staged and unstaged working tree changes relative to the base.
-- `--staged` — read the staged contents from the Git index, including files later edited or removed in the working tree. Cannot be combined with `--diff`. Both modes resolve directory symlinks and treat target paths literally, including brackets, non-ASCII characters and embedded newlines.
+- `--staged` — read content from each repository's Git index and scan each index path once per repository. A staged path takes precedence over a replacement symlink and remains available after its working tree file or parent directory is removed. Cannot be combined with `--diff`.
 
 Component rules resolve named aliases, component subpaths and root namespace/default imports using their local bindings. Local declarations that shadow an import are excluded. A `switch` expression uses the enclosing scope. Its cases share a separate scope. Deprecated prop checks use the same versioned API tables as `info` and `changelog`, so a warning for `Avatar.Group.maxCount` only applies to the owning component.
 
@@ -740,7 +745,7 @@ antd env /path/to/project          # scan a specific project directory
 
 Collects six categories of information:
 
-1. **System** — OS name and version
+1. **System** — OS name and version, CPU, memory and shell
 2. **Binaries** — Node.js version, package managers (npm/pnpm/yarn/bun), npm registry URL
 3. **Browsers** — Installed system browser versions (Chrome, Firefox, Safari, Edge)
 4. **Dependencies** — Core antd-related packages (antd, react, react-dom, dayjs, @ant-design/cssinjs, @ant-design/icons)
@@ -784,9 +789,11 @@ Environment
 JSON output:
 ```json
 {
-  "system": {"OS": "macOS 15.3"},
-  "binaries": {"Node": "20.11.0", "pnpm": "9.1.0", "Registry": "https://registry.npmmirror.com/"},
-  "browsers": {"Chrome": "131.0.6778.86", "Safari": "18.3"},
+  "envinfo": {
+    "System": {"OS": "macOS 15.3", "CPU": "(8) arm64 Apple M1", "Memory": "2.30 GB / 16.00 GB", "Shell": {"version": "5.9", "path": "/bin/zsh"}},
+    "Binaries": {"Node": {"version": "20.11.0", "path": "/usr/local/bin/node"}, "pnpm": {"version": "9.1.0"}, "Registry": "https://registry.npmmirror.com/"},
+    "Browsers": {"Chrome": {"version": "131.0.6778.86"}, "Safari": {"version": "18.3"}}
+  },
   "dependencies": {"antd": "5.22.0", "react": "18.3.1", "react-dom": "18.3.1", "dayjs": "1.11.13", "@ant-design/cssinjs": "1.22.1", "@ant-design/icons": "5.5.2"},
   "ecosystem": {"@ant-design/pro-components": "2.8.1", "rc-field-form": "2.7.0"},
   "buildTools": {"umi": "4.3.0", "typescript": "5.6.3", "less": "4.2.0"}
@@ -794,10 +801,10 @@ JSON output:
 ```
 
 Notes:
-- Does not run project code — purely static scanning of `node_modules` and system
+- Project dependencies are read from package manifests. System details come from Node.js and local version commands. Each subprocess has a five-second timeout. Probes skip relative paths, the selected project and `node_modules` entries in `PATH`. When no usable search path remains, only built-in checks run. The npm registry is read in the selected directory and is `null` if unavailable.
 - Uninstalled core deps show as "Not found" (text) or `null` (JSON)
 - Ecosystem/rc-* packages only list installed ones
-- Uses `envinfo` for cross-platform browser detection
+- The JSON key `envinfo` groups system details, binaries, browsers and any detected managers, utilities, servers, IDEs, languages and databases. Browser versions come from macOS application metadata, Windows registry entries or Linux version commands. Unavailable tools are omitted.
 
 ### Issue Reporting
 

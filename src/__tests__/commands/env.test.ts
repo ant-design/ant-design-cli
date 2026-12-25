@@ -4,6 +4,10 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { runCLI } from '../helper.js';
 
+vi.mock('node:child_process', () => ({
+  execFile: vi.fn((_file, _args, _options, callback) => callback(new Error('not installed'), '')),
+}));
+
 async function runEnvInTempDir(packages: Record<string, object>): Promise<any> {
   const tempDir = mkdtempSync(join(tmpdir(), 'antd-cli-env-'));
   try {
@@ -29,7 +33,7 @@ async function runEnvInTempDir(packages: Record<string, object>): Promise<any> {
 }
 
 describe('env', () => {
-  it('should output text format with Environment header', { timeout: 20000 }, async () => {
+  it('should output text format with Environment header', async () => {
     const result = await runCLI('env');
     expect(result.stdout).toContain('Environment');
     expect(result.stdout).toContain('System:');

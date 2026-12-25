@@ -1,8 +1,9 @@
 import type { Command } from 'commander';
 import type { GlobalOptions } from '../types.js';
 import { readdirSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
-import { join, isAbsolute } from 'node:path';
+import { execFile } from 'node:child_process';
+import os from 'node:os';
+import { basename, delimiter, dirname, isAbsolute, join, resolve, sep } from 'node:path';
 import stringWidth from 'string-width';
 import { output } from '../output/formatter.js';
 import { readJson, type PackageJson } from '../utils/json.js';
@@ -17,61 +18,110 @@ export interface EnvResult {
   buildTools: Record<string, string>;
 }
 
-/**
- * Run envinfo to collect full system environment information.
- * This includes: System, Binaries, Managers, Utilities, Servers, IDEs, Languages, Databases, Browsers
- */
-export async function collectEnvinfo(cwd?: string): Promise<EnvinfoData> {
-  try {
-    const envinfo = await import('envinfo');
-    const raw = await envinfo.default.run(
-      {
-        System: ['OS', 'CPU', 'Memory', 'Shell'],
-        Binaries: ['Node', 'Yarn', 'npm', 'pnpm', 'bun', 'Deno'],
-        Managers: ['Cargo', 'Homebrew', 'pip3', 'RubyGems'],
-        Utilities: ['Make', 'GCC', 'Git', 'Clang', 'FFmpeg', 'Curl', 'OpenSSL'],
-        Servers: ['Apache'],
-        IDEs: ['VSCode', 'Claude Code', 'Vim', 'Xcode'],
-        Languages: ['Bash', 'Perl', 'Python3', 'Ruby', 'Rust'],
-        Databases: ['SQLite'],
-        Browsers: ['Chrome', 'Firefox', 'Safari', 'Edge'],
-      },
-      { json: true },
-    );
-    const parsed = JSON.parse(raw);
-    const result: EnvinfoData = {};
+// Fixed version probes only. Never pass project paths or package names to a shell.
+const tools: Record<string, Record<string, string[]>> = {
+  Binaries: { Yarn: ['yarn'], npm: ['npm'], pnpm: ['pnpm'], bun: ['bun'], Deno: ['deno'] },
+  Managers: { Cargo: ['cargo'], Homebrew: ['brew'], pip3: ['pip3'], RubyGems: ['gem'] },
+  Utilities: {
+    Make: ['make'], GCC: ['gcc'], Git: ['git'], Clang: ['clang'],
+    FFmpeg: ['ffmpeg', '-version'], Curl: ['curl'], OpenSSL: ['openssl', 'version'],
+  },
+  Servers: { Apache: ['apachectl', '-v'] },
+  IDEs: { VSCode: ['code'], 'Claude Code': ['claude'], Vim: ['vim'], Xcode: ['xcodebuild', '-version'] },
+  Languages: { Bash: ['bash'], Perl: ['perl', '-v'], Python3: ['python3'], Ruby: ['ruby'], Rust: ['rustc'] },
+  Databases: { SQLite: ['sqlite3'] },
+};
 
-    for (const [category, items] of Object.entries(parsed)) {
-      result[category] = {};
-      for (const [name, info] of Object.entries(items as Record<string, unknown>)) {
-        if (typeof info === 'string') {
-          result[category][name] = info;
-        } else if (info && typeof info === 'object') {
-          result[category][name] = info as { version?: string; path?: string };
-        } else {
-          result[category][name] = null;
-        }
-      }
-    }
-
-    // Add npm registry to Binaries (use cwd to respect project-level .npmrc)
-    result.Binaries = result.Binaries || {};
-    try {
-      const registry = execFileSync('npm', ['config', 'get', 'registry'], {
-        cwd,
-        encoding: 'utf-8',
-        timeout: 5000,
-        stdio: ['pipe', 'pipe', 'pipe'],
-      }).trim();
-      result.Binaries['Registry'] = registry;
-    } catch {
-      result.Binaries['Registry'] = null;
-    }
-
-    return result;
-  } catch {
-    return {};
+function browserCommands(): Record<string, string[]> {
+  if (os.platform() === 'darwin') {
+    const app = (name: string) => ['plutil', '-extract', 'CFBundleShortVersionString', 'raw', '-o', '-',
+      `/Applications/${name}.app/Contents/Info.plist`];
+    return { Chrome: app('Google Chrome'), Firefox: app('Firefox'), Safari: app('Safari'), Edge: app('Microsoft Edge') };
   }
+  if (os.platform() === 'win32') {
+    return {
+      Chrome: ['reg', 'query', 'HKCU\\Software\\Google\\Chrome\\BLBeacon', '/v', 'version'],
+      Firefox: ['reg', 'query', 'HKLM\\Software\\Mozilla\\Mozilla Firefox', '/v', 'CurrentVersion'],
+      Edge: ['reg', 'query', 'HKCU\\Software\\Microsoft\\Edge\\BLBeacon', '/v', 'version'],
+    };
+  }
+  return { Chrome: ['google-chrome'], Firefox: ['firefox'], Edge: ['microsoft-edge'] };
+}
+
+export async function collectEnvinfo(cwd = process.cwd()): Promise<EnvinfoData> {
+  const platform = os.platform();
+  const nodeDir = dirname(process.execPath);
+  const project = resolve(cwd);
+  // npm and npx prepend project binaries to PATH. Only probe installed tools.
+  const path = (process.env.PATH ?? '').split(delimiter).filter(dir =>
+    isAbsolute(dir) && !dir.split(sep).includes('node_modules') &&
+    dir !== project && !dir.startsWith(project + sep),
+  ).join(delimiter);
+  const env = {
+    ...process.env, PATH: path, COREPACK_ENABLE_NETWORK: '0', COREPACK_ENABLE_AUTO_PIN: '0',
+    YARN_IGNORE_PATH: '1', npm_config_offline: 'true', npm_config_update_notifier: 'false',
+    // Keep cmd.exe from looking for npm.cmd in the project whose registry we're reading.
+    NoDefaultCurrentDirectoryInExePath: '1',
+  };
+
+  function query(file: string, args: string[], dir = nodeDir): Promise<string> {
+    if (!path) return Promise.resolve('');
+    if (platform === 'win32' && ['npm', 'pnpm', 'yarn', 'code'].includes(file)) {
+      args = ['/d', '/c', file, ...args];
+      file = 'cmd.exe';
+    }
+    return new Promise(resolve => {
+      execFile(file, args, { cwd: dir, env, encoding: 'utf8', timeout: 5000, windowsHide: true },
+        (error, stdout) => resolve(error ? '' : stdout.trim()));
+    });
+  }
+
+  async function toolVersion(category: string, [file, ...args]: string[]) {
+    const output = await query(file, args.length ? args : ['--version']);
+    const version = output.match(/\d+\.\d+(?:\.\d+)*(?:[-+][\w.-]+)?/)?.[0];
+    if (!version) return;
+    if (category === 'Browsers' || category === 'System') return { version };
+    const path = (await query(platform === 'win32' ? 'where' : 'which', [file])).split(/\r?\n/)[0];
+    return path ? { version, path } : { version };
+  }
+
+  const cpus = os.cpus();
+  const gb = (n: number) => (n / 2 ** 30).toFixed(2);
+  const shell = process.env.SHELL || process.env.ComSpec || '';
+  const name = basename(shell);
+  const knownShell = ['bash', 'zsh', 'fish', 'sh', 'ksh', 'tcsh'].find(file => file === name);
+  const shellInfo = knownShell ? toolVersion('System', [knownShell]) : undefined;
+  let system = `${os.type()} ${os.release()}`;
+  if (platform === 'darwin') {
+    const version = await query('sw_vers', ['-productVersion']);
+    if (version) system = `macOS ${version}`;
+  } else if (platform === 'linux') {
+    system = await query('lsb_release', ['-ds']) || system;
+  } else if (platform === 'win32') {
+    system = os.version();
+  }
+  const result: EnvinfoData = {
+    System: {
+      OS: system,
+      CPU: `(${cpus.length}) ${os.arch()} ${cpus[0]?.model ?? ''}`.trim(),
+      Memory: `${gb(os.freemem())} GB / ${gb(os.totalmem())} GB`,
+      Shell: shell ? { version: (await shellInfo)?.version ?? name, path: shell } : null,
+    },
+    Binaries: { Node: { version: process.versions.node, path: process.execPath } },
+  };
+
+  const registry = query('npm', ['config', 'get', 'registry'], cwd);
+  const categories = { ...tools, Browsers: browserCommands() };
+  const versions = await Promise.all(Object.entries(categories).flatMap(([category, commands]) =>
+    Object.entries(commands).map(async ([name, command]) => ({
+      category, name, info: await toolVersion(category, command),
+    })),
+  ));
+  for (const { category, name, info } of versions) {
+    if (info) (result[category] ??= {})[name] = info;
+  }
+  result.Binaries.Registry = await registry || null;
+  return result;
 }
 
 const CORE_DEPS = ['antd', 'react', 'react-dom', 'dayjs', '@ant-design/cssinjs', '@ant-design/icons'];
