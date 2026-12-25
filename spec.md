@@ -461,6 +461,8 @@ Check output reports the selected setup targets. In text mode, each checked file
 
 `--write-instructions` is a compatibility convenience for the default `mcp` mode. It writes the MCP-oriented block to the selected agent instructions file in addition to the MCP config. Existing content outside the managed block is preserved. Running the command again updates the managed block rather than duplicating it. When combined with `--check`, it also checks that the MCP-oriented instruction block is present in the same selected file.
 
+When managing instructions, setup accepts a file with no markers or one ordered pair of `<!-- antd-cli setup start -->` and `<!-- antd-cli setup end -->`. An incomplete, reversed or duplicate pair at startup causes setup and `--dry-run` to fail before writing any files. `--check` reports the problem and exits with code `1`. Setup reads and validates the instruction file again after installing the selected config or skill to preserve intervening edits. It treats LF and CRLF as equivalent when comparing instructions and installed skills.
+
 Text output reports every file or directory that was actually changed, one per line. For example, `--mode both` can print the MCP config file, `.claude/skills/antd` or `.agents/skills/antd`, and the selected `CLAUDE.md` or `AGENTS.md` path.
 In `--dry-run` mode, text output reports `Would write` only when the selected setup would change files; otherwise it reports `Already configured` for the selected setup targets.
 

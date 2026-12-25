@@ -271,7 +271,8 @@ describe('setup command', () => {
 
   it('writes idempotent AGENTS.md instructions when requested', async () => {
     await withTempProject(async (dir) => {
-      writeFileSync(join(dir, 'AGENTS.md'), '# Project Instructions\n\nKeep this line.\n');
+      const original = '# Project Instructions\r\n\r\nKeep this line.  \n';
+      writeFileSync(join(dir, 'AGENTS.md'), original);
 
       const result = await runCLI(
         'setup',
@@ -289,8 +290,7 @@ describe('setup command', () => {
       expect(data.instructionsFile).toBe(join(dir, 'AGENTS.md'));
 
       const first = readFileSync(join(dir, 'AGENTS.md'), 'utf-8');
-      expect(first).toContain('Keep this line.');
-      expect(first).toContain('<!-- antd-cli setup start -->');
+      expect(first.startsWith(original + '\r\n<!-- antd-cli setup start -->\r\n')).toBe(true);
       expect(first).toContain('use the configured `antd` MCP server');
       expect(first.match(/antd-cli setup start/g)).toHaveLength(1);
 
@@ -309,6 +309,53 @@ describe('setup command', () => {
       expect(secondData.instructionsChanged).toBe(false);
       const second = readFileSync(join(dir, 'AGENTS.md'), 'utf-8');
       expect(second.match(/antd-cli setup start/g)).toHaveLength(1);
+    });
+  });
+
+  it('rejects an incomplete instruction block before writing any setup files', async () => {
+    await withTempProject(async (dir) => {
+      const file = join(dir, 'CLAUDE.md');
+      const original = '<!-- antd-cli setup start -->\n\n# Project rules\nKeep this line.\n';
+      writeFileSync(file, original);
+
+      const result = await runCLI('setup', '--client', 'claude', '--mode', 'both', '--project', dir, '--format', 'json');
+      expect(result.exitCode).toBe(1);
+      expect(JSON.parse(result.stderr).message).toContain('CLAUDE.md');
+      expect(readFileSync(file, 'utf-8')).toBe(original);
+      expect(existsSync(join(dir, '.mcp.json'))).toBe(false);
+      expect(existsSync(join(dir, '.claude'))).toBe(false);
+    });
+  });
+
+  it('does not accept or overwrite a valid block preceded by a stray start marker', async () => {
+    await withTempProject(async (dir) => {
+      const args = ['setup', '--client', 'codex', '--project', dir, '--format', 'json'];
+      await runCLI(...args);
+      const file = join(dir, 'AGENTS.md');
+      const original = '<!-- antd-cli setup start -->\nKeep this line.\n' + readFileSync(file, 'utf-8');
+      writeFileSync(file, original);
+
+      const check = await runCLI(...args, '--check');
+      expect(check.exitCode).toBe(1);
+      expect(JSON.parse(check.stdout).configured).toBe(false);
+      expect((await runCLI(...args, '--dry-run')).exitCode).toBe(1);
+      expect((await runCLI(...args)).exitCode).toBe(1);
+      expect(readFileSync(file, 'utf-8')).toBe(original);
+    });
+  });
+
+  it('keeps matching instructions and skill files with CRLF line endings', async () => {
+    await withTempProject(async (dir) => {
+      const args = ['setup', '--client', 'codex', '--project', dir, '--format', 'json'];
+      await runCLI(...args);
+      const files = [join(dir, 'AGENTS.md'), join(dir, '.agents', 'skills', 'antd', 'SKILL.md')];
+      for (const file of files) {
+        writeFileSync(file, readFileSync(file, 'utf-8').replace(/\r?\n/g, '\r\n'));
+      }
+
+      expect((await runCLI(...args, '--check')).exitCode).toBe(0);
+      const result = await runCLI(...args);
+      expect(JSON.parse(result.stdout)).toMatchObject({ instructionsChanged: false, skillChanged: false });
     });
   });
 
