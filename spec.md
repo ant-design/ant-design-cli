@@ -593,7 +593,7 @@ JSON output:
 
 Check antd usage against best practices. Uses AST-based analysis (powered by `oxc-parser`) on source files for precise detection. It uses the same JSX-in-`.js` fallback as `antd usage`; files that remain invalid in JSX mode are still reported in `skippedFiles` as parse errors.
 
-Pass any combination of files and directories, or omit targets to scan the current directory. Overlapping disk targets scan each real file once and report the first path encountered. A missing target or unreadable directory fails the entire command with `INVALID_ARGUMENT` on stderr. Individual unreadable files appear in `skippedFiles`.
+Pass any combination of files and directories, or omit targets to scan the current directory. Overlapping disk targets scan each real file once and report the first path encountered. A missing target or unreadable directory fails the entire command with `INVALID_ARGUMENT` on stderr. Individual unreadable files appear in `skippedFiles`. Each invocation reuses Git root lookups per physical directory and diff bases per repository while preserving target order.
 
 For `--diff` and `--staged`, directory symlinks resolve to the physical repository path. Git treats filenames such as `[id].tsx` literally and preserves the final filename when the file is a symlink.
 
