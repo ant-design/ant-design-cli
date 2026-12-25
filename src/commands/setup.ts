@@ -232,21 +232,33 @@ function chooseInstructionsFile(projectDir: string, client: AgentClient): string
   return join(projectDir, client === 'claude' ? 'CLAUDE.md' : 'AGENTS.md');
 }
 
-function writeInstructions(projectDir: string, dryRun: boolean, mode: SetupMode, client: AgentClient): { file: string; changed: boolean } {
+class InvalidInstructionMarkersError extends Error {}
+
+function instructionMarkerProblem(content: string, file: string): string | undefined {
+  const markers = content.match(new RegExp(`${INSTRUCTIONS_START}|${INSTRUCTIONS_END}`, 'g'));
+  if (markers && (markers.length !== 2 || markers[0] !== INSTRUCTIONS_START || markers[1] !== INSTRUCTIONS_END)) {
+    return `Invalid antd-cli setup markers in ${file}`;
+  }
+}
+
+function prepareInstructions(projectDir: string, mode: SetupMode, client: AgentClient) {
   const file = chooseInstructionsFile(projectDir, client);
   const current = existsSync(file) ? readFileSync(file, 'utf-8') : '';
-  const block = createInstructionsBlock(mode, client);
-  const pattern = new RegExp(`${INSTRUCTIONS_START}[\\s\\S]*?${INSTRUCTIONS_END}`);
-  const next = pattern.test(current)
-    ? current.replace(pattern, block)
-    : `${current.trimEnd()}${current.trimEnd() ? '\n\n' : ''}${block}\n`;
-  const changed = current !== next;
+  const problem = instructionMarkerProblem(current, file);
+  if (problem) throw new InvalidInstructionMarkersError(problem);
 
-  if (!dryRun && changed) {
-    writeFileSync(file, next);
+  const eol = current.includes('\r\n') ? '\r\n' : '\n';
+  const block = createInstructionsBlock(mode, client).replaceAll('\n', eol);
+  let next = current;
+  if (current.includes(INSTRUCTIONS_START)) {
+    next = current.replace(new RegExp(`${INSTRUCTIONS_START}[\\s\\S]*?${INSTRUCTIONS_END}`), block);
+  } else {
+    if (next && !next.endsWith(eol)) next += eol;
+    if (next && !next.endsWith(eol + eol)) next += eol;
+    next += block + eol;
   }
 
-  return { file, changed };
+  return { file, next, changed: normalizeTextFile(current) !== normalizeTextFile(next) };
 }
 
 function resolveBundledSkillDir(): string {
@@ -265,13 +277,17 @@ function resolveBundledSkillDir(): string {
   return found;
 }
 
+function skillMatches(sourceSkill: string, targetSkill: string): boolean {
+  return normalizeTextFile(readFileSync(sourceSkill, 'utf-8')) === normalizeTextFile(readFileSync(targetSkill, 'utf-8'));
+}
+
 function installSkill(projectDir: string, dryRun: boolean, client: AgentClient): { dir: string; changed: boolean } {
   const source = resolveBundledSkillDir();
   const target = getSkillDir(projectDir, client);
   const sourceSkill = join(source, 'SKILL.md');
   const targetSkill = join(target, 'SKILL.md');
 
-  const changed = !existsSync(targetSkill) || readFileSync(sourceSkill, 'utf-8') !== readFileSync(targetSkill, 'utf-8');
+  const changed = !existsSync(targetSkill) || !skillMatches(sourceSkill, targetSkill);
   if (changed && !dryRun) {
     mkdirSync(dirname(target), { recursive: true });
     cpSync(source, target, { recursive: true, force: true });
@@ -304,7 +320,10 @@ function checkInstructions(projectDir: string, mode: SetupMode, client: AgentCli
   if (!existsSync(file)) {
     return [mode === 'mcp' ? 'MCP instructions not found' : 'Skill instructions not found'];
   }
-  if (!readFileSync(file, 'utf-8').includes(expected)) {
+  const current = normalizeTextFile(readFileSync(file, 'utf-8'));
+  const problem = instructionMarkerProblem(current, file);
+  if (problem) return [problem];
+  if (!current.includes(expected)) {
     return [mode === 'mcp' ? 'MCP instructions do not match expected instructions' : 'Skill instructions do not match expected instructions'];
   }
   return [];
@@ -316,7 +335,7 @@ function checkSkill(projectDir: string, client: AgentClient): string[] {
   const targetSkill = join(getSkillDir(projectDir, client), 'SKILL.md');
 
   if (!existsSync(targetSkill)) return ['Ant Design skill not installed'];
-  if (readFileSync(sourceSkill, 'utf-8') !== readFileSync(targetSkill, 'utf-8')) {
+  if (!skillMatches(sourceSkill, targetSkill)) {
     return ['Ant Design skill does not match bundled skill'];
   }
   return [];
@@ -484,6 +503,13 @@ function formatCheckAgentMarkdown(result: CheckAgentResult, lang: string): strin
 }
 
 function getSetupErrorSuggestion(error: unknown, lang: string): string {
+  if (error instanceof InvalidInstructionMarkersError) {
+    return localize(
+      'Check that the antd-cli setup block has a single start marker followed by a single end marker.',
+      '请检查 antd-cli 指令块，确保只有一对标记，且 start 在 end 之前。',
+      lang,
+    );
+  }
   if (error instanceof SyntaxError) {
     return localize(
       'Check that the target config file contains valid JSON.',
@@ -533,7 +559,9 @@ export function setup(
   const current = shouldWriteMcp && clientConfig ? readConfig(file) : {};
   const config = shouldWriteMcp && clientConfig ? createMergedConfig(current, clientConfig.serverKey, globalOpts) : {};
   const changed = shouldWriteMcp && stableJson(current) !== stableJson(config);
-  let instructions: { file: string; changed: boolean } | undefined;
+  const instructions = mode === 'skill' || mode === 'both' || shouldWriteInstructions
+    ? prepareInstructions(projectDir, mode, client)
+    : undefined;
   let skill: { dir: string; changed: boolean } | undefined;
 
   if (!dryRun && changed) {
@@ -545,8 +573,8 @@ export function setup(
     skill = installSkill(projectDir, dryRun, client);
   }
 
-  if (mode === 'skill' || mode === 'both' || shouldWriteInstructions) {
-    instructions = writeInstructions(projectDir, dryRun, mode === 'mcp' ? 'mcp' : mode, client);
+  if (!dryRun && instructions?.changed) {
+    writeFileSync(instructions.file, instructions.next);
   }
 
   return {
