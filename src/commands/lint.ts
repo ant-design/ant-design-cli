@@ -114,6 +114,10 @@ function isBooleanFalse(attrs: any[], name: string): boolean {
     a.value.expression.value === false;
 }
 
+function hasEnabledAttr(attrs: any[], name: string): boolean {
+  return hasAttr(attrs, name) && !isBooleanFalse(attrs, name);
+}
+
 function isObjectExpression(attrs: any[], name: string): boolean {
   const a = findAttr(attrs, name);
   if (!a) return false;
@@ -802,13 +806,13 @@ function lintFile(
       // --- Usage checks ---
       if (!only || only === 'usage') {
         if (compName === 'Form.Item' && importedComponents.has('Form')) {
-          if (hasAttr(attrs, 'shouldUpdate') && hasAttr(attrs, 'dependencies')) {
+          if (hasEnabledAttr(attrs, 'shouldUpdate') && hasAttr(attrs, 'dependencies')) {
             report('usage', 'warning', line, '`shouldUpdate` and `dependencies` should not be used together on Form.Item');
           }
         }
 
         if (compName === 'Button' && importedComponents.has('Button')) {
-          if (hasAttr(attrs, 'ghost')) {
+          if (hasEnabledAttr(attrs, 'ghost')) {
             const typeVal = getStringAttrValue(attrs, 'type');
             if (typeVal === 'link' || typeVal === 'text') {
               report('usage', 'warning', line, 'Button `ghost` prop cannot be used with `type="link"` or `type="text"`');
@@ -875,7 +879,7 @@ function lintFile(
         }
 
         if (compName === 'TreeSelect' && importedComponents.has('TreeSelect')) {
-          if (isBooleanFalse(attrs, 'multiple') && hasAttr(attrs, 'treeCheckable')) {
+          if (isBooleanFalse(attrs, 'multiple') && hasEnabledAttr(attrs, 'treeCheckable')) {
             report('usage', 'warning', line, 'TreeSelect `multiple={false}` is ignored when `treeCheckable` is true');
           }
         }

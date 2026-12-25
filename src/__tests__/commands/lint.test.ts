@@ -653,6 +653,21 @@ const App = () => (
     expect(data.issues.some((i: LintIssue) => i.rule === 'performance' && i.message.includes('wildcard'))).toBe(true);
   });
 
+  it('ignores disabled prop conflicts but still checks the presence of Menu.inlineCollapsed', async () => {
+    const out = await lintFixture(
+      'disabled-props',
+      `import { Button, Form, Menu, TreeSelect } from 'antd';
+const App = () => <>
+  <Button type="link" ghost={false} />
+  <Form.Item shouldUpdate={false} dependencies={['a']} />
+  <TreeSelect multiple={false} treeCheckable={false} />
+  <Menu mode="horizontal" inlineCollapsed={false} />
+</>;`,
+      ['--only', 'usage', '--format', 'json'],
+    );
+    expect(JSON.parse(out).issues).toMatchObject([{ message: expect.stringContaining('inlineCollapsed') }]);
+  });
+
   it('should warn on TreeSelect multiple={false} with treeCheckable', async () => {
     const out = await lintFixture(
       'treeselect',
