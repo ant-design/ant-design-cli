@@ -1,0 +1,43 @@
+src/__tests__/env-unit.test.ts
+  s_15a66ce156eab5::t_8fd2bbe5656379 1-4,7,9-12,17-19,23-76,79-85,88-102
+src/commands/env.ts
+  s_15a66ce156eab5::t_8fd2bbe5656379 4-6,21-65,67-71,73-86,88-101,103-124,288
+src/__tests__/commands/lint.test.ts
+  s_15a66ce156eab5::t_f2622af9e14433 36-37,177,403,426
+  s_15a66ce156eab5::t_8fd2bbe5656379 2,5,7,49,172-176,178-347,395-402,404-425,427-441,614-615,617-641,643-663,1408-1409,1414-1425
+  s_15a66ce156eab5::t_993fcafe4b7f37 38-39
+spec.md
+  s_15a66ce156eab5::t_f2622af9e14433 610,631
+  s_15a66ce156eab5::t_8fd2bbe5656379 604,608-609,611,614,748,792-796,804,807
+src/commands/lint.ts
+  s_15a66ce156eab5::t_8fd2bbe5656379 4,6,38,218-220,231,237-253,255,290,296,322-324,327-328,332-338,353,370,644,659,661-666,668-682
+  s_15a66ce156eab5::t_f2622af9e14433 342,371,650,667,700
+  s_15a66ce156eab5::t_6f91c31c3b549e 339-340
+src/__tests__/commands/env.test.ts
+  s_15a66ce156eab5::t_8fd2bbe5656379 7-10,36,109
+tsup.config.ts
+  s_15a66ce156eab5::t_8fd2bbe5656379 25
+src/__tests__/snapshots/__snapshots__/help.test.ts.snap
+  s_15a66ce156eab5::t_2c77933a40d9ce 53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "840f0086dafec55ce5a4c015faef2b9919d168a6",
+  "prompts": {},
+  "sessions": {
+    "s_15a66ce156eab5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a20b-4b40-7bd2-bd9f-04bd831cd8be",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_8fd2bbe5656379": 13,
+    "t_904091814475ef": 13,
+    "t_f2622af9e14433": 13
+  }
+}
