@@ -163,25 +163,22 @@ export function registerInfoCommand(program: Command): void {
         ? ['Property', 'Type', 'Default', 'Since', 'Description']
         : ['Property', 'Type', 'Default', 'Since'];
 
-      const rows: string[][] = result.props.map((p): string[] => {
-        const s = ('since' in p && p.since) ? String(p.since) : '-';
-        return opts.detail && 'description' in p
-          ? [p.name, p.type, p.default, s, (p as { description: string }).description || '-']
-          : [p.name, p.type, p.default, s];
-      });
-      console.log(formatTable(headers, rows, fmt));
+      const propRow = (p: PropData) => {
+        const row = [p.name, p.type, p.default, p.since ? String(p.since) : '-'];
+        if (!opts.detail) return row;
+        if (!p.deprecated) return [...row, p.description || '-'];
+        const label = typeof p.deprecated === 'string'
+          ? localize(`Deprecated since ${p.deprecated}`, `自 ${p.deprecated} 起废弃`, lang)
+          : localize('Deprecated', '已废弃', lang);
+        return [...row, `[${label}] ${p.description || ''}`.trimEnd()];
+      };
+      console.log(formatTable(headers, result.props.map(propRow), fmt));
 
       if (result.subComponentProps) {
         for (const [subName, subProps] of Object.entries(result.subComponentProps)) {
           console.log(`\n${subName}`);
           console.log('');
-          const subRows: string[][] = subProps.map((p: { name: string; type: string; default: string; since?: string; description?: string }): string[] => {
-            const prop = p as { name: string; type: string; default: string; since?: string; description?: string };
-            return opts.detail
-              ? [prop.name, prop.type, prop.default, prop.since || '-', prop.description || '-']
-              : [prop.name, prop.type, prop.default, prop.since || '-'];
-          });
-          console.log(formatTable(headers, subRows, fmt));
+          console.log(formatTable(headers, subProps.map(propRow), fmt));
         }
       }
 
