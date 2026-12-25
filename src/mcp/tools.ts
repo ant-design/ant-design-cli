@@ -7,6 +7,7 @@ import { getDesign } from '../commands/design.js';
 import { getSemanticStructure } from '../commands/semantic.js';
 import { queryChangelog, diffChangelog } from '../commands/changelog.js';
 import { createError, ErrorCodes } from '../output/error.js';
+import { flushVersionFallbackWarnings } from '../data/loader.js';
 
 export interface McpContext {
   version: string;
@@ -14,7 +15,9 @@ export interface McpContext {
 }
 
 function toMcpResult(data: unknown) {
-  if (data && typeof data === 'object' && 'error' in data && (data as { error: unknown }).error === true) {
+  const isError = typeof data === 'object' && data !== null && 'error' in data && data.error === true;
+  flushVersionFallbackWarnings(!isError);
+  if (isError) {
     return { content: [{ type: 'text' as const, text: JSON.stringify(data) }], isError: true };
   }
   return { content: [{ type: 'text' as const, text: JSON.stringify(data) }] };

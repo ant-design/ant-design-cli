@@ -67,6 +67,8 @@ Version ordering uses semver precedence, including prerelease identifiers. For e
 
 ### Data Layer Notes
 
+With an explicit `--version`, the CLI warns on stderr after a successful command or MCP tool call when it loads a different snapshot or finds no bundled data. Failed calls discard pending warnings so structured errors remain parseable. Repeated lookups for the same fallback produce one warning per command or tool call. A nonempty `NO_COLOR` keeps the warning plain even when `FORCE_COLOR` is set.
+
 - On load, component props are deduplicated by name (first entry wins).
 - Historical metadata is cached for up to 32 requested version keys per process; inserting another version evicts the oldest cached entry.
 - Historical component API data comes only from the selected snapshot and that snapshot's own documentation. Missing English or Chinese descriptions may fall back to the latest major snapshot, but props and sub-component props never do. Runtime documentation backfill works on a shallow copy of the stored component, so resolving one component does not mutate the cached snapshot.
