@@ -15,22 +15,20 @@ const SOURCE_GLOB = `**/*.{${[...SCAN_EXTENSIONS].map((e) => e.slice(1)).join(',
 /**
  * Recursively collect source files from a directory or return a single file.
  */
-export function collectFiles(dir: string): string[] {
+export function collectFiles(dir: string, { strict = false } = {}): string[] {
   try {
     const stat = statSync(dir);
     if (stat.isFile()) return [dir];
-  } catch {
-    return [];
-  }
+    if (!stat.isDirectory()) throw new Error(`Expected a file or directory: ${dir}`);
 
-  try {
     return fg.globSync(SOURCE_GLOB, {
       cwd: dir,
       absolute: true,
       ignore: GLOB_IGNORE,
       onlyFiles: true,
     });
-  } catch {
+  } catch (error) {
+    if (strict) throw error;
     return [];
   }
 }

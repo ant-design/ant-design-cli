@@ -33,13 +33,12 @@ describe('lint', () => {
     }
   }
 
-  function lintTempDir(): string {
-    return mkdtempSync(join(realpathSync(tmpdir()), 'antd-lint-'));
+  function lintTempDir(prefix = 'antd-lint-'): string {
+    return mkdtempSync(join(realpathSync(tmpdir()), prefix));
   }
 
   function gitFixture(name: string, fixtureDir?: string): string {
-    const dir = fixtureDir ?? join(__dirname, `__tmp_lint_git_${name}__`);
-    rmSync(dir, { recursive: true, force: true });
+    const dir = fixtureDir ?? lintTempDir(`antd-lint-git-${name}-`);
     try {
       mkdirSync(dir, { recursive: true });
       execFileSync('git', ['init'], { cwd: dir, stdio: 'ignore' });
@@ -201,6 +200,21 @@ const App = () => (
     }
   });
 
+  it.skipIf(process.platform === 'win32')('reports an unreadable directory even alongside a readable target', async (ctx) => {
+    if (process.getuid?.() === 0) ctx.skip();
+    const dir = lintTempDir();
+    try {
+      chmodSync(dir, 0o000);
+      const result = await runCLI('lint', __filename, dir, '--format', 'json');
+      expect(result.exitCode).toBe(1);
+      expect(result.stdout).toBe('');
+      expect(JSON.parse(result.stderr)).toMatchObject({ code: 'INVALID_ARGUMENT', message: expect.stringContaining(dir) });
+    } finally {
+      chmodSync(dir, 0o700);
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it.skipIf(process.platform === 'win32')('should dedupe symlink and real path targets via realpath', async () => {
     const tmpDir = lintTempDir();
     try {
@@ -347,7 +361,8 @@ const App = () => (
         expect(data.issues.map((issue: LintIssue) => issue.file)).toEqual(files.slice(0, 2));
       }
       rmSync(files[1]);
-      const staged = JSON.parse(await run('lint', src, files[1], '--staged', '--format', 'json'));
+      rmSync(src, { recursive: true });
+      const staged = JSON.parse(await run('lint', files[0], files[1], '--staged', '--format', 'json'));
       expect(staged.issues.map((issue: LintIssue) => issue.file)).toEqual(files.slice(0, 2));
     } finally {
       rmSync(tmpDir, { recursive: true, force: true });
@@ -541,14 +556,48 @@ const App = () => (
       const dir = gitFixture('staged-alias', join(tmpDir, 'repo'));
       const a = join(dir, 'a.tsx');
       const b = join(dir, 'b.tsx');
+      const c = join(dir, 'c.tsx');
+      const other = join(dir, 'other');
+      const alias = join(dir, 'alias');
+      mkdirSync(other);
+      symlinkSync(other, alias, 'dir');
       writeFileSync(a, `import { Image } from 'antd'; const App = () => <Image src="a.png" />;`);
       writeFileSync(b, `import { Button } from 'antd'; const App = () => <Button ghost type="link" />;`);
+      writeFileSync(c, readFileSync(b));
+      writeFileSync(join(other, 'other.tsx'), readFileSync(a));
       execFileSync('git', ['add', '.'], { cwd: dir });
       rmSync(b);
       symlinkSync(a, b);
+      rmSync(c);
+      symlinkSync(other, c, 'dir');
 
-      const data = JSON.parse(await run('lint', a, b, '--staged', '--format', 'json'));
-      expect(data.issues).toMatchObject([{ file: a, rule: 'a11y' }, { file: b, rule: 'usage' }]);
+      const data = JSON.parse(await run('lint', a, b, c, alias, '--staged', '--format', 'json'));
+      expect(data.issues).toMatchObject([
+        { file: a, rule: 'a11y' },
+        { file: b, rule: 'usage' },
+        { file: c, rule: 'usage' },
+        { file: join(other, 'other.tsx'), rule: 'a11y' },
+      ]);
+    } finally {
+      rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('deduplicates staged paths per repository when nested indexes share a file', async () => {
+    const tmpDir = lintTempDir();
+    try {
+      const outer = gitFixture('outer', join(tmpDir, 'repo'));
+      const inner = join(outer, 'nested');
+      mkdirSync(inner);
+      const file = join(inner, 'shared.tsx');
+      writeFileSync(file, `import { Image } from 'antd'; const App = () => <Image src="a.png" />;`);
+      execFileSync('git', ['add', '.'], { cwd: outer });
+      gitFixture('inner', inner);
+      writeFileSync(file, `import { Button } from 'antd'; const App = () => <Button ghost type="link" />;`);
+      execFileSync('git', ['add', '.'], { cwd: inner });
+
+      const data = JSON.parse(await run('lint', outer, inner, file, '--staged', '--format', 'json'));
+      expect(data.issues).toMatchObject([{ file, rule: 'a11y' }, { file, rule: 'usage' }]);
     } finally {
       rmSync(tmpDir, { recursive: true, force: true });
     }
