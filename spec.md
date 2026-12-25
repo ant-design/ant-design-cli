@@ -722,7 +722,7 @@ antd env /path/to/project          # scan a specific project directory
 
 Collects six categories of information:
 
-1. **System** — OS name and version
+1. **System** — OS name and version, CPU, memory and shell
 2. **Binaries** — Node.js version, package managers (npm/pnpm/yarn/bun), npm registry URL
 3. **Browsers** — Installed system browser versions (Chrome, Firefox, Safari, Edge)
 4. **Dependencies** — Core antd-related packages (antd, react, react-dom, dayjs, @ant-design/cssinjs, @ant-design/icons)
@@ -766,9 +766,11 @@ Environment
 JSON output:
 ```json
 {
-  "system": {"OS": "macOS 15.3"},
-  "binaries": {"Node": "20.11.0", "pnpm": "9.1.0", "Registry": "https://registry.npmmirror.com/"},
-  "browsers": {"Chrome": "131.0.6778.86", "Safari": "18.3"},
+  "envinfo": {
+    "System": {"OS": "macOS 15.3", "CPU": "(8) arm64 Apple M1", "Memory": "2.30 GB / 16.00 GB", "Shell": {"version": "5.9", "path": "/bin/zsh"}},
+    "Binaries": {"Node": {"version": "20.11.0", "path": "/usr/local/bin/node"}, "pnpm": {"version": "9.1.0"}, "Registry": "https://registry.npmmirror.com/"},
+    "Browsers": {"Chrome": {"version": "131.0.6778.86"}, "Safari": {"version": "18.3"}}
+  },
   "dependencies": {"antd": "5.22.0", "react": "18.3.1", "react-dom": "18.3.1", "dayjs": "1.11.13", "@ant-design/cssinjs": "1.22.1", "@ant-design/icons": "5.5.2"},
   "ecosystem": {"@ant-design/pro-components": "2.8.1", "rc-field-form": "2.7.0"},
   "buildTools": {"umi": "4.3.0", "typescript": "5.6.3", "less": "4.2.0"}
@@ -776,10 +778,10 @@ JSON output:
 ```
 
 Notes:
-- Does not run project code — purely static scanning of `node_modules` and system
+- Project dependencies are read from package manifests. System details come from Node.js and local version commands. Each subprocess has a five-second timeout. The npm registry is read in the selected directory and is `null` if unavailable.
 - Uninstalled core deps show as "Not found" (text) or `null` (JSON)
 - Ecosystem/rc-* packages only list installed ones
-- Uses `envinfo` for cross-platform browser detection
+- The JSON key `envinfo` groups system details, binaries, browsers and any detected managers, utilities, servers, IDEs, languages and databases. Browser versions come from macOS application metadata, Windows registry entries or Linux version commands. Unavailable tools are omitted.
 
 ### Issue Reporting
 
