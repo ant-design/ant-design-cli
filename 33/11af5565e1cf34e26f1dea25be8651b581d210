@@ -1,0 +1,40 @@
+src/commands/env.ts
+  s_15a66ce156eab5::t_1ab67253c1c8ab 4,21-50,64,91-92,106-107,109-110,112-127
+  s_15a66ce156eab5::t_957e1a94c36a0b 6,51-58,60-63,65-73,76-80,82-85,87-89,93-95,97-104,108
+  s_15a66ce156eab5::t_46014bc3b4cfd0 5,59,86,96,111,291
+src/__tests__/commands/env.test.ts
+  s_15a66ce156eab5::t_3ee5b76147b156 7-10,36,109
+spec.md
+  s_15a66ce156eab5::t_46014bc3b4cfd0 770
+  s_15a66ce156eab5::t_65e69566787910 725,769,771-773,781,784
+src/__tests__/env-unit.test.ts
+  s_15a66ce156eab5::t_256d196008d826 1-2,4,7,9-12,17,19,23-24,31-37,40-43,46-56,59-65,68-72
+  s_15a66ce156eab5::t_a0a7acb6316b0c 3,18,25-30,38-39,44-45,73-74
+tsup.config.ts
+  s_15a66ce156eab5::t_3ee5b76147b156 25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "3311af5565e1cf34e26f1dea25be8651b581d210",
+  "prompts": {},
+  "sessions": {
+    "s_15a66ce156eab5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a20b-4b40-7bd2-bd9f-04bd831cd8be",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1ab67253c1c8ab": 12,
+    "t_256d196008d826": 12,
+    "t_3ee5b76147b156": 12,
+    "t_46014bc3b4cfd0": 12,
+    "t_65e69566787910": 12,
+    "t_957e1a94c36a0b": 12,
+    "t_a0a7acb6316b0c": 12
+  }
+}
