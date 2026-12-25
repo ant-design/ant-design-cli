@@ -241,24 +241,29 @@ function instructionMarkerProblem(content: string, file: string): string | undef
   }
 }
 
-function prepareInstructions(projectDir: string, mode: SetupMode, client: AgentClient) {
-  const file = chooseInstructionsFile(projectDir, client);
+function readInstructions(file: string): string {
   const current = existsSync(file) ? readFileSync(file, 'utf-8') : '';
   const problem = instructionMarkerProblem(current, file);
   if (problem) throw new InvalidInstructionMarkersError(problem);
+  return current;
+}
 
+function writeInstructions(file: string, dryRun: boolean, mode: SetupMode, client: AgentClient) {
+  const current = readInstructions(file);
   const eol = current.includes('\r\n') ? '\r\n' : '\n';
   const block = createInstructionsBlock(mode, client).replaceAll('\n', eol);
   let next = current;
   if (current.includes(INSTRUCTIONS_START)) {
     next = current.replace(new RegExp(`${INSTRUCTIONS_START}[\\s\\S]*?${INSTRUCTIONS_END}`), block);
   } else {
-    if (next && !next.endsWith(eol)) next += eol;
-    if (next && !next.endsWith(eol + eol)) next += eol;
+    if (next && !next.endsWith('\n')) next += eol;
+    if (next && !/\n\r?\n$/.test(next)) next += eol;
     next += block + eol;
   }
 
-  return { file, next, changed: normalizeTextFile(current) !== normalizeTextFile(next) };
+  const changed = normalizeTextFile(current) !== normalizeTextFile(next);
+  if (!dryRun && changed) writeFileSync(file, next);
+  return { file, changed };
 }
 
 function resolveBundledSkillDir(): string {
@@ -559,10 +564,13 @@ export function setup(
   const current = shouldWriteMcp && clientConfig ? readConfig(file) : {};
   const config = shouldWriteMcp && clientConfig ? createMergedConfig(current, clientConfig.serverKey, globalOpts) : {};
   const changed = shouldWriteMcp && stableJson(current) !== stableJson(config);
-  const instructions = mode === 'skill' || mode === 'both' || shouldWriteInstructions
-    ? prepareInstructions(projectDir, mode, client)
+  const instructionsFile = mode === 'skill' || mode === 'both' || shouldWriteInstructions
+    ? chooseInstructionsFile(projectDir, client)
     : undefined;
   let skill: { dir: string; changed: boolean } | undefined;
+
+  // Validate before other writes, then re-read to preserve edits made during installation.
+  if (!dryRun && instructionsFile) readInstructions(instructionsFile);
 
   if (!dryRun && changed) {
     mkdirSync(dirname(file), { recursive: true });
@@ -573,9 +581,7 @@ export function setup(
     skill = installSkill(projectDir, dryRun, client);
   }
 
-  if (!dryRun && instructions?.changed) {
-    writeFileSync(instructions.file, instructions.next);
-  }
+  const instructions = instructionsFile ? writeInstructions(instructionsFile, dryRun, mode, client) : undefined;
 
   return {
     client,

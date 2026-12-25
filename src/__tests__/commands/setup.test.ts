@@ -271,7 +271,7 @@ describe('setup command', () => {
 
   it('writes idempotent AGENTS.md instructions when requested', async () => {
     await withTempProject(async (dir) => {
-      const original = '# Project Instructions\r\n\r\nKeep this line.  \r\n';
+      const original = '# Project Instructions\r\n\r\nKeep this line.  \n';
       writeFileSync(join(dir, 'AGENTS.md'), original);
 
       const result = await runCLI(
