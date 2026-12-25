@@ -1,7 +1,7 @@
 import { statSync, readFileSync } from 'node:fs';
 import { extname } from 'node:path';
 import fg from 'fast-glob';
-import type { ImportDeclaration, Program } from 'oxc-parser';
+import type { ImportDeclaration, JSXOpeningElement, Program } from 'oxc-parser';
 import type { MetadataStore } from '../types.js';
 import { createError, ErrorCodes, printError } from '../output/error.js';
 
@@ -300,6 +300,7 @@ export function scanFile(
   filePath: string,
   parser: SourceParser,
   componentBySubpath: Map<string, string>,
+  onSubComponent?: (name: string, node: JSXOpeningElement) => void,
 ): ScanFileResult {
   const usage: ScanFileResult['usage'] = new Map();
   let content: string;
@@ -337,6 +338,7 @@ export function scanFile(
       const parent = antdImportLocals.get(localName);
       if (!parent || !members.length || isShadowed(localName)) return;
       const fullName = [parent, ...members].join('.');
+      onSubComponent?.(fullName, node);
       const { subComponents } = usage.get(parent)!;
       subComponents.set(fullName, (subComponents.get(fullName) || 0) + 1);
     },

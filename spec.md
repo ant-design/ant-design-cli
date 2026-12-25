@@ -714,6 +714,7 @@ The v5→v6 Button guidance keeps `danger` and `ghost` as supported syntactic-su
 Behavior of `--apply <dir>`:
 - Scans the target directory using the same import resolution as `usage`, including default imports from component subpaths of the source major version
 - Filters migration steps to only those relevant to the project's actual component usage
+- Subcomponent steps use resolved JSX names, including aliases like `<A.Group />` for `import { Avatar as A } from 'antd'`. Parent-only and shadowed uses do not count. The v3→v4 `Form.Item` label step checks for an explicit `id` and recommends `htmlFor`. The v5→v6 `Avatar.Group` step checks for explicit legacy max props. Neither infers prop names from spreads.
 - Component patterns are matched in files importing the corresponding component. In files with no component imports, global patterns check only side-effect imports from `antd/` and `@ant-design/`, including `import 'antd/dist/antd.css'`.
 - Outputs a targeted, agent-consumable migration prompt with `**Affected files:**` listed per step
 - `Global` steps (design token migration, etc.) are always included regardless of component usage

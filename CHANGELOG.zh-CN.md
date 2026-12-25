@@ -15,6 +15,7 @@
 - 统一 `usage`、`lint` 和 `migrate` 对组件别名的识别，`lint --staged` 读取暂存区文件内容。
 - `doctor` 根据已安装的 antd 声明检查 React 兼容性。更新检查增加超时限制，升级后验证实际生效的 CLI 版本。
 - 同步数据时保留手写的 CLI 更新说明，创建 GitHub Release 前确认 npm 包可用。
+- 修复 `migrate --apply` 遗漏子组件迁移步骤的问题，支持导入别名。修正 v3 升级时 `Form.Item`、`Button.Group` 和 `Input.Group` 的迁移提示。
 
 ### 此前版本补记
 

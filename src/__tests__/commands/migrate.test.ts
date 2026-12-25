@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { run, runCLI } from '../helper.js';
 
 let FIXTURE_DIR: string;
@@ -137,6 +137,36 @@ describe('migrate', () => {
   });
 
   describe('--apply with antd components', () => {
+    it('targets old props on direct and aliased subcomponents only', async () => {
+      writeFileSync(join(FIXTURE_DIR, 'Group.tsx'), "import { Avatar } from 'antd'; export default <Avatar.Group maxCount={3} />;");
+      writeFileSync(join(FIXTURE_DIR, 'Alias.tsx'), `import { Avatar as A } from 'antd';
+export default <><A.Group onClick={() => {}} maxStyle={{}} /><A.Group maxCount={2} /></>;`);
+      writeFileSync(join(FIXTURE_DIR, 'Parent.tsx'), `
+import { Avatar } from 'antd';
+const Local = (Avatar) => <Avatar.Group maxCount={2} />;
+export default <><Avatar maxCount={2} /><Avatar.Group max={{ count: 3 }} title="maxCount" data-maxCount="3" /></>;`);
+      const out = await run('migrate', '5', '6', '--apply', FIXTURE_DIR, '--component', 'Avatar.Group', '--format', 'json');
+      const { manualSteps } = JSON.parse(out);
+      expect(manualSteps).toHaveLength(1);
+      expect(manualSteps[0].affectedFiles.map((file: string) => basename(file)).sort()).toEqual(['Alias.tsx', 'Group.tsx']);
+    });
+
+    it('checks label ids and keeps group guidance for v3 users', async () => {
+      writeFileSync(join(FIXTURE_DIR, 'Legacy.tsx'), `import { Form as F, Button, Input } from 'antd';
+export default <><F.Item id="name" /><Button.Group /><Input.Group /></>;`);
+      writeFileSync(join(FIXTURE_DIR, 'Current.tsx'), `import { Form } from 'antd';
+export default <Form.Item htmlFor="name" data-id="name" />;`);
+      const { manualSteps } = JSON.parse(await run('migrate', '3', '4', '--apply', FIXTURE_DIR, '--format', 'json'));
+      const item = manualSteps.find((step: any) => step.component === 'Form.Item');
+      expect(item.description).toContain('htmlFor');
+      expect(item.affectedFiles).toEqual([expect.stringContaining('Legacy.tsx')]);
+      for (const component of ['Button.Group', 'Input.Group']) {
+        const group = manualSteps.find((step: any) => step.component === component);
+        expect(group.migrationGuide).toContain('Space.Compact');
+        expect(group.migrationGuide).not.toContain('removed');
+      }
+    });
+
     it('matches subpath components and standalone global imports without targeting unrelated JSX', async () => {
       const dir = mkdtempSync(join(tmpdir(), 'antd-cli-migration-imports-'));
       try {
