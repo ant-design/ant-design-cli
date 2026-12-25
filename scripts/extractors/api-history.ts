@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
@@ -34,16 +34,20 @@ function previousRows(older: Tables, newer: Tables) {
 function readPatch(repo: string, tag: string, dirs: Map<string, string>, newer: Map<string, Tables>) {
   const dir = mkdtempSync(join(tmpdir(), 'antd-patch-'));
   try {
+    const series = tag.slice(0, tag.lastIndexOf('.') + 1);
+    const picker = 'components/date-picker/generatePicker/generateSinglePicker.tsx';
     const input = execFileSync('git', [
       'archive', `refs/tags/${tag}`, ':(glob)components/**/*.md', ':(exclude,glob)components/*/demo/**',
-      ':(glob)components/*/*.ts*',
+      ':(glob)components/*/*.ts*', ...(series === '6.3.' ? [picker] : []),
     ], { cwd: repo, maxBuffer: 16 * 1024 * 1024 });
     execFileSync('tar', ['-xf', '-', '-C', dir], { input });
     // QRCode changed directories in 5.7.1. Descriptions changed only its title in 3.26.4.
     const byTitle = new Map(extractComponents(dir).map(meta => [meta.name, meta.dirName]));
     const sources = new Map(Array.from(dirs, ([name, folder]) => [name, byTitle.get(name) ?? folder]));
     const apis = extractComponentApis(dir, sources);
-    const series = tag.slice(0, tag.lastIndexOf('.') + 1);
+    // 6.3.6 documented legacy props already flagged by the picker and drawer at runtime.
+    const pickerWarnings = series === '6.3.' && sources.has('DatePicker')
+      ? readFileSync(join(dir, picker), 'utf8').match(/const deprecatedProps = \{([^}]+)\}/)?.[1] : undefined;
     return new Map(Array.from(sources, ([name, source]) => {
       const { props, subComponentProps } = apis.get(name)!;
       const tables: Tables = { [name]: props, ...subComponentProps };
@@ -54,6 +58,12 @@ function readPatch(repo: string, tag: string, dirs: Map<string, string>, newer: 
           || (series === '4.23.' && owner === 'Tabs.TabItem' && !tables[owner]);
         for (const row of rows) {
           const current = tables[owner]?.find(p => p.name === row.name);
+          // 6.2.1 corrected the documented size values after the switch to SizeType in 6.2.0.
+          if (tag === '6.2.0' && owner === 'Pagination' && row.name === 'size' && current
+            && publicProps(join(dir, 'components', source), 'size?').get('PaginationProps.size')?.type === 'SizeType') {
+            current.type = row.type;
+            current.default = row.default;
+          }
           // A later patch can document an earlier addition in the same minor.
           const documentedLater = row.since?.startsWith(series) && semver.valid(row.since) && semver.lte(row.since, tag);
           if (!current && (documentedLater || incompleteTable)) {
@@ -66,6 +76,11 @@ function readPatch(repo: string, tag: string, dirs: Map<string, string>, newer: 
           // Drawer inherits panel styles. TimePicker warned about addon before its JSDoc did.
           if (declarations.get(key)?.deprecated
             || (owner === 'Drawer' && declarations.get(`DrawerPanelProps.${row.name}`)?.deprecated)
+            || (owner === 'Select' && declarations.get(`InternalSelectProps.${row.name}`)?.deprecated)
+            || (owner === 'Slider' && declarations.get(`SliderSingleProps.${row.name}`)?.deprecated)
+            || (owner === 'DatePicker' && pickerWarnings?.includes(` ${row.name}:`))
+            || (series === '6.3.' && key === 'DrawerProps.destroyInactivePanel'
+              && readFileSync(join(dir, 'components', source, 'Drawer.tsx'), 'utf8').includes("['destroyInactivePanel', 'destroyOnHidden']"))
             || (key === 'TimePickerProps.addon' && series === '6.3.' && declarations.get(key)?.type === '() => React.ReactNode')) {
             if (current) current.deprecated = true;
             else (tables[owner] ??= []).push(row);

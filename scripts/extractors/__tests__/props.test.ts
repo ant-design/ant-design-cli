@@ -288,6 +288,26 @@ title: Tooltip
   });
 });
 
+it('distinguishes InputNumber from Input in legacy ConfigProvider translations', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'antd-component-config-'));
+  tempDirs.push(dir);
+  const folder = path.join(dir, 'components/config-provider');
+  fs.mkdirSync(folder, { recursive: true });
+  for (const lang of ['en-US', 'zh-CN']) {
+    fs.writeFileSync(path.join(folder, `index.${lang}.md`), `## API
+### Component Config
+| Property | Description | Type |
+| --- | --- | --- |
+| input | ${lang === 'en-US' ? 'Set Input common props' : '设置 Input 组件的通用属性'} | object |
+| inputNumber | ${lang === 'en-US' ? 'Set InputNumber common props' : '设置 Input 组件的通用属性'} | object |`);
+  }
+  const api = extractComponentApis(dir, new Map([['ConfigProvider', 'config-provider']]));
+  expect(api.get('ConfigProvider')?.subComponentProps['ConfigProvider.Component Config']).toMatchObject([
+    { name: 'input', descriptionZh: '设置 Input 组件的通用属性' },
+    { name: 'inputNumber', descriptionZh: '设置 InputNumber 组件的通用属性' },
+  ]);
+});
+
 it('uses only matching ConfigProvider fields and preserves explicit global settings', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'antd-component-config-'));
   tempDirs.push(dir);

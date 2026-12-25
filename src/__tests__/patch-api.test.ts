@@ -9,6 +9,13 @@ describe('patch-level API history', () => {
     ['Badge', '5.8.4', '5.8.5'],
     ['ConfigProvider', '5.25.1', '5.25.2'],
     ['Input', '5.14.0', '5.14.1'],
+    ['Calendar', '5.21.2', '5.21.3'],
+    ['DatePicker', '5.21.5', '5.21.6'],
+    ['Pagination', '6.2.0', '6.2.1'],
+    ['DatePicker', '6.3.5', '6.3.6'],
+    ['Drawer', '6.3.5', '6.3.6'],
+    ['Select', '6.3.5', '6.3.6'],
+    ['Slider', '6.3.5', '6.3.6'],
     ['Rate', '6.3.5', '6.3.6'],
     ['Flex', '6.3.5', '6.3.6'],
   ])('ignores documentation-only changes to %s between %s and %s', async (name, from, to) => {

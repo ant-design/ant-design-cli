@@ -33,6 +33,7 @@ describe('extractChangelog', () => {
 - 🐞 Drawer 修复 \`maskCloseble\` 为 false，键盘 ESC 关闭无效的问题。[#17316](url)
 `);
       const changes = extractChangelog(dir).flatMap(entry => entry.changes);
+      expect(changes.at(-1)?.type).toBe('feature');
       expect(changes.map(change => change.descriptionZh)).toEqual([
         expect.stringContaining('获得焦点'),
         expect.stringContaining('拖拽到'),

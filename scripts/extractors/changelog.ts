@@ -8,7 +8,7 @@ type Change = ChangelogEntry['changes'][number];
 
 /** Map emoji prefixes to change types */
 const TYPES: Record<string, Change['type']> = {
-  '🆕': 'feature', '🛠': 'feature', '🔥': 'feature', '🐞': 'fix', '💄': 'style',
+  '🆕': 'feature', '🛠': 'feature', '🔥': 'feature', '🌟': 'feature', '🐞': 'fix', '💄': 'style',
   '⚡': 'performance', '🗑': 'deprecation', '💥': 'breaking',
 };
 

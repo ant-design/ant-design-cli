@@ -52,7 +52,7 @@ function readMarkdownWithEmbeds(
 
 /** Check named properties on public interfaces without resolving antd's dependencies. */
 export function publicProps(folder: string, marker: string) {
-  const props = new Map<string, { type?: string; deprecated: boolean }>();
+  const props = new Map<string, { type?: string; deprecated: boolean; note?: string }>();
   for (const file of fs.readdirSync(folder).filter(f => /\.tsx?$/.test(f))) {
     const text = fs.readFileSync(path.join(folder, file), 'utf8');
     if (!text.includes(marker)) continue;
@@ -61,9 +61,11 @@ export function publicProps(folder: string, marker: string) {
       if (!ts.isInterfaceDeclaration(node) || !node.modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword)) continue;
       for (const member of node.members) {
         if (!ts.isPropertySignature(member)) continue;
+        const deprecated = ts.getJSDocDeprecatedTag(member);
         props.set(`${node.name.text}.${member.name.getText(source)}`, {
           type: member.type?.getText(source),
-          deprecated: !!ts.getJSDocDeprecatedTag(member),
+          deprecated: !!deprecated,
+          note: ts.getTextOfJSDocComment(deprecated?.comment),
         });
       }
     }
@@ -100,6 +102,30 @@ export function extractProps(antdDir: string, dirName: string, componentName: st
   if (componentName === 'Popconfirm') {
     const trigger = api.props.find(p => p.name === 'trigger');
     if (trigger?.default === '`hover`') trigger.default = '`click`';
+  }
+
+  // The week table added showWeek in 5.21.6 and dates it back to 5.14.0.
+  if (componentName === 'DatePicker') {
+    const week = Object.entries(api.subComponentProps).find(([owner]) => owner.endsWith('[picker=week]'))?.[1];
+    const showWeek = api.props.find(p => p.name === 'showWeek');
+    if (week && showWeek?.since === '5.14.0' && !week.some(p => p.name === 'showWeek')) {
+      week.push({ ...showWeek, default: 'true' });
+    }
+  }
+
+  // In 5.21.3 the docs dropped three callbacks that still share dateFullCellRender's signature.
+  if (componentName === 'Calendar') {
+    const callbacks = publicProps(path.dirname(enPath), 'CellRender');
+    const full = api.props.find(p => p.name === 'dateFullCellRender');
+    for (const name of ['dateFullCellRender', 'dateCellRender', 'monthFullCellRender', 'monthCellRender']) {
+      const field = callbacks.get(`CalendarProps.${name}`);
+      if (!field?.deprecated) continue;
+      const prop = api.props.find(p => p.name === name);
+      if (prop) prop.deprecated = true;
+      else if (full && field.type && field.type === callbacks.get('CalendarProps.dateFullCellRender')?.type) {
+        api.props.push({ name, type: full.type, default: full.default, description: field.note, deprecated: true });
+      }
+    }
   }
 
   // In 5.5.0 both languages put the object half of the union in the default column.
@@ -159,6 +185,12 @@ export function extractComponentApis(antdDir: string, dirs: Map<string, string>)
   }
   const config = apis.get('ConfigProvider')?.subComponentProps['ConfigProvider.Component Config'];
   if (!config) return apis;
+
+  // The 6.0–6.4.3 Chinese table copied Input's description into the inputNumber row.
+  const inputNumber = config.find(row => row.name === 'inputNumber');
+  if (inputNumber?.descriptionZh === '设置 Input 组件的通用属性' && inputNumber.description?.includes('InputNumber')) {
+    inputNumber.descriptionZh = inputNumber.descriptionZh.replace('Input', 'InputNumber');
+  }
 
   for (const [component, name, since, description, descriptionZh] of legacyGlobalIcons) {
     const tables = apis.get(component)?.subComponentProps;

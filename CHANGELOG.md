@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Correct historical Calendar, DatePicker and Pagination comparisons and deprecated props documented in 6.3.6. Fix the Chinese InputNumber configuration label and classify 🌟 release notes as features.
 - Restore missing historical prop types, defaults and nested API tables. Recover the Chinese Descriptions and Tree fixes in the changelog.
 - Roll back interrupted snapshot replacements and allow new data syncs while an older GitHub Release is pending.
 - Ignore version badges and semantic slots in historical API comparisons. Fall back to English for ambiguous changelog translations.
