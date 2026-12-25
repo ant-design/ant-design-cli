@@ -731,7 +731,7 @@ Collects six categories of information:
 2. **Binaries** — Node.js version, package managers (npm/pnpm/yarn/bun), npm registry URL
 3. **Browsers** — Installed system browser versions (Chrome, Firefox, Safari, Edge)
 4. **Dependencies** — Core antd-related packages (antd, react, react-dom, dayjs, @ant-design/cssinjs, @ant-design/icons)
-5. **Ecosystem** — All installed `@ant-design/*` and `rc-*` packages
+5. **Ecosystem** — Installed `@ant-design/*`, `@rc-component/*` and `rc-*` packages in the project's top-level `node_modules`, excluding core dependencies
 6. **Build Tools** — Frameworks (umi, next, remix, gatsby, taro, etc.), bundlers (webpack, vite, rspack, turbopack, farm), compilers (typescript, babel, swc), CSS tools (less, sass, tailwindcss)
 
 Text output example:
@@ -785,7 +785,7 @@ JSON output:
 Notes:
 - Project dependencies are read from package manifests. System details come from Node.js and local version commands. Each subprocess has a five-second timeout. Probes skip relative paths, the selected project and `node_modules` entries in `PATH`. When no usable search path remains, only built-in checks run. The npm registry is read in the selected directory and is `null` if unavailable.
 - Uninstalled core deps show as "Not found" (text) or `null` (JSON)
-- Ecosystem/rc-* packages only list installed ones
+- Scoped and legacy packages such as `@rc-component/select` and `rc-select` are listed separately when both are installed.
 - The JSON key `envinfo` groups system details, binaries, browsers and any detected managers, utilities, servers, IDEs, languages and databases. Browser versions come from macOS application metadata, Windows registry entries or Linux version commands. Unavailable tools are omitted.
 
 ### Issue Reporting

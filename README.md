@@ -318,7 +318,7 @@ antd doctor --format json
 
 ### `antd env [dir]`
 
-Collect all antd-related environment information — system, Node, package managers, browsers, dependencies, ecosystem packages (`@ant-design/*`, `rc-*`), and build tools — in one shot.
+Collect all antd-related environment information — system, Node, package managers, browsers, dependencies, ecosystem packages (`@ant-design/*`, `@rc-component/*`, `rc-*`), and build tools — in one shot.
 
 ```bash
 antd env                            # text output (paste into GitHub Issues)

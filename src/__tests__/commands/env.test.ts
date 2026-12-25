@@ -83,6 +83,14 @@ describe('env', () => {
     expect(data.ecosystem['rc-field-form']).toBe('2.7.0');
   });
 
+  it('reports scoped and legacy rc packages separately even without @ant-design packages', async () => {
+    const data = await runEnvInTempDir({
+      '@rc-component/select': { version: '1.12.1' },
+      'rc-select': { version: '14.16.8' },
+    });
+    expect(data.ecosystem).toEqual({ '@rc-component/select': '1.12.1', 'rc-select': '14.16.8' });
+  });
+
   it('should not include core deps in ecosystem', async () => {
     const data = await runEnvInTempDir({
       'antd': { name: 'antd', version: '5.22.0' },
