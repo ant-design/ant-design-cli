@@ -1,0 +1,40 @@
+package.json
+  s_1900c51b8ad420::t_859ddf4d516799 56,70
+  s_1900c51b8ad420::t_d8662fd13ba361 73
+.github/workflows/ci.yml
+  s_1900c51b8ad420::t_15bca1ced161c7 37
+  s_1900c51b8ad420::t_808d4e0adb5c27 39-40
+scripts/extractors/props.ts
+  s_1900c51b8ad420::t_548944e2252058 3-4,56,61-62,66-67
+scripts/validate-api-types.ts
+  s_1900c51b8ad420::t_548944e2252058 3,15,27-28,39-46,49,57
+tsup.config.ts
+  s_1900c51b8ad420::t_808d4e0adb5c27 17-24
+  s_1900c51b8ad420::t_859ddf4d516799 15
+  s_1900c51b8ad420::t_15bca1ced161c7 2-3,16,25
+spec.md
+  s_1900c51b8ad420::t_15bca1ced161c7 1004,1007
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "94239264f785afd96d9ba0dee029dc0b31e5cfa2",
+  "prompts": {},
+  "sessions": {
+    "s_1900c51b8ad420": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ba57-09c6-7402-9156-f1d17d2a472a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_15bca1ced161c7": 2,
+    "t_548944e2252058": 2,
+    "t_808d4e0adb5c27": 2,
+    "t_859ddf4d516799": 2,
+    "t_d8662fd13ba361": 2
+  }
+}
