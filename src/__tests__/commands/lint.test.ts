@@ -1,8 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { chmodSync, writeFileSync, mkdirSync, rmSync, symlinkSync } from 'node:fs';
-import { join } from 'node:path';
+import { chmodSync, writeFileSync, mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, readFileSync } from 'node:fs';
+import { randomUUID } from 'node:crypto';
+import { tmpdir } from 'node:os';
+import { join, relative, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { getDeprecatedComponents, type LintIssue } from '../../commands/lint.js';
+import { getDeprecatedComponents, realpathOrResolve, type LintIssue } from '../../commands/lint.js';
 import { run, runCLI } from '../helper.js';
 
 describe('lint', () => {
@@ -13,11 +15,16 @@ describe('lint', () => {
   });
 
   /** Create a temp fixture, run lint, and clean up. */
-  async function lintFixture(name: string, content: string, extraArgs: string[] = [], version = '6.3.1'): Promise<string> {
-    const tmpDir = join(__dirname, `__tmp_lint_${name}__`);
-    const fixture = join(tmpDir, `${name}.tsx`);
+  async function lintFixture(
+    name: string,
+    content: string,
+    extraArgs: string[] = [],
+    version = '6.3.1',
+    extension = 'tsx',
+  ): Promise<string> {
+    const tmpDir = mkdtempSync(join(tmpdir(), `antd-cli-lint-${name}-`));
+    const fixture = join(tmpDir, `${name}.${extension}`);
     try {
-      mkdirSync(tmpDir, { recursive: true });
       writeFileSync(fixture, content);
       const result = await runCLI('lint', fixture, '--version', version, ...extraArgs);
       return result.stdout;
@@ -26,15 +33,23 @@ describe('lint', () => {
     }
   }
 
+  function lintTempDir(prefix = 'antd-lint-'): string {
+    return mkdtempSync(join(realpathSync(tmpdir()), prefix));
+  }
+
+  function commitFixture(dir: string) {
+    execFileSync('git', ['add', '.'], { cwd: dir });
+    execFileSync('git', [
+      '-c', 'user.email=test@example.com', '-c', 'user.name=Test User',
+      '-c', 'core.hooksPath=.git/hooks', 'commit', '--no-gpg-sign', '-qm', 'initial',
+    ], { cwd: dir });
+  }
+
   function gitFixture(name: string, fixtureDir?: string): string {
-    const dir = fixtureDir ?? join(__dirname, `__tmp_lint_git_${name}__`);
-    rmSync(dir, { recursive: true, force: true });
+    const dir = fixtureDir ?? lintTempDir(`antd-lint-git-${name}-`);
     try {
       mkdirSync(dir, { recursive: true });
-      execFileSync('git', ['init'], { cwd: dir, stdio: 'ignore' });
-      execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd: dir });
-      execFileSync('git', ['config', 'user.name', 'Test User'], { cwd: dir });
-      execFileSync('git', ['config', 'commit.gpgsign', 'false'], { cwd: dir });
+      execFileSync('git', ['init', '--template='], { cwd: dir, stdio: 'ignore' });
       writeFileSync(join(dir, 'package.json'), JSON.stringify({ dependencies: { antd: '6.3.1' } }));
       return dir;
     } catch (error) {
@@ -42,6 +57,27 @@ describe('lint', () => {
       throw error;
     }
   }
+
+  it('checks a deprecated prop only on its owning subcomponent', async () => {
+    const output = await lintFixture('group', `import { Avatar as A } from 'antd';
+      export default <><A.Group maxCount={3} /><A maxCount={3} /></>;`, ['--only', 'deprecated', '--format', 'json']);
+    const { issues } = JSON.parse(output);
+    expect(issues).toHaveLength(1);
+    expect(issues[0].message).toContain('Avatar.Group `maxCount` is deprecated');
+  });
+
+  it('warns on dateRender in both pickers starting with antd 5.4.0', async () => {
+    const code = `import { DatePicker as Picker } from 'antd';
+      export default <><Picker dateRender={render} /><Picker.RangePicker dateRender={render} /><Picker cellRender={render} /></>;`;
+    const lint = async (version: string) =>
+      JSON.parse(await lintFixture('date-render', code, ['--only', 'deprecated', '--format', 'json'], version)).issues;
+    expect(await lint('5.3.3')).toEqual([]);
+    expect(await lint('5.4.0-beta.1')).toEqual([]);
+    expect(await lint('5.4.0')).toMatchObject([
+      { message: expect.stringMatching(/^DatePicker `dateRender` is deprecated \(since 5\.4\.0\).*cellRender/) },
+      { message: expect.stringMatching(/^DatePicker\.RangePicker `dateRender` is deprecated \(since 5\.4\.0\).*cellRender/) },
+    ]);
+  });
 
   it('lint deprecated message includes replacement hint from description', async () => {
     const out = await lintFixture('card', `import { Card } from 'antd';\nconst App = () => <Card bordered={false}>x</Card>;\n`);
@@ -146,6 +182,182 @@ const App = () => (
     expect(out).toContain('No issues found');
   });
 
+  it('should accept multiple file path arguments (#236)', async () => {
+    const tmpDir = lintTempDir();
+    try {
+      const fileA = relative(process.cwd(), join(tmpDir, 'a.tsx'));
+      const fileB = join(tmpDir, 'b.tsx');
+      writeFileSync(fileA, `import { Image as Photo } from 'antd';\nconst App = () => <Photo src="a.png" />;\n`);
+      writeFileSync(fileB, `import { Button } from 'antd';\nconst App = () => <Button ghost type="link" />;\n`);
+
+      const single = JSON.parse(await run('lint', fileA, '--format', 'json'));
+      expect(single.issues[0].file).toBe(fileA);
+      const result = await runCLI('lint', fileA, fileB, resolve(fileA), '--format', 'json');
+      expect(result.exitCode).toBe(0);
+      const data = JSON.parse(result.stdout);
+
+      expect(data.issues).toHaveLength(2);
+      expect(data.issues.some((i: LintIssue) => i.file === fileA && i.rule === 'a11y')).toBe(true);
+      expect(data.issues.some((i: LintIssue) => i.file === fileB && i.rule === 'usage')).toBe(true);
+    } finally {
+      rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('should error when a normal-mode lint target does not exist', async () => {
+    const tmpDir = lintTempDir();
+    try {
+      const missing = join(tmpDir, 'missing.tsx');
+      const result = await runCLI('lint', missing);
+
+      expect(result.exitCode).toBe(1);
+      expect(result.stderr).toContain('Lint target not found');
+      expect(result.stderr).not.toContain('at ');
+
+      const json = await runCLI('lint', __filename, missing, '--format', 'json');
+      expect(json.exitCode).toBe(1);
+      expect(json.stdout).toBe('');
+      expect(JSON.parse(json.stderr)).toMatchObject({
+        error: true, code: 'INVALID_ARGUMENT', message: expect.stringContaining(missing),
+      });
+    } finally {
+      rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it.skipIf(process.platform === 'win32')('reports an unreadable directory even alongside a readable target', async (ctx) => {
+    if (process.getuid?.() === 0) ctx.skip();
+    const dir = lintTempDir();
+    try {
+      chmodSync(dir, 0o000);
+      const result = await runCLI('lint', __filename, dir, '--format', 'json');
+      expect(result.exitCode).toBe(1);
+      expect(result.stdout).toBe('');
+      expect(JSON.parse(result.stderr)).toMatchObject({ code: 'INVALID_ARGUMENT', message: expect.stringContaining(dir) });
+    } finally {
+      chmodSync(dir, 0o700);
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it.skipIf(process.platform === 'win32')('should dedupe symlink and real path targets via realpath', async () => {
+    const tmpDir = lintTempDir();
+    try {
+      const file = join(tmpDir, 'real.tsx');
+      const link = join(tmpDir, 'link.tsx');
+      writeFileSync(file, `import { Button } from 'antd';\nconst App = () => <Button ghost type="link" />;\n`);
+      symlinkSync(file, link);
+
+      const result = await runCLI('lint', file, link, '--format', 'json');
+      expect(result.exitCode).toBe(0);
+      const data = JSON.parse(result.stdout);
+
+      expect(data.summary.total).toBe(1);
+      expect(data.issues).toHaveLength(1);
+      expect(data.issues[0].file).toBe(file);
+      expect(data.issues[0].rule).toBe('usage');
+    } finally {
+      rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it.skipIf(process.platform === 'win32')('should keep first symlink path but parse with real file extension', async () => {
+    const tmpDir = lintTempDir();
+    try {
+      const real = join(tmpDir, 'real.tsx');
+      const alias = join(tmpDir, 'alias.ts');
+      writeFileSync(real, `import { Button } from 'antd';\nconst App = () => <Button ghost type="link" />;\n`);
+      symlinkSync(real, alias);
+
+      // First path is .ts alias; real file is .tsx with JSX. Output keeps alias, parse uses real ext.
+      const result = await runCLI('lint', alias, real, '--format', 'json');
+      expect(result.exitCode).toBe(0);
+      const data = JSON.parse(result.stdout);
+
+      expect(data.summary.total).toBe(1);
+      expect(data.summary.skipped).toBe(0);
+      expect(data.issues).toHaveLength(1);
+      expect(data.issues[0].file).toBe(alias);
+      expect(data.issues[0].rule).toBe('usage');
+    } finally {
+      rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it.skipIf(process.platform === 'win32')('should fall back to resolve when realpathSync fails', () => {
+    const tmpDir = lintTempDir();
+    try {
+      const a = join(tmpDir, 'a.tsx');
+      const b = join(tmpDir, 'b.tsx');
+      symlinkSync(b, a);
+      symlinkSync(a, b);
+
+      expect(realpathOrResolve(a)).toBe(resolve(a));
+    } finally {
+      rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('should keep linting other files when one path is unreadable', async (ctx) => {
+    const tmpDir = lintTempDir();
+    const good = join(tmpDir, 'good.tsx');
+    const bad = join(tmpDir, 'bad.tsx');
+    try {
+      writeFileSync(good, `import { Button } from 'antd';\nconst App = () => <Button ghost type="link" />;\n`);
+      writeFileSync(bad, `import { Image } from 'antd';\nconst App = () => <Image src="x.png" />;\n`);
+      chmodSync(bad, 0o000);
+      // chmod(0o000) does not remove read access on Windows, and may be ignored for
+      // privileged processes — skip when unreadability cannot be guaranteed.
+      // Vitest implements ctx.skip() by throwing; keep that throw outside try/catch.
+      let stillReadable = false;
+      try {
+        readFileSync(bad);
+        stillReadable = true;
+      } catch {
+        // File is unreadable as required for this regression.
+      }
+      if (stillReadable) {
+        ctx.skip();
+      }
+
+      const result = await runCLI('lint', bad, good, '--format', 'json');
+      expect(result.exitCode).toBe(0);
+      const data = JSON.parse(result.stdout);
+
+      expect(data.partial).toBe(true);
+      expect(data.skippedFiles).toEqual(expect.arrayContaining([
+        expect.objectContaining({ file: bad, reason: 'read-error' }),
+      ]));
+      expect(data.issues.some((i: LintIssue) => i.file === good && i.rule === 'usage')).toBe(true);
+    } finally {
+      try {
+        chmodSync(bad, 0o600);
+      } catch {
+        // ignore restore failures during cleanup
+      }
+      rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('should dedupe overlapping directory and file targets before linting', async () => {
+    const tmpDir = lintTempDir();
+    try {
+      const file = join(tmpDir, 'dup.tsx');
+      writeFileSync(file, `import { Button } from 'antd';\nconst App = () => <Button ghost type="link" />;\n`);
+
+      const result = await runCLI('lint', tmpDir, file, '--format', 'json');
+      expect(result.exitCode).toBe(0);
+      const data = JSON.parse(result.stdout);
+
+      expect(data.summary.total).toBe(1);
+      expect(data.issues).toHaveLength(1);
+      expect(data.issues[0].file).toBe(file);
+      expect(data.issues[0].rule).toBe('usage');
+    } finally {
+      rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
   it('should support --antd-alias flag for custom import paths', async () => {
     const out = await lintFixture(
       'alias',
@@ -156,13 +368,96 @@ const App = () => (
     expect(data.issues.some((i: LintIssue) => i.rule === 'usage')).toBe(true);
   });
 
+  it('checks the actual antd binding across aliases, namespaces and shadowed names', async () => {
+    const out = await lintFixture(
+      'binding',
+      `import { Image as AntImage, Image as img, Form as AForm, Checkbox as Check } from 'antd';
+import Image from 'next/image';
+import * as UI from 'antd';
+const child = (AntImage, UI) => <><AntImage /><UI.LocalOnly /><img /></>;
+const App = () => <>
+  <AntImage />
+  <Image />
+  <AForm.Item dependencies={[]} shouldUpdate />
+  <Check.Group><Check value="a" /></Check.Group>
+  <UI.Select virtual={false} />
+</>;
+UI.Modal.confirm({});`,
+      ['--format', 'json'],
+    );
+    const issues = JSON.parse(out).issues as LintIssue[];
+    expect(issues.filter((i) => i.rule === 'a11y').map((i) => i.line)).toEqual([6]);
+    expect(issues.filter((i) => i.rule === 'usage').map((i) => i.line)).toEqual([8, 12]);
+    expect(issues.some((i) => i.rule === 'performance' && i.line === 10)).toBe(true);
+    expect(issues.find((i) => i.line === 3)?.message).toContain("import { Select } from 'antd'");
+  });
+
+  const missing = join(tmpdir(), `antd-cli-missing-${randomUUID()}.tsx`);
+  it.each([
+    ['lint', '--only', 'invalid'],
+    ['lint', missing],
+    ['usage', missing],
+    ['migrate', '4', '5', '--apply', missing],
+  ])('rejects invalid scan arguments for %s (case %#)', async (...args) => {
+    const result = await runCLI(...args, '--format', 'json');
+    expect(result.exitCode).toBe(1);
+    expect(result.stdout).toBe('');
+    expect(JSON.parse(result.stderr).code).toBe('INVALID_ARGUMENT');
+  });
+
+  it('limits Git scans to overlapping targets without losing Unicode paths', async () => {
+    const tmpDir = lintTempDir();
+    try {
+      const dir = gitFixture('multiple-paths', join(tmpDir, 'repo'));
+      const src = join(dir, 'src');
+      mkdirSync(src);
+      const files = [join(src, '组件.tsx'), join(dir, '[id].tsx'), join(dir, 'i.tsx')];
+      for (const file of files) writeFileSync(file, '');
+      commitFixture(dir);
+      for (const file of files) writeFileSync(file, `import { Button } from 'antd';\nconst App = () => <Button ghost type="link" />;\n`);
+      execFileSync('git', ['add', '.'], { cwd: dir });
+
+      for (const mode of [['--diff', 'HEAD'], ['--staged']]) {
+        const data = JSON.parse(await run('lint', src, files[0], files[1], ...mode, '--format', 'json'));
+        expect(data.issues.map((issue: LintIssue) => issue.file)).toEqual(files.slice(0, 2));
+      }
+      rmSync(files[1]);
+      rmSync(src, { recursive: true });
+      const staged = JSON.parse(await run('lint', files[0], files[1], '--staged', '--format', 'json'));
+      expect(staged.issues.map((issue: LintIssue) => issue.file)).toEqual(files.slice(0, 2));
+    } finally {
+      rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it.skipIf(process.platform === 'win32')('matches a literal Git target under a repository directory symlink', async () => {
+    const tmpDir = lintTempDir();
+    try {
+      const dir = gitFixture('repo-alias', join(tmpDir, 'repo'));
+      const alias = join(tmpDir, 'alias');
+      symlinkSync(dir, alias, 'dir');
+      commitFixture(dir);
+      for (const name of ['[id].tsx', 'i.tsx']) {
+        writeFileSync(join(dir, name), `import { Image } from 'antd'; const App = () => <Image src="x.png" />;`);
+      }
+      execFileSync('git', ['add', '.'], { cwd: dir });
+
+      for (const mode of [['--diff', 'HEAD'], ['--staged']]) {
+        const result = await runCLI('lint', join(alias, '[id].tsx'), ...mode, '--format', 'json');
+        expect(result.exitCode, result.stderr).toBe(0);
+        expect(JSON.parse(result.stdout).issues).toMatchObject([{ file: join(dir, '[id].tsx') }]);
+      }
+    } finally {
+      rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
   it('should lint only files changed from the diff base with --diff', async () => {
     const dir = gitFixture('diff');
     try {
       writeFileSync(join(dir, 'changed.tsx'), `import { Button } from 'antd';\nconst App = () => <Button>OK</Button>;\n`);
       writeFileSync(join(dir, 'unchanged.tsx'), `import { Image } from 'antd';\nconst App = () => <Image src="x.png" />;\n`);
-      execFileSync('git', ['add', '.'], { cwd: dir });
-      execFileSync('git', ['commit', '-m', 'initial'], { cwd: dir, stdio: 'ignore' });
+      commitFixture(dir);
 
       writeFileSync(join(dir, 'changed.tsx'), `import { Button } from 'antd';\nconst App = () => <Button ghost type="link" />;\n`);
 
@@ -180,8 +475,7 @@ const App = () => (
     const dir = gitFixture('diff-default');
     try {
       writeFileSync(join(dir, 'changed.tsx'), `import { Button } from 'antd';\nconst App = () => <Button>OK</Button>;\n`);
-      execFileSync('git', ['add', '.'], { cwd: dir });
-      execFileSync('git', ['commit', '-m', 'initial'], { cwd: dir, stdio: 'ignore' });
+      commitFixture(dir);
 
       writeFileSync(join(dir, 'changed.tsx'), `import { Button } from 'antd';\nconst App = () => <Button ghost type="link" />;\n`);
 
@@ -200,8 +494,7 @@ const App = () => (
     try {
       const changedFile = join(dir, 'changed.tsx');
       writeFileSync(changedFile, `import { Button } from 'antd';\nconst App = () => <Button>OK</Button>;\n`);
-      execFileSync('git', ['add', '.'], { cwd: dir });
-      execFileSync('git', ['commit', '-m', 'initial'], { cwd: dir, stdio: 'ignore' });
+      commitFixture(dir);
 
       writeFileSync(changedFile, `import { Button } from 'antd';\nconst App = () => <Button ghost type="link" />;\n`);
 
@@ -219,8 +512,7 @@ const App = () => (
     const dir = gitFixture('diff-non-source');
     try {
       writeFileSync(join(dir, 'notes.md'), '# notes\n');
-      execFileSync('git', ['add', '.'], { cwd: dir });
-      execFileSync('git', ['commit', '-m', 'initial'], { cwd: dir, stdio: 'ignore' });
+      commitFixture(dir);
 
       writeFileSync(join(dir, 'notes.md'), '# changed notes\n');
 
@@ -241,8 +533,7 @@ const App = () => (
       mkdirSync(join(dir, 'target-b'));
       symlinkSync('target-a', join(dir, 'linked-dir.tsx'), 'dir');
       symlinkSync('missing-a', join(dir, 'missing-link.tsx'));
-      execFileSync('git', ['add', '.'], { cwd: dir });
-      execFileSync('git', ['commit', '-m', 'initial'], { cwd: dir, stdio: 'ignore' });
+      commitFixture(dir);
 
       rmSync(join(dir, 'linked-dir.tsx'), { force: true });
       rmSync(join(dir, 'missing-link.tsx'), { force: true });
@@ -263,8 +554,7 @@ const App = () => (
     const dir = gitFixture('diff-invalid-ref');
     try {
       writeFileSync(join(dir, 'changed.tsx'), `import { Button } from 'antd';\nconst App = () => <Button ghost type="link" />;\n`);
-      execFileSync('git', ['add', '.'], { cwd: dir });
-      execFileSync('git', ['commit', '-m', 'initial'], { cwd: dir, stdio: 'ignore' });
+      commitFixture(dir);
 
       const result = await runCLI('lint', dir, '--diff', 'not-a-real-ref');
 
@@ -297,8 +587,7 @@ const App = () => (
     try {
       writeFileSync(join(dir, 'staged.tsx'), `import { Button } from 'antd';\nconst App = () => <Button>OK</Button>;\n`);
       writeFileSync(join(dir, 'unstaged.tsx'), `import { Image } from 'antd';\nconst App = () => <Image src="x.png" />;\n`);
-      execFileSync('git', ['add', '.'], { cwd: dir });
-      execFileSync('git', ['commit', '-m', 'initial'], { cwd: dir, stdio: 'ignore' });
+      commitFixture(dir);
 
       writeFileSync(join(dir, 'staged.tsx'), `import { Button } from 'antd';\nconst App = () => <Button ghost type="link" />;\n`);
       writeFileSync(join(dir, 'unstaged.tsx'), `import { Image } from 'antd';\nconst App = () => <Image src="x.png" />;\n`);
@@ -314,6 +603,80 @@ const App = () => (
     }
   });
 
+  it('reads staged blobs even after worktree edits or removal, preserving non-ASCII paths', async () => {
+    const dir = gitFixture('index');
+    try {
+      const file = join(dir, '头像.tsx');
+      const removed = join(dir, process.platform === 'win32' ? 'removed.tsx' : 'removed\nfile.tsx');
+      const bad = "import { Image } from 'antd'; export default <Image src='图片' />;";
+      writeFileSync(file, bad);
+      writeFileSync(removed, bad);
+      execFileSync('git', ['add', '.'], { cwd: dir });
+      writeFileSync(file, "import { Image } from 'antd'; export default <Image alt=\"\" />;");
+      rmSync(removed);
+      const data = JSON.parse(await run('lint', dir, '--staged', '--format', 'json'));
+      expect(data.issues.map((i: LintIssue) => i.file).sort()).toEqual([file, removed].sort());
+      expect(data.partial).toBe(false);
+      const targeted = JSON.parse(await run('lint', removed, '--staged', '--format', 'json'));
+      expect(targeted.issues.map((i: LintIssue) => i.file)).toEqual([removed]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it.skipIf(process.platform === 'win32')('keeps distinct staged files when worktree targets become aliases', async () => {
+    const tmpDir = lintTempDir();
+    try {
+      const dir = gitFixture('staged-alias', join(tmpDir, 'repo'));
+      const a = join(dir, 'a.tsx');
+      const b = join(dir, 'b.tsx');
+      const c = join(dir, 'c.tsx');
+      const other = join(dir, 'other');
+      const alias = join(dir, 'alias');
+      mkdirSync(other);
+      symlinkSync(other, alias, 'dir');
+      writeFileSync(a, `import { Image } from 'antd'; const App = () => <Image src="a.png" />;`);
+      writeFileSync(b, `import { Button } from 'antd'; const App = () => <Button ghost type="link" />;`);
+      writeFileSync(c, readFileSync(b));
+      writeFileSync(join(other, 'other.tsx'), readFileSync(a));
+      execFileSync('git', ['add', '.'], { cwd: dir });
+      rmSync(b);
+      symlinkSync(a, b);
+      rmSync(c);
+      symlinkSync(other, c, 'dir');
+
+      const data = JSON.parse(await run('lint', a, b, c, alias, '--staged', '--format', 'json'));
+      expect(data.issues).toMatchObject([
+        { file: a, rule: 'a11y' },
+        { file: b, rule: 'usage' },
+        { file: c, rule: 'usage' },
+        { file: join(other, 'other.tsx'), rule: 'a11y' },
+      ]);
+    } finally {
+      rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('deduplicates staged paths per repository when nested indexes share a file', async () => {
+    const tmpDir = lintTempDir();
+    try {
+      const outer = gitFixture('outer', join(tmpDir, 'repo'));
+      const inner = join(outer, 'nested');
+      mkdirSync(inner);
+      const file = join(inner, 'shared.tsx');
+      writeFileSync(file, `import { Image } from 'antd'; const App = () => <Image src="a.png" />;`);
+      execFileSync('git', ['add', '.'], { cwd: outer });
+      gitFixture('inner', inner);
+      writeFileSync(file, `import { Button } from 'antd'; const App = () => <Button ghost type="link" />;`);
+      execFileSync('git', ['add', '.'], { cwd: inner });
+
+      const data = JSON.parse(await run('lint', outer, inner, file, '--staged', '--format', 'json'));
+      expect(data.issues).toMatchObject([{ file, rule: 'a11y' }, { file, rule: 'usage' }]);
+    } finally {
+      rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
   it('should reject --diff and --staged without duplicating the error prefix', async () => {
     const result = await runCLI('lint', '--diff', 'HEAD', '--staged');
 
@@ -323,9 +686,6 @@ const App = () => (
   });
 
   it('should report missing git lint targets without an internal stack trace', async () => {
-    const missing = join(__dirname, '__tmp_lint_git_missing__');
-    rmSync(missing, { recursive: true, force: true });
-
     const result = await runCLI('lint', missing, '--diff', 'HEAD');
 
     expect(result.exitCode).toBe(1);
@@ -334,14 +694,12 @@ const App = () => (
   });
 
   it('should not skip changed files when the repo parent path includes a skipped directory name', async () => {
-    const parent = join(__dirname, '__tmp_lint_git_parent__', 'build');
-    const dir = join(parent, 'repo');
-    rmSync(join(__dirname, '__tmp_lint_git_parent__'), { recursive: true, force: true });
+    const parent = realpathSync(mkdtempSync(join(tmpdir(), 'antd-cli-git-parent-')));
+    const dir = join(parent, 'build', 'repo');
     try {
       gitFixture('parent-skip', dir);
       writeFileSync(join(dir, 'changed.tsx'), `import { Button } from 'antd';\nconst App = () => <Button>OK</Button>;\n`);
-      execFileSync('git', ['add', '.'], { cwd: dir });
-      execFileSync('git', ['commit', '-m', 'initial'], { cwd: dir, stdio: 'ignore' });
+      commitFixture(dir);
 
       writeFileSync(join(dir, 'changed.tsx'), `import { Button } from 'antd';\nconst App = () => <Button ghost type="link" />;\n`);
 
@@ -350,7 +708,7 @@ const App = () => (
       expect(data.summary.total).toBe(1);
       expect(data.issues[0].file).toBe(join(dir, 'changed.tsx'));
     } finally {
-      rmSync(join(__dirname, '__tmp_lint_git_parent__'), { recursive: true, force: true });
+      rmSync(parent, { recursive: true, force: true });
     }
   });
 
@@ -362,6 +720,21 @@ const App = () => (
     );
     const data = JSON.parse(out);
     expect(data.issues.some((i: LintIssue) => i.rule === 'performance' && i.message.includes('wildcard'))).toBe(true);
+  });
+
+  it('ignores disabled prop conflicts but still checks the presence of Menu.inlineCollapsed', async () => {
+    const out = await lintFixture(
+      'disabled-props',
+      `import { Button, Form, Menu, TreeSelect } from 'antd';
+const App = () => <>
+  <Button type="link" ghost={false} />
+  <Form.Item shouldUpdate={false} dependencies={['a']} />
+  <TreeSelect multiple={false} treeCheckable={false} />
+  <Menu mode="horizontal" inlineCollapsed={false} />
+</>;`,
+      ['--only', 'usage', '--format', 'json'],
+    );
+    expect(JSON.parse(out).issues).toMatchObject([{ message: expect.stringContaining('inlineCollapsed') }]);
   });
 
   it('should warn on TreeSelect multiple={false} with treeCheckable', async () => {
@@ -978,6 +1351,45 @@ const App = () => (
     expect(Array.isArray(data.issues)).toBe(true);
   });
 
+  it('should lint JSX in .js files', async () => {
+    const out = await lintFixture(
+      'jsx-in-js',
+      `import { Image } from 'antd';\nexport const App = () => <Image src="x.png" />;`,
+      ['--only', 'a11y', '--format', 'json'],
+      '6.3.1',
+      'js',
+    );
+    const data = JSON.parse(out);
+
+    expect(data.summary.skipped).toBe(0);
+    expect(data.skippedFiles).toEqual([]);
+    expect(
+      data.issues.some(
+        (issue: LintIssue) =>
+          issue.rule === 'a11y' && issue.message.includes('alt'),
+      ),
+    ).toBe(true);
+  });
+
+  it('should still report genuine syntax errors in .js files', async () => {
+    const out = await lintFixture(
+      'unparseable-js',
+      `import { Button } from 'antd';\nconst App = () => { broken( <Button };`,
+      ['--format', 'json'],
+      '6.3.1',
+      'js',
+    );
+    const data = JSON.parse(out);
+
+    expect(data.summary.skipped).toBe(1);
+    expect(data.skippedFiles).toEqual([
+      expect.objectContaining({
+        reason: 'parse-error',
+        file: expect.stringContaining('unparseable-js.js'),
+      }),
+    ]);
+  });
+
   it('should skip files that cannot be parsed (syntax error)', async () => {
     const out = await lintFixture(
       'unparseable',
@@ -1006,9 +1418,8 @@ const App = () => (
   });
 
   it('should show skipped files alongside text issues', async () => {
-    const tmpDir = join(__dirname, '__tmp_lint_issue_and_skip__');
+    const tmpDir = mkdtempSync(join(tmpdir(), 'antd-cli-lint-mixed-'));
     try {
-      mkdirSync(tmpDir, { recursive: true });
       writeFileSync(join(tmpDir, 'issue.tsx'), `import { Image } from 'antd';\nconst App = () => <Image src="x.png" />;\n`);
       writeFileSync(join(tmpDir, 'broken.tsx'), `import { Button } from 'antd';\nconst App = () => { broken( <Button };\n`);
 
@@ -1022,13 +1433,24 @@ const App = () => (
     }
   });
 
-  it('should report files that cannot be read as skipped', async () => {
-    const tmpDir = join(__dirname, '__tmp_lint_unreadable__');
+  it('should report files that cannot be read as skipped', async (ctx) => {
+    const tmpDir = lintTempDir();
     const fixture = join(tmpDir, 'unreadable.tsx');
     try {
-      mkdirSync(tmpDir, { recursive: true });
       writeFileSync(fixture, `import { Button } from 'antd';\nconst App = () => <Button>OK</Button>;\n`);
       chmodSync(fixture, 0o000);
+      // chmod(0o000) is unreliable on Windows / privileged processes — skip then.
+      // Vitest implements ctx.skip() by throwing; keep that throw outside try/catch.
+      let stillReadable = false;
+      try {
+        readFileSync(fixture);
+        stillReadable = true;
+      } catch {
+        // File is unreadable as required for this regression.
+      }
+      if (stillReadable) {
+        ctx.skip();
+      }
 
       const result = await runCLI('lint', fixture, '--format', 'json');
       const data = JSON.parse(result.stdout);

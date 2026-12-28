@@ -58,7 +58,7 @@ vi.mock('../../data/version.js', async (importOriginal) => {
 
 // Import mocked modules after vi.mock
 import { spawn, execFile } from 'node:child_process';
-import { fetchLatestVersion } from '../../utils/update-check.js';
+import { checkForUpdate, fetchLatestVersion } from '../../utils/update-check.js';
 import { detectPackageManager } from '../../utils/detect-pm.js';
 import { compare, valid } from '../../data/version.js';
 import { configStore } from '../../utils/store.js';
@@ -141,6 +141,7 @@ describe('upgrade command', () => {
     expect(result.stdout).toContain('Upgrading @ant-design/cli');
     expect(result.stdout).toContain('npm install -g');
     expect(result.stdout).toContain('Successfully upgraded to v99.0.0');
+    expect(mockSpawn.mock.calls[0][2]?.stdio).toBe('inherit');
     expect(result.exitCode).toBe(0);
   });
 
@@ -205,6 +206,7 @@ describe('upgrade command', () => {
 
     const result = await runCLI('upgrade', '--format', 'json');
     const data = JSON.parse(result.stdout);
+    expect(mockSpawn.mock.calls[0][2]?.stdio).toBe('ignore');
     expect(data.previousVersion).toBeDefined();
     expect(data.newVersion).toBe('99.0.0');
     expect(data.packageManager).toBe('yarn');
@@ -277,7 +279,7 @@ describe('upgrade command', () => {
     expect(err.code).toBe('VERSION_UNCHANGED');
   });
 
-  it('reports success when verification is inconclusive', async () => {
+  it.each(['text', 'json', 'markdown'])('fails when version verification fails (%s)', async (format) => {
     mockFetchLatestVersion.mockResolvedValue('99.0.0');
     mockDetectPackageManager.mockReturnValue('npm');
 
@@ -288,9 +290,15 @@ describe('upgrade command', () => {
       return {} as never;
     });
 
-    const result = await runCLI('upgrade');
-    expect(result.stdout).toContain('Successfully upgraded to v99.0.0');
-    expect(result.exitCode).toBe(0);
+    const result = await runCLI('upgrade', '--format', format);
+    expect(result.exitCode).toBe(2);
+    expect(result.stdout).not.toContain('Successfully upgraded');
+    if (format === 'json') {
+      expect(result.stdout).toBe('');
+      expect(JSON.parse(result.stderr).code).toBe('UPGRADE_FAILED');
+    } else {
+      expect(result.stderr).toContain('verify');
+    }
   });
 
   it('returns error when fetchLatestVersion fails', async () => {
@@ -300,6 +308,7 @@ describe('upgrade command', () => {
     expect(result.exitCode).toBe(1);
     const err = JSON.parse(result.stderr);
     expect(err.code).toBe('NETWORK_ERROR');
+    expect(checkForUpdate).not.toHaveBeenCalled();
   });
 
   it('returns error when fetchLatestVersion throws', async () => {
@@ -423,41 +432,40 @@ describe('upgrade command', () => {
     expect(result.stdout).toContain('当前版本');
   });
 
-  it('reports inconclusive success in json format', async () => {
+  it.each(['', 'invalid', '1.0.0', '98.0.0'])('rejects an invalid or below-target version %j', async (version) => {
     mockFetchLatestVersion.mockResolvedValue('99.0.0');
     mockDetectPackageManager.mockReturnValue('npm');
 
     mockSpawn.mockReturnValue(createMockChildProcess(0));
     mockExecFile.mockImplementation((_cmd: unknown, _args: unknown, _opts: unknown, cb: unknown) => {
-      (cb as (err: Error) => void)(new Error('not found'));
+      (cb as (err: null, stdout: string) => void)(null, version);
       return {} as never;
     });
 
     const result = await runCLI('upgrade', '--format', 'json');
-    const data = JSON.parse(result.stdout);
-    expect(data.newVersion).toBe('99.0.0');
-    expect(data.packageManager).toBe('npm');
-    expect(result.exitCode).toBe(0);
+    expect(result.exitCode).toBe(2);
+    expect(result.stdout).toBe('');
+    expect(JSON.parse(result.stderr).code).toBe('UPGRADE_FAILED');
   });
 
-  it('reports inconclusive success in markdown format', async () => {
+  it('reports the verified version when the installed release is newer than the registry response', async () => {
     mockFetchLatestVersion.mockResolvedValue('99.0.0');
     mockDetectPackageManager.mockReturnValue('npm');
 
     mockSpawn.mockReturnValue(createMockChildProcess(0));
     mockExecFile.mockImplementation((_cmd: unknown, _args: unknown, _opts: unknown, cb: unknown) => {
-      (cb as (err: Error) => void)(new Error('not found'));
+      (cb as (err: null, stdout: string) => void)(null, '99.0.1');
       return {} as never;
     });
 
-    const result = await runCLI('upgrade', '--format', 'markdown');
-    expect(result.stdout).toContain('99.0.0');
+    const result = await runCLI('upgrade', '--format', 'json');
+    expect(JSON.parse(result.stdout).newVersion).toBe('99.0.1');
     expect(result.exitCode).toBe(0);
   });
 
   it('proceeds with upgrade when compare returns null (unparseable currentVersion)', async () => {
     // Simulate dev build where currentVersion is not valid semver
-    mockCompare.mockReturnValue(null);
+    mockCompare.mockReturnValueOnce(null);
     mockFetchLatestVersion.mockResolvedValue('99.0.0');
     mockDetectPackageManager.mockReturnValue('npm');
 
@@ -474,7 +482,7 @@ describe('upgrade command', () => {
   });
 
   it('proceeds with upgrade when compare returns null (JSON format)', async () => {
-    mockCompare.mockReturnValue(null);
+    mockCompare.mockReturnValueOnce(null);
     mockFetchLatestVersion.mockResolvedValue('99.0.0');
     mockDetectPackageManager.mockReturnValue('npm');
 

@@ -2,6 +2,17 @@ import { describe, it, expect } from 'vitest';
 import { run, runCLI } from '../helper.js';
 
 describe('token', () => {
+  it('keeps tokens local to the published version', async () => {
+    const names = async (version: string, ...args: string[]) =>
+      JSON.parse(await run('token', ...args, '--version', version, '--format', 'json'))
+        .tokens.map((token: { name: string }) => token.name);
+    expect(await names('5.0.7')).toContain('colorPrimary');
+    expect(await names('5.0.7', 'Button')).toEqual([]);
+    expect(await names('5.29.3', 'Button')).toContain('groupBorderColor');
+    expect(await names('5.29.3')).not.toContain('colorBorderDisabled');
+    expect(await names('6.7.4')).toContain('colorBorderDisabled');
+  });
+
   it('should show component tokens', async () => {
     const out = await run('token', 'Button');
     expect(out).toContain('contentFontSize');

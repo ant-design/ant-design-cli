@@ -54,17 +54,17 @@ export function registerSemanticCommand(program: Command): void {
         return;
       }
 
+      if (opts.format === 'json') {
+        output(result, 'json');
+        return;
+      }
+
       if (result.semanticStructure.length === 0) {
         console.log(localize(
           `No semantic structure data available for ${result.name}.`,
           `${result.name} 没有可用的语义结构数据。`,
           opts.lang,
         ));
-        return;
-      }
-
-      if (opts.format === 'json') {
-        output(result, 'json');
         return;
       }
 

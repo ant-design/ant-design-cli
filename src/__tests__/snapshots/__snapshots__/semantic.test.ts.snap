@@ -15,6 +15,11 @@ exports[`semantic > semantic Drawer --format json --lang en 1`] = `
       "descriptionZh": "遮罩层元素，包含绝对定位、层级、背景色、指针事件等遮罩层的样式和交互控制"
     },
     {
+      "key": "wrapper",
+      "description": "Wrapper element that wraps the section container, with absolute positioning, z-index, transition and other placement-dependent panel size (width / height) styles",
+      "descriptionZh": "包裹层元素，包裹 section 内容容器，包含绝对定位、层级、过渡动画以及随 placement 变化的宽高等面板尺寸样式"
+    },
+    {
       "key": "section",
       "description": "Drawer container element with flex layout, width/height, overflow control, background color, pointer events and other drawer body styles",
       "descriptionZh": "Drawer 容器元素，包含flex布局、宽高、溢出控制、背景色、指针事件等抽屉主体的样式"
@@ -73,6 +78,11 @@ exports[`semantic > semantic Drawer --format json --lang zh 1`] = `
       "descriptionZh": "遮罩层元素，包含绝对定位、层级、背景色、指针事件等遮罩层的样式和交互控制"
     },
     {
+      "key": "wrapper",
+      "description": "Wrapper element that wraps the section container, with absolute positioning, z-index, transition and other placement-dependent panel size (width / height) styles",
+      "descriptionZh": "包裹层元素，包裹 section 内容容器，包含绝对定位、层级、过渡动画以及随 placement 变化的宽高等面板尺寸样式"
+    },
+    {
       "key": "section",
       "description": "Drawer container element with flex layout, width/height, overflow control, background color, pointer events and other drawer body styles",
       "descriptionZh": "Drawer 容器元素，包含flex布局、宽高、溢出控制、背景色、指针事件等抽屉主体的样式"
@@ -123,6 +133,7 @@ exports[`semantic > semantic Drawer --format markdown --lang en 1`] = `
 | --- | --- |
 | root | Root element with fixed positioning, z-index control, pointer events, color and other basic styles and layout control for drawer container |
 | mask | Mask element with absolute positioning, z-index, background color, pointer events and other mask layer styles and interaction controls |
+| wrapper | Wrapper element that wraps the section container, with absolute positioning, z-index, transition and other placement-dependent panel size (width / height) styles |
 | section | Drawer container element with flex layout, width/height, overflow control, background color, pointer events and other drawer body styles |
 | header | Header element with flex layout, alignment, padding, font size, line height, bottom border and other header area styles |
 | title | Title element with flex ratio, margin, font weight, font size, line height and other title text styles |
@@ -146,6 +157,7 @@ exports[`semantic > semantic Drawer --format markdown --lang zh 1`] = `
 | --- | --- |
 | root | 根元素，包含固定定位、层级控制、指针事件、颜色等抽屉容器的基础样式和布局控制 |
 | mask | 遮罩层元素，包含绝对定位、层级、背景色、指针事件等遮罩层的样式和交互控制 |
+| wrapper | 包裹层元素，包裹 section 内容容器，包含绝对定位、层级、过渡动画以及随 placement 变化的宽高等面板尺寸样式 |
 | section | Drawer 容器元素，包含flex布局、宽高、溢出控制、背景色、指针事件等抽屉主体的样式 |
 | header | 头部元素，包含flex布局、对齐方式、内边距、字体大小、行高、下边框等头部区域的样式 |
 | title | 标题元素，包含flex占比、外边距、字体权重、字体大小、行高等标题文字的样式 |
@@ -166,6 +178,7 @@ exports[`semantic > semantic Drawer --format text --lang en 1`] = `
 "Drawer Semantic Structure:
 ├── root         # Root element with fixed positioning, z-index control, pointer events, color and other basic styles and layout control for drawer container
 ├── mask         # Mask element with absolute positioning, z-index, background color, pointer events and other mask layer styles and interaction controls
+├── wrapper         # Wrapper element that wraps the section container, with absolute positioning, z-index, transition and other placement-dependent panel size (width / height) styles
 ├── section         # Drawer container element with flex layout, width/height, overflow control, background color, pointer events and other drawer body styles
 ├── header         # Header element with flex layout, alignment, padding, font size, line height, bottom border and other header area styles
 ├── title         # Title element with flex ratio, margin, font weight, font size, line height and other title text styles
@@ -184,6 +197,7 @@ exports[`semantic > semantic Drawer --format text --lang zh 1`] = `
 "Drawer 语义结构：
 ├── root         # 根元素，包含固定定位、层级控制、指针事件、颜色等抽屉容器的基础样式和布局控制
 ├── mask         # 遮罩层元素，包含绝对定位、层级、背景色、指针事件等遮罩层的样式和交互控制
+├── wrapper         # 包裹层元素，包裹 section 内容容器，包含绝对定位、层级、过渡动画以及随 placement 变化的宽高等面板尺寸样式
 ├── section         # Drawer 容器元素，包含flex布局、宽高、溢出控制、背景色、指针事件等抽屉主体的样式
 ├── header         # 头部元素，包含flex布局、对齐方式、内边距、字体大小、行高、下边框等头部区域的样式
 ├── title         # 标题元素，包含flex占比、外边距、字体权重、字体大小、行高等标题文字的样式

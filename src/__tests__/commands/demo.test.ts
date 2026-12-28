@@ -2,6 +2,18 @@ import { describe, it, expect } from 'vitest';
 import { run, runCLI } from '../helper.js';
 
 describe('demo', () => {
+  it('loads embedded TSX demos for v4', async () => {
+    const out = await run('demo', 'Button', 'basic', '--version', '4.24.16', '--format', 'json');
+    expect(JSON.parse(out).code).toContain('<Button');
+  });
+
+  it('preserves the localized multi-paragraph usage warning', async () => {
+    const out = await run('demo', 'Cascader', 'lazy', '--lang', 'zh', '--format', 'json');
+    expect(JSON.parse(out).description).toContain('无法一起使用');
+    const table = await run('demo', 'Cascader', '--format', 'markdown');
+    expect(table).toMatch(/\| lazy \| .*<br>.*showSearch.*\|/);
+  });
+
   it('should list demos', async () => {
     const out = await run('demo', 'Button');
     expect(out).toContain('basic');
@@ -31,6 +43,7 @@ describe('demo', () => {
   it('should show demo list in Chinese with --lang zh', async () => {
     const out = await run('demo', 'Button', '--lang', 'zh');
     expect(out).toContain('示例：');
+    expect(out).toContain('语法糖');
   });
 
   it('should list demos as a markdown table', async () => {

@@ -168,7 +168,7 @@ antd env --format json
 antd env ./my-project --format json
 ```
 
-Collects: OS, Node, package managers (npm/pnpm/yarn/bun/utoo), npm registry, browsers, core deps (antd/react/dayjs), all `@ant-design/*` and `rc-*` packages, and build tools (umi/vite/webpack/typescript/etc.).
+Collects: OS, Node, package managers (npm/pnpm/yarn/bun/utoo), npm registry, browsers, core deps (antd/react/dayjs), top-level `@ant-design/*`, `@rc-component/*` and `rc-*` packages, and build tools (umi/vite/webpack/typescript/etc.).
 
 ### 9. Reporting antd bugs
 

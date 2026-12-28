@@ -2,6 +2,11 @@ import { describe, it, expect } from 'vitest';
 import { run, runCLI } from '../helper.js';
 
 describe('semantic', () => {
+  it('returns an empty JSON structure when a component has no slots', async () => {
+    const out = await run('semantic', 'Affix', '--version', '6.7.4', '--format', 'json');
+    expect(JSON.parse(out)).toEqual({ name: 'Affix', semanticStructure: [] });
+  });
+
   it('should show semantic structure', async () => {
     const out = await run('semantic', 'Drawer');
     expect(out).toContain('header');
@@ -14,6 +19,19 @@ describe('semantic', () => {
     const data = JSON.parse(out);
     expect(data.name).toBe('Drawer');
     expect(data.semanticStructure.length).toBeGreaterThan(0);
+  });
+
+  it.each(['6.6.1', '6.6.8'])('returns an empty semantic array in JSON for Input at %s', async (version) => {
+    const result = await runCLI('semantic', 'Input', '--version', version, '--format', 'json');
+    expect(result.exitCode).toBe(0);
+    if (version === '6.6.1' && result.stderr) {
+      expect(result.stderr).toMatch(/^\[antd-cli\] .*snapshot.*$/);
+      expect(result.stderr).toContain(version);
+      expect(result.stderr).toContain('6.6.8');
+    } else {
+      expect(result.stderr).toBe('');
+    }
+    expect(JSON.parse(result.stdout)).toEqual({ name: 'Input', semanticStructure: [] });
   });
 
   it('should handle unknown component for semantic', async () => {

@@ -1,8 +1,9 @@
 import type { Command } from 'commander';
+import semver from 'semver';
 import type { GlobalOptions, ComponentData, PropData, ChangelogEntry, CLIError } from '../types.js';
 import { localize } from '../types.js';
-import { loadMetadataForVersion, findComponent, getAllComponentNames } from '../data/loader.js';
-import { detectVersion, compare } from '../data/version.js';
+import { loadMetadataForVersion, findComponent, getAllComponentNames, apiTables } from '../data/loader.js';
+import { detectVersion, compare, valid } from '../data/version.js';
 import { output, formatTable } from '../output/formatter.js';
 import { createError, printError, fuzzyMatch, ErrorCodes } from '../output/error.js';
 
@@ -21,20 +22,22 @@ function filterEntries(changelog: ChangelogEntry[], versionArg?: string): Change
 
   const parsed = parseVersionRange(versionArg);
   if ('exact' in parsed) {
-    return changelog.filter((e) => e.version === parsed.exact);
+    const version = semver.valid(parsed.exact);
+    return changelog.filter((e) => e.version === version);
   }
   return changelog.filter(
     (e) => (compare(e.version, parsed.from) ?? -1) >= 0 && (compare(e.version, parsed.to) ?? 1) <= 0,
   );
 }
 
-const EMOJI_MAP: Record<string, string> = {
-  feature: '🆕',
-  fix: '🐞',
-  style: '💄',
-  deprecation: '🗑',
-  breaking: '🔥',
-  other: '🛠',
+const LABELS: Record<ChangelogEntry['changes'][number]['type'], [string, string]> = {
+  feature: ['feature', '新增'],
+  fix: ['fix', '修复'],
+  style: ['style', '样式'],
+  performance: ['performance', '性能优化'],
+  deprecation: ['deprecation', '弃用'],
+  breaking: ['BREAKING', '破坏性变更'],
+  other: ['other', '其他'],
 };
 
 // ── API diff logic ──
@@ -100,11 +103,16 @@ export function diffProps(
  * Returns changelog data or CLIError. Never writes to stdout.
  */
 export function queryChangelog(opts: {
-  snapshotVersion: string;
+  snapshotVersion?: string;
+  defaultVersion?: string;
   entryFilter?: string;
+  lang?: string;
 }): ChangelogResult | CLIError {
-  const store = loadMetadataForVersion(opts.snapshotVersion);
-  const changelog = store.changelog || [];
+  const end = opts.entryFilter?.split('..').at(-1);
+  const version = opts.snapshotVersion ?? (end && valid(end) ? end : opts.defaultVersion) ?? detectVersion().version;
+  // Each major's latest changelog includes corrections and translations for older releases.
+  const store = loadMetadataForVersion(version.split('.')[0]);
+  const changelog = (store.changelog ?? []).filter(entry => compare(entry.version, version) !== 1);
 
   if (changelog.length === 0) {
     return createError(
@@ -122,7 +130,23 @@ export function queryChangelog(opts: {
     );
   }
 
-  return { entries, versionArg: opts.entryFilter };
+  return {
+    entries: entries.map(entry => ({
+      ...entry,
+      changes: entry.changes.map(({ descriptionZh, ...change }) => ({
+        ...change,
+        description: localize(change.description, descriptionZh, opts.lang ?? 'en'),
+      })),
+    })),
+    versionArg: opts.entryFilter,
+  };
+}
+
+function apiProps(component: ComponentData | undefined, version: string): PropData[] {
+  if (!component) return [];
+  return apiTables(component, version).flatMap(([owner, props]) =>
+    owner === component.name ? props : props.map(prop => ({ ...prop, name: `${owner}.${prop.name}` })),
+  );
 }
 
 /**
@@ -146,11 +170,11 @@ export function diffChangelog(opts: {
   const store1 = loadMetadataForVersion(opts.v1);
   const store2 = loadMetadataForVersion(opts.v2);
 
-  if (store1.components.length === 0) {
-    return createError(ErrorCodes.VERSION_NOT_FOUND, `No data available for version ${opts.v1}`);
-  }
-  if (store2.components.length === 0) {
-    return createError(ErrorCodes.VERSION_NOT_FOUND, `No data available for version ${opts.v2}`);
+  for (const [store, version] of [[store1, opts.v1], [store2, opts.v2]] as const) {
+    const tag = semver.valid(version);
+    if (!tag || !store.components.length || (tag !== store.version && !store.apiVersions?.includes(tag))) {
+      return createError(ErrorCodes.VERSION_NOT_FOUND, `No data available for version ${version}`);
+    }
   }
 
   const componentsToCompare: string[] = opts.component
@@ -176,15 +200,9 @@ export function diffChangelog(opts: {
     const c1 = findComponent(store1, name);
     const c2 = findComponent(store2, name);
 
-    if (!c1 && c2) {
-      diffs.push({ component: name, added: c2.props.map((p) => ({ name: p.name, type: p.type })), removed: [], changed: [] });
-    } else if (c1 && !c2) {
-      diffs.push({ component: name, added: [], removed: c1.props.map((p) => ({ name: p.name, type: p.type })), changed: [] });
-    } else if (c1 && c2) {
-      const { added, removed, changed } = diffProps(c1.props, c2.props);
-      if (added.length > 0 || removed.length > 0 || changed.length > 0) {
-        diffs.push({ component: name, added, removed, changed });
-      }
+    const { added, removed, changed } = diffProps(apiProps(c1, opts.v1), apiProps(c2, opts.v2));
+    if (!c1 || !c2 || added.length || removed.length || changed.length) {
+      diffs.push({ component: name, added, removed, changed });
     }
   }
 
@@ -204,11 +222,8 @@ function printChangelogEntries(entries: ChangelogEntry[], format: string, versio
       console.log(`### ${entry.version} (${entry.date})`);
       console.log('');
       for (const change of entry.changes) {
-        const label = change.type === 'feature' ? `**${localize('feature', '新增', lang)}**`
-          : change.type === 'fix' ? `**${localize('fix', '修复', lang)}**`
-          : change.type === 'breaking' ? `**${localize('BREAKING', '破坏性变更', lang)}**`
-          : change.type;
-        console.log(`- [${label}] **${change.component}** ${change.description}`);
+        const label = localize(...LABELS[change.type], lang);
+        console.log(`- [**${label}**] **${change.component}** ${change.description}`);
       }
       console.log('');
     }
@@ -219,8 +234,8 @@ function printChangelogEntries(entries: ChangelogEntry[], format: string, versio
     console.log(`## ${entry.version} (${entry.date})`);
     console.log('');
     for (const change of entry.changes) {
-      const emoji = EMOJI_MAP[change.type] || '•';
-      console.log(`  ${emoji} ${change.component} ${change.description}`);
+      const emoji = change.description.match(/^(?:\p{Extended_Pictographic}\uFE0F?|\p{Regional_Indicator}{2})+/u)?.[0];
+      console.log(`  ${emoji || '•'} ${change.component} ${change.description.slice(emoji?.length).trimStart()}`);
     }
     console.log('');
   }
@@ -280,8 +295,8 @@ function printApiDiff(result: DiffResult, format: string, lang: string = 'en'): 
   console.log('');
   for (const diff of result.diffs) {
     console.log(`  ${diff.component}:`);
-    for (const p of diff.added) console.log(`    + ${p.name}: ${p.type}`);
-    for (const p of diff.removed) console.log(`    - ${p.name}: ${p.type}`);
+    for (const p of diff.added) console.log(`    + ${p.name}: ${p.type || '-'}`);
+    for (const p of diff.removed) console.log(`    - ${p.name}: ${p.type || '-'}`);
     for (const p of diff.changed) console.log(`    ~ ${p.name}: ${p.change}`);
     console.log('');
   }
@@ -299,13 +314,10 @@ export function registerChangelogCommand(program: Command): void {
       const isChangelogMode = !v2 || (v1 && v1.includes('..'));
 
       if (isChangelogMode) {
-        const v1ForDetect = v1?.includes('..') ? v1.split('..')[1] : v1;
-        const versionForDetect = opts.version ?? (v1ForDetect && /^\d+\.\d+\.\d+$/.test(v1ForDetect) ? v1ForDetect : undefined);
-        const versionInfo = detectVersion(versionForDetect);
-
         const result = queryChangelog({
-          snapshotVersion: versionInfo.version,
+          snapshotVersion: opts.version ? detectVersion(opts.version).version : undefined,
           entryFilter: v1,
+          lang: opts.lang,
         });
 
         if ('error' in result) {

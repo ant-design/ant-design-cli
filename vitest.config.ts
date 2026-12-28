@@ -8,10 +8,12 @@ export default defineConfig({
     __CLI_VERSION__: JSON.stringify(version),
   },
   test: {
+    setupFiles: ['./src/__tests__/setup-store.ts'],
     include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
     coverage: {
       provider: 'v8',
       include: ['src/**'],
+      exclude: ['**/*.snap'],
       reporter: ['text', 'clover', 'json'],
     },
   },

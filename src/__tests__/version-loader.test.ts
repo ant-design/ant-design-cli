@@ -1,5 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { brotliCompressSync, gzipSync } from 'node:zlib';
+import { readDataFile } from '../data/files.js';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { detectVersion, compare, valid, satisfies } from '../data/version.js';
@@ -211,6 +213,23 @@ describe('data/version', () => {
 });
 
 describe('data/loader', () => {
+  it('reads the same Unicode data from legacy gzip, packaged Brotli and local JSON', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'antd-cli-data-'));
+    try {
+      const file = join(dir, 'snapshot.json');
+      const data = JSON.stringify({ name: '按钮' });
+      writeFileSync(file + '.gz', gzipSync(data));
+      expect(readDataFile(file)).toBe(data);
+      rmSync(file + '.gz');
+      writeFileSync(file + '.br', brotliCompressSync(data));
+      expect(readDataFile(file)).toBe(data);
+      writeFileSync(file, '{}');
+      expect(readDataFile(file)).toBe('{}');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('loadMetadata returns a store with components', () => {
     const store = loadMetadata('v5');
     expect(store.components.length).toBeGreaterThan(0);
@@ -237,23 +256,54 @@ describe('data/loader', () => {
     expect(store).toBeDefined();
   });
 
+  it('rejects a non-numeric major before looking up a data file', async () => {
+    vi.resetModules();
+    const files = await import('../data/files.js');
+    const read = vi.spyOn(files, 'readDataFile').mockReturnValue('{"components":[]}');
+    try {
+      const { loadMetadataForVersion } = await import('../data/loader.js');
+      expect(loadMetadataForVersion('latest').components).toEqual([]);
+      expect(read).not.toHaveBeenCalled();
+    } finally {
+      read.mockRestore();
+    }
+  });
+
   it('loadMetadataForVersion caches results', () => {
+    const primary = loadMetadata('v5');
+    expect(primary).toBe(loadMetadataForVersion(primary.version));
     const a = loadMetadataForVersion('5.20.0');
     const b = loadMetadataForVersion('5.20.0');
     expect(a).toBe(b);
   });
 
-  it('evicts the oldest metadata cache entry after 32 unique versions', () => {
-    const versions = Array.from({ length: 33 }, (_, index) => `98.${1000 + index}.0`);
-    const oldest = loadMetadataForVersion(versions[0]);
+  it('shares a snapshot across patches without exposing later additions to earlier versions', () => {
+    const older = loadMetadataForVersion('5.17.0');
+    expect(loadMetadataForVersion('5.17.4')).toBe(older);
+    const properties = (version: string) => {
+      const result = resolveComponent('Checkbox', version);
+      if ('error' in result) throw new Error(result.message);
+      return result.comp.props.concat(Object.values(result.comp.subComponentProps ?? {}).flat()).map(p => p.name);
+    };
+    expect(properties('5.17.0')).not.toContain('nativeElement');
+    expect(properties('5.17.4')).toContain('nativeElement');
+  });
 
-    for (const version of versions.slice(1, 32)) {
-      loadMetadataForVersion(version);
+  it('evicts the oldest metadata cache entry after 32 unique snapshots', async () => {
+    vi.resetModules();
+    const files = await import('../data/files.js');
+    const read = vi.spyOn(files, 'readDataFile').mockReturnValue('{"components":[]}');
+    try {
+      const { loadMetadata } = await import('../data/loader.js');
+      const oldest = loadMetadata('v5.0.0');
+      for (let minor = 1; minor < 32; minor++) loadMetadata(`v5.${minor}.0`);
+      expect(loadMetadata('v5.0.0')).toBe(oldest);
+      loadMetadata('v5.32.0');
+      expect(loadMetadata('v5.0.0')).not.toBe(oldest);
+      expect(read).toHaveBeenCalledTimes(34);
+    } finally {
+      read.mockRestore();
     }
-    expect(loadMetadataForVersion(versions[0])).toBe(oldest);
-
-    loadMetadataForVersion(versions[32]);
-    expect(loadMetadataForVersion(versions[0])).not.toBe(oldest);
   });
 
   it('findComponent is case-insensitive', () => {
@@ -289,123 +339,51 @@ describe('data/loader', () => {
     }
   });
 
-  it('resolveComponent backfills props from doc when snapshot has empty props', () => {
-    // Popconfirm in v5.0.x snapshots has 0 props but doc has API tables
-    const result = resolveComponent('Popconfirm', '5.0.0');
-    expect('error' in result).toBe(false);
-    if (!('error' in result)) {
-      expect(result.comp.props.length).toBeGreaterThan(0);
-      expect(result.comp.props.some((p) => p.name === 'title')).toBe(true);
-    }
-  });
-
-  it('resolveComponent backfills description from major version when snapshot has empty description', () => {
-    // Popconfirm in v5.0.x snapshots has empty description, v5.json has it
-    const result = resolveComponent('Popconfirm', '5.0.0');
-    expect('error' in result).toBe(false);
-    if (!('error' in result)) {
-      expect(result.comp.description.length).toBeGreaterThan(0);
-    }
-  });
-
-  it('resolveComponent backfills props for Drawer (Props column header)', () => {
-    // Drawer uses "Props" as the API table header instead of "Property"
-    const result = resolveComponent('Drawer', '5.0.0');
-    expect('error' in result).toBe(false);
-    if (!('error' in result)) {
-      expect(result.comp.props.length).toBeGreaterThan(0);
-    }
-  });
-
-  it('resolveComponent does not overwrite non-empty snapshot props', () => {
-    // Button should have its own props already, backfill should not change them
-    const result = resolveComponent('Button', '5.0.0');
-    expect('error' in result).toBe(false);
-    if (!('error' in result)) {
-      expect(result.comp.props.length).toBeGreaterThan(0);
-    }
-  });
-
-  it('resolveComponent backfills descriptionZh independently from description', () => {
-    // Ensure Chinese description is backfilled even if English description exists
-    const result = resolveComponent('Popconfirm', '5.0.0');
-    expect('error' in result).toBe(false);
-    if (!('error' in result)) {
-      // Popconfirm snapshot has empty descriptionZh, major version has it
-      expect(result.comp.descriptionZh.length).toBeGreaterThan(0);
-    }
-  });
-
-  it('resolveComponent parses Popover props from its historical doc', () => {
-    // Popover has empty extracted props in this snapshot, but its own doc has an API table
-    const result = resolveComponent('Popover', '5.0.0');
-    expect('error' in result).toBe(false);
-    if (!('error' in result)) {
-      expect(result.comp.props.length).toBeGreaterThan(0);
-    }
-  });
-
-  it('resolveComponent returns complete data for snapshot with all fields', () => {
-    // Button in v5.0.0 has props and description — verify data completeness
-    const result = resolveComponent('Button', '5.0.0');
-    expect('error' in result).toBe(false);
-    if (!('error' in result)) {
-      // Verify it still has complete data
-      expect(result.comp.props.length).toBeGreaterThan(0);
-      expect(result.comp.description.length).toBeGreaterThan(0);
-    }
+  it.each([
+    ['Popconfirm', 'title'],
+    ['Drawer', 'open'],
+    ['Button', 'type'],
+    ['Popover', 'content'],
+  ])('resolves historical %s props and fills in missing descriptions', (name, prop) => {
+    const result = resolveComponent(name, '5.0.0');
+    if ('error' in result) throw new Error(result.message);
+    expect(result.comp.props).toContainEqual(expect.objectContaining({ name: prop }));
+    expect(result.comp.description).toBeTruthy();
+    expect(result.comp.descriptionZh).toBeTruthy();
   });
 
   it('resolveComponent does not mutate the cached historical snapshot', () => {
     const version = '5.0.0-cache-integrity';
     const store = loadMetadataForVersion(version);
     const cachedComp = findComponent(store, 'Popconfirm')!;
-    expect(cachedComp.props).toEqual([]);
+    const before = structuredClone(cachedComp);
 
     const result = resolveComponent('Popconfirm', version);
     expect('error' in result).toBe(false);
     if (!('error' in result)) {
       expect(result.comp).not.toBe(cachedComp);
       expect(result.comp.props.some((prop) => prop.name === 'title')).toBe(true);
-      expect(cachedComp.props).toEqual([]);
+      expect(cachedComp).toEqual(before);
     }
   });
 
-  it('resolveComponent handles components with sub-component props in doc', () => {
-    // Check that subComponentProps are extracted from doc when present
+  it('keeps historical Select and Option props in separate tables', () => {
     const result = resolveComponent('Select', '5.0.0');
-    expect('error' in result).toBe(false);
-    // Select has Option sub-component with props
-    if (!('error' in result)) {
-      expect(result.comp.props.length).toBeGreaterThan(0);
-      // Select doc has "Select props" heading (main) and separate sub-sections
-      // Verify subComponentProps exist from doc backfill
-      if (result.comp.subComponentProps) {
-        const keys = Object.keys(result.comp.subComponentProps);
-        expect(keys.length).toBeGreaterThan(0);
-      }
-    }
+    if ('error' in result) throw new Error(result.message);
+    expect(result.comp.props).toContainEqual(expect.objectContaining({ name: 'options' }));
+    expect(result.comp.subComponentProps?.['Select.Option props']).toContainEqual(
+      expect.objectContaining({ name: 'value' }),
+    );
   });
 
-  it('resolveComponent populates since field from doc API table version column', () => {
-    // Popconfirm's doc has a "Version" / "版本" column in its API table
+  it('preserves historical prop versions and bilingual descriptions', () => {
     const result = resolveComponent('Popconfirm', '5.0.0');
-    expect('error' in result).toBe(false);
-    if (!('error' in result)) {
-      const withSince = result.comp.props.filter((p) => p.since);
-      expect(withSince.length).toBeGreaterThan(0);
-    }
-  });
-
-  it('resolveComponent parses Chinese descriptions from docZh', () => {
-    // Popconfirm snapshot has empty descriptionZh; doc backfill parses docZh
-    const result = resolveComponent('Popconfirm', '5.0.0');
-    expect('error' in result).toBe(false);
-    if (!('error' in result)) {
-      // At least some props should have Chinese descriptions from docZh parsing
-      const withZhDesc = result.comp.props.filter((p) => p.descriptionZh && p.descriptionZh.length > 0);
-      expect(withZhDesc.length).toBeGreaterThan(0);
-    }
+    if ('error' in result) throw new Error(result.message);
+    expect(result.comp.props.find(p => p.name === 'showCancel')?.since).toBe('4.18.0');
+    expect(result.comp.props.find(p => p.name === 'okText')).toMatchObject({
+      description: 'The text of the Confirm button',
+      descriptionZh: '确认按钮文字',
+    });
   });
 
   it('resolveComponent populates subComponentProps from major version extraction', () => {
@@ -431,35 +409,6 @@ describe('data/loader', () => {
     }
   });
 
-  it('resolveComponent handles terminal sections in API doc', () => {
-    // Popconfirm doc has "## Note" after "## API" which terminates the API section
-    const result = resolveComponent('Popconfirm', '5.0.0');
-    expect('error' in result).toBe(false);
-    if (!('error' in result)) {
-      // Should still have props parsed from the API section before "## Note"
-      expect(result.comp.props.length).toBeGreaterThan(0);
-    }
-  });
-
-  it('resolveComponent handles Popover with empty snapshot props', () => {
-    // Popover in v5.0.x snapshot has empty props, should be backfilled from doc
-    const result = resolveComponent('Popover', '5.0.0');
-    expect('error' in result).toBe(false);
-    if (!('error' in result)) {
-      expect(result.comp.props.length).toBeGreaterThan(0);
-      expect(result.comp.description.length).toBeGreaterThan(0);
-    }
-  });
-
-  it('resolveComponent backfills descriptionZh from major version', () => {
-    // Popover snapshot has empty description and descriptionZh; doc + major backfill should fill them
-    const result = resolveComponent('Popover', '5.0.0');
-    expect('error' in result).toBe(false);
-    if (!('error' in result)) {
-      expect(result.comp.descriptionZh!.length).toBeGreaterThan(0);
-    }
-  });
-
   it('resolveComponent handles major version request without snapshot', () => {
     // Requesting just "5" uses the major version file directly
     const result = resolveComponent('Button', '5');
@@ -469,76 +418,25 @@ describe('data/loader', () => {
     }
   });
 
-  it('resolveComponent doc backfill parses Chinese API table with 版本 column', () => {
-    // Popconfirm Chinese doc has "版本" (version) column header
-    const result = resolveComponent('Popconfirm', '5.0.0');
-    expect('error' in result).toBe(false);
-    if (!('error' in result)) {
-      const sinceProps = result.comp.props.filter((p) => p.since);
-      // Chinese "版本" is mapped to versionIdx, so since should be populated from both langs
-      expect(sinceProps.length).toBeGreaterThan(0);
-      // Also verify Chinese descriptions are merged correctly
-      const okButton = result.comp.props.find((p) => p.name === 'okText');
-      if (okButton) {
-        expect(okButton.description).toBeTruthy();
-        expect(okButton.descriptionZh).toBeTruthy();
-      }
-    }
-  });
-
-  it('resolveComponent with Drawer uses Props column header from doc', () => {
-    // Drawer's API table uses "Props" as the name column header instead of "Property"
-    const result = resolveComponent('Drawer', '5.0.0');
-    expect('error' in result).toBe(false);
-    if (!('error' in result)) {
-      expect(result.comp.props.length).toBeGreaterThan(0);
-    }
-  });
-
-  it('resolveComponent does not backfill doc when major version already has data', () => {
-    // Button in v5.20.0 has complete props from extraction; doc backfill should be skipped
+  it('returns each historical Button prop only once', () => {
     const result = resolveComponent('Button', '5.20.0');
-    expect('error' in result).toBe(false);
-    if (!('error' in result)) {
-      expect(result.comp.props.length).toBeGreaterThan(0);
-      // Button's props should match the extraction data, not be duplicated from doc
-      const propNames = result.comp.props.map((p) => p.name);
-      const uniqueNames = new Set(propNames);
-      expect(propNames.length).toBe(uniqueNames.size);
+    if ('error' in result) throw new Error(result.message);
+    const names = result.comp.props.map(p => p.name);
+    expect(names).toContain('type');
+    expect(new Set(names).size).toBe(names.length);
+  });
+
+  it.each([null, { v5: { '5.998': '5.998.0' } }])('uses the primary file for an unavailable snapshot (%j)', async (index) => {
+    vi.resetModules();
+    const json = await import('../utils/json.js');
+    const spy = vi.spyOn(json, 'readJson').mockReturnValue(index);
+    try {
+      const { loadMetadataForVersion } = await import('../data/loader.js');
+      expect(loadMetadataForVersion('5.998.0').version).toBe(loadMetadata('v5').version);
+      expect(spy).toHaveBeenCalledOnce();
+    } finally {
+      spy.mockRestore();
     }
-  });
-
-  it('resolveComponent backfills both english and chinese descriptions independently', () => {
-    // Test that description and descriptionZh are backfilled from different sources independently
-    const result = resolveComponent('Popover', '5.0.0');
-    expect('error' in result).toBe(false);
-    if (!('error' in result)) {
-      expect(result.comp.description!.length).toBeGreaterThan(0);
-      expect(result.comp.descriptionZh!.length).toBeGreaterThan(0);
-    }
-  });
-
-  it('falls back to loadMetadata when versions.json cannot be read', () => {
-    // First call: returns null (simulating unreadable versions.json)
-    // Subsequent calls (loadMetadata reads no JSON files, only readDataFile) — but
-    // resolveComponent uses readJson elsewhere. Use a unique version to bypass cache.
-    const spy = vi.spyOn(jsonModule, 'readJson').mockReturnValueOnce(null);
-    const store = loadMetadataForVersion(`5.${Date.now()}.0`);
-    expect(store).toBeDefined();
-    spy.mockRestore();
-  });
-
-  it('falls back to loadMetadata when versions index points to a non-existent snapshot file', () => {
-    // Stub readJson to return an index pointing to a snapshot that doesn't exist on disk.
-    // Use a unique requested version to bypass the in-memory cache.
-    const fakeVersion = `5.998.${Date.now()}`;
-    const spy = vi.spyOn(jsonModule, 'readJson').mockReturnValueOnce({
-      v5: { '5.998': '5.998.0' },
-    } as never);
-    const store = loadMetadataForVersion(fakeVersion);
-    // Snapshot doesn't exist → tryLoadSnapshot returns null; falls back to v5.json
-    expect(store.components.length).toBeGreaterThan(0);
-    spy.mockRestore();
   });
 });
 
@@ -553,8 +451,8 @@ describe('utils/scan', () => {
     }
   });
 
-  it('collectFiles returns [] for non-existent path', () => {
-    expect(collectFiles('/this/does/not/exist/' + Date.now())).toEqual([]);
+  it('collectFiles reports a non-existent path', () => {
+    expect(() => collectFiles('/this/does/not/exist/' + Date.now())).toThrow(/ENOENT/);
   });
 
   it('collectFiles globs a directory', () => {
@@ -588,15 +486,14 @@ describe('utils/scan', () => {
     });
   });
 
-  it('collectFiles returns [] when fast-glob throws', () => {
+  it('collectFiles propagates fast-glob errors', () => {
     const dir = join(tmpdir(), `scan-throw-${Date.now()}`);
     mkdirSync(dir, { recursive: true });
     try {
       const spy = vi.spyOn(fg.default, 'globSync').mockImplementation(() => {
         throw new Error('boom');
       });
-      const result = collectFiles(dir);
-      expect(result).toEqual([]);
+      expect(() => collectFiles(dir)).toThrow('boom');
       spy.mockRestore();
     } finally {
       rmSync(dir, { recursive: true, force: true });

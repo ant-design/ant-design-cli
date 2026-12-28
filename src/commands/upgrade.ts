@@ -53,10 +53,10 @@ function formatUpgradeMarkdown(data: UpgradeResult, lang: string): string {
 
 const IS_WIN = process.platform === 'win32';
 
-function runUpgrade(cmd: string, args: string[]): Promise<void> {
+function runUpgrade(cmd: string, args: string[], stdio: 'inherit' | 'ignore'): Promise<void> {
   return new Promise((resolve, reject) => {
     const child = spawn(cmd, args, {
-      stdio: 'inherit',
+      stdio,
       timeout: 120_000,
       /* v8 ignore next -- Windows-only branch */
       ...(IS_WIN ? { shell: true } : {}),
@@ -173,9 +173,6 @@ export function registerUpgradeCommand(program: Command): void {
 
       const { cmd, args } = UPGRADE_COMMANDS[pm];
 
-      // Skip the postAction update check since we just checked/upgraded
-      process.env.NO_UPDATE_CHECK = '1';
-
       // Step 4: Print upgrade info (except json, which outputs at the end)
       if (opts.format !== 'json') {
         console.log(localize(`Upgrading @ant-design/cli: v${currentVersion} → v${latestVersion}`, `正在升级 @ant-design/cli: v${currentVersion} → v${latestVersion}`, opts.lang));
@@ -184,7 +181,7 @@ export function registerUpgradeCommand(program: Command): void {
 
       // Step 5: Execute upgrade
       try {
-        await runUpgrade(cmd, args);
+        await runUpgrade(cmd, args, opts.format === 'json' ? 'ignore' : 'inherit');
       } catch {
         const err = createError(
           ErrorCodes.UPGRADE_FAILED,
@@ -217,7 +214,7 @@ export function registerUpgradeCommand(program: Command): void {
         // Verification failed but upgrade may have succeeded
       }
 
-      if (newVersion && valid(newVersion) && (compare(currentVersion, newVersion) ?? -1) < 0) {
+      if (newVersion && valid(newVersion) && (compare(newVersion, latestVersion) ?? -1) >= 0) {
         const result: UpgradeSuccessResult = {
           previousVersion: currentVersion,
           newVersion,
@@ -247,19 +244,21 @@ export function registerUpgradeCommand(program: Command): void {
         printError(err, opts.format);
         process.exitCode = 2;
       } else {
-        // Verification inconclusive — report success based on the command exit code
-        const result: UpgradeSuccessResult = {
-          previousVersion: currentVersion,
-          newVersion: latestVersion,
-          packageManager: pm,
-        };
-        if (opts.format === 'json') {
-          output(result, 'json');
-        } else if (opts.format === 'markdown') {
-          console.log(formatUpgradeMarkdown(result, opts.lang));
-        } else {
-          console.log(localize(`Successfully upgraded to v${latestVersion}`, `成功升级到 v${latestVersion}`, opts.lang));
-        }
+        const err = createError(
+          ErrorCodes.UPGRADE_FAILED,
+          localize(
+            `Could not verify that the active CLI is v${latestVersion} or newer`,
+            `无法确认当前 CLI 已升级到 v${latestVersion} 或更高版本`,
+            opts.lang,
+          ),
+          localize(
+            'Run antd --cli-version and check which installation is on your PATH.',
+            '请运行 antd --cli-version，并检查 PATH 中生效的安装路径。',
+            opts.lang,
+          ),
+        );
+        printError(err, opts.format);
+        process.exitCode = 2;
       }
     });
 }

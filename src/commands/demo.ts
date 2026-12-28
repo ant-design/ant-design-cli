@@ -1,5 +1,5 @@
 import type { Command } from 'commander';
-import type { GlobalOptions, CLIError } from '../types.js';
+import type { GlobalOptions, CLIError, DemoData } from '../types.js';
 import { localize } from '../types.js';
 import { resolveComponent } from '../data/loader.js';
 import { detectVersion } from '../data/version.js';
@@ -27,21 +27,24 @@ export interface DemoResult {
  */
 export function getComponentDemo(
   component: string,
-  opts: { version: string; name?: string },
+  opts: { version: string; name?: string; lang: string },
 ): DemoListResult | DemoResult | CLIError {
   const resolved = resolveComponent(component, opts.version);
   if ('error' in resolved) return resolved;
   const { comp } = resolved;
 
   const demos = comp.demos || [];
+  const describeDemo = (demo: DemoData) => ({
+    title: localize(demo.title, demo.titleZh, opts.lang),
+    description: localize(demo.description, demo.descriptionZh, opts.lang),
+  });
 
   if (!opts.name) {
     return {
       component: comp.name,
       demos: demos.map((d) => ({
         name: d.name,
-        title: d.title,
-        description: d.description,
+        ...describeDemo(d),
       })),
     };
   }
@@ -62,8 +65,7 @@ export function getComponentDemo(
   return {
     component: comp.name,
     demo: demo.name,
-    title: demo.title,
-    description: demo.description,
+    ...describeDemo(demo),
     code: demo.code,
   };
 }
@@ -77,6 +79,7 @@ export function registerDemoCommand(program: Command): void {
       const versionInfo = detectVersion(opts.version);
       const result = getComponentDemo(component, {
         version: versionInfo.version,
+        lang: opts.lang,
         name,
       });
 

@@ -1,4 +1,7 @@
 import { describe, it, expect } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { run, runStderr, formats } from '../snapshot-helper.js';
 
 describe('migrate', () => {
@@ -26,12 +29,15 @@ describe('migrate', () => {
   });
 
   // --apply
-  it('migrate 4 5 --apply /tmp', async () => {
-    expect(await run('migrate', '4', '5', '--apply', '/tmp')).toMatchSnapshot();
-  });
-
-  it('migrate 4 5 --apply /tmp --format json', async () => {
-    expect(await run('migrate', '4', '5', '--apply', '/tmp', '--format', 'json')).toMatchSnapshot();
+  it.each(['text', 'json'])('migrate 4 5 --apply empty directory --format %s', async (format) => {
+    const dir = mkdtempSync(join(tmpdir(), 'antd-cli-migrate-empty-'));
+    try {
+      const output = await run('migrate', '4', '5', '--apply', dir, '--format', format);
+      const path = format === 'json' ? JSON.stringify(dir).slice(1, -1) : dir;
+      expect(output.replaceAll(path, '<empty>')).toMatchSnapshot();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   // error: invalid path

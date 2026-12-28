@@ -3,6 +3,19 @@ import { run, runCLI } from '../helper.js';
 import { diffProps } from '../../commands/changelog.js';
 
 describe('changelog', () => {
+  it('compares the same qualified subcomponent across snapshots', async () => {
+    const diff = JSON.parse(await run('changelog', '6.2.3', '6.3.7', 'Grid', '--format', 'json'));
+    expect(diff.removed).toEqual([]);
+    expect(diff.added).toContainEqual(expect.objectContaining({ name: 'Grid.Col.xxxl' }));
+  });
+
+  it('keeps separate additions with the same name on sibling components', async () => {
+    const diff = JSON.parse(await run('changelog', '6.6.8', '6.7.4', 'Typography', '--format', 'json'));
+    expect(diff.added.map((prop: { name: string }) => prop.name)).toEqual(expect.arrayContaining([
+      'Typography.Text.shimmer', 'Typography.Title.shimmer', 'Typography.Paragraph.shimmer',
+    ]));
+  });
+
   it('does not guess a rename from an unrelated prop with the same type', () => {
     const result = diffProps(
       [
@@ -40,6 +53,22 @@ describe('changelog', () => {
     const data = JSON.parse(out);
     expect(Array.isArray(data)).toBe(true);
     expect(data[0].version).toBe('5.21.0');
+  });
+
+  it('localizes changelog descriptions without mutating the shared data or returning duplicate fields', async () => {
+    const zh = JSON.parse(await run('changelog', '6.7.4', '--lang', 'zh', '--format', 'json'));
+    expect(zh[0].changes).toContainEqual({
+      component: 'List', type: 'performance', description: expect.stringContaining('优化 List'),
+    });
+    const en = await run('changelog', '6.7.4');
+    expect(en).toContain('Improve List pagination');
+    expect(en).not.toContain('🗑');
+    expect(await run('changelog', '6.7.4', '--format', 'markdown', '--lang', 'zh')).toContain('性能优化');
+  });
+
+  it('limits the shared changelog to the pinned version even within a minor series', async () => {
+    const { latest } = JSON.parse(await run('changelog', '--version', '6.7.1', '--format', 'json'));
+    expect(latest[0].version).toBe('6.7.1');
   });
 
   it('should show latest changelog as JSON without version arg', async () => {

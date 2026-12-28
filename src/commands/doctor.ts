@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { formatTable, output } from '../output/formatter.js';
 import { readJson, type PackageJson } from '../utils/json.js';
-import { satisfies } from '../data/version.js';
+import { satisfies } from 'semver';
 import { loadBundledBugVersions, findBugInfo } from '../utils/bug-versions.js';
 
 interface DoctorPkgJson extends PackageJson {
@@ -136,15 +136,14 @@ function checkReactCompat(ctx: DoctorContext): CheckResult {
     };
   }
 
-  const reactMajor = parseInt(ctx.reactPkg.version.split('.')[0], 10);
-
-  if (ctx.antdMajor >= 5 && reactMajor < 18) {
+  const range = ctx.antdPkg.peerDependencies?.react;
+  if (range && !satisfies(ctx.reactPkg.version, range)) {
     return {
       name: 'react-compat',
       status: 'fail',
       severity: 'error',
       message: `React ${ctx.reactPkg.version} may not be compatible with antd ${ctx.antdPkg.version}`,
-      suggestion: 'antd 5.x requires React 18+. Consider upgrading React.',
+      suggestion: `antd ${ctx.antdPkg.version} requires React ${range}.`,
     };
   }
 

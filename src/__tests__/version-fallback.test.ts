@@ -144,7 +144,7 @@ describe('version fallback warning', () => {
   it('should warn again on each CLI invocation with the same fallback version', async () => {
     const first = await runCLI('demo', 'Button', 'basic', '--version', '5.3.4', '--format', 'json');
     const second = await runCLI('demo', 'Button', 'basic', '--version', '5.3.4', '--format', 'json');
-    expect(first.stderr).toContain('using bundled snapshot 5.3.3');
-    expect(second.stderr).toContain('using bundled snapshot 5.3.3');
+    expect(first.stderr).toBe('[antd-cli] Using the 5.3.3 snapshot for antd 5.3.4.');
+    expect(second.stderr).toBe(first.stderr);
   });
 });

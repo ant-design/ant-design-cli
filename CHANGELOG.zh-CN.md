@@ -1,5 +1,87 @@
 # 更新日志
 
+## 未发布
+
+- 补齐 antd 5.4.0 起 DatePicker 和 RangePicker 的 `dateRender` 废弃标记，`lint` 提示改用 `cellRender`。
+- 修正 Calendar、DatePicker、Pagination 的历史版本对比，避免把 6.3.6 补录的废弃属性误报为新增。修正 InputNumber 配置的中文说明，并将 🌟 更新归类为新增功能。
+- 修复历史版本中属性类型、默认值和子表缺失或错位的问题，补回 Descriptions 和 Tree 的中文更新记录。
+- 替换快照失败时回滚已写入的文件。旧版 GitHub Release 待补发时，新版数据仍可同步。
+- 修复历史 API 对比把标题版本标记和语义槽位误报为属性变更的问题。更新日志无法确定译文对应关系时保留英文。
+- 修复 Alert 和 Button 全局图标配置在版本对比中误报新增的问题，排除被误识别为 API 成员的 Listy 参数形态和 Tabs 继承链接。
+- 区分 Color 对象方法、全局配置与组件属性，补齐遗漏的中文 API 说明，并用已发布的 TypeScript 声明校验最新快照。
+- 改进 CLI 和 MCP 的补丁版本 API 对比，区分组件与子组件属性，补充 Slider 的 `ariaDescribedByForHandle`。
+- 更新日志支持中英文切换，修正性能优化的分类，保留带作用域的完整包名。
+- 按对应版本重新提取历史 API 表格、示例和设计令牌。使用 Brotli 减小安装包，按需加载解析器和 MCP SDK。支持的 Node.js 版本为 `^20.19.0 || >=22.12.0`。
+- 统一 `usage`、`lint` 和 `migrate` 对组件别名的识别，`lint --staged` 读取暂存区文件内容。
+- `doctor` 根据已安装的 antd 声明检查 React 兼容性。更新检查增加超时限制，升级后验证实际生效的 CLI 版本。
+- 同步数据时保留手写的 CLI 更新说明，创建 GitHub Release 前确认 npm 包可用。
+- 修复 `migrate --apply` 遗漏子组件迁移步骤的问题，支持导入别名。修正 v3 升级时 `Form.Item`、`Button.Group` 和 `Input.Group` 的迁移提示。
+
+### 此前版本补记
+
+- 6.7.0 的 `usage` 和 `lint` 开始支持 `.js` 文件中的 JSX（[#241](https://github.com/ant-design/ant-design-cli/pull/241)）。
+- 6.7.2 将内置 MCP SDK 从 1.30.0 升级到 1.32.0，并更新了 `fast-uri`、`ip-address`、`hono` 和 `@hono/node-server`（[版本对比](https://github.com/ant-design/ant-design-cli/compare/v6.7.1...v6.7.2)）。
+
+## [6.7.5](https://github.com/ant-design/ant-design-cli/compare/v6.7.4...v6.7.5) (2026-12-24)
+
+- 同步 antd 元数据 ([v6@6.7.5](https://github.com/ant-design/ant-design-cli/compare/v6.7.4...v6.7.5#diff-ebaa5874f72b5c0a62edf9d98d6ae55fffc16dc881ade7a697e589c8614c7436))
+
+
+## [6.7.4](https://github.com/ant-design/ant-design-cli/compare/v6.7.3...v6.7.4) (2026-12-14)
+
+- 同步 antd 元数据 ([v6@6.7.4](https://github.com/ant-design/ant-design-cli/compare/v6.7.3...v6.7.4#diff-ebaa5874f72b5c0a62edf9d98d6ae55fffc16dc881ade7a697e589c8614c7436))
+
+
+## [6.7.3](https://github.com/ant-design/ant-design-cli/compare/v6.7.2...v6.7.3) (2026-12-07)
+
+- 同步 antd 元数据 ([v6@6.7.3](https://github.com/ant-design/ant-design-cli/compare/v6.7.2...v6.7.3#diff-ebaa5874f72b5c0a62edf9d98d6ae55fffc16dc881ade7a697e589c8614c7436))
+
+
+## [6.7.2](https://github.com/ant-design/ant-design-cli/compare/v6.7.1...v6.7.2) (2026-11-23)
+
+- 同步 antd 元数据 ([v6@6.7.2](https://github.com/ant-design/ant-design-cli/compare/v6.7.1...v6.7.2#diff-ebaa5874f72b5c0a62edf9d98d6ae55fffc16dc881ade7a697e589c8614c7436))
+
+
+## [6.7.1](https://github.com/ant-design/ant-design-cli/compare/v6.7.0...v6.7.1) (2026-11-16)
+
+- 同步 antd 元数据 ([v6@6.7.1](https://github.com/ant-design/ant-design-cli/compare/v6.7.0...v6.7.1#diff-ebaa5874f72b5c0a62edf9d98d6ae55fffc16dc881ade7a697e589c8614c7436))
+
+
+## [6.7.0](https://github.com/ant-design/ant-design-cli/compare/v6.6.8...v6.7.0) (2026-11-04)
+
+- 同步 antd 元数据 ([v6@6.7.0](https://github.com/ant-design/ant-design-cli/compare/v6.6.8...v6.7.0#diff-ebaa5874f72b5c0a62edf9d98d6ae55fffc16dc881ade7a697e589c8614c7436))
+
+
+## [6.6.8](https://github.com/ant-design/ant-design-cli/compare/v6.6.7...v6.6.8) (2026-10-26)
+
+- 同步 antd 元数据 ([v6@6.6.8](https://github.com/ant-design/ant-design-cli/compare/v6.6.7...v6.6.8#diff-ebaa5874f72b5c0a62edf9d98d6ae55fffc16dc881ade7a697e589c8614c7436))
+
+
+## [6.6.7](https://github.com/ant-design/ant-design-cli/compare/v6.6.6...v6.6.7) (2026-10-20)
+
+- 同步 antd 元数据 ([v6@6.6.7](https://github.com/ant-design/ant-design-cli/compare/v6.6.6...v6.6.7#diff-ebaa5874f72b5c0a62edf9d98d6ae55fffc16dc881ade7a697e589c8614c7436))
+
+
+## [6.6.6](https://github.com/ant-design/ant-design-cli/compare/v6.6.5...v6.6.6) (2026-10-12)
+
+- 同步 antd 元数据 ([v6@6.6.6](https://github.com/ant-design/ant-design-cli/compare/v6.6.5...v6.6.6#diff-ebaa5874f72b5c0a62edf9d98d6ae55fffc16dc881ade7a697e589c8614c7436))
+
+
+## [6.6.5](https://github.com/ant-design/ant-design-cli/compare/v6.6.4...v6.6.5) (2026-09-20)
+
+- 同步 antd 元数据 ([v6@6.6.5](https://github.com/ant-design/ant-design-cli/compare/v6.6.4...v6.6.5#diff-ebaa5874f72b5c0a62edf9d98d6ae55fffc16dc881ade7a697e589c8614c7436))
+
+
+## [6.6.4](https://github.com/ant-design/ant-design-cli/compare/v6.6.3...v6.6.4) (2026-09-14)
+
+- 同步 antd 元数据 ([v6@6.6.4](https://github.com/ant-design/ant-design-cli/compare/v6.6.3...v6.6.4#diff-ebaa5874f72b5c0a62edf9d98d6ae55fffc16dc881ade7a697e589c8614c7436))
+
+
+## [6.6.3](https://github.com/ant-design/ant-design-cli/compare/v6.6.2...v6.6.3) (2026-09-07)
+
+- 同步 antd 元数据 ([v6@6.6.3](https://github.com/ant-design/ant-design-cli/compare/v6.6.2...v6.6.3#diff-ebaa5874f72b5c0a62edf9d98d6ae55fffc16dc881ade7a697e589c8614c7436))
+
+
 ## [6.6.2](https://github.com/ant-design/ant-design-cli/compare/v6.6.1...v6.6.2) (2026-08-28)
 
 - 同步 antd 元数据 ([v6@6.6.2](https://github.com/ant-design/ant-design-cli/compare/v6.6.1...v6.6.2#diff-ebaa5874f72b5c0a62edf9d98d6ae55fffc16dc881ade7a697e589c8614c7436))
