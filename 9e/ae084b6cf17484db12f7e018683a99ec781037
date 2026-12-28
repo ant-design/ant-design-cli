@@ -1,0 +1,22 @@
+vitest.config.ts
+  s_1900c51b8ad420::t_a9aa0d7f6246dd 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "9eae084b6cf17484db12f7e018683a99ec781037",
+  "prompts": {},
+  "sessions": {
+    "s_1900c51b8ad420": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ba57-09c6-7402-9156-f1d17d2a472a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_a9aa0d7f6246dd": 2
+  }
+}
