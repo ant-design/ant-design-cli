@@ -18,11 +18,10 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
-      - run: npm run typecheck
+      - run: npm run build
       - run: npx tsx scripts/validate-data.ts --quiet
       - name: Check the latest API snapshot against published types
         run: bash .github/scripts/validate-api.sh
-      - run: npm run build
       - run: npm test -- --coverage
       - uses: codecov/codecov-action@v5
         with:
