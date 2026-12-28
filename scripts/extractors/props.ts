@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import ts from 'typescript';
+import * as ts from 'typescript/ast';
+import { API } from 'typescript/sync';
 import { parseFrontMatter } from '../utils/frontMatter.js';
 import { mergeProps, mergeSharedProps, parseApiSections, parsePropsFromDoc, type PropsExtractResult } from './api-doc.js';
 
@@ -52,16 +53,18 @@ function readMarkdownWithEmbeds(
 
 /** Check named properties on public interfaces without resolving antd's dependencies. */
 export function publicProps(folder: string, marker: string) {
+  using api = new API();
   const props = new Map<string, { type?: string; deprecated: boolean; note?: string }>();
   for (const file of fs.readdirSync(folder).filter(f => /\.tsx?$/.test(f))) {
     const text = fs.readFileSync(path.join(folder, file), 'utf8');
     if (!text.includes(marker)) continue;
-    const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
+    using parsed = api.createSourceFile(file, text);
+    const source = parsed.sourceFile;
     for (const node of source.statements) {
       if (!ts.isInterfaceDeclaration(node) || !node.modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword)) continue;
       for (const member of node.members) {
-        if (!ts.isPropertySignature(member)) continue;
-        const deprecated = ts.getJSDocDeprecatedTag(member);
+        if (!ts.isPropertySignatureDeclaration(member)) continue;
+        const deprecated = ts.getJSDocTags(member).find(ts.isJSDocDeprecatedTag);
         props.set(`${node.name.text}.${member.name.getText(source)}`, {
           type: member.type?.getText(source),
           deprecated: !!deprecated,
