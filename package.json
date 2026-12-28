@@ -13,7 +13,7 @@
     "skills"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "npm run typecheck && tsup",
     "dev": "tsup --watch",
     "start": "node dist/index.js",
     "test": "vitest run",

@@ -1002,6 +1002,7 @@ Before running a command, the CLI validates the final parsed values of `--format
 ### Tech Stack
 
 - TypeScript 7 checks the project, extracts source types, validates published APIs and emits the CLI entry declaration.
+- `npm run build` runs `npm run typecheck` first. Type errors stop the build before tsup writes any files.
 - CLI framework: `commander`
 - Terminal help effects: `cfonts` for the root help banner
 - Supported runtime versions match `oxc-parser` (`^20.19.0 || >=22.12.0`). The CLI bundles `string-width` at build time. CI installs the package with `--engine-strict` on Node 20.19.0 and checks Chinese table output, component lookup and linting.
