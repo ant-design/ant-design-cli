@@ -1,46 +1,13 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import semver from 'semver';
 import { getDataPath, getVersionIndex, latestTag, readDataFile } from './files.js';
 import type { MetadataStore, ComponentData, PropData, CLIError } from '../types.js';
 import { createError, fuzzyMatch, ErrorCodes } from '../output/error.js';
 import { compare, valid } from './version.js';
 
-const pendingWarnings = new Set<string>();
-let versionFallbackWarningEnabled = false;
-
-/** Toggle stderr warnings when a requested version resolves to a different bundled snapshot. */
-export function enableVersionFallbackWarning(enabled: boolean): void {
-  versionFallbackWarningEnabled = enabled;
-  pendingWarnings.clear();
-}
-
-export function flushVersionFallbackWarnings(success = true): void {
-  if (success) {
-    for (const message of pendingWarnings) process.stderr.write(colorizeStderrWarning(message));
-  }
-  pendingWarnings.clear();
-}
-
-function colorizeStderrWarning(message: string): string {
-  if (process.env.NO_COLOR) return message;
-  const useColor = (process.env.FORCE_COLOR && process.env.FORCE_COLOR !== '0')
-    || (process.stderr.isTTY && process.env.TERM !== 'dumb');
-  if (!useColor) return message;
-
-  const text = message.endsWith('\n') ? message.slice(0, -1) : message;
-  return `\x1b[1m\x1b[33m${text}\x1b[0m${message.endsWith('\n') ? '\n' : ''}`;
-}
-
-function queueVersionFallback(requested: string, store: MetadataStore): void {
-  if (!versionFallbackWarningEnabled) return;
-
-  const noBundledSnapshot = store.components.length === 0;
-  if (!noBundledSnapshot && compare(requested, store.version) === 0) return;
-  const message = noBundledSnapshot
-    ? `[antd-cli] Warning: Version ${requested} is not available; no bundled snapshot found.\n`
-    : `[antd-cli] Warning: Version ${requested} is not available; using bundled snapshot ${store.version} instead.\n`;
-  pendingWarnings.add(message);
-}
+export const snapshotLookups = new AsyncLocalStorage<Map<string, MetadataStore>>();
 
 function dedupe(props: PropData[]): PropData[] {
   const seen = new Set<string>();
@@ -126,7 +93,7 @@ export function loadMetadataForVersion(version: string): MetadataStore {
     .sort(([a], [b]) => Number(b.split('.')[1]) - Number(a.split('.')[1]))[0]?.[1];
   const snapshot = tag && loadMetadata(`v${tag}`);
   const result = snapshot && snapshot.components.length ? snapshot : loadMetadata(key);
-  queueVersionFallback(version, result);
+  snapshotLookups.getStore()?.set(semver.valid(version) ?? version, result);
   return result;
 }
 

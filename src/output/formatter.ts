@@ -1,6 +1,23 @@
 import stringWidth from 'string-width';
-import type { OutputFormat, TokenData } from '../types.js';
+import { compare } from '../data/version.js';
+import type { MetadataStore, OutputFormat, TokenData } from '../types.js';
 import { localize } from '../types.js';
+
+export function formatSnapshotNotice(version: string, snapshot: MetadataStore, lang: string): string | undefined {
+  if (!snapshot.components.length) {
+    return localize(
+      `[antd-cli] No bundled snapshot for antd ${version}.`,
+      `[antd-cli] 未内置 antd ${version} 的快照。`,
+      lang,
+    );
+  }
+  if (compare(version, snapshot.version) === 0) return undefined;
+  return localize(
+    `[antd-cli] Using the ${snapshot.version} snapshot for antd ${version}.`,
+    `[antd-cli] 查询 antd ${version} 使用的是 ${snapshot.version} 快照。`,
+    lang,
+  );
+}
 
 export interface TokenOutputOptions {
   format: OutputFormat;

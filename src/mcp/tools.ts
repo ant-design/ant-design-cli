@@ -6,8 +6,10 @@ import { getTokens } from '../commands/token.js';
 import { getDesign } from '../commands/design.js';
 import { getSemanticStructure } from '../commands/semantic.js';
 import { queryChangelog, diffChangelog } from '../commands/changelog.js';
+import { snapshotLookups } from '../data/loader.js';
 import { createError, ErrorCodes } from '../output/error.js';
-import { flushVersionFallbackWarnings } from '../data/loader.js';
+import { formatSnapshotNotice } from '../output/formatter.js';
+import type { MetadataStore } from '../types.js';
 
 export interface McpContext {
   version: string;
@@ -15,9 +17,15 @@ export interface McpContext {
   lang: string;
 }
 
+function colorizeStderrWarning(message: string): string {
+  const { NO_COLOR, FORCE_COLOR, TERM } = process.env;
+  if (NO_COLOR || FORCE_COLOR === '0') return message;
+  if (!FORCE_COLOR && (!process.stderr.isTTY || TERM === 'dumb')) return message;
+  return `\x1b[1m\x1b[33m${message}\x1b[0m`;
+}
+
 function toMcpResult(data: unknown) {
   const isError = typeof data === 'object' && data !== null && 'error' in data && data.error === true;
-  flushVersionFallbackWarnings(!isError);
   if (isError) {
     return { content: [{ type: 'text' as const, text: JSON.stringify(data) }], isError: true };
   }
@@ -133,7 +141,7 @@ export const TOOL_DEFINITIONS = [
 ];
 
 export function createToolHandler(ctx: McpContext) {
-  return async (name: string, params: Record<string, unknown>) => {
+  const handleTool = async (name: string, params: Record<string, unknown>) => {
     switch (name) {
       case 'antd_list': {
         const components = listComponents({ version: ctx.version });
@@ -232,5 +240,18 @@ export function createToolHandler(ctx: McpContext) {
           createError(ErrorCodes.UNKNOWN_TOOL, `Unknown tool: ${name}`),
         );
     }
+  };
+
+  if (!ctx.pinned) return handleTool;
+  return async (...args: Parameters<typeof handleTool>) => {
+    const snapshots = new Map<string, MetadataStore>();
+    const result = await snapshotLookups.run(snapshots, handleTool, ...args);
+    if (!result.isError) {
+      for (const [version, snapshot] of snapshots) {
+        const notice = formatSnapshotNotice(version, snapshot, ctx.lang);
+        if (notice) process.stderr.write(colorizeStderrWarning(notice) + '\n');
+      }
+    }
+    return result;
   };
 }
