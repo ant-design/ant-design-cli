@@ -34,8 +34,10 @@ jobs:
           node-version: 20.19.0
       - name: Check the packaged CLI on the minimum supported Node.js
         run: |
-          npm install --prefix "$RUNNER_TEMP/cli-smoke" --ignore-scripts --no-audit --no-fund ./ant-design-cli-*.tgz
+          npm install --prefix "$RUNNER_TEMP/cli-smoke" --engine-strict --ignore-scripts --no-audit --no-fund ./ant-design-cli-*.tgz
           cli="$RUNNER_TEMP/cli-smoke/node_modules/.bin/antd"
+          test -s "$RUNNER_TEMP/cli-smoke/node_modules/@ant-design/cli/dist/index.d.ts"
+          "$cli" list --lang zh | grep '^Button .*按钮'
           "$cli" info Button --format json
           "$cli" lint src/index.ts --format json
         env:

@@ -1001,10 +1001,10 @@ Before running a command, the CLI validates the final parsed values of `--format
 
 ### Tech Stack
 
-- Language: TypeScript + Node.js
+- TypeScript 7 checks the project, extracts source types, validates published APIs and emits the CLI entry declaration.
 - CLI framework: `commander`
 - Terminal help effects: `cfonts` for the root help banner
-- Supported runtime versions match `oxc-parser` (`^20.19.0 || >=22.12.0`). CI checks the packed CLI on Node 20.19.0.
+- Supported runtime versions match `oxc-parser` (`^20.19.0 || >=22.12.0`). The CLI bundles `string-width` at build time. CI installs the package with `--engine-strict` on Node 20.19.0 and checks Chinese table output, component lookup and linting.
 - The CLI initializes the MCP SDK only for `mcp` and loads the native parser only when scanning source code.
 - Package name: `@ant-design/cli`
 - Global command: `antd`
