@@ -1,9 +1,13 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import semver from 'semver';
 import { getDataPath, getVersionIndex, latestTag, readDataFile } from './files.js';
 import type { MetadataStore, ComponentData, PropData, CLIError } from '../types.js';
 import { createError, fuzzyMatch, ErrorCodes } from '../output/error.js';
 import { compare, valid } from './version.js';
+
+export const snapshotLookups = new AsyncLocalStorage<Map<string, MetadataStore>>();
 
 function dedupe(props: PropData[]): PropData[] {
   const seen = new Set<string>();
@@ -88,7 +92,9 @@ export function loadMetadataForVersion(version: string): MetadataStore {
     .filter(([series]) => Number(series.split('.')[1]) < Number(minor))
     .sort(([a], [b]) => Number(b.split('.')[1]) - Number(a.split('.')[1]))[0]?.[1];
   const snapshot = tag && loadMetadata(`v${tag}`);
-  return snapshot && snapshot.components.length ? snapshot : loadMetadata(key);
+  const result = snapshot && snapshot.components.length ? snapshot : loadMetadata(key);
+  snapshotLookups.getStore()?.set(semver.valid(version) ?? version, result);
+  return result;
 }
 
 /** Reconstruct API tables without changing the shared minor snapshot. */

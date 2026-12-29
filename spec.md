@@ -342,6 +342,10 @@ API diff mode (`changelog <v1> <v2>`) compares root and subcomponent props. It r
 
 Start an MCP (Model Context Protocol) stdio server for IDE agent integration. Exposes antd knowledge-query tools directly to agents in Claude Desktop, Cursor, and other MCP-compatible IDEs.
 
+With an explicit `--version`, MCP tools that look up a specific release report the actual snapshot on stderr when it differs from the requested version, or say that no snapshot is bundled. This includes both endpoints of an API diff. Cumulative changelog queries use the latest snapshot for the selected major and emit no snapshot notice.
+
+Snapshot notices use the same language and wording as the CLI. An earlier patch can have indexed API history in a later snapshot. Each successful call reports a requested version only once, ignoring a leading `v` and build metadata. Overlapping calls track their lookups independently. Failed calls emit no snapshot notices. A nonempty `NO_COLOR` or `FORCE_COLOR=0` disables ANSI colors even on a TTY.
+
 ```bash
 antd mcp                                # start with auto-detected version
 antd mcp --version 5.20.0 --lang zh     # pin version and language at startup
