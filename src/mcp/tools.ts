@@ -131,6 +131,18 @@ export const TOOL_DEFINITIONS = [
 
 export function createToolHandler(ctx: McpContext) {
   return async (name: string, params: Record<string, unknown>) => {
+    if (
+      (name === 'antd_info' || name === 'antd_doc' || name === 'antd_demo') &&
+      typeof params.component !== 'string'
+    ) {
+      return toMcpResult(
+        createError(
+          ErrorCodes.INVALID_ARGUMENT,
+          'component is required and must be a string',
+          'Provide a component name, e.g. "Button".',
+        ),
+      );
+    }
     switch (name) {
       case 'antd_list': {
         const components = listComponents({ version: ctx.version });

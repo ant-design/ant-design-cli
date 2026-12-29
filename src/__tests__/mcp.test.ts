@@ -72,6 +72,21 @@ describe('mcp tools', () => {
     expect(data.code).toBe('COMPONENT_NOT_FOUND');
   });
 
+  it('component tools return error result for missing or non-string component', async () => {
+    for (const [tool, params] of [
+      ['antd_info', {}],
+      ['antd_doc', { component: 5 }],
+      ['antd_demo', {}],
+    ] as const) {
+      const result = await handle(tool, params);
+      expect(result.isError).toBe(true);
+      const data = parseResult(result) as { error: boolean; code: string; message: string };
+      expect(data.error).toBe(true);
+      expect(data.code).toBe('INVALID_ARGUMENT');
+      expect(data.message).toContain('component');
+    }
+  });
+
   it('antd_doc returns markdown doc', async () => {
     const result = await handle('antd_doc', { component: 'Button' });
     const data = parseResult(result) as { doc: string };
