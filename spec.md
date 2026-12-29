@@ -30,15 +30,17 @@ Metadata for all major versions is bundled inside `@ant-design/cli`:
     ├── design-v6.md         # design-language doc for v6 (plain markdown, synced from antd's DESIGN.md, served by `antd design.md`)
     ├── bug-versions.json.br # version ranges used by doctor
     ├── v3.26.20.json.br     # snapshot for 3.26.x
-    ├── v4.0.4.json.br
+    ├── history-v4-0.br      # snapshots for 4.0.x through 4.5.x
     ├── ...
     ├── v4.24.16.json.br
-    ├── v5.0.7.json.br
+    ├── history-v5-0.br      # snapshots for 5.0.x through 5.5.x
     ├── ...
     └── v6.7.5.json.br
 ```
 
-Git stores readable JSON files. Each primary file such as `v6.json` is byte-identical to the latest indexed snapshot for that major. During `npm pack` and `npm publish`, the prepack hook compresses each distinct snapshot with Brotli quality 9 and omits the duplicate primary files. The postpack hook removes the generated files. The CLI reads plain JSON, Brotli and legacy gzip data.
+Git stores readable JSON files. Each primary file such as `v6.json` is byte-identical to the latest indexed snapshot for that major. During `npm pack` and `npm publish`, the prepack hook uses Brotli quality 9 and omits the duplicate primary files. The postpack hook removes the generated files.
+
+The latest snapshot of each major stays independently compressed. Older snapshots share a Brotli file per group of six minor series within a major. A group containing only one snapshot keeps its standalone file. Each shared file contains alternating filenames and original JSON bytes, separated and bounded by NUL bytes. JSON escapes NUL, so the reader can locate an exact filename and decode only its JSON after decompressing the group. The CLI and MCP still prefer standalone plain JSON, Brotli or legacy gzip files when present. Prepack removes stale compressed files first so they cannot override the current snapshots.
 
 **`data/versions.json`** maps each minor series to its representative snapshot tag:
 

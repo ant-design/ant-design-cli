@@ -41,3 +41,14 @@ jobs:
           "$cli" lint src/index.ts --format json
         env:
           NO_UPDATE_CHECK: '1'
+      - name: Compare every installed snapshot with its source
+        run: |
+          node --import tsx --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          import { getVersionIndex, readDataFile } from './src/data/files.ts';
+          const pkg = process.env.RUNNER_TEMP + '/cli-smoke/node_modules/@ant-design/cli';
+          for (const tag of Object.values(getVersionIndex()).flatMap(Object.values)) {
+            const file = `data/v${tag}.json`;
+            if (readDataFile(`${pkg}/${file}`) !== readFileSync(file, 'utf8')) throw new Error(`Snapshot mismatch in ${file}`);
+          }
+          JS

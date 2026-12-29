@@ -213,6 +213,22 @@ describe('data/version', () => {
 });
 
 describe('data/loader', () => {
+  it('reads only the exact snapshot from a shared history archive', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'antd-cli-history-'));
+    try {
+      const first = JSON.stringify({ name: '按钮', example: '\0v5.7.3.json\0' });
+      const last = JSON.stringify({ name: '菜单' });
+      writeFileSync(join(dir, 'history-v5-6.br'), brotliCompressSync(
+        '\0v5.6.4.json\0' + first + '\0v5.7.3.json\0' + last + '\0',
+      ));
+      expect(readDataFile(join(dir, 'v5.6.4.json'))).toBe(first);
+      expect(readDataFile(join(dir, 'v5.7.3.json'))).toBe(last);
+      expect(() => readDataFile(join(dir, 'v5.7.0.json'))).toThrow();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('reads the same Unicode data from legacy gzip, packaged Brotli and local JSON', () => {
     const dir = mkdtempSync(join(tmpdir(), 'antd-cli-data-'));
     try {
