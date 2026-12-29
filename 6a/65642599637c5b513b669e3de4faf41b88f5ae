@@ -1,0 +1,41 @@
+src/__tests__/version-loader.test.ts
+  s_8bab07ab4d7180::t_2a1904ec15159b 216-231
+scripts/compress-data.ts
+  s_8bab07ab4d7180::t_e37ff4682a3cc1 17-19,23-25,34-35,37
+  s_8bab07ab4d7180::t_e6734df440b35f 43-47,50-51,53-56
+  s_8bab07ab4d7180::t_4ee233b7400b40 4-5,11,29-33,36,38,48-49,62,65
+.github/workflows/ci.yml
+  s_8bab07ab4d7180::t_e37ff4682a3cc1 44-54
+spec.md
+  s_8bab07ab4d7180::t_e37ff4682a3cc1 43
+  s_8bab07ab4d7180::t_e75a8d7b041b5e 33,36,41-42
+.gitignore
+  s_8bab07ab4d7180::t_4ee233b7400b40 8
+src/data/files.ts
+  s_8bab07ab4d7180::t_e6734df440b35f 19-21,24-26,34-39
+  s_8bab07ab4d7180::t_4ee233b7400b40 2,22-23,27-28,32-33,40-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "6a65642599637c5b513b669e3de4faf41b88f5ae",
+  "prompts": {},
+  "sessions": {
+    "s_8bab07ab4d7180": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c0c3-37b4-7d42-98bb-fe3633f0bf08",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2a1904ec15159b": 2,
+    "t_4ee233b7400b40": 2,
+    "t_b4b2ed43786ba1": 2,
+    "t_e37ff4682a3cc1": 2,
+    "t_e6734df440b35f": 2,
+    "t_e75a8d7b041b5e": 2
+  }
+}
