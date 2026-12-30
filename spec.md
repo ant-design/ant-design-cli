@@ -376,6 +376,8 @@ For changelog queries, an explicit CLI or server `--version` selects the major a
 
 All tools include MCP annotations: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` — indicating they are read-only queries against bundled data with no side effects.
 
+`antd_info`, `antd_doc`, `antd_demo`, and `antd_semantic` require `component` to be a string. A missing or non-string `component` returns an `INVALID_ARGUMENT` error result instead of an internal error. Tools with an optional `component`, such as `antd_token`, remain valid without it.
+
 **MCP Prompts (2):**
 
 | Prompt | Description |
