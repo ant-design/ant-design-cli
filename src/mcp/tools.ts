@@ -132,7 +132,10 @@ export const TOOL_DEFINITIONS = [
 export function createToolHandler(ctx: McpContext) {
   return async (name: string, params: Record<string, unknown>) => {
     if (
-      (name === 'antd_info' || name === 'antd_doc' || name === 'antd_demo') &&
+      (name === 'antd_info' ||
+        name === 'antd_doc' ||
+        name === 'antd_demo' ||
+        name === 'antd_semantic') &&
       typeof params.component !== 'string'
     ) {
       return toMcpResult(

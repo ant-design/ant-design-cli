@@ -77,6 +77,8 @@ describe('mcp tools', () => {
       ['antd_info', {}],
       ['antd_doc', { component: 5 }],
       ['antd_demo', {}],
+      ['antd_semantic', {}],
+      ['antd_semantic', { component: 5 }],
     ] as const) {
       const result = await handle(tool, params);
       expect(result.isError).toBe(true);
